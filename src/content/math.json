@@ -1,0 +1,2192 @@
+[
+  {
+    "id": "mat-enteros",
+    "title": "Números reales y operaciones",
+    "objective": "Ordenar números reales y calcular con enteros con signo.",
+    "source": "Guía oficial de College Board (2019), p. 9. Refuerzo CONEA, fichas 01–03.",
+    "prerequisiteIds": [],
+    "exercises": [
+      {
+        "prompt": "¿Cuál es el menor número?",
+        "options": [
+          "−3",
+          "0",
+          "−8",
+          "5"
+        ],
+        "answer": 2,
+        "explanation": "−8 queda más a la izquierda en la recta numérica.",
+        "hint": "Imagina los cuatro números de izquierda a derecha.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuánto vale ∣−9∣ − ∣4∣?",
+        "options": [
+          "5",
+          "−13",
+          "−5",
+          "13"
+        ],
+        "answer": 0,
+        "explanation": "Las distancias a cero son 9 y 4. Entonces 9 − 4 = 5.",
+        "hint": "Convierte cada valor absoluto en una distancia a cero.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Un elevador está en el piso −2. Sube 7 pisos y baja 9. ¿En qué piso termina?",
+        "options": [
+          "−18",
+          "0",
+          "4",
+          "−4"
+        ],
+        "answer": 3,
+        "explanation": "La posición final es −2 + 7 − 9 = −4.",
+        "hint": "Representa la subida con un número positivo y la bajada con uno negativo.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuánto vale −14 ÷ 2 × (−3)?",
+        "options": [
+          "−21",
+          "21",
+          "7/3",
+          "−7/3"
+        ],
+        "answer": 1,
+        "explanation": "División y multiplicación tienen la misma prioridad. Primero −14 ÷ 2 = −7. Después (−7)(−3) = 21.",
+        "hint": "Empieza con la división que aparece a la izquierda.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál número es irracional?",
+        "options": [
+          "√7",
+          "−12",
+          "0.125",
+          "√81"
+        ],
+        "answer": 0,
+        "explanation": "7 no es un cuadrado perfecto. √7 es irracional. Los otros tres valores son enteros o decimales finitos.",
+        "hint": "Comprueba si cada raíz tiene un resultado entero.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuánto vale 8 − [3 − 2(−4)]?",
+        "options": [
+          "3",
+          "13",
+          "19",
+          "−3"
+        ],
+        "answer": 3,
+        "explanation": "Dentro de los corchetes, 2(−4) = −8 y 3 − (−8) = 11. El resultado es 8 − 11 = −3.",
+        "hint": "Haz la multiplicación dentro de los corchetes antes de restar.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué lista está en orden creciente?",
+        "options": [
+          "−0.4, −2, 0, 1/3",
+          "−2, 0, −0.4, 1/3",
+          "−2, −0.4, 0, 1/3",
+          "−2, −0.4, 1/3, 0"
+        ],
+        "answer": 2,
+        "explanation": "−2 < −0.4 < 0 y 1/3 es positivo.",
+        "hint": "Ubica primero los negativos, luego cero y luego los positivos.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "En la recta numérica, ¿cuántas unidades separan −7 de 4?",
+        "options": [
+          "3",
+          "11",
+          "−11",
+          "−3"
+        ],
+        "answer": 1,
+        "explanation": "De −7 a 0 hay 7 unidades. De 0 a 4 hay 4. La distancia total es 11.",
+        "hint": "Cuenta la distancia de −7 a cero y luego de cero a 4.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "A las 6:00 la temperatura era de −4 °C. Subió 3 °C cada hora durante dos horas. Después bajó 5 °C. ¿Cuál fue la temperatura final?",
+        "options": [
+          "−9 °C",
+          "1 °C",
+          "−3 °C",
+          "7 °C"
+        ],
+        "answer": 2,
+        "explanation": "La temperatura subió 2 × 3 = 6 °C. Luego bajó 5 °C. El resultado es −4 + 6 − 5 = −3 °C.",
+        "hint": "Calcula primero el aumento total durante las dos horas.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Al comparar −3/2, −1.4 y −√4, ¿cuál es su orden de menor a mayor?",
+        "options": [
+          "−1.4, −3/2, −√4",
+          "−3/2, −√4, −1.4",
+          "−√4, −3/2, −1.4",
+          "−√4, −1.4, −3/2"
+        ],
+        "answer": 2,
+        "explanation": "−√4 = −2 y −3/2 = −1.5. En la recta numérica, −2 < −1.5 < −1.4.",
+        "hint": "Escribe −3/2 y −√4 en forma decimal para compararlos en la misma escala.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "mat-fracciones",
+    "title": "Fracciones, razones y porcentajes",
+    "objective": "Resolver problemas de comparación, reparto proporcional y cambio porcentual.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 10–11. Refuerzo CONEA, fichas 04–06.",
+    "prerequisiteIds": [
+      "mat-enteros"
+    ],
+    "exercises": [
+      {
+        "prompt": "¿Qué fracción es mayor?",
+        "options": [
+          "4/5",
+          "7/8",
+          "5/6",
+          "3/4"
+        ],
+        "answer": 1,
+        "explanation": "4/5 = 96/120, 7/8 = 105/120, 5/6 = 100/120 y 3/4 = 90/120. El mayor numerador es 105. Por eso 7/8 es la mayor.",
+        "hint": "Puedes usar 120 como denominador común.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál es la forma irreducible de 42/56?",
+        "options": [
+          "2/3",
+          "4/7",
+          "3/4",
+          "6/8"
+        ],
+        "answer": 2,
+        "explanation": "El máximo común divisor es 14. Al dividir ambos términos por 14 resulta 3/4.",
+        "hint": "Simplifica hasta que numerador y denominador tengan solo el 1 como divisor común positivo.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuánto vale 5/6 − 3/8?",
+        "options": [
+          "11/24",
+          "2/24",
+          "2/3",
+          "7/24"
+        ],
+        "answer": 0,
+        "explanation": "Con denominador 24, la resta es 20/24 − 9/24 = 11/24.",
+        "hint": "Halla el mínimo común múltiplo de 6 y 8.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una botella contiene 3/4 L. Se sirve en vasos de 1/8 L. ¿Cuántos vasos completos se llenan?",
+        "options": [
+          "4",
+          "6",
+          "8",
+          "12"
+        ],
+        "answer": 1,
+        "explanation": "Divide 3/4 entre 1/8. Multiplicar 3/4 por 8 da 6.",
+        "hint": "Averigua cuántas veces cabe el volumen de un vaso en la botella.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Tres paquetes cuestan $126. Al mismo precio por paquete, ¿cuánto cuestan cinco?",
+        "options": [
+          "$189",
+          "$202",
+          "$630",
+          "$210"
+        ],
+        "answer": 3,
+        "explanation": "Cada paquete cuesta 126 ÷ 3 = $42. Cinco cuestan 5 × 42 = $210.",
+        "hint": "Encuentra el precio de un solo paquete.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál de estos números cumple 4/7 < x < 3/5?",
+        "options": [
+          "0.58",
+          "0.57",
+          "0.60",
+          "0.61"
+        ],
+        "answer": 0,
+        "explanation": "4/7 es aproximadamente 0.5714 y 3/5 es 0.60. Solo 0.58 queda estrictamente entre esos valores.",
+        "hint": "Expresa los dos límites como decimales y revisa si se admiten los extremos.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una mochila de $500 baja 20 % y luego sube 20 % sobre el nuevo precio. ¿Cuánto cuesta al final?",
+        "options": [
+          "$400",
+          "$500",
+          "$480",
+          "$520"
+        ],
+        "answer": 2,
+        "explanation": "El descuento da 500 × 0.80 = 400. El aumento da 400 × 1.20 = 480.",
+        "hint": "Usa dos multiplicadores y aplica cada uno al precio del momento.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Una receta usa 2/3 de taza de avena por porción. Se preparan 3/4 de porción. ¿Cuánta avena se usa?",
+        "options": [
+          "5/7 de taza",
+          "1/2 taza",
+          "8/9 de taza",
+          "17/12 de taza"
+        ],
+        "answer": 1,
+        "explanation": "Calcula 3/4 de 2/3 mediante (3/4)(2/3) = 6/12 = 1/2.",
+        "hint": "Tomar una fracción de otra cantidad corresponde a multiplicar.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Una luz parpadea cada 12 segundos y otra cada 18 segundos. Si ambas parpadean ahora, ¿cuántos segundos pasarán hasta que vuelvan a parpadear a la vez?",
+        "options": [
+          "6",
+          "30",
+          "72",
+          "36"
+        ],
+        "answer": 3,
+        "explanation": "36 es el primer múltiplo positivo de 12 que también es múltiplo de 18.",
+        "hint": "Busca el mínimo común múltiplo. Un divisor común no indica cuándo se repite un evento.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué fracción equivale a 35 %?",
+        "options": [
+          "7/10",
+          "7/20",
+          "3/5",
+          "35/10"
+        ],
+        "answer": 1,
+        "explanation": "35 % = 35/100. Al dividir el numerador y el denominador entre 5, queda 7/20.",
+        "hint": "Escribe el porcentaje como una fracción con denominador 100.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "En el taller hay 18 estudiantes. Dos tercios trajeron regla y la mitad de quienes trajeron regla también trajeron compás. ¿Cuántos trajeron las dos cosas?",
+        "options": [
+          "3",
+          "6",
+          "9",
+          "12"
+        ],
+        "answer": 1,
+        "explanation": "Dos tercios de 18 son 12. La mitad de 12 es 6. Esos seis estudiantes trajeron regla y compás.",
+        "hint": "Encuentra cuántos trajeron regla antes de calcular la mitad.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "mat-potencias",
+    "title": "Potencias y raíces cuadradas",
+    "objective": "Aplicar leyes de exponentes, estimar raíces y evaluar fórmulas.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 10–11. Refuerzo CONEA, ficha 03.",
+    "prerequisiteIds": [
+      "mat-enteros"
+    ],
+    "exercises": [
+      {
+        "prompt": "¿Cuánto vale (−6)²?",
+        "options": [
+          "−36",
+          "12",
+          "36",
+          "−12"
+        ],
+        "answer": 2,
+        "explanation": "(−6) × (−6) = 36. Los paréntesis incluyen el signo en la base.",
+        "hint": "Escribe la potencia como multiplicación.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuánto vale 2.7 × 10³?",
+        "options": [
+          "2700",
+          "27",
+          "270",
+          "27000"
+        ],
+        "answer": 0,
+        "explanation": "10³ = 1000. Multiplicar 2.7 por 1000 da 2700.",
+        "hint": "Calcula primero la potencia de 10.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué expresión equivale a (5²)³ ÷ 5⁴?",
+        "options": [
+          "5⁴",
+          "5⁵",
+          "5⁶",
+          "5²"
+        ],
+        "answer": 3,
+        "explanation": "Elevar una potencia a otra da 5⁶. Al dividir por 5⁴, queda 5².",
+        "hint": "Aplica una ley a los paréntesis y otra a la división.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Entre qué enteros consecutivos está √60?",
+        "options": [
+          "6 y 7",
+          "7 y 8",
+          "8 y 9",
+          "29 y 30"
+        ],
+        "answer": 1,
+        "explanation": "7² = 49 y 8² = 64. Como 49 < 60 < 64, √60 está entre 7 y 8.",
+        "hint": "Busca un cuadrado perfecto menor que 60 y uno mayor.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una población comienza con 6 células y se triplica cada hora. ¿Cuántas hay al cabo de cuatro horas?",
+        "options": [
+          "486",
+          "72",
+          "162",
+          "324"
+        ],
+        "answer": 0,
+        "explanation": "Hay cuatro multiplicaciones por 3. El resultado es 6 × 3⁴ = 486.",
+        "hint": "La cantidad inicial corresponde a la hora cero.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es la forma simplificada de √108?",
+        "options": [
+          "3√12",
+          "9√2",
+          "36√3",
+          "6√3"
+        ],
+        "answer": 3,
+        "explanation": "108 = 36 × 3. Como √36 = 6, queda 6√3. El 3 no contiene factores cuadrados mayores que 1.",
+        "hint": "Extrae el cuadrado perfecto más grande que divide a 108.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Un sensor usa la fórmula t = √(s + 9)/2. Si s = 40, ¿cuál es t?",
+        "options": [
+          "7",
+          "12.5",
+          "3.5",
+          "24.5"
+        ],
+        "answer": 2,
+        "explanation": "Sustituye s por 40. Entonces t = √49 ÷ 2 = 7 ÷ 2 = 3.5.",
+        "hint": "Resuelve lo que está dentro de la raíz antes de dividir.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Cuánto vale (−2)³?",
+        "options": [
+          "8",
+          "−6",
+          "6",
+          "−8"
+        ],
+        "answer": 3,
+        "explanation": "(−2)(−2) = 4. Después, 4(−2) = −8.",
+        "hint": "Multiplica tres factores iguales a −2.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué expresión con una sola potencia de 3 equivale a 3² × 3⁴ ÷ 3³?",
+        "options": [
+          "3³",
+          "3²",
+          "3⁶",
+          "3⁹"
+        ],
+        "answer": 0,
+        "explanation": "Todas las potencias tienen base 3. El exponente resultante es 2 + 4 − 3 = 3. La expresión equivale a 3³.",
+        "hint": "Suma los exponentes al multiplicar y resta el exponente del divisor.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un sensor guarda 3.2 × 10⁴ bytes por lectura. ¿Cuántos bytes guarda al hacer 2.5 × 10² lecturas?",
+        "options": [
+          "8 × 10⁶",
+          "8 × 10⁸",
+          "5.7 × 10⁶",
+          "8 × 10²"
+        ],
+        "answer": 0,
+        "explanation": "3.2 × 2.5 = 8. Las potencias de 10 dan 10⁴ × 10² = 10⁶. El producto es 8 × 10⁶ bytes.",
+        "hint": "Multiplica los coeficientes. Después combina las potencias de 10.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "mat-ecuaciones",
+    "title": "Ecuaciones e inecuaciones lineales",
+    "objective": "Traducir enunciados a expresiones y despejar una incógnita.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 12–13. Refuerzo CONEA, fichas 02, 16 y 18.",
+    "prerequisiteIds": [
+      "mat-enteros",
+      "mat-fracciones"
+    ],
+    "exercises": [
+      {
+        "prompt": "¿Qué expresión representa «el triple de n, menos 7»?",
+        "options": [
+          "3(n − 7)",
+          "3n − 7",
+          "n − 21",
+          "7 − 3n"
+        ],
+        "answer": 1,
+        "explanation": "El triple de n es 3n. Resta 7 a ese resultado.",
+        "hint": "Identifica qué cantidad se triplica.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Si x/5 + 4 = 9, ¿cuál es x?",
+        "options": [
+          "1",
+          "5",
+          "25",
+          "65"
+        ],
+        "answer": 2,
+        "explanation": "Resta 4 a ambos miembros. Obtienes x/5 = 5. Multiplica ambos miembros por 5.",
+        "hint": "Deshaz la suma antes de deshacer la división.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué valor satisface 4(x + 2) = 2x + 18?",
+        "options": [
+          "5",
+          "2",
+          "9",
+          "13"
+        ],
+        "answer": 0,
+        "explanation": "Distribuye para obtener 4x + 8 = 2x + 18. Después 2x = 10 y x = 5.",
+        "hint": "Multiplica cada término del paréntesis por 4.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es el conjunto solución de 7 − 3x ≥ 19?",
+        "options": [
+          "x ≥ −4",
+          "x ≤ −4",
+          "x ≤ 4",
+          "x ≥ 4"
+        ],
+        "answer": 1,
+        "explanation": "Resta 7 para obtener −3x ≥ 12. Divide por −3 e invierte el signo.",
+        "hint": "Presta atención al signo del número por el que divides.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un club cobra $60 de inscripción y $35 por sesión. Si pagaste $305, ¿cuántas sesiones tomaste?",
+        "options": [
+          "5",
+          "8",
+          "10",
+          "7"
+        ],
+        "answer": 3,
+        "explanation": "Si s es el número de sesiones, 60 + 35s = 305. Entonces s = 245 ÷ 35 = 7.",
+        "hint": "Separa el costo fijo del que cambia con cada sesión.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un almacén necesita tener al menos 95 cajas. Ya tiene 17 y recibe lotes de 12. ¿Cuál es el menor número de lotes que debe recibir?",
+        "options": [
+          "6",
+          "8",
+          "7",
+          "9"
+        ],
+        "answer": 2,
+        "explanation": "Se requieren 78 cajas más. Seis lotes dan 72 y siete dan 84, por lo que se requieren 7 lotes.",
+        "hint": "Plantea 17 + 12n ≥ 95. El número de lotes es entero.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué describe en la recta numérica el conjunto −2 < x ≤ 4?",
+        "options": [
+          "Punto cerrado en −2, abierto en 4 y segmento entre ambos",
+          "Punto abierto en −2, cerrado en 4 y segmento entre ambos",
+          "Puntos cerrados en −2 y 4 y segmento entre ambos",
+          "Puntos abiertos en −2 y 4 y segmento entre ambos"
+        ],
+        "answer": 1,
+        "explanation": "El símbolo < excluye −2 y ≤ incluye 4. Los valores solución están entre los extremos.",
+        "hint": "Revisa por separado si se admite cada extremo.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Tres cuadernos del mismo precio cuestan $84. Si c es el precio de un cuaderno, ¿qué ecuación representa la compra?",
+        "options": [
+          "3c = 84",
+          "c + 3 = 84",
+          "c/3 = 84",
+          "84c = 3"
+        ],
+        "answer": 0,
+        "explanation": "Tres cuadernos cuestan 3c. Como el pago fue de $84, la ecuación es 3c = 84.",
+        "hint": "Representa el precio total como c + c + c.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Para un viaje se necesitan al menos $240. Ya hay $100 y se ahorran $35 por semana. Si s es el número de semanas de ahorro, ¿qué valores de s cumplen la meta?",
+        "options": [
+          "s ≤ 4",
+          "s ≥ 4",
+          "s ≥ 7",
+          "s > 4"
+        ],
+        "answer": 1,
+        "explanation": "La condición es 100 + 35s ≥ 240. Al restar 100 y dividir entre 35, se obtiene s ≥ 4. Cuatro semanas dan exactamente $240.",
+        "hint": "Escribe 100 + 35s y usa el símbolo que incluye la igualdad.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué inecuación representa el intervalo que empieza en 2 sin incluirlo, se extiende hasta 7 y sí incluye el 7?",
+        "options": [
+          "2 ≤ x < 7",
+          "2 ≤ x ≤ 7",
+          "2 < x < 7",
+          "2 < x ≤ 7"
+        ],
+        "answer": 3,
+        "explanation": "El 2 es un extremo abierto y exige x > 2. El 7 es un extremo cerrado y exige x ≤ 7. Juntas dan 2 < x ≤ 7.",
+        "hint": "Revisa por separado si el límite inferior y el superior se incluyen.",
+        "difficulty": "base"
+      }
+    ]
+  },
+  {
+    "id": "mat-polinomios",
+    "title": "Polinomios y factorización",
+    "objective": "Sumar, restar, multiplicar y factorizar polinomios.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 12–13. Refuerzo CONEA, fichas 12–14.",
+    "prerequisiteIds": [
+      "mat-potencias"
+    ],
+    "exercises": [
+      {
+        "prompt": "Simplifica (2x² + 3x − 5) + (x² − x + 4).",
+        "options": [
+          "3x² + 2x − 1",
+          "3x⁴ + 2x − 1",
+          "3x² + 4x + 9",
+          "2x² + 2x − 1"
+        ],
+        "answer": 0,
+        "explanation": "Suma los coeficientes de x² y x. Suma también las constantes. Obtienes (2 + 1)x² + (3 − 1)x + (−5 + 4).",
+        "hint": "Agrupa por grado.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál es el resultado de −2x(3x − 4)?",
+        "options": [
+          "−6x² − 8x",
+          "6x² − 8x",
+          "−6x + 8",
+          "−6x² + 8x"
+        ],
+        "answer": 3,
+        "explanation": "Multiplica −2x por cada término. El producto de los dos factores negativos es positivo.",
+        "hint": "Distribuye sobre los dos términos.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Simplifica (5x² − 2x + 1) − (2x² + 4x − 3).",
+        "options": [
+          "3x² + 2x − 2",
+          "7x² + 2x − 2",
+          "3x² − 6x + 4",
+          "3x² − 6x − 2"
+        ],
+        "answer": 2,
+        "explanation": "El signo menos cambia los tres signos del segundo polinomio. Queda 5x² − 2x + 1 − 2x² − 4x + 3.",
+        "hint": "Escribe el segundo polinomio sin paréntesis, con los signos cambiados.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es la factorización de x² + x − 30?",
+        "options": [
+          "(x + 6)(x − 5)",
+          "(x − 6)(x + 5)",
+          "(x + 10)(x − 3)",
+          "(x + 6)(x + 5)"
+        ],
+        "answer": 0,
+        "explanation": "6 y −5 multiplican a −30 y suman 1.",
+        "hint": "El producto es negativo. Uno de los números debe ser positivo y el otro negativo.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un rectángulo mide y + 4 de largo y y − 4 de ancho, con y > 4. ¿Cuál es su área?",
+        "options": [
+          "y² + 16",
+          "y² − 8y + 16",
+          "2y",
+          "y² − 16"
+        ],
+        "answer": 3,
+        "explanation": "Multiplica (y + 4)(y − 4). Los términos +4y y −4y se cancelan.",
+        "hint": "Identifica una diferencia de cuadrados.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es la factorización completa de 8x² − 18?",
+        "options": [
+          "2(4x − 3)(4x + 3)",
+          "2(2x − 3)(2x + 3)",
+          "2(2x − 3)²",
+          "(8x − 9)(x + 2)"
+        ],
+        "answer": 1,
+        "explanation": "Extrae 2. La expresión que queda es 4x² − 9, una diferencia de cuadrados.",
+        "hint": "Busca primero un factor común.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Cuál es el desarrollo de (x − 4)²?",
+        "options": [
+          "x² − 8x + 16",
+          "x² + 16",
+          "x² − 16",
+          "x² − 4x + 16"
+        ],
+        "answer": 0,
+        "explanation": "Multiplica (x − 4)(x − 4). Los dos productos cruzados aportan −4x cada uno.",
+        "hint": "Escribe la potencia como producto de dos binomios iguales.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Reduce los términos semejantes de 4a² + 3a − a² + 2a.",
+        "options": [
+          "3a² + 5a",
+          "3a² + a",
+          "5a² + 5a",
+          "8a²"
+        ],
+        "answer": 0,
+        "explanation": "Los términos en a² dan 4a² − a² = 3a². Los términos en a dan 3a + 2a = 5a.",
+        "hint": "Agrupa los términos en a² y los términos en a.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué expresión factoriza 6x² + 15x con el mayor factor común?",
+        "options": [
+          "3x(2x + 5)",
+          "3x(2x + 15)",
+          "3(2x² + 15x)",
+          "x(6x + 5)"
+        ],
+        "answer": 0,
+        "explanation": "El mayor factor común es 3x. Al dividir 6x² entre 3x queda 2x. Al dividir 15x entre 3x queda 5.",
+        "hint": "Busca el máximo divisor común de 6 y 15. Después considera la x común.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Simplifica (2a − 3)² − (2a + 3)(2a − 3).",
+        "options": [
+          "−12a",
+          "−12a + 18",
+          "18",
+          "−6a + 18"
+        ],
+        "answer": 1,
+        "explanation": "Extrae (2a − 3). El otro factor es (2a − 3) − (2a + 3) = −6. Al multiplicar obtienes −12a + 18.",
+        "hint": "Desarrolla las dos expresiones por separado antes de restar. También puedes sacar el factor común.",
+        "difficulty": "challenge"
+      }
+    ]
+  },
+  {
+    "id": "mat-fracciones-algebraicas",
+    "title": "Fracciones algebraicas",
+    "objective": "Simplificar y operar con fracciones algebraicas sin cambiar su dominio.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 12–13. Refuerzo para factorizar en CONEA, ficha 14.",
+    "prerequisiteIds": [
+      "mat-fracciones",
+      "mat-ecuaciones",
+      "mat-polinomios"
+    ],
+    "exercises": [
+      {
+        "prompt": "¿Qué valor queda excluido del dominio de 3/(x + 7)?",
+        "options": [
+          "7",
+          "0",
+          "3",
+          "−7"
+        ],
+        "answer": 3,
+        "explanation": "El denominador x + 7 vale cero si x = −7.",
+        "hint": "Iguala el denominador a cero.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Con x ≠ 0, ¿cuánto vale (6x²)/(3x)?",
+        "options": [
+          "2x²",
+          "3x",
+          "2x",
+          "2"
+        ],
+        "answer": 2,
+        "explanation": "Divide 6 entre 3. Simplifica x²/x como x para x ≠ 0.",
+        "hint": "Escribe x² como x · x.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál es la forma simplificada de (x² + 5x)/(x + 5) con su restricción original?",
+        "options": [
+          "x, para todo número real",
+          "x, con x ≠ −5",
+          "x + 5, con x ≠ 0",
+          "5, con x ≠ −5"
+        ],
+        "answer": 1,
+        "explanation": "El numerador es x(x + 5). Cancela x + 5 y conserva la restricción x ≠ −5.",
+        "hint": "Factoriza el numerador antes de cancelar.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Para x ≠ 0, calcula 2/x + 3/(2x).",
+        "options": [
+          "5/(2x)",
+          "5/(3x)",
+          "7/(2x)",
+          "7/x"
+        ],
+        "answer": 2,
+        "explanation": "Convierte 2/x en 4/(2x). Los numeradores suman 7.",
+        "hint": "Usa 2x como denominador común.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es la solución de 5/(x − 1) = 2?",
+        "options": [
+          "x = 7/2",
+          "x = 5/2",
+          "x = 3/2",
+          "x = 1"
+        ],
+        "answer": 0,
+        "explanation": "Con x ≠ 1, multiplica por x − 1. Queda 5 = 2x − 2, así que x = 7/2.",
+        "hint": "Excluye x = 1 antes de multiplicar ambos miembros.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Simplifica [x/(x − 2)] ÷ [3/(x − 2)] e indica la restricción.",
+        "options": [
+          "x/3, para todo número real",
+          "x/3, con x ≠ 2",
+          "3/x, con x ≠ 0",
+          "x/[3(x − 2)²], con x ≠ 2"
+        ],
+        "answer": 1,
+        "explanation": "Multiplica x/(x − 2) por (x − 2)/3. Conserva la restricción original x ≠ 2.",
+        "hint": "Invierte solo la segunda fracción.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué se concluye de (x − 4)/(x − 4) = x − 3?",
+        "options": [
+          "Tiene solución x = 4",
+          "Tiene solución x = 3",
+          "Tiene solución para todo x distinto de 4",
+          "No tiene solución"
+        ],
+        "answer": 3,
+        "explanation": "Para x ≠ 4, el lado izquierdo vale 1. La ecuación 1 = x − 3 da x = 4, que está excluido.",
+        "hint": "Las soluciones deben pertenecer al dominio original.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Para qué valor de x no está definida la expresión 8/(2x − 6)?",
+        "options": [
+          "−3",
+          "6",
+          "3",
+          "0"
+        ],
+        "answer": 2,
+        "explanation": "El denominador 2x − 6 vale cero cuando x = 3. La división entre cero no está definida.",
+        "hint": "Iguala el denominador a cero.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Simplifica (x² − 16)/(x − 4) e indica la restricción original.",
+        "options": [
+          "x − 4, con x ≠ 4",
+          "x + 4, con x ≠ 4",
+          "x + 4, con x ≠ −4",
+          "x + 4, para todo x real"
+        ],
+        "answer": 1,
+        "explanation": "x² − 16 = (x − 4)(x + 4). Se cancela x − 4 cuando x ≠ 4. La restricción del denominador original se conserva.",
+        "hint": "Factoriza el numerador como una diferencia de cuadrados.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Si r ≠ 2 y r ≠ −2, ¿cuál es la suma de 1/(r − 2) + 1/(r + 2)?",
+        "options": [
+          "2/(r² − 4)",
+          "2r/(r² + 4)",
+          "2r/(r² − 4)",
+          "1/r"
+        ],
+        "answer": 2,
+        "explanation": "Los numeradores ajustados son r + 2 y r − 2. Su suma es 2r. El denominador se simplifica a r² − 4.",
+        "hint": "Usa (r − 2)(r + 2) como denominador común.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "mat-cuadraticas",
+    "title": "Ecuaciones cuadráticas",
+    "objective": "Resolver ecuaciones de segundo grado y verificar sus raíces.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 12–13. Refuerzo CONEA, ficha 19.",
+    "prerequisiteIds": [
+      "mat-potencias",
+      "mat-polinomios"
+    ],
+    "exercises": [
+      {
+        "prompt": "¿Cuál es el conjunto solución de x² = 49?",
+        "options": [
+          "{7}",
+          "{−49, 49}",
+          "{−7, 7}",
+          "{−7}"
+        ],
+        "answer": 2,
+        "explanation": "7² y (−7)² dan 49. Las dos raíces pertenecen al conjunto.",
+        "hint": "Un número negativo también puede tener un cuadrado positivo.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuántas raíces reales distintas tiene (x − 2)² = 0?",
+        "options": [
+          "Dos",
+          "Una",
+          "Ninguna",
+          "Cuatro"
+        ],
+        "answer": 1,
+        "explanation": "El cuadrado solo vale cero si la base vale cero. Entonces x = 2.",
+        "hint": "Iguala a cero la base.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál es el conjunto solución de x² − 9x + 14 = 0?",
+        "options": [
+          "{2, 7}",
+          "{−2, −7}",
+          "{−2, 7}",
+          "{1, 14}"
+        ],
+        "answer": 0,
+        "explanation": "La factorización es (x − 2)(x − 7). Los factores valen cero cuando x vale 2 y 7.",
+        "hint": "Busca dos números que multipliquen a 14 y sumen −9.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es el conjunto solución real de x² + 16 = 0?",
+        "options": [
+          "{−4, 4}",
+          "{0}",
+          "{−16}",
+          "∅"
+        ],
+        "answer": 3,
+        "explanation": "Esta ecuación requiere x² = −16. Un cuadrado real es mayor o igual a cero.",
+        "hint": "Aísla x² y piensa en el signo de un cuadrado real.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuáles son las soluciones de x² − 4x + 1 = 0?",
+        "options": [
+          "−2 − √3 y −2 + √3",
+          "4 − √3 y 4 + √3",
+          "2 − √3 y 2 + √3",
+          "2 − √6 y 2 + √6"
+        ],
+        "answer": 2,
+        "explanation": "Con a = 1, b = −4 y c = 1, D = 12. La fórmula da (4 ± √12)/2 = 2 ± √3.",
+        "hint": "Usa la fórmula general con el signo correcto de b.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un rectángulo tiene largo 2 m mayor que su ancho. Su área es 80 m². ¿Cuál es el ancho?",
+        "options": [
+          "8 m",
+          "10 m",
+          "−10 m",
+          "6 m"
+        ],
+        "answer": 0,
+        "explanation": "Si x es el ancho, x(x + 2) = 80. La ecuación factoriza como (x − 8)(x + 10) = 0. El ancho positivo es 8.",
+        "hint": "Plantea el producto antes de buscar las dos raíces.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Para cuál valor de k tiene x² + 6x + k = 0 una sola raíz real distinta?",
+        "options": [
+          "−9",
+          "6",
+          "36",
+          "9"
+        ],
+        "answer": 3,
+        "explanation": "Para que D sea cero, 36 − 4k = 0. Entonces k = 9.",
+        "hint": "La raíz es única cuando el discriminante vale cero.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué valores de x satisfacen x² − 36 = 0?",
+        "options": [
+          "Solo 6",
+          "−6 y 6",
+          "−18 y 18",
+          "−36 y 36"
+        ],
+        "answer": 1,
+        "explanation": "La ecuación equivale a x² = 36. Tanto 6 como −6 tienen cuadrado 36.",
+        "hint": "Aísla x² y busca los dos números cuyo cuadrado vale 36.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Si 3 es una raíz de x² − 7x + k = 0, ¿cuánto vale k?",
+        "options": [
+          "−12",
+          "6",
+          "21",
+          "12"
+        ],
+        "answer": 3,
+        "explanation": "Con x = 3 se obtiene 9 − 21 + k = 0. Entonces −12 + k = 0 y k = 12.",
+        "hint": "Sustituye x por 3 y despeja k.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "La altura de una pelota, en metros, es h(t) = 3 + 2t − t², donde t es el tiempo en segundos desde el lanzamiento. ¿Cuándo llega al suelo?",
+        "options": [
+          "A los 3 segundos.",
+          "Al segundo 1.",
+          "A los 2 segundos.",
+          "A los 4 segundos."
+        ],
+        "answer": 0,
+        "explanation": "h(t) = −(t − 3)(t + 1). Sus ceros son 3 y −1. Solo 3 segundos pertenece al tiempo desde el lanzamiento.",
+        "hint": "Iguala la altura a cero y busca una raíz que sea un tiempo no negativo.",
+        "difficulty": "challenge"
+      }
+    ]
+  },
+  {
+    "id": "mat-funciones",
+    "title": "Plano cartesiano, rectas y funciones",
+    "objective": "Interpretar puntos, tablas y gráficas, y evaluar funciones.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 12–13. Refuerzo CONEA, fichas 30–32.",
+    "prerequisiteIds": [
+      "mat-ecuaciones",
+      "mat-polinomios"
+    ],
+    "exercises": [
+      {
+        "prompt": "¿En qué cuadrante está (−5, 4) si el cuadrante I tiene ambas coordenadas positivas?",
+        "options": [
+          "I",
+          "II",
+          "III",
+          "IV"
+        ],
+        "answer": 1,
+        "explanation": "El punto está a la izquierda del origen y arriba del eje x. Esa región es el cuadrante II.",
+        "hint": "Mueve primero cinco unidades a la izquierda.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Si f(x) = x² − 3x, ¿cuánto vale f(−2)?",
+        "options": [
+          "10",
+          "−10",
+          "−2",
+          "2"
+        ],
+        "answer": 0,
+        "explanation": "Sustituye x por (−2). Queda (−2)² − 3(−2) = 4 + 6 = 10.",
+        "hint": "Pon la entrada negativa entre paréntesis.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál es el punto medio entre (−6, 2) y (4, 8)?",
+        "options": [
+          "(1, 5)",
+          "(−2, 10)",
+          "(5, 3)",
+          "(−1, 5)"
+        ],
+        "answer": 3,
+        "explanation": "Promedia las coordenadas horizontales para obtener −1 y las verticales para obtener 5.",
+        "hint": "Promedia por separado las x y las y.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es la distancia entre (1, 2) y (7, 10)?",
+        "options": [
+          "8",
+          "12",
+          "10",
+          "14"
+        ],
+        "answer": 2,
+        "explanation": "El cambio horizontal es 6 y el vertical es 8. La distancia es √(6² + 8²) = √100 = 10.",
+        "hint": "Imagina ambos cambios como los catetos de un triángulo rectángulo.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una recta corta el eje y en (0, −3) y pasa por (4, 5). ¿Cuál es su ecuación?",
+        "options": [
+          "y = 2x + 3",
+          "y = 2x − 3",
+          "y = 4x − 3",
+          "y = −2x − 3"
+        ],
+        "answer": 1,
+        "explanation": "Al aumentar x en 4, y aumenta en 8. La pendiente es 2 y la ordenada al origen es −3.",
+        "hint": "Usa los dos puntos para hallar m y lee b en el corte con el eje y.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una tabla registra los puntos (0, 5), (2, 1) y (4, −3) de una recta. ¿Cuál es su pendiente?",
+        "options": [
+          "−4",
+          "1/2",
+          "−2",
+          "2"
+        ],
+        "answer": 2,
+        "explanation": "En cada intervalo de 2 unidades de x, y disminuye 4. La pendiente es −4/2 = −2.",
+        "hint": "Divide un cambio vertical por el cambio horizontal que le corresponde.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "La gráfica de f cruza el eje x en (−4, 0) y (2, 0). Entre esos cortes, la curva pasa por (0, −8). ¿Cuál es f(0)?",
+        "options": [
+          "−4",
+          "0",
+          "2",
+          "−8"
+        ],
+        "answer": 3,
+        "explanation": "f(0) es la coordenada y cuando x = 0. El punto correspondiente es (0, −8).",
+        "hint": "Busca el valor de y del punto cuya coordenada horizontal es cero.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Si f(x) = 2x² + 1, ¿cuál es f(k − 2)?",
+        "options": [
+          "2k² − 8k + 9",
+          "2k² − 8k + 1",
+          "2k² − 4k + 9",
+          "2k² + 9"
+        ],
+        "answer": 0,
+        "explanation": "El cuadrado (k − 2)² es k² − 4k + 4. Multiplica por 2 y suma 1.",
+        "hint": "Sustituye con paréntesis y desarrolla el binomio al cuadrado.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué conjunto de pares ordenados puede representar una función de x?",
+        "options": [
+          "{(0, 4), (0, 2), (2, 4)}",
+          "{(0, 4), (1, 4), (2, 4)}",
+          "{(1, 5), (1, 7), (2, 7)}",
+          "{(2, 1), (3, 2), (3, 5)}"
+        ],
+        "answer": 1,
+        "explanation": "Las entradas 0, 1 y 2 tienen una sola salida cada una. Las salidas pueden repetirse.",
+        "hint": "Busca una entrada que aparezca con dos salidas distintas.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Si g(x) = 3x − 2, ¿cuánto vale g(4)?",
+        "options": [
+          "6",
+          "12",
+          "10",
+          "14"
+        ],
+        "answer": 2,
+        "explanation": "g(4) = 3(4) − 2 = 12 − 2 = 10.",
+        "hint": "Sustituye x por 4 y multiplica antes de restar.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Una recta pasa por los puntos (−2, 7) y (2, 1). ¿En qué punto corta el eje y?",
+        "options": [
+          "(0, 3)",
+          "(4, 0)",
+          "(0, 8)",
+          "(0, 4)"
+        ],
+        "answer": 3,
+        "explanation": "Entre x = −2 y x = 2, y disminuye de 7 a 1. En el punto medio toma el valor (7 + 1)/2 = 4. El corte es (0, 4).",
+        "hint": "x = 0 está a la mitad entre −2 y 2. Considera qué ocurre con y en una recta.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "mat-sistemas",
+    "title": "Ecuaciones con dos variables y sistemas",
+    "objective": "Representar dos relaciones a la vez y hallar un par que cumpla ambas.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 12–13. Refuerzo CONEA, fichas 17–18.",
+    "prerequisiteIds": [
+      "mat-ecuaciones",
+      "mat-funciones"
+    ],
+    "exercises": [
+      {
+        "prompt": "Despeja y en 3x + 2y = 12.",
+        "options": [
+          "y = 12 − 3x",
+          "y = 6 − 3x",
+          "y = 6 − 3x/2",
+          "y = 6 + 3x/2"
+        ],
+        "answer": 2,
+        "explanation": "Resta 3x y divide cada término del miembro derecho entre 2.",
+        "hint": "Primero deja solo el término 2y en el lado izquierdo.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál par (x, y) satisface x + 2y = 9?",
+        "options": [
+          "(2, 3)",
+          "(3, 3)",
+          "(5, 1)",
+          "(7, 2)"
+        ],
+        "answer": 1,
+        "explanation": "El par (3, 3) da 3 + 2(3) = 9.",
+        "hint": "Sustituye la primera coordenada por x y la segunda por y.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál par (x, y) resuelve el sistema x + y = 11 y x − y = 3?",
+        "options": [
+          "(7, 4)",
+          "(4, 7)",
+          "(8, 3)",
+          "(6, 5)"
+        ],
+        "answer": 0,
+        "explanation": "Al sumar las ecuaciones, 2x = 14. Entonces x = 7 y y = 4.",
+        "hint": "Suma los miembros correspondientes para cancelar y.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es la solución del sistema y = 3x − 4 y y = x + 6?",
+        "options": [
+          "(11, 5)",
+          "(3, 9)",
+          "(−5, 1)",
+          "(5, 11)"
+        ],
+        "answer": 3,
+        "explanation": "Como ambos miembros derechos valen y, 3x − 4 = x + 6. Resulta x = 5 y y = 11.",
+        "hint": "Iguala las dos expresiones para y.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuántas soluciones tiene el sistema y = 4x − 1 y y = 4x + 2?",
+        "options": [
+          "Una",
+          "Dos",
+          "Ninguna",
+          "Infinitas"
+        ],
+        "answer": 2,
+        "explanation": "Las pendientes son iguales y los cortes con el eje y son distintos. Las rectas son paralelas.",
+        "hint": "Compara las pendientes y las ordenadas al origen.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un corral tiene gallinas y conejos. Hay 15 animales y 42 patas en total. ¿Cuántos conejos hay?",
+        "options": [
+          "6",
+          "4",
+          "9",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "Quince gallinas tendrían 30 patas. Cada conejo en lugar de una gallina añade dos patas. Como faltan 12 patas, hay 6 conejos.",
+        "hint": "Escribe una ecuación para el total de animales y otra para el total de patas.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Cuántas soluciones tiene el sistema 2x + y = 8 y 4x + 2y = 16?",
+        "options": [
+          "Ninguna",
+          "Una",
+          "Dos",
+          "Infinitas"
+        ],
+        "answer": 3,
+        "explanation": "La segunda ecuación es el doble de la primera. Ambas representan la misma recta.",
+        "hint": "Divide todos los términos de la segunda ecuación entre 2.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué par (x, y) cumple 2x + y = 10?",
+        "options": [
+          "(1, 7)",
+          "(4, 1)",
+          "(5, 1)",
+          "(3, 4)"
+        ],
+        "answer": 3,
+        "explanation": "Para (3, 4), la expresión vale 2(3) + 4 = 10. Los otros pares dan 9, 9 y 11.",
+        "hint": "Multiplica el primer número de cada par por 2 y suma el segundo.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Compras cuatro boletos y pagas $270. Los boletos de adulto cuestan $90 y los de estudiante cuestan $45. ¿Cuántos boletos de cada tipo compraste?",
+        "options": [
+          "1 de adulto y 3 de estudiante",
+          "3 de adulto y 1 de estudiante",
+          "4 de adulto y 0 de estudiante",
+          "2 de adulto y 2 de estudiante"
+        ],
+        "answer": 3,
+        "explanation": "Se cumple a + e = 4 y 90a + 45e = 270. Al dividir la segunda ecuación entre 45 queda 2a + e = 6. La diferencia da a = 2 y por eso e = 2.",
+        "hint": "Llama a y e a las cantidades. Escribe una ecuación para los boletos y otra para el costo.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una recta pasa por los puntos (0, 7) y (4, −1). Otra sigue la ecuación y = x + 1. ¿En qué punto se cruzan?",
+        "options": [
+          "(3, 2)",
+          "(4, −1)",
+          "(0, 7)",
+          "(2, 3)"
+        ],
+        "answer": 3,
+        "explanation": "La primera recta tiene pendiente (−1 − 7)/4 = −2 y su ecuación es y = −2x + 7. Al igualarla con y = x + 1, resulta x = 2 y y = 3.",
+        "hint": "Halla la pendiente de la primera recta y usa su corte con el eje y. Después iguala ambas expresiones de y.",
+        "difficulty": "challenge"
+      }
+    ]
+  },
+  {
+    "id": "mat-angulos",
+    "title": "Ángulos, triángulos y rectas paralelas",
+    "objective": "Hallar ángulos con la suma de un triángulo y las relaciones de una secante.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 14–15. Refuerzo CONEA, ficha 24.",
+    "prerequisiteIds": [
+      "mat-ecuaciones"
+    ],
+    "exercises": [
+      {
+        "prompt": "Dos ángulos adyacentes forman una línea recta. Uno mide 118°. ¿Cuánto mide el otro?",
+        "options": [
+          "28°",
+          "62°",
+          "72°",
+          "118°"
+        ],
+        "answer": 1,
+        "explanation": "Como suman 180°, el ángulo faltante mide 180° − 118° = 62°.",
+        "hint": "Identifica la medida de un ángulo llano.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Un triángulo tiene ángulos de 32° y 58°. ¿Cómo se clasifica por sus ángulos?",
+        "options": [
+          "Rectángulo",
+          "Acutángulo",
+          "Obtusángulo",
+          "Equilátero"
+        ],
+        "answer": 0,
+        "explanation": "El tercer ángulo mide 180° − 32° − 58° = 90°. El triángulo es rectángulo.",
+        "hint": "Calcula el tercer ángulo.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Dos rectas paralelas cortadas por una secante forman un par de ángulos alternos internos. Si uno mide 67°, ¿cuánto mide el otro?",
+        "options": [
+          "23°",
+          "113°",
+          "134°",
+          "67°"
+        ],
+        "answer": 3,
+        "explanation": "Los ángulos alternos internos tienen la misma medida cuando las rectas son paralelas.",
+        "hint": "Identifica si esa pareja es igual o suma 180°.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una secante corta dos rectas paralelas y forma dos ángulos interiores del mismo lado. Si uno mide 102°, ¿cuánto mide el otro?",
+        "options": [
+          "12°",
+          "88°",
+          "78°",
+          "102°"
+        ],
+        "answer": 2,
+        "explanation": "Los dos interiores del mismo lado suman 180°. El faltante mide 180° − 102° = 78°.",
+        "hint": "Los dos ángulos están del mismo lado de la secante.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Los ángulos interiores no adyacentes a un ángulo exterior de un triángulo miden 35° y 71°. ¿Cuánto mide el ángulo exterior?",
+        "options": [
+          "74°",
+          "106°",
+          "109°",
+          "145°"
+        ],
+        "answer": 1,
+        "explanation": "El exterior es la suma de los interiores no adyacentes. Entonces mide 35° + 71° = 106°.",
+        "hint": "Usa el teorema del ángulo exterior.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una secante atraviesa dos rectas paralelas horizontales. Un ángulo está fuera de ellas por arriba y su pareja por abajo, al otro lado de la secante. ¿Cómo se llama la pareja?",
+        "options": [
+          "Alternos internos",
+          "Alternos externos",
+          "Correspondientes",
+          "Opuestos por el vértice"
+        ],
+        "answer": 1,
+        "explanation": "Están fuera de las paralelas y en lados opuestos de la secante. Eso los hace alternos externos.",
+        "hint": "Revisa si la pareja está dentro o fuera de las paralelas y de qué lado de la secante está cada ángulo.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Los tres ángulos de un triángulo miden x, 2x y 3x grados. ¿Cuánto mide el mayor?",
+        "options": [
+          "30°",
+          "60°",
+          "90°",
+          "120°"
+        ],
+        "answer": 2,
+        "explanation": "Los ángulos suman 6x = 180°. Por eso x = 30° y 3x = 90°.",
+        "hint": "Suma las tres expresiones e iguala a 180.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Dos ángulos opuestos por el vértice miden (3x + 10)° y (5x − 22)°. ¿Cuánto mide cada uno?",
+        "options": [
+          "58°",
+          "16°",
+          "42°",
+          "122°"
+        ],
+        "answer": 0,
+        "explanation": "Las medidas son iguales. De 3x + 10 = 5x − 22 resulta x = 16. Al sustituir, cada ángulo mide 58°.",
+        "hint": "Iguala las dos expresiones. Luego calcula la medida con el valor de x.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Dos ángulos interiores de un triángulo miden 47° y 68°. ¿Cuánto mide el tercer ángulo?",
+        "options": [
+          "65°",
+          "55°",
+          "75°",
+          "115°"
+        ],
+        "answer": 0,
+        "explanation": "La suma es 180°. El ángulo que falta mide 180° − 47° − 68° = 65°.",
+        "hint": "Usa la suma de los tres ángulos interiores.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Dos rectas paralelas cortadas por una secante forman dos ángulos correspondientes. Uno mide (2x + 15)° y el otro (5x − 30)°. ¿Cuánto mide cada ángulo?",
+        "options": [
+          "15°",
+          "30°",
+          "45°",
+          "60°"
+        ],
+        "answer": 2,
+        "explanation": "Al resolver 2x + 15 = 5x − 30 se obtiene x = 15. Cada ángulo mide 2(15) + 15 = 45°.",
+        "hint": "Los ángulos correspondientes tienen la misma medida.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "mat-triangulos",
+    "title": "Semejanza, congruencia y Pitágoras",
+    "objective": "Comparar triángulos y hallar longitudes por escala o por Pitágoras.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 14–15. Refuerzo CONEA, ficha 28.",
+    "prerequisiteIds": [
+      "mat-angulos",
+      "mat-fracciones",
+      "mat-potencias"
+    ],
+    "exercises": [
+      {
+        "prompt": "Dos triángulos tienen lados de 4, 5 y 6 cm cada uno. ¿Qué relación se verifica?",
+        "options": [
+          "Son semejantes, pero tienen distinto tamaño",
+          "Solo tienen un ángulo igual",
+          "Tienen áreas distintas",
+          "Son congruentes"
+        ],
+        "answer": 3,
+        "explanation": "Los tres pares de lados correspondientes son iguales. Eso basta para demostrar congruencia.",
+        "hint": "Compara las tres longitudes de ambos triángulos.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "En △ABC ∼ △PQR, ¿qué lado corresponde a BC?",
+        "options": [
+          "PQ",
+          "PR",
+          "QR",
+          "AC"
+        ],
+        "answer": 2,
+        "explanation": "La segunda letra de ABC es B y corresponde a Q. La tercera, C, corresponde a R.",
+        "hint": "Empareja los vértices por el orden de sus letras.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "En dos triángulos semejantes, un lado de 6 cm corresponde a uno de 15 cm. ¿Qué longitud corresponde en el triángulo mayor a un lado de 8 cm del menor?",
+        "options": [
+          "17 cm",
+          "20 cm",
+          "24 cm",
+          "30 cm"
+        ],
+        "answer": 1,
+        "explanation": "El factor de escala es 15/6 = 2.5. Aplica 8 × 2.5 = 20.",
+        "hint": "Usa la razón de un par conocido para escalar el otro lado.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una escalera se apoya en una pared vertical. Su pie está a 9 m de la pared y alcanza 12 m de altura. ¿Cuánto mide la escalera?",
+        "options": [
+          "15 m",
+          "13 m",
+          "17 m",
+          "21 m"
+        ],
+        "answer": 0,
+        "explanation": "Los catetos son 9 y 12. La escalera mide √(81 + 144) = √225 = 15 m.",
+        "hint": "La escalera es la hipotenusa.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Si la hipotenusa de un triángulo 30°–60°–90° mide 18 cm, ¿cuánto mide el lado opuesto a 30°?",
+        "options": [
+          "9√2 cm",
+          "9√3 cm",
+          "36 cm",
+          "9 cm"
+        ],
+        "answer": 3,
+        "explanation": "El lado opuesto a 30° mide la mitad de la hipotenusa.",
+        "hint": "Usa la razón 1 : √3 : 2.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un triángulo rectángulo isósceles tiene un cateto de 7 cm. ¿Cuánto mide su hipotenusa?",
+        "options": [
+          "7√3 cm",
+          "14 cm",
+          "7√2 cm",
+          "49 cm"
+        ],
+        "answer": 2,
+        "explanation": "Los catetos son iguales. Por Pitágoras, la hipotenusa es √(49 + 49) = 7√2 cm.",
+        "hint": "Los ángulos agudos son de 45°. También puedes usar Pitágoras.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Dos triángulos semejantes tienen una razón de lados de 2 a 3, del menor al mayor. El menor tiene perímetro 22 cm. ¿Cuánto mide el perímetro del mayor?",
+        "options": [
+          "33 cm",
+          "27 cm",
+          "44 cm",
+          "49.5 cm"
+        ],
+        "answer": 0,
+        "explanation": "Todos los lados se multiplican por 3/2. La suma también. Entonces 22 × 3/2 = 33 cm.",
+        "hint": "Un perímetro es una suma de longitudes.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "El triángulo ABC es semejante al triángulo DEF. Los vértices se nombran en orden correspondiente. ¿Qué vértice corresponde a B?",
+        "options": [
+          "E",
+          "D",
+          "F",
+          "A"
+        ],
+        "answer": 0,
+        "explanation": "B y E ocupan la segunda posición en sus respectivos nombres. Por eso son vértices correspondientes.",
+        "hint": "Empareja las letras según la posición que ocupan en cada nombre.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "La diagonal de una pantalla rectangular mide 25 cm y su altura mide 15 cm. ¿Cuánto mide su ancho?",
+        "options": [
+          "10 cm",
+          "16 cm",
+          "20 cm",
+          "40 cm"
+        ],
+        "answer": 2,
+        "explanation": "Si a es el ancho, a² = 25² − 15² = 625 − 225 = 400. Como a es una longitud, a = 20 cm.",
+        "hint": "La diagonal es la hipotenusa del triángulo que forman la altura y el ancho.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Dos senderos rectos parten de un cruce y forman un ángulo recto. Lía recorre 20 m por uno y Noé recorre 21 m por el otro. ¿A qué distancia en línea recta quedan?",
+        "options": [
+          "41 m",
+          "29 m",
+          "1 m",
+          "841 m"
+        ],
+        "answer": 1,
+        "explanation": "La distancia mide √(20² + 21²) = √(400 + 441) = √841 = 29 m.",
+        "hint": "Los dos recorridos son los catetos. La distancia entre las personas es la hipotenusa.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "mat-areas",
+    "title": "Perímetro, área y círculos",
+    "objective": "Calcular medidas de polígonos y círculos con unidades correctas.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 14–15. Refuerzo CONEA, ficha 25.",
+    "prerequisiteIds": [
+      "mat-fracciones",
+      "mat-potencias",
+      "mat-triangulos"
+    ],
+    "exercises": [
+      {
+        "prompt": "Un hexágono regular tiene lados de 3.5 cm. ¿Cuál es su perímetro?",
+        "options": [
+          "10.5 cm",
+          "18 cm",
+          "24.5 cm",
+          "21 cm"
+        ],
+        "answer": 3,
+        "explanation": "Hay seis lados iguales. El perímetro es 6 × 3.5 = 21 cm.",
+        "hint": "Multiplica el número de lados por lo que mide cada uno.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Si el diámetro de un círculo mide 14 cm, ¿cuánto mide su radio?",
+        "options": [
+          "14 cm",
+          "7 cm",
+          "21 cm",
+          "28 cm"
+        ],
+        "answer": 1,
+        "explanation": "El radio es la mitad del diámetro. Entonces r = 14 ÷ 2 = 7 cm.",
+        "hint": "El diámetro cruza el centro de extremo a extremo.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Un triángulo tiene base de 14 cm y altura perpendicular de 9 cm. ¿Cuál es su área?",
+        "options": [
+          "63 cm²",
+          "23 cm²",
+          "46 cm²",
+          "126 cm²"
+        ],
+        "answer": 0,
+        "explanation": "El área es (14 × 9)/2 = 63 cm².",
+        "hint": "Usa la mitad del producto de la base por la altura.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es el área de un trapecio de bases 6 y 10 cm y altura 5 cm?",
+        "options": [
+          "30 cm²",
+          "50 cm²",
+          "80 cm²",
+          "40 cm²"
+        ],
+        "answer": 3,
+        "explanation": "El promedio de las bases es (6 + 10)/2 = 8. Multiplica 8 por 5.",
+        "hint": "Promedia las dos bases antes de multiplicar por la altura.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un círculo tiene diámetro de 9 m. Si usas π ≈ 3.14, ¿cuánto mide su circunferencia?",
+        "options": [
+          "14.13 m",
+          "56.52 m",
+          "28.26 m",
+          "63.59 m"
+        ],
+        "answer": 2,
+        "explanation": "La circunferencia es πd. Entonces 3.14 × 9 = 28.26 m.",
+        "hint": "La fórmula con el diámetro es πd.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un sector tiene 90° de ángulo central y radio de 8 cm. ¿Cuál es su área?",
+        "options": [
+          "4π cm²",
+          "16π cm²",
+          "8π cm²",
+          "64π cm²"
+        ],
+        "answer": 1,
+        "explanation": "El sector ocupa 90/360 = 1/4 del círculo. Su área es 64π ÷ 4 = 16π cm².",
+        "hint": "Encuentra qué fracción del círculo representa el sector.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un arco abarca 60° en una circunferencia de radio 12 m. ¿Cuánto mide el arco?",
+        "options": [
+          "2π m",
+          "4π m",
+          "6π m",
+          "24π m"
+        ],
+        "answer": 1,
+        "explanation": "La circunferencia mide 24π m. El arco abarca 60/360 = 1/6 de ella y mide 4π m.",
+        "hint": "Usa la fracción de la circunferencia que corresponde al ángulo.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Si el largo de un rectángulo aumenta 30 % y el ancho baja 20 %, ¿cómo cambia su área?",
+        "options": [
+          "Disminuye 4 %",
+          "Aumenta 10 %",
+          "Aumenta 4 %",
+          "Disminuye 10 %"
+        ],
+        "answer": 2,
+        "explanation": "Multiplica los dos factores de cambio. 1.30 × 0.80 = 1.04, equivalente a un aumento de 4 %.",
+        "hint": "El área es un producto. Multiplica los factores de cambio.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Dos cuadrados de 5 cm de lado comparten un lado completo y forman un rectángulo. ¿Cuál es el perímetro del rectángulo?",
+        "options": [
+          "30 cm",
+          "20 cm",
+          "35 cm",
+          "40 cm"
+        ],
+        "answer": 0,
+        "explanation": "El rectángulo mide 10 cm por 5 cm. Su perímetro es 2(10 + 5) = 30 cm.",
+        "hint": "El lado compartido queda dentro del contorno.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Una arandela tiene radio exterior r + 2 y radio interior r, con r > 0. ¿Qué expresión simplificada representa su área?",
+        "options": [
+          "π(r + 2)²",
+          "4π",
+          "π(2r + 2)",
+          "4π(r + 1)"
+        ],
+        "answer": 3,
+        "explanation": "Resta el área del círculo interior de la del exterior. π[(r + 2)² − r²] = π(4r + 4).",
+        "hint": "Dibuja mentalmente el círculo exterior y el hueco. Resta sus áreas.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Un jardín rectangular mide 8 m de largo y 3 m de ancho. ¿Cuánto mide todo su borde?",
+        "options": [
+          "11 m",
+          "22 m",
+          "24 m",
+          "48 m"
+        ],
+        "answer": 1,
+        "explanation": "El borde mide 8 + 3 + 8 + 3 = 22 m.",
+        "hint": "Suma los cuatro lados del rectángulo.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Un jardín rectangular de 10 m por 8 m tiene una fuente circular de 4 m de diámetro. ¿Cuál es el área del jardín que queda fuera de la fuente?",
+        "options": [
+          "(80 − 16π) m²",
+          "(80 − 2π) m²",
+          "(80 − 4π) m²",
+          "(80 + 4π) m²"
+        ],
+        "answer": 2,
+        "explanation": "El área rectangular mide 80 m². El radio de la fuente es 2 m y su área mide 4π m². La diferencia es (80 − 4π) m².",
+        "hint": "Halla el radio de la fuente antes de calcular el área del círculo.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "mat-solidos",
+    "title": "Sólidos geométricos y volumen",
+    "objective": "Reconocer sólidos y calcular su volumen con el área de la base y la altura.",
+    "source": "Guía oficial de College Board (2019), p. 9. Descriptores oficiales, pp. 14–15. Refuerzo CONEA, ficha 25.",
+    "prerequisiteIds": [
+      "mat-areas"
+    ],
+    "exercises": [
+      {
+        "prompt": "¿Qué sólido tiene dos bases triangulares paralelas y congruentes?",
+        "options": [
+          "Pirámide triangular",
+          "Cono",
+          "Prisma triangular",
+          "Cilindro"
+        ],
+        "answer": 2,
+        "explanation": "Las dos bases congruentes y paralelas caracterizan al prisma. Sus bases son triángulos.",
+        "hint": "Cuenta las bases y revisa su forma.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál es el volumen de un cubo de arista 4 cm?",
+        "options": [
+          "12 cm³",
+          "64 cm³",
+          "16 cm³",
+          "48 cm³"
+        ],
+        "answer": 1,
+        "explanation": "Multiplica el área de la base, 16 cm², por la altura de 4 cm.",
+        "hint": "Hay tres dimensiones iguales.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Un prisma tiene base triangular de área 18 cm² y altura perpendicular de 7 cm. ¿Cuál es su volumen?",
+        "options": [
+          "126 cm³",
+          "42 cm³",
+          "63 cm³",
+          "252 cm³"
+        ],
+        "answer": 0,
+        "explanation": "El volumen es 18 × 7 = 126 cm³. El área dada ya corresponde al triángulo.",
+        "hint": "Toma el área de la base tal como aparece y multiplícala por la altura del prisma.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es el volumen de un cilindro de radio 3 cm y altura 5 cm?",
+        "options": [
+          "15π cm³",
+          "30π cm³",
+          "75π cm³",
+          "45π cm³"
+        ],
+        "answer": 3,
+        "explanation": "El área de la base es 9π cm². Al multiplicarla por 5, resulta 45π cm³.",
+        "hint": "Calcula primero el área circular.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un cono y un cilindro tienen bases del mismo tamaño y la misma altura. Si el cilindro tiene volumen de 180 cm³, ¿qué volumen tiene el cono?",
+        "options": [
+          "30 cm³",
+          "90 cm³",
+          "60 cm³",
+          "180 cm³"
+        ],
+        "answer": 2,
+        "explanation": "El cono tiene un tercio del volumen del cilindro con esa base y altura. 180 ÷ 3 = 60.",
+        "hint": "Compara las dos fórmulas.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una caja rectangular mide 0.5 m de largo, 40 cm de ancho y 20 cm de alto. ¿Cuál es su volumen en centímetros cúbicos?",
+        "options": [
+          "40000 cm³",
+          "400 cm³",
+          "4000 cm³",
+          "400000 cm³"
+        ],
+        "answer": 0,
+        "explanation": "Convierte 0.5 m en 50 cm. Multiplica 50 × 40 × 20 = 40000 cm³.",
+        "hint": "Usa centímetros para las tres longitudes.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Si duplicas todas las aristas de un cubo, ¿por cuánto se multiplica el volumen?",
+        "options": [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "answer": 3,
+        "explanation": "El largo, el ancho y la altura se multiplican por 2. Por eso el volumen se multiplica por 2³ = 8.",
+        "hint": "Escribe el volumen como producto de tres longitudes.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué sólido tiene una base circular, una superficie curva y un vértice?",
+        "options": [
+          "Cilindro",
+          "Esfera",
+          "Cono",
+          "Prisma triangular"
+        ],
+        "answer": 2,
+        "explanation": "Un cono tiene una base circular y su superficie lateral curva llega a un solo vértice.",
+        "hint": "Imagina un sólido como el de un gorro de fiesta.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Una pecera rectangular tiene base interior de 35 cm por 20 cm y altura interior de 18 cm. El agua queda 3 cm por debajo del borde. ¿Qué volumen ocupa el agua?",
+        "options": [
+          "2,100 cm³",
+          "10,500 cm³",
+          "12,600 cm³",
+          "14,700 cm³"
+        ],
+        "answer": 1,
+        "explanation": "El agua alcanza 18 − 3 = 15 cm. Su volumen es 35 × 20 × 15 = 10,500 cm³.",
+        "hint": "Calcula la altura que alcanza el agua y usa esa altura en el volumen.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Un cilindro tiene un diámetro de 8 cm y un volumen exacto de 112π cm³. ¿Cuál es su altura?",
+        "options": [
+          "7 cm",
+          "14 cm",
+          "28 cm",
+          "16 cm"
+        ],
+        "answer": 0,
+        "explanation": "El radio mide 4 cm y el área de la base es 16π cm². La altura es 112π ÷ 16π = 7 cm.",
+        "hint": "Halla el radio a partir del diámetro. Divide el volumen entre el área de la base.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "mat-estadistica",
+    "title": "Tablas, gráficas y tendencia central",
+    "objective": "Leer datos y hallar la media, la mediana y la moda.",
+    "source": "Guía oficial de College Board (2019), p. 10. Descriptores oficiales, pp. 16–17. Refuerzo CONEA, ficha 20.",
+    "prerequisiteIds": [
+      "mat-fracciones",
+      "mat-ecuaciones"
+    ],
+    "exercises": [
+      {
+        "prompt": "¿Cuál es la mediana de 13, 6, 9, 3 y 2?",
+        "options": [
+          "3",
+          "6",
+          "6.6",
+          "9"
+        ],
+        "answer": 1,
+        "explanation": "Ordena 2, 3, 6, 9, 13. El tercer dato es 6.",
+        "hint": "Ordena los valores antes de buscar el central.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Encuentra la moda de 8, 6, 9, 6, 6 y 8.",
+        "options": [
+          "6",
+          "3",
+          "8",
+          "9"
+        ],
+        "answer": 0,
+        "explanation": "El 6 aparece tres veces, más que cualquier otro valor.",
+        "hint": "Cuenta cuántas veces aparece cada valor.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál es la mediana de 5, 21, 14 y 8?",
+        "options": [
+          "8",
+          "12",
+          "14",
+          "11"
+        ],
+        "answer": 3,
+        "explanation": "En orden, los dos valores centrales son 8 y 14. La mediana es (8 + 14)/2 = 11.",
+        "hint": "Si hay cuatro datos, usa dos valores centrales.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "La tabla muestra cuántos libros leyeron seis personas.\n0 libros → 1 persona.\n2 libros → 3 personas.\n4 libros → 2 personas.\n¿Cuál es la media de libros por persona?",
+        "options": [
+          "2",
+          "3",
+          "7/3",
+          "14"
+        ],
+        "answer": 2,
+        "explanation": "El total de libros es 0(1) + 2(3) + 4(2) = 14. Hay seis personas, así que la media es 14/6 = 7/3.",
+        "hint": "Pondera el número de libros por la frecuencia de cada fila.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "El pictograma muestra recorridos en bicicleta. Cada ● representa 4 km y cada ◐ representa 2 km.\nSol ●●◐\nAri ●●●\nLuz ●◐\n¿Cuántos kilómetros recorrieron en total?",
+        "options": [
+          "6 km",
+          "28 km",
+          "7 km",
+          "26 km"
+        ],
+        "answer": 1,
+        "explanation": "Sol recorrió 10 km, Ari 12 km y Luz 6 km. El total es 28 km.",
+        "hint": "Multiplica cada símbolo por el valor que marca la clave.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una gráfica de barras muestra plantas vendidas. Cada ■ representa 3 plantas.\nLun ■■■■\nMar ■■■■■■\nMié ■■■\n¿Cuántas plantas más vendieron el martes que el miércoles?",
+        "options": [
+          "3",
+          "12",
+          "9",
+          "18"
+        ],
+        "answer": 2,
+        "explanation": "La diferencia entre las barras es de 3 bloques. Cada bloque vale 3 plantas, así que la diferencia es 9.",
+        "hint": "Calcula la diferencia entre las barras con la escala indicada.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Cuatro recorridos tienen una longitud media de 18 km. Tres miden 11 km, 17 km y 19 km. ¿Cuánto mide el cuarto?",
+        "options": [
+          "25 km",
+          "18 km",
+          "23 km",
+          "29 km"
+        ],
+        "answer": 0,
+        "explanation": "La suma total es 4 × 18 = 72 km. Los recorridos conocidos suman 47 km. La diferencia es 25 km.",
+        "hint": "Reconstruye el total a partir de la media y la cantidad.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Una gráfica circular representa 120 respuestas. El sector de «A pie» mide 72°. ¿Cuántas respuestas representa?",
+        "options": [
+          "18",
+          "24",
+          "30",
+          "72"
+        ],
+        "answer": 1,
+        "explanation": "La fracción del total es 72/360 = 1/5. Entonces 120 × 1/5 = 24.",
+        "hint": "Divide el ángulo del sector por el de una vuelta completa.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "En una encuesta, 24 personas eligieron cine. Esa opción ocupa 96° en la gráfica circular. ¿Cuántas personas respondieron en total?",
+        "options": [
+          "60",
+          "96",
+          "120",
+          "90"
+        ],
+        "answer": 3,
+        "explanation": "96° equivale a 96/360 = 4/15 del círculo. Si 4/15 del total es 24, el total es 24 × 15/4 = 90.",
+        "hint": "Relaciona las 24 personas con el sector que ocupan y despeja el total.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Luz anotó 12, 15 y 18 minutos de lectura en tres días. ¿Cuál fue la media diaria?",
+        "options": [
+          "12 minutos",
+          "16 minutos",
+          "45 minutos",
+          "15 minutos"
+        ],
+        "answer": 3,
+        "explanation": "Los tres tiempos suman 45 minutos. Al dividir entre 3, la media es de 15 minutos.",
+        "hint": "Suma los tiempos y divide entre el número de días.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "La mediana de los datos ordenados 4, 7, x, 13, 16 y 20 es 12. ¿Cuánto vale x?",
+        "options": [
+          "9",
+          "10",
+          "12",
+          "11"
+        ],
+        "answer": 3,
+        "explanation": "Los datos centrales son x y 13. Si (x + 13)/2 = 12, entonces x + 13 = 24 y x = 11.",
+        "hint": "Como hay seis datos, usa los valores que ocupan el tercer y cuarto lugar.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "mat-probabilidad",
+    "title": "Probabilidad y espacio muestral",
+    "objective": "Enumerar resultados y calcular probabilidades simples y complementos.",
+    "source": "Guía oficial de College Board (2019), p. 10. Prueba de práctica oficial, pp. 28–29. Refuerzo CONEA, ficha 21.",
+    "prerequisiteIds": [
+      "mat-fracciones",
+      "mat-estadistica"
+    ],
+    "exercises": [
+      {
+        "prompt": "Una bolsa tiene 4 fichas verdes y 6 fichas rojas. Si sacas una al azar, ¿cuál es la probabilidad de que sea verde?",
+        "options": [
+          "3/5",
+          "2/3",
+          "2/5",
+          "4/5"
+        ],
+        "answer": 2,
+        "explanation": "Hay 4 verdes de 10 fichas en total. 4/10 se simplifica a 2/5.",
+        "hint": "Cuenta todas las fichas en el denominador.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Lanzas dos monedas. C significa cara y S significa sello. Si importa el orden, ¿cuál es el espacio muestral?",
+        "options": [
+          "{CC, CS, SS}",
+          "{CC, CS, SC, SS}",
+          "{C, S}",
+          "{CC, SS}"
+        ],
+        "answer": 1,
+        "explanation": "Cada moneda tiene dos resultados posibles. Al combinarlos hay cuatro pares, con CS distinto de SC.",
+        "hint": "Lista las dos posibilidades de la segunda moneda para cada resultado de la primera.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Se elige al azar un entero del 1 al 12, incluidos ambos extremos. ¿Cuál es la probabilidad de que no sea múltiplo de 3?",
+        "options": [
+          "2/3",
+          "1/3",
+          "1/4",
+          "3/4"
+        ],
+        "answer": 0,
+        "explanation": "Hay cuatro múltiplos de 3. Los ocho restantes dan una probabilidad de 8/12 = 2/3.",
+        "hint": "Cuenta primero los múltiplos de 3 y usa el complemento.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Una ruleta ideal tiene tres sectores. El azul ocupa 144°. ¿Con qué probabilidad sale azul?",
+        "options": [
+          "1/3",
+          "1/2",
+          "3/5",
+          "2/5"
+        ],
+        "answer": 3,
+        "explanation": "La probabilidad de un sector es la fracción del ángulo total que ocupa. 144/360 = 2/5.",
+        "hint": "Usa la proporción de la vuelta ocupada por azul.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Se lanzan dos monedas justas de forma independiente. ¿Cuál es la probabilidad de obtener exactamente una cara?",
+        "options": [
+          "1/4",
+          "3/4",
+          "1/2",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "Cara-sello y sello-cara son dos resultados favorables de cuatro igualmente probables.",
+        "hint": "Ten en cuenta los dos órdenes posibles.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "En un salón de 30 estudiantes, 14 usan bicicleta, 11 usan autobús y 4 usan ambos. ¿Cuál es la probabilidad de elegir a alguien que usa al menos uno de esos medios?",
+        "options": [
+          "7/10",
+          "5/6",
+          "3/10",
+          "7/30"
+        ],
+        "answer": 0,
+        "explanation": "Suma 14 y 11 y resta las 4 personas que contaste dos veces. Hay 21 de 30, lo que da 7/10.",
+        "hint": "Resta una vez a los estudiantes que están en ambos grupos.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Una bolsa tiene 3 fichas negras y 2 blancas. Sacas dos fichas al azar sin reemplazo. ¿Cuál es la probabilidad de sacar dos negras?",
+        "options": [
+          "9/25",
+          "2/5",
+          "3/5",
+          "3/10"
+        ],
+        "answer": 3,
+        "explanation": "La primera tiene probabilidad 3/5. Si sale negra, quedan 2 negras de 4. Multiplica (3/5)(2/4) = 3/10.",
+        "hint": "Actualiza los dos recuentos después de la primera extracción.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Una ruleta con sectores de igual tamaño tiene ocho sectores numerados del 1 al 8. Ganas si sale un número par o mayor que 5. ¿Cuál es la probabilidad de ganar?",
+        "options": [
+          "3/8",
+          "5/8",
+          "3/4",
+          "7/8"
+        ],
+        "answer": 1,
+        "explanation": "Los números que cumplen al menos una condición son 2, 4, 6, 7 y 8. Hay cinco de ocho resultados posibles.",
+        "hint": "Enumera la unión de los dos grupos. Cada número se cuenta una sola vez.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Lanzas un dado justo de seis caras. ¿Cuál es la probabilidad de obtener un número mayor que 4?",
+        "options": [
+          "1/6",
+          "1/2",
+          "1/3",
+          "2/3"
+        ],
+        "answer": 2,
+        "explanation": "Solo 5 y 6 son mayores que 4. Hay dos resultados favorables de seis posibles. La probabilidad es 2/6 = 1/3.",
+        "hint": "Enumera las caras que cumplen la condición.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Una caja contiene dos fichas verdes y tres amarillas. Sacas una ficha sin devolverla y luego sacas otra. ¿Cuál es la probabilidad de sacar primero una verde y después una amarilla?",
+        "options": [
+          "3/10",
+          "6/25",
+          "1/5",
+          "1/2"
+        ],
+        "answer": 0,
+        "explanation": "La probabilidad de sacar una verde es 2/5. Si sale verde, quedan 3 amarillas entre 4 fichas. El producto (2/5)(3/4) es 3/10.",
+        "hint": "Después de sacar una verde, cuenta las fichas totales y las amarillas que quedan.",
+        "difficulty": "exam"
+      }
+    ]
+  }
+]

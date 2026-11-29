@@ -1,0 +1,1230 @@
+[
+  {
+    "id": "es-ortografia",
+    "title": "Mayúsculas y acentuación",
+    "objective": "Distingue formas que se confunden al escribir. Usa la función de una palabra y la sílaba tónica para decidir si necesita mayúscula o tilde.",
+    "source": "College Board, Guía de estudio PIENSE II (2019), p. 8 del PDF · Lengua",
+    "prerequisiteIds": [],
+    "exercises": [
+      {
+        "prompt": "¿En qué oración se usan bien las mayúsculas?",
+        "options": [
+          "El Martes visitamos el museo de Historia de Tijuana.",
+          "El martes visitamos el Museo de Historia de Tijuana.",
+          "El martes visitamos el museo de historia de tijuana.",
+          "El Martes visitamos el Museo de historia de Tijuana."
+        ],
+        "answer": 1,
+        "explanation": "Martes es un nombre común. Museo de Historia de Tijuana es el nombre de la institución y de la ciudad.",
+        "hint": "Distingue el nombre del día del nombre oficial de la institución.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué palabra es esdrújula?",
+        "options": [
+          "compás",
+          "reloj",
+          "joven",
+          "cámara"
+        ],
+        "answer": 3,
+        "explanation": "Separa cá-ma-ra. Desde el final, cuenta ra, ma, cá. Cá es la tercera sílaba. Por eso cámara es esdrújula y lleva tilde.",
+        "hint": "Cuenta las sílabas a partir del final.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Completa con la palabra que nombra las doce del día. «El taller comienza justo después del ____».",
+        "options": [
+          "mediodía",
+          "médiodia",
+          "mediodia",
+          "medio día"
+        ],
+        "answer": 0,
+        "explanation": "Mediodía nombra la hora que marca la mitad del día. La í tónica forma un hiato con la a y lleva tilde. Medio día nombra una duración equivalente a la mitad de un día.",
+        "hint": "Busca la palabra que nombra una hora del día.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Elige la opción correcta. «____ mochila quedó en el salón. ¿Puedes recogerla ____?».",
+        "options": [
+          "Tú / tú",
+          "Tu / tu",
+          "Tu / tú",
+          "Tú / tu"
+        ],
+        "answer": 2,
+        "explanation": "Tu sin tilde acompaña al sustantivo mochila. Tú con tilde es el pronombre que identifica a la persona que puede recogerla.",
+        "hint": "Localiza el posesivo y el pronombre personal.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué opción completa bien la oración? «Dime ____ elegiste esa ruta».",
+        "options": [
+          "porque",
+          "por qué",
+          "por que",
+          "porqué"
+        ],
+        "answer": 1,
+        "explanation": "Por qué introduce una pregunta indirecta sobre el motivo de elegir una ruta. Qué conserva la tilde interrogativa.",
+        "hint": "Identifica la pregunta que se podría formular de manera directa.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué opción conserva bien las tildes? «El archivo se cargó ____ en el ____».",
+        "options": [
+          "rápidamente / portal",
+          "rapidamente / portal",
+          "rápidamente / portál",
+          "rapidamente / portál"
+        ],
+        "answer": 0,
+        "explanation": "Rápidamente conserva la tilde de rápida. Portal es aguda y termina en l, por lo que se escribe sin tilde.",
+        "hint": "Separa el adjetivo rápida de la terminación -mente.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué oración tiene correctas las mayúsculas y las tildes?",
+        "options": [
+          "En Mayo, Ana leyó el cuento «La brújula de papel».",
+          "En mayo, Ana leyó el cuento «La Brújula de Papel».",
+          "En mayo, Ana leyó el cuento «La brujula de papel».",
+          "En mayo, Ana leyó el cuento «La brújula de papel»."
+        ],
+        "answer": 3,
+        "explanation": "Mayo va en minúscula. En el título del cuento, La lleva mayúscula inicial y brújula lleva tilde porque es esdrújula.",
+        "hint": "Revisa el mes, la primera palabra del título y la sílaba tónica de brújula.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué pareja de palabras agudas lleva tilde en las dos palabras?",
+        "options": [
+          "canción y compás",
+          "reloj y pared",
+          "jardín y mantel",
+          "café y papel"
+        ],
+        "answer": 0,
+        "explanation": "La última sílaba es tónica en las dos palabras. Canción termina en n y compás termina en s.",
+        "hint": "Busca la sílaba tónica y revisa la última letra.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿En qué oración se escribe bien el nombre del día y el de la persona?",
+        "options": [
+          "El Jueves, Irene entregó el trabajo.",
+          "El jueves, irene entregó el trabajo.",
+          "El jueves, Irene entregó el trabajo.",
+          "El Jueves, irene entregó el trabajo."
+        ],
+        "answer": 2,
+        "explanation": "Jueves es el nombre común de un día. Irene es un nombre propio y lleva mayúscula inicial.",
+        "hint": "Distingue el nombre del día del nombre de la persona.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué opción divide correctamente en sílabas la palabra «baúl»?",
+        "options": [
+          "baúl",
+          "ba-úl",
+          "baú-l",
+          "b-a-úl"
+        ],
+        "answer": 1,
+        "explanation": "La ú es tónica y la a es abierta. Se pronuncian en sílabas separadas. La ú lleva tilde para marcar el hiato.",
+        "hint": "Pronuncia la palabra despacio y escucha la ú.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Completa con las formas correctas. «No ____ si ____ folletos están completos».",
+        "options": [
+          "se / mí",
+          "se / mis",
+          "sé / mí",
+          "sé / mis"
+        ],
+        "answer": 3,
+        "explanation": "Sé es la forma del verbo saber. Mis indica posesión y acompaña a folletos. No lleva tilde.",
+        "hint": "Identifica el verbo y la palabra que indica posesión.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Elige la oración con las tildes correctas en la pregunta y en la respuesta.",
+        "options": [
+          "¿Cuándo abre el taller? Te aviso cuando llegue.",
+          "¿Cuando abre el taller? Te aviso cuándo llegue.",
+          "¿Cuándo abre el taller? Te aviso cuándo llegue.",
+          "¿Cuando abre el taller? Te aviso cuando llegue."
+        ],
+        "answer": 0,
+        "explanation": "Cuándo lleva tilde en la pregunta directa. Cuando llegue indica el momento del aviso y no introduce una pregunta.",
+        "hint": "Decide cuál de las dos palabras pregunta por el momento.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Completa con las formas correctas. «El lunes entramos en una ____ y el viernes visitamos la ____».",
+        "options": [
+          "Biblioteca / Biblioteca Nacional de México",
+          "biblioteca / Biblioteca Nacional de México",
+          "biblioteca / biblioteca nacional de México",
+          "Biblioteca / biblioteca Nacional de México"
+        ],
+        "answer": 1,
+        "explanation": "Una biblioteca es cualquier lugar de ese tipo. Biblioteca Nacional de México es el nombre oficial de una institución.",
+        "hint": "Busca cuál de las dos expresiones identifica a una institución por su nombre.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué opción clasifica bien los grupos de vocales de «cuento» y «poeta»?",
+        "options": [
+          "Cuento tiene hiato. Poeta tiene diptongo.",
+          "Las dos palabras tienen diptongo.",
+          "Las dos palabras tienen hiato.",
+          "Cuento tiene diptongo. Poeta tiene hiato."
+        ],
+        "answer": 3,
+        "explanation": "En cuen-to, ue pertenece a una sola sílaba. En po-e-ta, o y e son abiertas y quedan en sílabas distintas.",
+        "hint": "Separa las palabras en sílabas. Compara ue con oe.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Completa el diálogo. «¿____ cambiaron el orden?». «Lo cambiaron ____ faltaba un equipo». «Entonces ya sabemos el ____ del cambio».",
+        "options": [
+          "Por qué / porque / porqué",
+          "Porqué / por que / por qué",
+          "Por que / porque / por qué",
+          "Por qué / porqué / porque"
+        ],
+        "answer": 0,
+        "explanation": "Por qué pregunta por la causa. Porque introduce la causa. El porqué significa el motivo.",
+        "hint": "Distingue la pregunta, la causa y el sustantivo que equivale a motivo.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Usa «distinguirse por» en la primera frase y explica la causa en la segunda. «La primera prueba se distingue ____ incluye un dibujo. El grupo la eligió ____ el dibujo le ayudaba a entender el problema».",
+        "options": [
+          "porque / por que",
+          "por qué / porque",
+          "por que / porque",
+          "porqué / por qué"
+        ],
+        "answer": 2,
+        "explanation": "La primera oración indica un rasgo de la prueba. Se distingue por algo. La segunda explica la causa de la elección y usa porque.",
+        "hint": "Prueba «se distingue por eso» en la primera oración y «ya que» en la segunda.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es la forma correcta del plural de «joven»?",
+        "options": [
+          "jovenés",
+          "jovenes",
+          "jovénes",
+          "jóvenes"
+        ],
+        "answer": 3,
+        "explanation": "La sílaba tónica es jó, la antepenúltima. La palabra es esdrújula y lleva tilde.",
+        "hint": "Separa jo-ve-nes y localiza la sílaba que se pronuncia con más fuerza.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Elige las formas correctas. «El autobús ____ no llega. Abriremos el taller ____ si llega tarde».",
+        "options": [
+          "aun / aun",
+          "aun / aún",
+          "aún / aún",
+          "aún / aun"
+        ],
+        "answer": 3,
+        "explanation": "En la primera frase, aún significa «todavía» y lleva tilde. En la segunda, aun significa «incluso» en la expresión «aun si» y se escribe sin tilde.",
+        "hint": "Prueba si cada espacio admite «todavía» o «incluso».",
+        "difficulty": "exam"
+      }
+    ],
+    "legacyMiniQuestionCount": 10,
+    "miniFormCount": 3
+  },
+  {
+    "id": "es-formacion-palabras",
+    "title": "Formación y significado de palabras",
+    "objective": "Reconoce el significado de afijos, homófonos, homónimos, parónimos y expresiones juntas o separadas.",
+    "source": "College Board, Guía de estudio PIENSE II (2019), p. 8 del PDF · Lengua",
+    "prerequisiteIds": [
+      "es-ortografia"
+    ],
+    "exercises": [
+      {
+        "prompt": "¿Qué aporta el prefijo re- en «reutilizar»?",
+        "options": [
+          "El momento anterior a una acción.",
+          "Repetición de una acción.",
+          "Ausencia de una acción.",
+          "Oposición entre dos acciones."
+        ],
+        "answer": 1,
+        "explanation": "Reutilizar significa volver a utilizar. Re- indica repetición en esta palabra.",
+        "hint": "Prueba la frase «volver a…».",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué significa «plegable» al hablar de una mesa?",
+        "options": [
+          "Que se puede plegar.",
+          "Que ya se plegó.",
+          "Que se pliega sin ayuda.",
+          "Que sirve para plegar otros objetos."
+        ],
+        "answer": 0,
+        "explanation": "El sufijo -able indica posibilidad. Una mesa plegable se puede plegar.",
+        "hint": "Piensa en lo que significa lavable.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Completa la frase. «El fontanero ____ que cambiar el ____».",
+        "options": [
+          "tubo / tuvo",
+          "tuvo / tuvo",
+          "tubo / tubo",
+          "tuvo / tubo"
+        ],
+        "answer": 3,
+        "explanation": "Tuvo es el pasado del verbo tener. Tubo es la pieza hueca que se cambia.",
+        "hint": "Identifica el verbo y el nombre de la pieza.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿En qué oración «vino» significa «llegó»?",
+        "options": [
+          "Sirvieron vino en la cena.",
+          "La receta lleva un poco de vino.",
+          "La tutora vino al taller ayer.",
+          "El vino está en la mesa."
+        ],
+        "answer": 2,
+        "explanation": "La tutora llegó al taller ayer. En esa oración, vino es una forma del verbo venir.",
+        "hint": "Prueba sustituir «vino» por «llegó» en cada oración.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Completa la frase. «El informe explica el ____ de la lluvia en la cosecha».",
+        "options": [
+          "efecto",
+          "afecto",
+          "efectivo",
+          "afectivo"
+        ],
+        "answer": 0,
+        "explanation": "Efecto significa consecuencia. Afecto se refiere a un sentimiento de cariño.",
+        "hint": "Busca la palabra que nombra un resultado.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Completa la frase. «No usa tinta azul, ____ tinta negra».",
+        "options": [
+          "si no",
+          "sino",
+          "si",
+          "sí no"
+        ],
+        "answer": 1,
+        "explanation": "Sino corrige la opción descartada. La frase contrapone tinta azul y tinta negra.",
+        "hint": "Comprueba si la segunda parte expresa una condición o una corrección.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Completa la frase. «La salida se canceló ____ cerraron el camino. Nadie explicó el ____ del cierre».",
+        "options": [
+          "por qué / porque",
+          "porqué / por qué",
+          "por que / porque",
+          "porque / porqué"
+        ],
+        "answer": 3,
+        "explanation": "Porque introduce la causa de la cancelación. Porqué funciona como sustantivo y significa motivo, como indica el artículo el.",
+        "hint": "Observa cuál espacio tiene un artículo delante.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué indica el sufijo -ería en «zapatería» cuando se habla de una tienda?",
+        "options": [
+          "Una persona que fabrica zapatos",
+          "Un zapato muy pequeño",
+          "Un lugar donde se venden zapatos",
+          "Una forma de caminar"
+        ],
+        "answer": 2,
+        "explanation": "En este uso, -ería indica un establecimiento. Una zapatería es una tienda donde se venden zapatos.",
+        "hint": "Separa la palabra en la raíz zapat- y la terminación -ería.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Elige las palabras que completan la oración. «Nos sentamos en la ____ del río antes de que ____ demasiado calor».",
+        "options": [
+          "ribera / haga",
+          "rivera / haga",
+          "ribera / halla",
+          "rivera / halla"
+        ],
+        "answer": 0,
+        "explanation": "Ribera significa «orilla». Después de «antes de que» usamos haga, el subjuntivo de hacer. Halla es una forma del verbo hallar.",
+        "hint": "Busca la palabra que significa «orilla». Después comprueba qué forma de hacer va después de «antes de que».",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "En «Habrá que rehacer la maqueta», ¿qué aporta re- al verbo?",
+        "options": [
+          "Indica que no se hará.",
+          "Indica que se hará al mismo tiempo.",
+          "Indica que se hará antes.",
+          "Indica que se hará de nuevo."
+        ],
+        "answer": 3,
+        "explanation": "El prefijo re- expresa repetición. Rehacer es hacer otra vez.",
+        "hint": "Separa la palabra en re- y hacer.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "es-verbos",
+    "title": "Verbos, participios y gerundios",
+    "objective": "Selecciona las formas correctas de verbos irregulares y reconoce los usos del participio, el gerundio y la voz pasiva.",
+    "source": "College Board, Guía de estudio PIENSE II (2019), p. 8 del PDF · Lengua",
+    "prerequisiteIds": [],
+    "exercises": [
+      {
+        "prompt": "Completa la frase. «Ayer Lía ____ la respuesta antes del recreo» (decir).",
+        "options": [
+          "dijo",
+          "deció",
+          "dice",
+          "dirá"
+        ],
+        "answer": 0,
+        "explanation": "Ayer sitúa la acción en el pasado. La forma del pretérito de decir para ella es dijo.",
+        "hint": "Identifica el momento y el sujeto.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Completa la frase. «La pared quedó ____ después de la limpieza» (cubrir).",
+        "options": [
+          "cubierto",
+          "cubierta",
+          "cubriendo",
+          "cubrida"
+        ],
+        "answer": 1,
+        "explanation": "Cubierta es el participio irregular de cubrir. Como adjetivo, concuerda con la pared en femenino singular.",
+        "hint": "Identifica el sustantivo que describe el participio.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál es la forma correcta en «Espero que Marta ____ a tiempo» (venir)?",
+        "options": [
+          "viene",
+          "venió",
+          "vengas",
+          "venga"
+        ],
+        "answer": 3,
+        "explanation": "Espero que introduce una expectativa y pide subjuntivo. Para Marta, la forma es venga.",
+        "hint": "Distingue una expectativa de un hecho afirmado.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué opción completa la frase? «Las piezas fueron ____ por el equipo de robótica» (hacer).",
+        "options": [
+          "hecho",
+          "hacidas",
+          "hechas",
+          "haciendo"
+        ],
+        "answer": 2,
+        "explanation": "La voz pasiva usa fueron y el participio hechas. El participio concuerda con piezas en femenino plural.",
+        "hint": "Localiza el sujeto que recibe la acción.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué oración usa el gerundio para expresar dos acciones simultáneas?",
+        "options": [
+          "Lina entregó el informe, recibiendo una respuesta una semana después.",
+          "Lina compró un boleto, entrando al teatro tres días después.",
+          "Lina abrió la tienda en mayo, cerrándola definitivamente en agosto.",
+          "Lina ordenaba su mochila escuchando música."
+        ],
+        "answer": 3,
+        "explanation": "Lina escucha música mientras ordena su mochila. Las dos acciones suceden al mismo tiempo. En las otras opciones, una acción ocurre después de la otra.",
+        "hint": "Comprueba si puedes reemplazar el gerundio por una frase que empiece con mientras.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Completa la instrucción para una persona a la que tratas de tú. «____ las cajas en el estante» (poner).",
+        "options": [
+          "Pones",
+          "Pon",
+          "Poned",
+          "Ponga"
+        ],
+        "answer": 1,
+        "explanation": "Pon es la forma afirmativa del imperativo de poner para tú. Ponga corresponde a usted.",
+        "hint": "Identifica la forma afirmativa que corresponde al pronombre tú.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué opción completa bien la frase? «Los avisos ya se han ____ en la oficina» (imprimir).",
+        "options": [
+          "impresos únicamente",
+          "imprimidos únicamente",
+          "impreso o imprimido",
+          "imprimiendo o impresos"
+        ],
+        "answer": 2,
+        "explanation": "Imprimir admite impreso e imprimido en los tiempos compuestos. Con han, ambos participios conservan su forma invariable.",
+        "hint": "Revisa qué efecto tiene el verbo haber sobre el número del participio.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Completa con una forma de traer. «Ayer mis vecinos ____ sillas al patio».",
+        "options": [
+          "trajeron",
+          "traen",
+          "trajimos",
+          "traieron"
+        ],
+        "answer": 0,
+        "explanation": "Trajeron es la forma de traer para ellos o ellas en el pretérito. El relato presenta la acción como concluida.",
+        "hint": "Usa el pasado para una acción que terminó. El sujeto es plural.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué oración transforma «El jurado publicó los resultados» a voz pasiva y conserva quién hizo la acción?",
+        "options": [
+          "El jurado fue publicado por los resultados.",
+          "Los resultados los publicó el jurado.",
+          "Los resultados se publicaron ayer.",
+          "Los resultados fueron publicados por el jurado."
+        ],
+        "answer": 3,
+        "explanation": "Los resultados reciben la acción. El participio publicados concuerda con resultados, y «por el jurado» indica quién publicó.",
+        "hint": "Pon «los resultados» como sujeto. Usa ser y un participio que concuerde.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Cuál es la forma correcta de conducir en «La semana pasada yo ____ el autobús de la escuela»?",
+        "options": [
+          "conduje",
+          "conducí",
+          "condujo",
+          "conduce"
+        ],
+        "answer": 0,
+        "explanation": "El pretérito de conducir usa la raíz conduj-. Con yo se escribe conduje.",
+        "hint": "Usa la primera persona del pretérito de un verbo irregular.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "es-oracion",
+    "title": "Concordancia y estructura de la oración",
+    "objective": "Ubica el sujeto y el verbo, distingue sus complementos y elige el orden y las preposiciones adecuados.",
+    "source": "College Board, Guía de estudio PIENSE II (2019), p. 8 del PDF · Lengua",
+    "prerequisiteIds": [
+      "es-verbos"
+    ],
+    "exercises": [
+      {
+        "prompt": "Completa con la opción que concuerda. «La colección de mapas ____ en el primer estante».",
+        "options": [
+          "están",
+          "estás",
+          "estamos",
+          "está"
+        ],
+        "answer": 3,
+        "explanation": "El núcleo del sujeto es colección, que es singular. De mapas especifica qué contiene la colección.",
+        "hint": "Busca el núcleo antes de la frase que comienza con de.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál es el complemento directo en «Inés guardó las tijeras en el cajón»?",
+        "options": [
+          "Inés",
+          "las tijeras",
+          "en el cajón",
+          "guardó las tijeras"
+        ],
+        "answer": 1,
+        "explanation": "Las tijeras se sustituye por las en «Inés las guardó en el cajón». En el cajón indica el lugar.",
+        "hint": "Sustituye un grupo de palabras por las.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Cuál es el complemento indirecto en «Mateo entregó el paquete a la encargada»?",
+        "options": [
+          "Mateo",
+          "el paquete",
+          "a la encargada",
+          "entregó el paquete"
+        ],
+        "answer": 2,
+        "explanation": "La encargada recibe el paquete. «Mateo le entregó el paquete» conserva la referencia a la encargada.",
+        "hint": "Busca quién recibe lo que se entrega.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Elige la preposición adecuada. «Todo depende ____ la hora de salida».",
+        "options": [
+          "de",
+          "en",
+          "con",
+          "por"
+        ],
+        "answer": 0,
+        "explanation": "El verbo depender se construye con de para indicar aquello que condiciona el resultado.",
+        "hint": "Prueba la expresión completa «depender ___ algo».",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Elige el orden que deja claro que Elena usó los binoculares.",
+        "options": [
+          "Elena observó al niño que llevaba los binoculares desde el puente.",
+          "El niño llevaba los binoculares cuando Elena lo vio.",
+          "Con los binoculares, Elena observó al niño desde el puente.",
+          "Desde el puente, los binoculares de Elena miraron al niño."
+        ],
+        "answer": 2,
+        "explanation": "Al inicio, «Con los binoculares» indica el instrumento de la acción cuyo sujeto es Elena.",
+        "hint": "Coloca el instrumento junto a la acción de observar.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué opción completa la oración con el uso adecuado de la preposición? «Me enteré ____ suspendieron el partido».",
+        "options": [
+          "que",
+          "de que",
+          "en que",
+          "por que"
+        ],
+        "answer": 1,
+        "explanation": "Enterarse requiere de. Puedes sustituir «que suspendieron el partido» por eso y obtener «Me enteré de eso».",
+        "hint": "Sustituye la segunda parte por eso.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Elige la oración con concordancia correcta entre el sujeto colectivo y el atributo.",
+        "options": [
+          "El alumnado estaban listos para salir.",
+          "El alumnado estaba listos para salir.",
+          "El alumnado estaban listo para salir.",
+          "El alumnado estaba listo para salir."
+        ],
+        "answer": 3,
+        "explanation": "Alumnado es un sustantivo colectivo singular. Estaba y listo concuerdan con ese sujeto.",
+        "hint": "Cuenta el número gramatical del núcleo, que puede ser singular aunque nombre un grupo.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Cuál es el sujeto de «Detrás del edificio crecen tres pinos»?",
+        "options": [
+          "el edificio",
+          "detrás del edificio",
+          "crecen",
+          "tres pinos"
+        ],
+        "answer": 3,
+        "explanation": "Los tres pinos son los seres que crecen. El verbo crecen está en plural porque concuerda con «tres pinos».",
+        "hint": "Pregunta qué seres crecen y comprueba si concuerdan con el verbo.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué opción sustituye a «los materiales» por un pronombre sin cambiar el sentido de «La profesora entregó los materiales a su grupo»?",
+        "options": [
+          "La profesora les entregó a su grupo.",
+          "La profesora los entregó a su grupo.",
+          "La profesora la entregó a su grupo.",
+          "La profesora se entregó a su grupo."
+        ],
+        "answer": 1,
+        "explanation": "«Los materiales» es el complemento directo masculino plural. Se sustituye por los. «A su grupo» conserva el destinatario.",
+        "hint": "Localiza el complemento directo. El pronombre debe conservar su género y su número.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "En «La entrenadora les explicó la jugada a los porteros», ¿qué grupo dice qué explicó?",
+        "options": [
+          "La entrenadora",
+          "a los porteros",
+          "la jugada",
+          "les"
+        ],
+        "answer": 2,
+        "explanation": "La jugada es el complemento directo. Les y a los porteros indican a quiénes se la explicó.",
+        "hint": "Pregunta qué explicó la entrenadora.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "es-comprension",
+    "title": "Idea central, contexto e inferencias",
+    "objective": "Relaciona los datos de un texto para identificar la idea central, el mejor título y las conclusiones que permite.",
+    "source": "College Board, Guía de estudio PIENSE II (2019), p. 8 del PDF · Comprensión y análisis de lectura",
+    "prerequisiteIds": [],
+    "exercises": [
+      {
+        "prompt": "En el mercado del barrio, los comerciantes acordaron ofrecer una caja para dejar bolsas limpias. Quien olvidara su bolsa podía tomar una. Después de un mes, el comité contó que se repartían menos bolsas nuevas cada semana. Decidió mantener la caja cerca de la entrada.\n\n¿Qué hizo el comité después de un mes?",
+        "options": [
+          "Cobró por cada bolsa tomada.",
+          "Pidió trasladar la caja a la salida.",
+          "Decidió mantener la caja cerca de la entrada.",
+          "Dejó de contar la cantidad de bolsas nuevas."
+        ],
+        "answer": 2,
+        "explanation": "La última oración dice dónde permanecerá la caja.",
+        "hint": "Busca la decisión que aparece al final.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Lee. «Al ver la fila, Rosa desistió de comprar el boleto. Guardó el dinero y volvió a casa».\n\n¿Qué significa desistió en este contexto?",
+        "options": [
+          "Terminó la compra.",
+          "Abandonó la idea.",
+          "Reunió el dinero.",
+          "Cambió de fila."
+        ],
+        "answer": 1,
+        "explanation": "Rosa guardó el dinero y se fue. Sus acciones indican que dejó de intentar comprar el boleto.",
+        "hint": "Observa qué hizo Rosa después de ver la fila.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "El comité probó dos métodos de riego en canteros del mismo tamaño durante tres semanas. El riego por goteo usó menos agua. Las plantas de ambos canteros crecieron a un ritmo parecido. El comité instalará primero un sistema por goteo en el patio y medirá su desempeño durante el verano.\n\n¿Cuál es la idea central?",
+        "options": [
+          "El verano es la mejor estación para cultivar cualquier planta.",
+          "Los dos canteros del comité tenían el mismo tamaño.",
+          "El comité únicamente midió qué tan rápido crecieron las plantas.",
+          "Una prueba de riego por goteo ahorró agua con un crecimiento similar y dio lugar a otra prueba."
+        ],
+        "answer": 3,
+        "explanation": "La idea central recoge el resultado sobre agua y crecimiento y el paso siguiente del comité.",
+        "hint": "Incluye el propósito, el resultado principal y la decisión que se deriva de él.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "En el mercado del barrio, los comerciantes acordaron ofrecer una caja para dejar bolsas limpias. Quien olvidara su bolsa podía tomar una. Después de un mes, el comité contó que se repartían menos bolsas nuevas cada semana. Decidió mantener la caja cerca de la entrada.\n\n¿Cuál es el mejor título?",
+        "options": [
+          "Una caja de bolsas reutilizables en el mercado",
+          "Los cambios de horario del mercado",
+          "El costo de fabricar una bolsa nueva",
+          "Cómo organizar la entrada de un mercado"
+        ],
+        "answer": 0,
+        "explanation": "La caja y el uso de bolsas son el tema de todo el pasaje. La entrada solo indica dónde está la caja.",
+        "hint": "Busca un título que incluya la iniciativa y su lugar.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "El comité probó dos métodos de riego en canteros del mismo tamaño durante tres semanas. El riego por goteo usó menos agua. Las plantas de ambos canteros crecieron a un ritmo parecido. El comité instalará primero un sistema por goteo en el patio y medirá su desempeño durante el verano.\n\n¿Cuál de estas afirmaciones expresa una opinión?",
+        "options": [
+          "El ensayo duró tres semanas.",
+          "Los canteros tenían el mismo tamaño.",
+          "El goteo es el método de riego más atractivo.",
+          "El goteo empleó menos agua en el ensayo."
+        ],
+        "answer": 2,
+        "explanation": "Más atractivo expresa una valoración. Las otras afirmaciones describen aspectos que se pueden verificar con el registro de la prueba.",
+        "hint": "Localiza el juicio que depende de una preferencia.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "El comité probó dos métodos de riego en canteros del mismo tamaño durante tres semanas. El riego por goteo usó menos agua. Las plantas de ambos canteros crecieron a un ritmo parecido. El comité instalará primero un sistema por goteo en el patio y medirá su desempeño durante el verano.\n\n¿Qué se puede inferir de la decisión del comité?",
+        "options": [
+          "Descubrió que todo jardín necesita la misma cantidad de agua.",
+          "Considera útil probar el goteo durante más tiempo antes de extenderlo.",
+          "El verano impide determinar la cantidad de agua utilizada.",
+          "Instalará el goteo de inmediato en todos los espacios."
+        ],
+        "answer": 1,
+        "explanation": "El comité empezará por un solo patio y medirá su desempeño en verano. Esto indica que busca evidencia adicional.",
+        "hint": "Relaciona el tamaño de la primera instalación con el plan de medir sus resultados.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Texto A. «En el patio soleado, las plantas del cantero con goteo crecieron tanto como las del cantero con riego manual».\n\nTexto B. «En el patio sombreado, las plantas del cantero con goteo crecieron menos que las del cantero con riego manual».\n\n¿Cuál es la conclusión más precisa?",
+        "options": [
+          "La comparación del crecimiento dio resultados distintos en los dos patios.",
+          "El goteo siempre disminuye el crecimiento.",
+          "El riego manual siempre aumenta el crecimiento.",
+          "Los textos demuestran que la sombra explica toda la diferencia."
+        ],
+        "answer": 0,
+        "explanation": "En A hubo un crecimiento similar y en B hubo menor crecimiento con goteo. Los textos no aíslan la causa de la diferencia.",
+        "hint": "Compara lo que cada texto afirma y detecta qué posibles causas faltó controlar.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Durante una semana, Abril eligió una mesa cerca de la ventana para dibujar. El viernes, alguien cerró las cortinas. Abril movió su libreta a una mesa bajo una lámpara encendida.\n\n¿Qué hizo Abril después de que cerraran las cortinas?",
+        "options": [
+          "Cerró la ventana",
+          "Movió su libreta a una mesa con lámpara",
+          "Encendió una lámpara junto a la ventana",
+          "Guardó su libreta y salió"
+        ],
+        "answer": 1,
+        "explanation": "La última oración dice que llevó su libreta a una mesa bajo una lámpara encendida.",
+        "hint": "Busca qué hizo Abril justo después del cambio de luz.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "En mayo, el centro juvenil ofreció un taller de cerámica a las 10:00. Recibió tres inscripciones. En junio repitió el taller a las 17:00, con el mismo precio y en el mismo salón. Se inscribieron doce personas. El centro decidió ofrecer otros talleres por la tarde.\n\n¿Qué inferencia tiene más apoyo en el texto?",
+        "options": [
+          "Las personas inscritas en junio ya sabían trabajar con arcilla.",
+          "La mayor inscripción pudo influir en la decisión de usar el horario de tarde.",
+          "El centro decidió cobrar más por todos los talleres.",
+          "El horario de la mañana impidió que todos los interesados se inscribieran."
+        ],
+        "answer": 1,
+        "explanation": "La edición de las 17:00 tuvo más inscripciones y luego el centro eligió la tarde para otros talleres. El texto permite vincular los dos hechos sin afirmar que el horario fue la única causa.",
+        "hint": "Relaciona la decisión final con el dato que cambió de un taller a otro.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Durante un mes, la oficina abrió una hora más el sábado. Pocas personas llegaron en esa hora. La oficina decidió cerrar a la hora habitual y probar una hora extra el miércoles.\n\n¿Por qué es razonable pensar que el cambio del sábado no cumplió su objetivo?",
+        "options": [
+          "La oficina cerró los miércoles.",
+          "La hora extra del sábado recibió pocas visitas.",
+          "La mayoría de las personas llegó después del cierre.",
+          "La oficina cambió de edificio en el mes de prueba."
+        ],
+        "answer": 1,
+        "explanation": "Hubo poca asistencia durante la hora adicional. La decisión de probar otro día se entiende a partir de ese resultado.",
+        "hint": "Relaciona el número de visitas con la decisión de modificar el horario.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "es-literatura",
+    "title": "Textos literarios y recursos expresivos",
+    "objective": "Identifica el género, el tipo de texto, los elementos de una historia y sus recursos literarios.",
+    "source": "College Board, Guía de estudio PIENSE II (2019), p. 8 del PDF · Comprensión y análisis de lectura",
+    "prerequisiteIds": [
+      "es-comprension"
+    ],
+    "exercises": [
+      {
+        "prompt": "Al caer la tarde, Mar iba a cruzar el arroyo para llevar pan a su abuela. La corriente había arrastrado el puente. «El agua rugía bajo mis pies», pensó. Miró río arriba y vio un puente más alto. Llegó a la casa con el pan seco.\n\n¿Qué acontecimiento presenta el conflicto?",
+        "options": [
+          "Mar sale a llevar pan.",
+          "Mar ve un puente más alto.",
+          "La corriente arrastra el puente.",
+          "El pan llega seco."
+        ],
+        "answer": 2,
+        "explanation": "La falta del puente impide que Mar siga por el camino previsto.",
+        "hint": "Busca el hecho que dificulta que Mar logre su objetivo.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué recurso aparece en «Su cometa era un pez de papel en el cielo»?",
+        "options": [
+          "Símil.",
+          "Metáfora.",
+          "Paradoja.",
+          "Hipérbole."
+        ],
+        "answer": 1,
+        "explanation": "La frase identifica la cometa con un pez de papel por la semejanza de su forma o su movimiento.",
+        "hint": "Observa cómo se relacionan la cometa y el pez.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué recurso usa «El faro saludó a los barcos al amanecer»?",
+        "options": [
+          "Personificación.",
+          "Paradoja.",
+          "Símil.",
+          "Hipérbole."
+        ],
+        "answer": 0,
+        "explanation": "Saludar es una acción humana que la oración atribuye al faro.",
+        "hint": "Pregunta quién realiza la acción humana en la frase.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué opción contiene a la vez un símil y una imagen auditiva?",
+        "options": [
+          "El corredor olía a madera húmeda.",
+          "La pared era un mapa de grietas.",
+          "Esperé mil años en esa fila.",
+          "La campana sonó como una taza al caer."
+        ],
+        "answer": 3,
+        "explanation": "Como introduce la comparación. El sonido de la taza al caer evoca el oído.",
+        "hint": "Busca una comparación explícita que describa un sonido.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Lee. «MARA. ¿Dónde dejaste la llave?\nLEO. (Abre el cajón.) Aquí está».\n\n¿Cuál es el género?",
+        "options": [
+          "Expositivo.",
+          "Lírico.",
+          "Dramático.",
+          "Narrativo."
+        ],
+        "answer": 2,
+        "explanation": "Los nombres señalan los turnos de habla. La acción entre paréntesis es una acotación para la representación.",
+        "hint": "Identifica qué función cumple el texto entre paréntesis.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué recurso aparece en «Cuanto más repartía sus conocimientos, más rico se sentía»?",
+        "options": [
+          "Paradoja.",
+          "Símil.",
+          "Hipérbole.",
+          "Imagen táctil."
+        ],
+        "answer": 0,
+        "explanation": "Dar suele asociarse con tener menos. La frase une esa idea con sentirse más rico y muestra una riqueza ligada a compartir lo que se sabe.",
+        "hint": "Observa cómo cambia el sentido de la palabra rico.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Lee. «El municipio debería ampliar los horarios de la biblioteca. Muchas personas salen del trabajo después de la hora de cierre, así que una hora adicional les permitiría usarla».\n\n¿Qué tipo de discurso predomina?",
+        "options": [
+          "Descriptivo.",
+          "Argumentativo.",
+          "Narrativo.",
+          "Dialogado."
+        ],
+        "answer": 1,
+        "explanation": "El texto propone una medida y presenta una razón para apoyarla.",
+        "hint": "Busca una postura acompañada de un motivo.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué recurso predomina en «Cargué una tonelada de libros en la mochila» cuando solo había seis libros?",
+        "options": [
+          "Metáfora.",
+          "Símil.",
+          "Personificación.",
+          "Hipérbole."
+        ],
+        "answer": 3,
+        "explanation": "Una tonelada exagera el peso para expresar que la mochila se sentía muy pesada.",
+        "hint": "Compara el peso real con el peso que afirma la frase.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "«Abrí la puerta del teatro y busqué mi asiento. Desde allí, vi que mi hermano me saludaba». ¿Quién narra?",
+        "options": [
+          "El hermano que saluda",
+          "Un narrador que conoce los pensamientos de todos",
+          "Una persona que participa en la historia",
+          "Una persona que solo da instrucciones"
+        ],
+        "answer": 2,
+        "explanation": "Los verbos están en primera persona. Narra la misma persona que entra al teatro y busca su asiento.",
+        "hint": "Identifica quién realiza las acciones de «abrí», «busqué» y «vi».",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Lee. «El huerto durmió bajo la nieve. En marzo despertó cubierto de brotes verdes». ¿Qué recurso une las dos oraciones?",
+        "options": [
+          "Hipérbole, porque exagera el tamaño del huerto",
+          "Símil, porque usa «como» para comparar",
+          "Personificación, porque el huerto duerme y despierta",
+          "Onomatopeya, porque imita un sonido"
+        ],
+        "answer": 2,
+        "explanation": "Dormir y despertar presentan al huerto como un ser que duerme y luego se levanta. Es una personificación del cambio entre invierno y primavera.",
+        "hint": "Identifica qué acciones humanas se atribuyen al huerto.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "es-coherencia",
+    "title": "Orden, coherencia y conectores",
+    "objective": "Corrige el orden de un párrafo y usa conectores para unir ideas con claridad.",
+    "source": "College Board, Guía de estudio PIENSE II (2019), p. 8 del PDF · Destrezas de redacción · Orden y coherencia",
+    "prerequisiteIds": [
+      "es-comprension"
+    ],
+    "exercises": [
+      {
+        "prompt": "Completa con un conector de causa. «Llevamos agua adicional ____ la caminata sería larga».",
+        "options": [
+          "aunque",
+          "pero",
+          "porque",
+          "mientras"
+        ],
+        "answer": 2,
+        "explanation": "La duración de la caminata explica por qué llevaron agua adicional.",
+        "hint": "La segunda idea responde a «¿por qué?».",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Elige la mejor oración de inicio. «____. Primero es necesario retirar el polvo. Después se pueden reparar las piezas dañadas».",
+        "options": [
+          "Para restaurar una bicicleta vieja se necesitan varios pasos.",
+          "El polvo del camino es de color gris.",
+          "La última pieza de la bicicleta quedó lista ayer.",
+          "Después de eso, es necesario limpiar toda la bicicleta."
+        ],
+        "answer": 0,
+        "explanation": "La primera oración presenta la restauración de la bicicleta. Los detalles siguientes explican sus pasos.",
+        "hint": "Elige una oración que dé contexto a primero y después.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué oración guarda menos relación con las demás?\n\n(1) El club reparte libros de segunda mano. (2) Cada lunes recibe ejemplares en la entrada. (3) El reloj de la entrada tiene pilas nuevas. (4) Los viernes abre una mesa de intercambio.",
+        "options": [
+          "(1)",
+          "(3)",
+          "(2)",
+          "(4)"
+        ],
+        "answer": 1,
+        "explanation": "La oración sobre el reloj menciona la entrada, pero no aporta información sobre el reparto o el intercambio de libros.",
+        "hint": "Resume el propósito del párrafo antes de revisar cada oración.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Ordena las oraciones.\n\n(1) Finalmente, los repartió entre los equipos. (2) La maestra sacó los materiales del armario. (3) Con esos materiales, preparó seis paquetes iguales.",
+        "options": [
+          "1, 2, 3",
+          "3, 2, 1",
+          "2, 1, 3",
+          "2, 3, 1"
+        ],
+        "answer": 3,
+        "explanation": "La oración (2) introduce los materiales. La (3) los convierte en paquetes. La (1) menciona el reparto de esos paquetes.",
+        "hint": "Ubica a qué se refieren «esos materiales» y «los».",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Elige la mejor conclusión. «Para probar el nuevo horario, el centro abrió media hora más cada martes. Durante cuatro semanas llegaron más personas al final del día. ____».",
+        "options": [
+          "El centro debe abrir toda la noche durante todo el año.",
+          "Los martes se sitúan entre el lunes y el miércoles.",
+          "La ampliación facilitó el acceso de más personas al centro durante la prueba.",
+          "El centro tendrá que cerrar los miércoles."
+        ],
+        "answer": 2,
+        "explanation": "La conclusión resume el resultado observado y conserva el alcance de la prueba.",
+        "hint": "Mantén la conclusión dentro del periodo y del cambio descritos.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Elige la pareja de conectores que conserva el contraste y el resultado. «El mapa era antiguo, ____ aún marcaba el puente. ____ pudimos localizar el cruce».",
+        "options": [
+          "y / En cambio,",
+          "porque / Aunque",
+          "si / Mientras",
+          "pero / Por eso"
+        ],
+        "answer": 3,
+        "explanation": "Pero contrapone la antigüedad y la utilidad del mapa. Por eso presenta el resultado de consultar el mapa.",
+        "hint": "Identifica la relación que expresa cada espacio.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Combina las ideas para expresar una condición. «Entregas el formulario hoy. El equipo puede revisar tu solicitud mañana».",
+        "options": [
+          "Aunque entregas el formulario hoy, el equipo puede revisar tu solicitud mañana.",
+          "Si entregas el formulario hoy, el equipo puede revisar tu solicitud mañana.",
+          "Como el equipo revisó tu solicitud, entregaste el formulario hoy.",
+          "El equipo puede revisar tu solicitud mañana, pero entregas el formulario hoy."
+        ],
+        "answer": 1,
+        "explanation": "Si presenta la entrega como condición para la revisión al día siguiente.",
+        "hint": "Busca el conector que equivale a «con la condición de que».",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Elige el conector de contraste. «El primer ensayo falló. ____, el grupo siguió con el proyecto».",
+        "options": [
+          "Sin embargo",
+          "Además",
+          "Por lo tanto",
+          "Por ejemplo"
+        ],
+        "answer": 0,
+        "explanation": "Sin embargo une dos ideas en contraste. El grupo decidió continuar pese al fallo.",
+        "hint": "La segunda idea presenta algo que puede sorprender después de la primera.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "Ordena las instrucciones para preparar un sobre.\n\n(1) Cierra el sobre. (2) Dobla la carta hasta que quepa. (3) Deposita el sobre cerrado en el buzón. (4) Coloca la carta doblada dentro del sobre.",
+        "options": [
+          "4, 2, 1, 3",
+          "2, 1, 4, 3",
+          "2, 4, 1, 3",
+          "2, 4, 3, 1"
+        ],
+        "answer": 2,
+        "explanation": "Primero dobla la carta. Después colócala dentro del sobre, ciérralo y deposítalo cerrado en el buzón.",
+        "hint": "Busca las acciones previas que indican «carta doblada» y «sobre cerrado».",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Elige el par de conectores que presenta primero una causa y después un resultado. «La feria se movió al patio cubierto ____ pronosticaron lluvia. ____, todos pudieron celebrar el evento bajo techo».",
+        "options": [
+          "aunque / Por ejemplo",
+          "mientras / Al contrario",
+          "si / Sin embargo",
+          "porque / Por eso"
+        ],
+        "answer": 3,
+        "explanation": "Porque presenta el pronóstico como causa del traslado. Por eso introduce el resultado: la feria pudo celebrarse bajo techo.",
+        "hint": "Primero busca qué motivó el cambio. Luego busca qué permitió ese cambio.",
+        "difficulty": "exam"
+      }
+    ]
+  },
+  {
+    "id": "es-edicion",
+    "title": "Puntuación, precisión y concisión",
+    "objective": "Edita oraciones para mejorar la puntuación, la precisión del vocabulario y la concisión.",
+    "source": "College Board, Guía de estudio PIENSE II (2019), p. 9 del PDF · Destrezas de redacción · Propiedad, corrección, precisión y concisión",
+    "prerequisiteIds": [
+      "es-coherencia"
+    ],
+    "exercises": [
+      {
+        "prompt": "¿Cuál es la puntuación correcta cuando le pides a Nadia que cierre la puerta?",
+        "options": [
+          "Nadia cierra, la puerta.",
+          "Nadia: cierra, la puerta.",
+          "Nadia, cierra la puerta.",
+          "Nadia cierra la puerta."
+        ],
+        "answer": 2,
+        "explanation": "Nadia es el nombre de la persona a quien va dirigida la petición. La coma lo separa del imperativo cierra.",
+        "hint": "Identifica el nombre de la persona a quien hablas.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué opción elimina la redundancia en «La guía volvió a regresar al refugio al amanecer»?",
+        "options": [
+          "La guía volvió al amanecer.",
+          "La guía llegó al refugio al amanecer.",
+          "La guía volvió a regresar al refugio al amanecer.",
+          "La guía volvió al refugio al amanecer."
+        ],
+        "answer": 3,
+        "explanation": "Volvió expresa que la guía regresó. La frase conserva el destino y la hora.",
+        "hint": "Revisa qué versión conserva que la guía ya había estado allí.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué opción puntúa bien una lista anunciada?",
+        "options": [
+          "Traje: tres herramientas, un martillo, una llave y un desarmador.",
+          "Traje tres herramientas: un martillo, una llave y un desarmador.",
+          "Traje tres herramientas, un martillo una llave y un desarmador.",
+          "Traje tres herramientas: un martillo una llave y un desarmador."
+        ],
+        "answer": 1,
+        "explanation": "Los dos puntos van después del anuncio «tres herramientas». La coma separa los dos primeros elementos.",
+        "hint": "Coloca el signo que presenta la lista después del anuncio completo.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué verbo sustituye con mayor precisión a «hizo» en «Julia hizo una copia de seguridad antes de actualizar el programa»?",
+        "options": [
+          "publicó",
+          "encontró",
+          "creó",
+          "restauró"
+        ],
+        "answer": 2,
+        "explanation": "Creó indica que Julia produjo una copia de seguridad. Restauró indicaría que recuperó datos a partir de una copia existente.",
+        "hint": "Distingue entre producir una copia y recuperar datos.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué opción combina ambas oraciones sin repetir información? «Raúl ajustó el trípode. Raúl fijó la cámara al trípode».",
+        "options": [
+          "Raúl ajustó el trípode y fijó la cámara a él.",
+          "Raúl fijó la cámara y dejó el trípode sin ajustar.",
+          "Raúl ajustó la cámara y fijó el trípode a ella.",
+          "El trípode y la cámara ajustaron a Raúl."
+        ],
+        "answer": 0,
+        "explanation": "La unión con y conserva ambas acciones y sus objetos. A él remite al trípode.",
+        "hint": "Comprueba qué se ajusta y qué se fija.",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "¿Qué opción usa un punto y coma correctamente para separar los elementos de una lista compleja?",
+        "options": [
+          "Invitaron; a Paula, la delegada, a Mario, el entrenador y a Inés, la capitana.",
+          "Invitaron a Paula; la delegada, a Mario; el entrenador, y a Inés, la capitana.",
+          "Invitaron a Paula, la delegada; a Mario, el entrenador, y a Inés, la capitana.",
+          "Invitaron a Paula, la delegada a Mario; el entrenador y a Inés la capitana."
+        ],
+        "answer": 2,
+        "explanation": "El punto y coma separa dos elementos que ya contienen comas. Cada nombre queda junto a su descripción.",
+        "hint": "Agrupa cada nombre con el cargo que lo describe.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "¿Qué opción conserva la relación causal con menos palabras? «La pista estaba mojada. Por esa razón, el equipo suspendió el entrenamiento».",
+        "options": [
+          "La pista estaba mojada porque el equipo suspendió el entrenamiento.",
+          "El equipo suspendió el entrenamiento porque la pista estaba mojada.",
+          "La pista mojada y el equipo suspendieron el entrenamiento.",
+          "El equipo suspendió el entrenamiento mientras mojaba la pista."
+        ],
+        "answer": 1,
+        "explanation": "Porque conserva el orden de causa y resultado. La pista mojada es la causa de la suspensión.",
+        "hint": "Identifica la causa y comprueba que la versión final la presenta como tal.",
+        "difficulty": "challenge"
+      },
+      {
+        "prompt": "Elige la oración que elimina una repetición sin perder información. «Los estudiantes subieron arriba al segundo piso después del recreo».",
+        "options": [
+          "Los estudiantes subieron arriba después del recreo.",
+          "Los estudiantes subieron al segundo piso después del recreo.",
+          "Los estudiantes fueron al recreo en el segundo piso.",
+          "Los estudiantes subieron al segundo piso antes del recreo."
+        ],
+        "answer": 1,
+        "explanation": "Subieron ya indica movimiento hacia arriba. El resto de la oración conserva el destino y el momento.",
+        "hint": "Se puede quitar una palabra que repite la dirección del verbo.",
+        "difficulty": "base"
+      },
+      {
+        "prompt": "¿Qué opción presenta una explicación adicional entre comas? El plano pertenece a Omar.",
+        "options": [
+          "Omar, cuyo plano estaba incompleto, pidió otra copia.",
+          "Omar cuyo plano estaba incompleto, pidió otra copia.",
+          "Omar, cuyo plano estaba incompleto pidió otra copia.",
+          "Omar cuyo plano, estaba incompleto, pidió otra copia."
+        ],
+        "answer": 0,
+        "explanation": "«Cuyo plano estaba incompleto» añade una explicación sobre Omar. Una coma abre el inciso y otra lo cierra.",
+        "hint": "Identifica qué palabras puedes quitar y aún leer «Omar pidió otra copia».",
+        "difficulty": "exam"
+      },
+      {
+        "prompt": "Elige la oración que sustituye «puso algo sobre el vidrio» por una descripción precisa. Berta usó un atomizador con un líquido para limpiar.",
+        "options": [
+          "Berta roció limpiador sobre el vidrio.",
+          "Berta dejó un aparato junto al vidrio.",
+          "Berta guardó el líquido lejos del vidrio.",
+          "Berta puso algo en el lugar de siempre."
+        ],
+        "answer": 0,
+        "explanation": "Roció indica cómo aplicó el líquido. Limpiador dice qué sustancia usó.",
+        "hint": "Busca un verbo y un sustantivo que indiquen qué hizo Berta y con qué material.",
+        "difficulty": "exam"
+      }
+    ]
+  }
+]
