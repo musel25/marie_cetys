@@ -471,18 +471,32 @@ test("the orthography lesson goes from guided practice straight to a fifteen-que
   await miniLink.click();
   await expect(page.getByRole("heading", { name: "15 preguntas", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Empezar miniexamen" }).click();
+  const feedback = page.getByRole("status").filter({ hasText: /^(Correcto|Incorrecto)$/ });
+  let correct = 0;
   for (let index = 0; index < 15; index++) {
     await expect(page.getByRole("heading", { name: `Pregunta ${index + 1} de 15` })).toBeVisible();
-    await page.getByRole("radio").first().check();
+    await expect(feedback).toHaveCount(0);
+    const options = page.getByRole("radio");
+    await options.first().check();
+    if (index === 0) {
+      await expect(feedback).toHaveText("Incorrecto", { timeout: 3000 });
+      await page.getByRole("radio", { name: "El jueves, Félix irá a Ensenada.", exact: true }).check();
+      await expect(feedback).toHaveText("Correcto");
+    }
+    await expect(feedback).toBeVisible();
+    const answerFeedback = await feedback.innerText();
+    if (answerFeedback === "Correcto") correct++;
     if (index === 12) {
       await page.reload();
-      await expect(page.getByRole("radio").first()).toBeChecked();
+      await expect(options.first()).toBeChecked();
+      await expect(feedback).toHaveText(answerFeedback);
       await expect(page.getByRole("button", { name: "Entregar miniexamen" })).toBeDisabled();
     }
     if (index < 14) await page.getByRole("button", { name: "Siguiente", exact: true }).click();
   }
   await page.getByRole("button", { name: "Entregar miniexamen" }).click();
   await expect(page.getByRole("heading", { name: "Resultado del miniexamen" })).toBeVisible();
+  await expect(page.getByText(`${correct} de 15`, { exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "Soluciones" }).locator("details")).toHaveCount(15);
   await page.getByRole("link", { name: "Ver progreso", exact: true }).click();
   await page.reload();

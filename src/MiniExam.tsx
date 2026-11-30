@@ -113,6 +113,8 @@ export default function MiniExam({ lesson, results, onFinish }: {
   const previous = result && history.slice(history.indexOf(result) + 1)
     .find(entry => entry.answers.length === result.answers.length);
   const question = run && miniQuestions(lesson.id, run.form)[run.current];
+  const selection = run?.answers[run.current] ?? null;
+  const correct = selection === question?.answer;
   const spent = run ? Math.max(0, Math.floor((now - run.started) / 1000)) : 0;
   return <>
     <header className="lesson-header">
@@ -124,6 +126,7 @@ export default function MiniExam({ lesson, results, onFinish }: {
     {!active && !result && <section className="worksheet mini-sheet">
       <h2 ref={heading} tabIndex={-1}>{miniQuestionCount} preguntas</h2>
       <p>El cronómetro va desde que empiezas hasta que entregas. Puedes volver a una pregunta para cambiar tu respuesta.</p>
+      <p>Al elegir una respuesta, verás si es correcta.</p>
       <p>Al terminar verás tu tiempo, tus aciertos y las soluciones.</p>
       {history[0] && <p className="mini-previous">Último intento · {history[0].correct} de {history[0].answers.length} · {elapsedTime(history[0].seconds)}</p>}
       <button className="button primary" onClick={start}>Empezar miniexamen</button>
@@ -137,13 +140,19 @@ export default function MiniExam({ lesson, results, onFinish }: {
         <legend className="exercise-prompt">{questionText(question.prompt)}</legend>
         <QuestionVisual prompt={question.prompt} />
         <div className="answers">
-          {question.options.map((option, index) => <label className="answer" key={option}>
-            <input type="radio" name={question.id} checked={run.answers[run.current] === index}
+          {question.options.map((option, index) => <label className="answer" key={option}
+            data-correct={selection === index && correct} data-wrong={selection === index && !correct}>
+            <input type="radio" name={question.id} checked={selection === index}
               onChange={() => update({ ...run, answers: run.answers.map((answer, position) => position === run.current ? index : answer) })} />
             <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span><span>{option}</span>
           </label>)}
         </div>
       </fieldset>
+      <div role="status">
+        {selection !== null && <p className={`feedback mini-feedback ${correct ? "correct" : "wrong"}`}>
+          <strong>{correct ? "Correcto" : "Incorrecto"}</strong>
+        </p>}
+      </div>
       <div className="row question-actions">
         <button className="button secondary" disabled={run.current === 0} onClick={() => changeQuestion(run.current - 1)}>Anterior</button>
         {run.current < run.answers.length - 1 && <button className="button primary" disabled={run.answers[run.current] === null} onClick={() => changeQuestion(run.current + 1)}>Siguiente</button>}
