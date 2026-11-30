@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blankState, classPlan, longReviewQuestions, miniHistory, nextMiniForm, nextQuestion, parseBackup, periodStart, reviewCards, studyMinutes, summary } from "../src/study";
+import { blankState, classPlan, longReviewQuestions, miniHistory, nextMiniForm, nextQuestion, parseBackup, periodStart, reviewCards, scheduledReviews, studyMinutes, summary } from "../src/study";
 import type { Attempt, Lesson, MiniResult } from "../src/types";
 const lesson = (id: string): Lesson => ({
   id, area: "hc", title: id, objective: "goal", source: "source",
@@ -366,4 +366,21 @@ test("mini-tests with five or ten answers use the same score thresholds for revi
     const long = { ...short, correct: correct * 2, answers: Array(10).fill(0) };
     assert.deepEqual(reviewCards([], [long]).get(skill), reviewCards([], [short]).get(skill));
   }
+});
+
+test("a temporary review limit carries over the backlog and counts topics already reviewed today", () => {
+  const topics = Array.from({ length: 5 }, (_, index) => lesson("topic-" + index));
+  const state = blankState("2026-11-28");
+  state.settings.reviewLimitUntil = "2026-12-01";
+  state.attempts = topics.map(({ id }, at) => ({
+    id, at, skill: id, day: "2026-11-28", item: id + ":0",
+    correct: false, help: false, seconds: 20, mode: "practice",
+  }));
+  const schedule = (day: string) => scheduledReviews(topics, state, day, reviewCards(state.attempts)).due;
+  assert.deepEqual(schedule("2026-11-29"), topics.slice(0, 3));
+  state.attempts.push({ ...state.attempts[0], id: "reviewed", day: "2026-11-29", mode: "review", correct: true });
+  assert.deepEqual(schedule("2026-11-29"), topics.slice(1, 3));
+  assert.deepEqual(schedule("2026-11-30"), topics.slice(1, 4));
+  assert.deepEqual(schedule("2026-12-02"), [...topics.slice(1), topics[0]]);
+  assert.equal(parseBackup(JSON.stringify(state)).settings.reviewLimitUntil, "2026-12-01");
 });
