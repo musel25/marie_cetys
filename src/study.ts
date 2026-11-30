@@ -72,6 +72,7 @@ function validSettings(settings: unknown): settings is Omit<Settings, "minutesBy
     settings.weekdays.every(day => boundedInt(day, 0, 6)) && boundedInt(settings.minutes, 15, 180) &&
     Array.isArray(settings.exceptions) && settings.exceptions.length <= 365 &&
     settings.exceptions.every(dateIsValid) &&
+    (settings.reviewLimitUntil === undefined || dateIsValid(settings.reviewLimitUntil)) &&
     (settings.minutesByDate === undefined || (object(settings.minutesByDate) &&
       Object.entries(settings.minutesByDate).every(([day, minutes]) => dateIsValid(day) && boundedInt(minutes, 15, 180))));
 }
@@ -297,6 +298,22 @@ export function reviewCards(attempts: Attempt[], miniResults: MiniResult[] = [])
     cards.set(event.skill, { due, card });
   }
   return cards;
+}
+
+export function scheduledReviews(lessons: Lesson[], state: StudyState, today: string, cards: ReturnType<typeof reviewCards>) {
+  const due = lessons.filter(lesson => (cards.get(lesson.id)?.due ?? "9999") <= today)
+    .sort((a, b) => (cards.get(a.id)?.due ?? "").localeCompare(cards.get(b.id)?.due ?? ""));
+  const limit = today <= (state.settings.reviewLimitUntil ?? "") ? 3 : 8;
+  if (limit === 8) return { due, limit, deferred: [] };
+
+  const beforeToday = reviewCards(
+    state.attempts.filter(event => event.day < today),
+    state.miniResults.filter(event => event.day < today),
+  );
+  const completed = lessons.filter(({ id }) => (beforeToday.get(id)?.due ?? "9999") <= today &&
+    cards.get(id)?.card.last_review?.toISOString().slice(0, 10) === today).length;
+  const remaining = Math.max(0, limit - completed);
+  return { due: due.slice(0, remaining), limit, deferred: due.slice(remaining) };
 }
 
 function secondsOutsideClasses(event: Pick<MiniResult, "at" | "day" | "skill" | "seconds">, classes: ClassRecord[], includeManual = false) {

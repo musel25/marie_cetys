@@ -46,6 +46,7 @@ export function mergePlanSettings(local: Settings, remote: Settings, base: Setti
     : { exceptions: local.exceptions, minutesByDate: local.minutesByDate };
   const dates = local.start !== base.start || local.exam !== base.exam ? local : remote;
   return {
+    ...remote,
     start: dates.start, exam: dates.exam,
     minutes: local.minutes !== base.minutes ? local.minutes : remote.minutes,
     weekdays: weekdays.length ? weekdays : local.weekdays,
