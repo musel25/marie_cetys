@@ -3,7 +3,7 @@ import { areas, areaOrder, byArea, curriculum, lessonById, miniQuestionCount, re
 import ClassTimerPanel from "./ClassTimerPanel";
 import { classTimerRecord, pauseClassTimer, readClassTimer, resumeClassTimer, startClassTimer, writeClassTimer, type ClassTimer } from "./classTimer";
 import { Exam } from "./Exam";
-import { addDays, classPlan, dateLabel, loadState, longReviewLimit, longReviewQuestions, periodStart, reviewCards, reviewQuestion, saveState, scheduledReviews, studyDay, studyMinutes, summary } from "./study";
+import { addDays, classPlan, dateLabel, loadState, longReviewLimit, longReviewQuestions, periodStart, reviewCards, reviewQuestion, saveState, studyDay, studyMinutes, summary } from "./study";
 import type { Area, Attempt, ClassRecord, Lesson, MiniResult, Question, StudyState } from "./types";
 import { AreaTag, duration, elapsedTime, Icon, lessonHref, miniHref, PageHeading, type IconName } from "./ui";
 import { OrderDiagram, QuestionCard } from "./QuestionCard";
@@ -129,9 +129,8 @@ function dueReviewQuestions(due: Lesson[], attempts: Attempt[]) {
   });
 }
 
-function Review({ due, limit, deferred, studied, state, classLesson, classRunning, onAttempt, onFlag }: {
+function Review({ due, studied, state, classLesson, classRunning, onAttempt, onFlag }: {
   due: Lesson[]; studied: Lesson[]; state: StudyState; classLesson?: Lesson; classRunning: boolean;
-  limit: number; deferred: Lesson[];
   onAttempt: (item: Attempt) => void; onFlag: (id: string) => void;
 }) {
   const [batch, setBatch] = useState<Question[]>(() => classLesson ? dueReviewQuestions(due, state.attempts) : []);
@@ -143,7 +142,7 @@ function Review({ due, limit, deferred, studied, state, classLesson, classRunnin
   const lesson = question && lessonById.get(question.skill);
   const classHref = classLesson && lessonHref(classLesson.id);
   const minis = new Map([...state.miniResults].sort((a, b) => a.at - b.at).map(entry => [entry.skill, entry]));
-  const available = curriculum.filter(item => minis.has(item.id) && !due.includes(item) && !deferred.includes(item));
+  const available = curriculum.filter(item => minis.has(item.id) && !due.includes(item));
 
   function move(next: number) {
     setIndex(next);
@@ -169,9 +168,8 @@ function Review({ due, limit, deferred, studied, state, classLesson, classRunnin
     {!started && classHref && <button className="button primary" onClick={() => { location.hash = classHref; }}>Continuar a la clase</button>}
     {!started && !classLesson && <section className="panel review-state">
       <div className="panel-icon"><Icon name="repeat" /></div>
-      <h2>{due.length ? `${due.length} ${due.length === 1 ? "tema para repasar" : "temas para repasar"}`
-        : deferred.length ? "Terminaste los repasos de hoy" : "Estás al día"}</h2>
-      {due.length > 0 && <p>El repaso diario usa una pregunta por tema pendiente, hasta {limit === 3 ? "tres" : "ocho"}.</p>}
+      <h2>{due.length ? `${due.length} ${due.length === 1 ? "tema para repasar" : "temas para repasar"}` : "Estás al día"}</h2>
+      {due.length > 0 && <p>El repaso diario usa una pregunta por tema pendiente, hasta ocho.</p>}
       <p>{studied.length ? `Una ronda larga usa hasta ${longReviewLimit} preguntas de los temas que ya estudiaste.` : "Practica un tema para empezar a repasarlo aquí."}</p>
       <div className="row">
         {due.length > 0 && <button className="button primary" onClick={() => start(false)}>Empezar repaso</button>}
@@ -253,8 +251,8 @@ function StudyApp() {
   const main = useRef<HTMLElement>(null);
   const [page = "", id, target] = route;
   const cards = useMemo(() => reviewCards(state.attempts, state.miniResults), [state.attempts, state.miniResults]);
-  const reviews = useMemo(() => scheduledReviews(curriculum, state, today, cards), [state, today, cards]);
-  const { due } = reviews;
+  const due = useMemo(() => curriculum.filter(item => (cards.get(item.id)?.due ?? "9999") <= today)
+    .sort((a, b) => (cards.get(a.id)?.due ?? "").localeCompare(cards.get(b.id)?.due ?? "")), [cards, today]);
   const studied = useMemo(() => {
     const completed = new Set(state.classes.filter(record => record.complete).map(record => record.skill));
     return curriculum.filter(item => cards.has(item.id) || completed.has(item.id));
@@ -394,7 +392,7 @@ function StudyApp() {
     : page === "mini" && lesson ? <Suspense fallback={<p>Cargando miniexamen…</p>}>
       <MiniExam key={lesson.id} lesson={lesson} results={state.miniResults} onFinish={addMini} />
     </Suspense>
-    : page === "repaso" ? <Review key={reviewLesson?.id ?? "repaso"} {...reviews} studied={studied} state={state} classLesson={reviewLesson} classRunning={classRunning}
+    : page === "repaso" ? <Review key={reviewLesson?.id ?? "repaso"} due={due} studied={studied} state={state} classLesson={reviewLesson} classRunning={classRunning}
       onAttempt={item => addAttempts([item])} onFlag={toggleFlag}/>
     : page === "simulacro" ? <Exam state={state} onAttempts={addAttempts}/>
     : page === "progreso" ? <Suspense fallback={<p>Cargando el progreso…</p>}>

@@ -50,7 +50,6 @@ export interface Settings {
   minutes: number;
   exceptions: string[];
   minutesByDate: Record<string, number>;
-  reviewLimitUntil?: string;
 }
 
 export interface Attempt {
