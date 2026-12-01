@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Route } from "@playwright/test";
 
 function miniAnswerOptions(page: Page) {
   return page.locator(".mini-sheet").getByRole("group").getByRole("button");
@@ -823,6 +823,69 @@ for (const lesson of ["mat-areas", "en-verb-forms", "es-comprension"]) {
       .toHaveAttribute("href", `#/mini/${lesson}`);
   });
 }
+
+async function serveLocalApp(route: Route, baseURL: string) {
+  const { pathname, search } = new URL(route.request().url());
+  const path = pathname.replace(/^\/piensa(?=\/)/, "");
+  const response = await route.fetch({ url: new URL(path + search, baseURL).href });
+  await route.fulfill({ response });
+}
+
+test("the alternate site keeps local study and links to the canonical sign-in", async ({ page, context, baseURL }) => {
+  const legacyRequests: string[] = [];
+  await page.addInitScript(() => {
+    if (location.origin === "https://math.musel.dev") localStorage.setItem("marie-cetys:sync-active", "1");
+  });
+  await context.route("https://math.musel.dev/**", async route => {
+    if (/\/api\/progress(?:\/session)?$/.test(new URL(route.request().url()).pathname)) {
+      legacyRequests.push(route.request().url());
+      return route.fulfill({ status: 404 });
+    }
+    return serveLocalApp(route, baseURL!);
+  });
+  const signIn = "https://piensa.musel.dev/#/sesion";
+  await page.goto("https://math.musel.dev/piensa/");
+  await expect(page.getByRole("link", { name: "Abrir la clase", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Iniciar sesión", exact: true })).toHaveAttribute("href", signIn);
+
+  await page.getByRole("link", { name: "Plan", exact: true }).click();
+  const panel = page.getByRole("region", { name: "Sincronizar progreso", exact: true });
+  await expect(panel.getByRole("link", { name: "Abrir inicio de sesión", exact: true })).toHaveAttribute("href", signIn);
+
+  await page.goto("https://math.musel.dev/piensa/#/sesion");
+  await expect(panel.getByRole("link", { name: "Abrir inicio de sesión", exact: true })).toHaveAttribute("href", signIn);
+  await expect(page.getByLabel("Contraseña", { exact: true })).toHaveCount(0);
+  expect(legacyRequests).toEqual([]);
+});
+
+test("imports alternate local progress only after confirmation in the popup", async ({ page, context, baseURL }) => {
+  let remote = { revision: 0, state: null };
+  await context.route("https://piensa.musel.dev/**", async route => {
+    const request = route.request();
+    if (new URL(request.url()).pathname !== "/api/progress") return serveLocalApp(route, baseURL!);
+    if (request.method() === "PUT") remote = { revision: remote.revision + 1, state: request.postDataJSON().state };
+    await route.fulfill({ json: remote });
+  });
+  await context.route("https://math.musel.dev/**", route => serveLocalApp(route, baseURL!));
+
+  await page.goto("https://math.musel.dev/piensa/#/clase/hc-orden");
+  const practice = page.locator(".lesson-guided-practice").first();
+  await practice.getByRole("radio", { name: "H–G–C–F", exact: true }).check();
+  await practice.getByRole("button", { name: "Comprobar", exact: true }).click();
+  await expect(practice.getByText("Correcto", { exact: true })).toBeVisible();
+
+  await page.goto("https://piensa.musel.dev/#/plan");
+  await expect(page.getByText("Este dispositivo está sincronizado.", { exact: true })).toBeVisible();
+  const openPopup = page.waitForEvent("popup");
+  await page.getByRole("button", { name: "Importar de math.musel.dev", exact: true }).click();
+  const popup = await openPopup;
+  const send = popup.getByRole("button", { name: "Enviar a piensa.musel.dev", exact: true });
+  await expect(send).toBeVisible();
+  expect(remote).toMatchObject({ state: { attempts: [] } });
+  await send.click();
+  await expect(page.getByText("Progreso anterior importado.", { exact: true })).toBeVisible();
+  expect(remote).toMatchObject({ state: { attempts: [expect.objectContaining({ item: expect.any(String) })] } });
+});
 
 test("syncs local history between two devices and uploads work after a connection failure", async ({ page, browser }) => {
   const key = "a".repeat(64);

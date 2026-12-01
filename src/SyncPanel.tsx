@@ -8,11 +8,13 @@ type SyncPanelProps = {
   changePassword: (currentPassword: string, password: string) => Promise<void>;
   disconnect: () => Promise<void>;
   syncNow: () => Promise<void>;
+  signInHref: string;
   importPrevious?: () => Promise<void>;
   accountPage?: boolean;
 };
 
 const statusText: Record<SyncStatus, string> = {
+  unavailable: "Tu progreso se guarda en este navegador. Inicia sesión en piensa.musel.dev para sincronizar.",
   checking: "Comprobando la sesión.",
   disconnected: "Inicia sesión para sincronizar tu progreso.",
   syncing: "Sincronizando tu progreso.",
@@ -23,7 +25,7 @@ const statusText: Record<SyncStatus, string> = {
 const localTime = new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeStyle: "short" });
 
 export default function SyncPanel({
-  status, lastSynced, connect, changePassword, disconnect, syncNow, importPrevious, accountPage = false,
+  status, lastSynced, connect, changePassword, disconnect, syncNow, signInHref, importPrevious, accountPage = false,
 }: SyncPanelProps) {
   const id = useId();
   const [showPassword, setShowPassword] = useState(false);
@@ -71,6 +73,7 @@ export default function SyncPanel({
   return <section className="panel sync-panel" aria-labelledby={id + "-title"}>
     <h2 id={id + "-title"}>Sincronizar progreso</h2>
     <p role="status" className={status === "offline" ? "plan-notice" : "muted"}>{statusText[status]}</p>
+    {status === "unavailable" && <a className="button primary" href={signInHref}>Abrir inicio de sesión</a>}
     {connected && lastSynced !== null && <p className="muted">
       Última sincronización · <time dateTime={new Date(lastSynced).toISOString()}>{localTime.format(lastSynced)}</time>
     </p>}
@@ -88,7 +91,7 @@ export default function SyncPanel({
           {showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
         </button>
       </div>
-    </form> : <a className="button primary" href="#/sesion">Abrir inicio de sesión</a>)}
+    </form> : <a className="button primary" href={signInHref}>Abrir inicio de sesión</a>)}
     {connected && <>
       <div className="row">
         {accountPage

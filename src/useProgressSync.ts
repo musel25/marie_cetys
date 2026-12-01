@@ -6,7 +6,7 @@ import {
 import { blankState, parseBackup } from "./study";
 import type { StudyState } from "./types";
 
-export type SyncStatus = "checking" | "disconnected" | "syncing" | "synced" | "offline";
+export type SyncStatus = "unavailable" | "checking" | "disconnected" | "syncing" | "synced" | "offline";
 const baselineKey = "marie-cetys:sync-baseline";
 const activeKey = "marie-cetys:sync-active";
 
@@ -29,14 +29,15 @@ function readBaseline() {
   } catch { return undefined; }
 }
 
-export function useProgressSync({ change, snapshot, apply }: {
+export function useProgressSync({ available, change, snapshot, apply }: {
+  available: boolean;
   change: number;
   snapshot: () => StudyState;
   apply: (saved: StudyState, captured: ProgressBaseline) => Promise<boolean>;
 }) {
-  const [status, setStatus] = useState<SyncStatus>("checking");
+  const [status, setStatus] = useState<SyncStatus>(available ? "checking" : "unavailable");
   const [lastSynced, setLastSynced] = useState<number | null>(null);
-  const enabled = useRef(readLocal(activeKey) === "1");
+  const enabled = useRef(available && readLocal(activeKey) === "1");
   const baseline = useRef<ProgressBaseline | undefined>(undefined);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
 
@@ -111,6 +112,7 @@ export function useProgressSync({ change, snapshot, apply }: {
   }), [disconnectLocally, enqueue]);
 
   useEffect(() => {
+    if (!available) return;
     const refresh = () => {
       if (document.visibilityState === "visible") void syncNow().catch(() => {});
     };
@@ -125,14 +127,15 @@ export function useProgressSync({ change, snapshot, apply }: {
       window.removeEventListener("focus", refresh);
       window.removeEventListener("online", online);
     };
-  }, [syncNow]);
+  }, [available, syncNow]);
 
   useEffect(() => {
+    if (!available) return;
     const timer = window.setTimeout(() => {
       if (change === 0 || enabled.current) void syncNow().catch(() => {});
     }, change === 0 ? 0 : 450);
     return () => window.clearTimeout(timer);
-  }, [change, syncNow]);
+  }, [available, change, syncNow]);
 
   return { status, lastSynced, connected: enabled.current, connect, changePassword, disconnect, syncNow };
 }
