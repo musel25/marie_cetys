@@ -209,7 +209,9 @@ function StudyApp() {
   }, [snapshot]);
   const applyRemote = useCallback((remote: StudyState, captured: ProgressBaseline) =>
     update(before => mergeProgress(before, remote, captured), undefined, true), [update]);
-  const sync = useProgressSync({ change: localChange, snapshot, apply: applyRemote });
+  const syncAvailable = location.origin === primaryOrigin ||
+    (import.meta.env.DEV && ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname));
+  const sync = useProgressSync({ available: syncAvailable, change: localChange, snapshot, apply: applyRemote });
   const connected = sync.connected;
   function importBackup(data: StudyState) {
     return update(before => connected ? mergeImportedProgress(before, data) : data);
@@ -270,7 +272,8 @@ function StudyApp() {
     } finally { savingClass.current = false; }
   }
 
-  const syncPanel = { ...sync, importPrevious: location.origin === primaryOrigin ? importPrevious : undefined };
+  const signInHref = syncAvailable ? "#/sesion" : primaryOrigin + "/#/sesion";
+  const syncPanel = { ...sync, signInHref, importPrevious: location.origin === primaryOrigin ? importPrevious : undefined };
   const lesson = id ? lessonById.get(id) : undefined;
   const timedLesson = classTimer ? lessonById.get(classTimer.skill) : undefined;
   const classRunning = !!classTimer && classTimer.startedAt !== null;
@@ -324,10 +327,12 @@ function StudyApp() {
       <div className="sidebar-note"><Icon name="calendar" size={17}/><span>{state.settings.weekdays.length} días por semana<br/><strong>{duration(state.settings.minutes)} por sesión</strong></span></div>
     </header>
     <main id="main-content" ref={main} tabIndex={-1} className="main-content">
-      {page !== "sesion" && sync.status === "disconnected" && <aside className="panel sign-in-prompt" aria-label="Acceso al progreso">
-        <p>Inicia sesión para ver tu avance y seguir estudiando desde cualquier dispositivo.</p>
-        <a className="button primary" href="#/sesion">Iniciar sesión</a>
-      </aside>}
+      {page !== "sesion" && (sync.status === "disconnected" || (sync.status === "unavailable" && page !== "plan")) &&
+        <aside className="panel sign-in-prompt" aria-label="Acceso al progreso">
+          <p>{syncAvailable ? "Inicia sesión para ver tu avance y seguir estudiando desde cualquier dispositivo."
+            : "Tu progreso se guarda en este navegador. Inicia sesión en piensa.musel.dev para sincronizar."}</p>
+          <a className="button primary" href={signInHref}>Iniciar sesión</a>
+        </aside>}
       {classTimer && timedLesson && <ClassTimerPanel key={classTimer.id} timer={classTimer} lessonTitle={timedLesson.title}
         lessonLink={reviewLesson || (page === "clase" && lesson?.id === timedLesson.id) ? undefined : lessonHref(timedLesson.id)}
         onToggle={at => updateClassTimer(classRunning ? pauseClassTimer(classTimer, at) : resumeClassTimer(classTimer, at))}

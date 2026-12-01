@@ -5,10 +5,10 @@ import { isIP } from "node:net";
 import { parseBackup } from "../src/study";
 import type { StudyState } from "../src/types";
 
-const productionOrigins = new Map([
-  ["/api/progress", "https://piensa.musel.dev"],
-  ["/piensa/api/progress", "https://math.musel.dev"],
-]);
+const syncHost = "piensa.musel.dev";
+const syncOrigin = `https://${syncHost}`;
+const progressPath = "/api/progress";
+const sessionPath = progressPath + "/session";
 const cookieName = "piensa_sync";
 const sessionSeconds = 30 * 24 * 60 * 60;
 const maxSessions = 64;
@@ -21,14 +21,13 @@ const attemptLimit = 10;
 const maxAttemptBuckets = 1024;
 
 type Snapshot = { revision: number; state: StudyState | null };
-type Session = { path: string; expires: number };
+type Session = { expires: number };
 type PasswordHash = { version: 1; salt: string; hash: string };
 type AttemptBucket = { used: number; expires: number };
 
 interface SyncOptions {
   keyHashFile: string;
   dataFile: string;
-  allowedOrigins?: readonly string[];
 }
 
 class RequestError extends Error {
@@ -79,8 +78,8 @@ function cookieValue(header: string | undefined) {
   return found && hexKey.test(found) ? found : undefined;
 }
 
-function sessionCookie(path: string, value: string, maxAge: number) {
-  return `${cookieName}=${value}; Path=${path}; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`;
+function sessionCookie(value: string, maxAge: number) {
+  return `${cookieName}=${value}; Path=${progressPath}; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`;
 }
 
 function reply(response: ServerResponse, status: number, snapshot?: Snapshot) {
@@ -155,11 +154,10 @@ async function savePrivateJson(dataFile: string, record: Snapshot | PasswordHash
   }
 }
 
-export async function createSyncServer({ keyHashFile, dataFile, allowedOrigins = [] }: SyncOptions) {
+export async function createSyncServer({ keyHashFile, dataFile }: SyncOptions) {
   const digest = (await readFile(keyHashFile, "utf8")).trim();
   if (!hexKey.test(digest)) throw Error("Invalid sync key hash file");
   const expectedDigest = Buffer.from(digest, "hex");
-  const extraOrigins = new Set(allowedOrigins);
   const sessions = new Map<string, Session>();
   const attempts = new Map<string, AttemptBucket>();
   const passwordFile = dataFile + ".password";
@@ -218,7 +216,7 @@ export async function createSyncServer({ keyHashFile, dataFile, allowedOrigins =
     }
   }
 
-  function newSession(path: string) {
+  function newSession() {
     const now = Date.now();
     for (const [token, session] of sessions) {
       if (session.expires <= now) sessions.delete(token);
@@ -228,7 +226,7 @@ export async function createSyncServer({ keyHashFile, dataFile, allowedOrigins =
       if (!oldest.done) sessions.delete(oldest.value);
     }
     const token = randomBytes(32).toString("hex");
-    sessions.set(token, { path, expires: now + sessionSeconds * 1000 });
+    sessions.set(token, { expires: now + sessionSeconds * 1000 });
     return token;
   }
 
@@ -248,10 +246,9 @@ export async function createSyncServer({ keyHashFile, dataFile, allowedOrigins =
 
   async function handle(request: IncomingMessage, response: ServerResponse) {
     const target = request.url?.split("?", 1)[0] ?? "";
-    const isSession = target.endsWith("/session");
-    const path = isSession ? target.slice(0, -"/session".length) : target;
-    const expectedOrigin = productionOrigins.get(path);
-    if (!expectedOrigin) return reply(response, 404);
+    const isSession = target === sessionPath;
+    // Nginx sets Host to the matched public hostname before proxying to loopback.
+    if (request.headers.host !== syncHost || (!isSession && target !== progressPath)) return reply(response, 404);
 
     const method = request.method;
     const allowedMethods = isSession ? ["POST", "PUT", "DELETE"] : ["GET", "PUT"];
@@ -259,17 +256,14 @@ export async function createSyncServer({ keyHashFile, dataFile, allowedOrigins =
       response.setHeader("Allow", allowedMethods.join(", "));
       return reply(response, 405);
     }
-    if (method !== "GET") {
-      const origin = request.headers.origin;
-      if (!origin || (origin !== expectedOrigin && !extraOrigins.has(origin))) return reply(response, 403);
-    }
+    if (method !== "GET" && request.headers.origin !== syncOrigin) return reply(response, 403);
 
     const token = cookieValue(request.headers.cookie);
     const session = token && sessions.get(token);
-    const authenticated = session && session.path === path && session.expires > Date.now();
+    const authenticated = session && session.expires > Date.now();
     if (isSession && method === "DELETE") {
       if (authenticated) sessions.delete(token);
-      response.setHeader("Set-Cookie", sessionCookie(path, "", 0));
+      response.setHeader("Set-Cookie", sessionCookie("", 0));
       return reply(response, 204);
     }
 
@@ -286,7 +280,7 @@ export async function createSyncServer({ keyHashFile, dataFile, allowedOrigins =
         return reply(response, 401);
       }
       if (authenticated) sessions.delete(token);
-      response.setHeader("Set-Cookie", sessionCookie(path, newSession(path), sessionSeconds));
+      response.setHeader("Set-Cookie", sessionCookie(newSession(), sessionSeconds));
       return reply(response, 204);
     }
 
@@ -344,13 +338,12 @@ if (import.meta.main) {
   const keyHashFile = process.env.PIENSA_SYNC_KEY_HASH_FILE;
   const dataFile = process.env.PIENSA_SYNC_DATA_FILE;
   const port = Number(process.env.PIENSA_SYNC_PORT ?? 8417);
-  const allowedOrigins = process.env.PIENSA_SYNC_ALLOWED_ORIGINS?.split(",").map(origin => origin.trim()).filter(Boolean);
   if (!keyHashFile || !dataFile || !Number.isInteger(port) || port < 1 || port > 65_535) {
     console.error("Invalid sync server configuration.");
     process.exitCode = 1;
   } else {
     try {
-      const server = await createSyncServer({ keyHashFile, dataFile, allowedOrigins });
+      const server = await createSyncServer({ keyHashFile, dataFile });
       await new Promise<void>((resolve, reject) => {
         server.once("error", reject);
         server.listen(port, "127.0.0.1", resolve);

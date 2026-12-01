@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
-import type { Server } from "node:http";
+import { request, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test, type TestContext } from "node:test";
@@ -12,10 +12,9 @@ import { blankState } from "../src/study";
 const key = "01".repeat(32);
 const canonical = "https://piensa.musel.dev";
 const legacy = "https://math.musel.dev";
-const local = "http://localhost:4173";
 const route = "/api/progress";
 
-async function fixture(t: TestContext, allowedOrigins: string[] = []) {
+async function fixture(t: TestContext) {
   const directory = await mkdtemp(join(tmpdir(), "piensa-sync-test-"));
   const keyHashFile = join(directory, "key.sha256");
   const dataFile = join(directory, "progress.json");
@@ -26,7 +25,7 @@ async function fixture(t: TestContext, allowedOrigins: string[] = []) {
     await rm(directory, { recursive: true, force: true });
   });
   async function start() {
-    const server = await createSyncServer({ keyHashFile, dataFile, allowedOrigins });
+    const server = await createSyncServer({ keyHashFile, dataFile });
     const listening = once(server, "listening");
     server.listen(0, "127.0.0.1");
     await listening;
@@ -44,8 +43,30 @@ async function fixture(t: TestContext, allowedOrigins: string[] = []) {
   return { dataFile, keyHashFile, start, ...await start() };
 }
 
+function fetchSync(url: string, { method, headers, body }: {
+  method?: string;
+  headers?: Record<string, string>;
+  body?: string;
+} = {}): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const req = request(url, { method, headers: { Host: new URL(canonical).host, ...headers } }, response => {
+      response.setEncoding("utf8");
+      let content = "";
+      response.on("data", chunk => { content += chunk; });
+      response.on("error", reject);
+      response.on("end", () => resolve(new Response(content || null, {
+        status: response.statusCode,
+        headers: Object.entries(response.headersDistinct).flatMap(([name, values]) =>
+          (values ?? []).map(value => [name, value])),
+      })));
+    });
+    req.on("error", reject);
+    req.end(body);
+  });
+}
+
 function signIn(url: string, { origin = canonical, path = route, accountKey = key } = {}) {
-  return fetch(url + path + "/session", {
+  return fetchSync(url + path + "/session", {
     method: "POST", headers: { Origin: origin, "Content-Type": "application/json" },
     body: JSON.stringify({ key: accountKey }),
   });
@@ -60,7 +81,7 @@ async function signInCookie(url: string) {
 }
 
 function save(url: string, cookie: string, revision: number, state: unknown) {
-  return fetch(url + route, {
+  return fetchSync(url + route, {
     method: "PUT", headers: { Origin: canonical, "Content-Type": "application/json", Cookie: cookie },
     body: JSON.stringify({ revision, state }),
   });
@@ -69,7 +90,7 @@ function save(url: string, cookie: string, revision: number, state: unknown) {
 test("sync requires a valid session and sets a host-only secure cookie scoped to the API", async t => {
   const fixtureData = await fixture(t);
   const { url } = fixtureData;
-  const unauthenticated = await fetch(url + route);
+  const unauthenticated = await fetchSync(url + route);
   assert.equal(unauthenticated.status, 401);
   assert.equal(unauthenticated.headers.get("cache-control"), "no-store");
   assert.equal((await save(url, "piensa_sync=unknown", 0, blankState())).status, 401);
@@ -89,41 +110,46 @@ test("sync requires a valid session and sets a host-only secure cookie scoped to
   assert.match(cookie, /; SameSite=Strict(?:;|$)/);
   assert.doesNotMatch(cookie, /; Domain=/i);
   const auth = cookie.split(";")[0];
-  const response = await fetch(url + route, { headers: { Cookie: "other=foo; " + auth } });
+  const response = await fetchSync(url + route, { headers: { Cookie: "other=foo; " + auth } });
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.deepEqual(await response.json(), { revision: 0, state: null });
-  assert.equal((await fetch(url + route, { headers: { Cookie: auth + "; " + auth } })).status, 401);
+  assert.equal((await fetchSync(url + route, { headers: { Cookie: auth + "; " + auth } })).status, 401);
 
-  const signedOut = await fetch(url + route + "/session", {
+  const signedOut = await fetchSync(url + route + "/session", {
     method: "DELETE", headers: { Origin: canonical, Cookie: auth },
   });
   assert.equal(signedOut.status, 204);
   assert.match(signedOut.headers.get("set-cookie") ?? "", /Max-Age=0/);
-  assert.equal((await fetch(url + route, { headers: { Cookie: auth } })).status, 401);
+  assert.equal((await fetchSync(url + route, { headers: { Cookie: auth } })).status, 401);
 });
 
-test("mutations require the exact origin for the public route or an explicitly configured origin", async t => {
-  const { url } = await fixture(t, [local]);
+test("mutations require the exact canonical origin", async t => {
+  const { url } = await fixture(t);
   for (const origin of [legacy, canonical + ".invalid", canonical + "/"]) {
     assert.equal((await signIn(url, { origin })).status, 403);
   }
-  assert.equal((await fetch(url + route + "/session", { method: "POST" })).status, 403);
-  assert.equal((await signIn(url, { origin: local })).status, 204);
-  const response = await signIn(url, { origin: legacy, path: "/piensa" + route });
-  assert.equal(response.status, 204);
-  const legacyCookie = response.headers.get("set-cookie");
-  assert.ok(legacyCookie);
-  assert.match(legacyCookie, /; Path=\/piensa\/api\/progress(?:;|$)/);
-  assert.equal((await signIn(url, { origin: canonical, path: "/piensa" + route })).status, 403);
-  const legacyAuth = legacyCookie.split(";")[0];
-  assert.equal((await fetch(url + route, { headers: { Cookie: legacyAuth } })).status, 401);
-  assert.equal((await fetch(url + "/piensa" + route, { headers: { Cookie: legacyAuth } })).status, 200);
-
+  assert.equal((await fetchSync(url + route + "/session", { method: "POST" })).status, 403);
   const cookie = await signInCookie(url);
-  const denied = await fetch(url + route + "/session", { method: "DELETE", headers: { Cookie: cookie } });
+  const denied = await fetchSync(url + route + "/session", { method: "DELETE", headers: { Cookie: cookie } });
   assert.equal(denied.status, 403);
-  assert.equal((await fetch(url + route, { headers: { Cookie: cookie } })).status, 200);
+  assert.equal((await fetchSync(url + route, { headers: { Cookie: cookie } })).status, 200);
+});
+
+test("sync does not serve the alternate API paths", async t => {
+  const { url } = await fixture(t);
+  assert.equal((await fetchSync(url + "/piensa" + route)).status, 404);
+  const response = await signIn(url, { origin: legacy, path: "/piensa" + route });
+  assert.equal(response.status, 404);
+  assert.equal(response.headers.get("set-cookie"), null);
+});
+
+test("sync serves the API only for the canonical host", async t => {
+  const { url } = await fixture(t);
+  assert.equal((await fetchSync(url + route)).status, 401);
+  const headers = { Host: new URL(legacy).host };
+  assert.equal((await fetchSync(url + route, { headers })).status, 404);
+  assert.equal((await fetchSync(url + route + "/session", { headers })).status, 404);
 });
 
 test("only one write wins at a revision, stale writes leave it intact, and restart keeps progress", async t => {
@@ -142,7 +168,7 @@ test("only one write wins at a revision, stale writes leave it intact, and resta
 
   const restarted = await start();
   const freshCookie = await signInCookie(restarted.url);
-  const response = await fetch(restarted.url + route, { headers: { Cookie: freshCookie } });
+  const response = await fetchSync(restarted.url + route, { headers: { Cookie: freshCookie } });
   assert.deepEqual(await response.json(), saved);
   const updated = await save(restarted.url, freshCookie, 1, second);
   assert.deepEqual(await updated.json(), { revision: 2, state: second });
@@ -156,7 +182,7 @@ test("a failed atomic write leaves the revision unchanged and permits retry", as
   await mkdir(dataFile);
   assert.equal((await save(url, cookie, 0, state)).status, 500);
   assert.ok(!(await readdir(dirname(dataFile))).some(file => file.endsWith(".tmp")));
-  const unchanged = await fetch(url + route, { headers: { Cookie: cookie } });
+  const unchanged = await fetchSync(url + route, { headers: { Cookie: cookie } });
   assert.deepEqual(await unchanged.json(), { revision: 0, state: null });
 
   await rm(dataFile, { recursive: true });
@@ -175,7 +201,7 @@ test("sync stores current and historical mini-exam lengths together", async t =>
 
   const updated = await save(url, cookie, 0, state);
   assert.equal(updated.status, 200);
-  const response = await fetch(url + route, { headers: { Cookie: cookie } });
+  const response = await fetchSync(url + route, { headers: { Cookie: cookie } });
   assert.deepEqual(await response.json(), { revision: 1, state });
 });
 
@@ -184,22 +210,22 @@ test("malformed, unsupported, and oversized updates cannot mutate progress", asy
   const cookie = await signInCookie(url);
   const headers = { Origin: canonical, Cookie: cookie, "Content-Type": "application/json" };
   for (const body of ["{", "null", "{}", JSON.stringify({ revision: -1, state: blankState() })]) {
-    const response = await fetch(url + route, { method: "PUT", headers, body });
+    const response = await fetchSync(url + route, { method: "PUT", headers, body });
     assert.equal(response.status, 400);
   }
   assert.equal((await save(url, cookie, 0, { version: 1 })).status, 400);
-  assert.equal((await fetch(url + route, { method: "PUT", headers: { ...headers, "Content-Type": "text/plain" }, body: "{}" })).status, 415);
-  assert.equal((await fetch(url + route, { method: "PUT", headers, body: " ".repeat(12_001_000) })).status, 413);
-  assert.equal((await fetch(url + route, { method: "PATCH", headers, body: "{}" })).status, 405);
-  assert.equal((await fetch(url + route + "/unknown", { headers })).status, 404);
-  const response = await fetch(url + route, { headers });
+  assert.equal((await fetchSync(url + route, { method: "PUT", headers: { ...headers, "Content-Type": "text/plain" }, body: "{}" })).status, 415);
+  assert.equal((await fetchSync(url + route, { method: "PUT", headers, body: " ".repeat(12_001_000) })).status, 413);
+  assert.equal((await fetchSync(url + route, { method: "PATCH", headers, body: "{}" })).status, 405);
+  assert.equal((await fetchSync(url + route + "/unknown", { headers })).status, 404);
+  const response = await fetchSync(url + route, { headers });
   assert.deepEqual(await response.json(), { revision: 0, state: null });
 });
 
 const password = "Un-plan-privado-26";
 
 function requestSession(url: string, method: string, payload: object, headers: Record<string, string> = {}) {
-  return fetch(url + route + "/session", {
+  return fetchSync(url + route + "/session", {
     method,
     headers: { Origin: canonical, "Content-Type": "application/json", ...headers },
     body: JSON.stringify(payload),
@@ -230,8 +256,8 @@ test("changing the password verifies the current credential and persists private
   assert.equal((await requestSession(url, "PUT", { currentPassword: key, password }, { Cookie: cookie, Origin: legacy })).status, 403);
   const changed = await requestSession(url, "PUT", { currentPassword: key, password }, { Cookie: cookie });
   assert.equal(changed.status, 204);
-  assert.equal((await fetch(url + route, { headers: { Cookie: cookie } })).status, 200);
-  assert.equal((await fetch(url + route, { headers: { Cookie: otherCookie } })).status, 401);
+  assert.equal((await fetchSync(url + route, { headers: { Cookie: cookie } })).status, 200);
+  assert.equal((await fetchSync(url + route, { headers: { Cookie: otherCookie } })).status, 401);
   const stored = dataFile + ".password";
   const contents = await readFile(stored, "utf8");
   assert.equal((await stat(stored)).mode & 0o777, 0o600);
@@ -243,7 +269,7 @@ test("changing the password verifies the current credential and persists private
   assert.equal(signInResponse.status, 204);
   const restartedCookie = signInResponse.headers.get("set-cookie")?.split(";")[0];
   assert.ok(restartedCookie);
-  const progress = await fetch(restarted.url + route, { headers: { Cookie: restartedCookie } });
+  const progress = await fetchSync(restarted.url + route, { headers: { Cookie: restartedCookie } });
   assert.deepEqual(await progress.json(), { revision: 1, state: saved });
   const recovery = await requestSession(restarted.url, "POST", { username: "marie", password: key });
   assert.equal(recovery.status, 204);

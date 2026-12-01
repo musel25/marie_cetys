@@ -209,12 +209,14 @@ if ! cmp -s "$work/marie-cetys-sync-proxy.conf" "$proxy_config"; then
   update_config "$work/marie-cetys-sync-proxy.conf" "$proxy_config"
 fi
 for domain in math.musel.dev piensa.musel.dev; do
-  route=/api/progress
-  if [[ "$domain" == math.musel.dev ]]; then route=/piensa$route; fi
   site="/etc/nginx/sites-available/$domain"
   snippet="/etc/nginx/snippets/marie-cetys-sync-$domain.conf"
-  printf 'location = %s {\n    include %s;\n}\n\nlocation = %s/session {\n    include %s;\n}\n' \
-    "$route" "$proxy_config" "$route" "$proxy_config" > "$work/${snippet##*/}"
+  if [[ "$domain" == piensa.musel.dev ]]; then
+    printf 'location = /api/progress {\n    include %s;\n}\n\nlocation = /api/progress/session {\n    include %s;\n}\n' \
+      "$proxy_config" "$proxy_config" > "$work/${snippet##*/}"
+  else
+    printf 'location ^~ /piensa/api/ {\n    return 404;\n}\n' > "$work/${snippet##*/}"
+  fi
   awk -v name="server_name $domain;" -v include_line="    include $snippet;" '
     /^[[:space:]]*server[[:space:]]*\{/ { tls = 0 }
     /^[[:space:]]*listen[[:space:]]+443[[:space:]]+ssl([[:space:];]|$)/ { tls = 1 }
@@ -248,27 +250,34 @@ else systemctl start "$unit"; fi
 
 check_status() {
   local url=$1 expected=$2 status
+  shift 2
   status=$(curl --silent --show-error --max-time 10 --output /dev/null \
-    --dump-header "$work/sync-response.headers" --write-out '%{http_code}' "$url") || return 1
-  [[ "$status" == "$expected" ]] && grep -iq $'^cache-control: no-store\r$' "$work/sync-response.headers"
+    --dump-header "$work/sync-response.headers" --write-out '%{http_code}' "$@" "$url") || return 1
+  [[ "$status" == "$expected" ]] || return 1
+  [[ "$expected" == 404 ]] || grep -iq $'^cache-control: no-store\r$' "$work/sync-response.headers"
 }
 
 ready=0
 for attempt in {1..5}; do
-  if check_status http://127.0.0.1:8417/api/progress 401; then ready=1; break; fi
+  if check_status http://127.0.0.1:8417/api/progress 401 -H 'Host: piensa.musel.dev'; then ready=1; break; fi
   sleep 1
 done
 (( ready )) || fail 'Sync did not start or refused its local health check.'
 if (( nginx_changed )); then systemctl reload nginx; fi
 
-for url in https://piensa.musel.dev/api/progress https://math.musel.dev/piensa/api/progress; do
-  ready=0
+verify_routes() {
+  local url=$1 progress_status=$2 session_status=$3 attempt
   for attempt in {1..5}; do
-    if check_status "$url" 401 && check_status "$url/session" 405; then ready=1; break; fi
+    if check_status "$url" "$progress_status" && check_status "$url/session" "$session_status"; then return 0; fi
     sleep 1
   done
-  (( ready )) || fail "Sync did not pass its HTTPS authorization check: $url"
-done
+  fail "Sync did not pass its HTTPS route check: $url"
+}
+
+verify_routes https://math.musel.dev/piensa/api/progress 404 404
+# Keep the verified alternate API block if the canonical checks require rollback.
+unset 'changed[/etc/nginx/snippets/marie-cetys-sync-math.musel.dev.conf]' 'changed[/etc/nginx/sites-available/math.musel.dev]'
+verify_routes https://piensa.musel.dev/api/progress 401 405
 systemctl enable "$unit"
-printf 'Sync %s responds on both HTTPS hosts.\n' "$release"
+printf 'Sync %s is available on piensa.musel.dev. The alternate host returns 404 for both API routes.\n' "$release"
 REMOTE
