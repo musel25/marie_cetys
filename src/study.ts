@@ -87,7 +87,8 @@ function validAttempt(value: unknown): value is Attempt {
   return validEvent(value) && validString(value.item) && typeof value.correct === "boolean" &&
     typeof value.help === "boolean" && boundedInt(value.seconds, 0, 10_800) &&
     ["practice", "review", "live", "exam"].some(mode => mode === value.mode) &&
-    (value.selection === undefined || boundedInt(value.selection, -1, 3));
+    (value.selection === undefined || boundedInt(value.selection, -1, 3)) &&
+    (value.reviewId === undefined || (value.mode === "review" && validString(value.reviewId)));
 }
 
 function validClass(value: unknown): value is ClassRecord {
@@ -224,29 +225,75 @@ export function nextQuestion(lesson: Lesson, attempts: Attempt[], excluded = new
   })[0];
 }
 
-export function reviewQuestion(lesson: Lesson, attempts: Attempt[], excluded = new Set<string>()) {
+function reviewQuestion(lesson: Lesson, attempts: Attempt[], excluded: Set<string>) {
   const last = attempts.filter(item => item.skill === lesson.id && item.selection !== -1).at(-1);
   const difficulty = questions(lesson).find(item => item.id === last?.item)?.difficulty ?? "base";
   const preferred = last?.correct && !last.help && difficulty === "base" ? "exam" : difficulty;
   return nextQuestion(lesson, attempts, excluded, preferred);
 }
 
-export const longReviewLimit = 15;
+export const reviewLimit = 15;
+const focusReviewLimit = 5;
 
-export function longReviewQuestions(topics: Lesson[], attempts: Attempt[]) {
+function reviewPriorities(topics: Lesson[], attempts: Attempt[], miniResults: MiniResult[]) {
+  const stats = new Map(topics.map(topic => [topic.id, { errors: 0, answers: 0, seconds: 0, timed: 0, lastReview: -1 }]));
+  for (const attempt of attempts) {
+    const topic = stats.get(attempt.skill);
+    if (!topic || attempt.selection === -1) continue;
+    topic.answers++;
+    if (!attempt.correct) topic.errors++;
+    if (attempt.mode === "review") topic.lastReview = Math.max(topic.lastReview, attempt.at);
+    // A simulacro records the whole section's time on a single attempt.
+    if (attempt.seconds > 0 && attempt.mode !== "exam") {
+      topic.seconds += attempt.seconds;
+      topic.timed++;
+    }
+  }
+  for (const result of miniResults) {
+    const topic = stats.get(result.skill);
+    if (!topic) continue;
+    topic.answers += result.answers.length;
+    topic.errors += result.answers.length - result.correct;
+    topic.seconds += Math.min(result.seconds, 300 * result.answers.length);
+    topic.timed += result.answers.length;
+  }
+  const averages = [...stats.values()].filter(topic => topic.timed > 0).map(topic => topic.seconds / topic.timed);
+  const typical = averages.length ? averages.reduce((sum, seconds) => sum + seconds, 0) / averages.length : 0;
+  const longest = Math.max(1, ...averages);
+  return new Map([...stats].map(([id, topic]) => {
+    const errorRate = topic.answers ? topic.errors / topic.answers : 0;
+    const slower = topic.timed ? Math.max(0, topic.seconds / topic.timed - typical) / longest : 0;
+    return [id, { priority: errorRate + slower, lastReview: topic.lastReview }];
+  }));
+}
+
+export function reviewQuestions(studied: Lesson[], attempts: Attempt[], due: Lesson[] = [], miniResults: MiniResult[] = []) {
+  const dueIds = new Set(due.map(topic => topic.id));
+  const priorities = reviewPriorities(studied, attempts, miniResults);
+  const byRecency = (a: Lesson, b: Lesson) => priorities.get(a.id)!.lastReview - priorities.get(b.id)!.lastReview;
+  const topics = [...due, ...studied.filter(topic => !dueIds.has(topic.id)).sort(byRecency)];
+  const focus = studied.filter(topic => priorities.get(topic.id)!.priority > 0).sort((a, b) =>
+    priorities.get(b.id)!.priority - priorities.get(a.id)!.priority || byRecency(a, b));
   const batch: Question[] = [];
   const selected = new Set<string>();
-  while (batch.length < longReviewLimit) {
-    const previousSize = batch.length;
-    for (const topic of topics) {
-      const question = reviewQuestion(topic, attempts, selected);
-      if (!question) continue;
-      batch.push(question);
-      selected.add(question.id);
-      if (batch.length === longReviewLimit) break;
+  function fill(pool: Lesson[], limit: number) {
+    while (batch.length < limit) {
+      const previousSize = batch.length;
+      for (const topic of pool) {
+        const question = reviewQuestion(topic, attempts, selected);
+        if (!question) continue;
+        batch.push(question);
+        selected.add(question.id);
+        if (batch.length === limit) break;
+      }
+      if (batch.length === previousSize) break;
     }
-    if (batch.length === previousSize) break;
   }
+  if (focus.length) {
+    fill(topics, reviewLimit - focusReviewLimit);
+    fill(focus, batch.length + focusReviewLimit);
+  }
+  fill(topics, reviewLimit);
   return batch;
 }
 
@@ -269,24 +316,37 @@ interface ReviewEvent {
   rating: Grade;
 }
 
-function miniRating(result: MiniResult): Grade {
-  if (result.correct === result.answers.length) return Rating.Good;
-  return result.correct / result.answers.length >= 0.8 ? Rating.Hard : Rating.Again;
+function scoreRating(correct: number, total: number): Grade {
+  if (correct === total) return Rating.Good;
+  return correct / total >= 0.8 ? Rating.Hard : Rating.Again;
 }
 
 export function reviewCards(attempts: Attempt[], miniResults: MiniResult[] = []) {
   const cards = new Map<string, { due: string; card: Card }>();
-  const eventRatings = [
-    ...miniResults.map<ReviewEvent>(result => ({
-      event: result, priority: 0, rating: miniRating(result),
-    })),
-    ...attempts.filter(attempt => attempt.selection !== -1).map<ReviewEvent>(attempt => ({
-      event: attempt, priority: 1, rating: !attempt.correct ? Rating.Again : attempt.help ? Rating.Hard : Rating.Good,
-    })),
-  ].sort((a, b) => a.event.day.localeCompare(b.event.day) || a.priority - b.priority || compareEventTime(a.event, b.event));
+  const eventRatings = miniResults.map<ReviewEvent>(result => ({
+    event: result, priority: 0, rating: scoreRating(result.correct, result.answers.length),
+  }));
+  const rounds = new Map<string, { event: Attempt; correct: number; total: number }>();
+  for (const attempt of attempts) {
+    if (attempt.selection === -1) continue;
+    if (attempt.reviewId) {
+      const key = JSON.stringify([attempt.reviewId, attempt.skill, attempt.day]);
+      const round = rounds.get(key) ?? { event: attempt, correct: 0, total: 0 };
+      round.correct += Number(attempt.correct);
+      round.total++;
+      rounds.set(key, round);
+    } else {
+      eventRatings.push({ event: attempt, priority: 1,
+        rating: !attempt.correct ? Rating.Again : attempt.help ? Rating.Hard : Rating.Good });
+    }
+  }
+  for (const { event, correct, total } of rounds.values()) {
+    eventRatings.push({ event, priority: 0, rating: scoreRating(correct, total) });
+  }
+  eventRatings.sort((a, b) => a.event.day.localeCompare(b.event.day) || a.priority - b.priority || compareEventTime(a.event, b.event));
   for (const { event, rating } of eventRatings) {
     const previous = cards.get(event.skill);
-    // The first mini-test, or the first question when there is no mini-test, sets the schedule for the day.
+    // The day's first graded round or mini-test takes priority over individual practice.
     if (previous?.card.last_review?.toISOString().slice(0, 10) === event.day) continue;
     const date = noon(event.day);
     const card = engine.next(previous?.card ?? createEmptyCard(date), date, rating).card;

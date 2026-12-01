@@ -63,6 +63,7 @@ export interface Attempt {
   seconds: number;
   mode: Mode;
   selection?: number;
+  reviewId?: string;
 }
 
 export interface ClassInterval {

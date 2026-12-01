@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import { Icon } from "./ui";
 import { studyDay } from "./study";
 import type { Attempt, Lesson, Mode, Question } from "./types";
@@ -32,45 +32,26 @@ export function QuestionVisual({ prompt }: { prompt: string }) {
   </div>;
 }
 
-export function AnswerOptions({ options, selection, answer, revealed, lang, onSelect }: {
+export function AnswerOptions({ options, selection, answer, revealed, lang, required = true, onSelect }: {
   options: string[]; selection: number | null; answer: number; revealed: boolean;
-  lang?: string; onSelect: (index: number) => void;
+  lang?: string; required?: boolean; onSelect: (index: number) => void;
 }) {
   const group = useId();
   return <div className="answers">{options.map((option, index) => (
     <label className="answer" key={option} data-correct={revealed && index === answer}
       data-wrong={revealed && selection === index && index !== answer}>
-      <input type="radio" name={group} required checked={selection === index} onChange={() => onSelect(index)} />
+      <input type="radio" name={group} required={required} checked={selection === index} onChange={() => onSelect(index)} />
       <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
       <span lang={lang}>{option}</span>
     </label>
   ))}</div>;
 }
 
-export function QuestionCard({ question, mode, area, flagged, previous, onFlag, onAttempt, timeInClass = false }: {
-  question: Question; mode: Exclude<Mode, "exam">; area: Lesson["area"]; flagged: boolean;
-  previous?: Attempt;
-  timeInClass?: boolean;
-  onFlag: () => void; onAttempt: (attempt: Attempt) => void;
-}) {
-  const [selection, setSelection] = useState<number | null>(previous?.selection ?? null);
-  const [hinted, setHinted] = useState(false);
-  const [guessed, setGuessed] = useState(false);
-  const [submitted, setSubmitted] = useState(previous?.selection !== undefined);
-  const prompt = useRef<HTMLLegendElement>(null);
-  const time = useRef({ activeSince: 0, elapsed: 0, visible: false });
-  const answered = useRef(previous?.selection !== undefined);
-  const focusOnFeedback = useRef(false);
-  const nextFeedback = useRef<HTMLDivElement>(null);
-  const timedSeparately = mode !== "live" && !timeInClass;
+export function useQuestionTime(prompt: RefObject<HTMLLegendElement | null>, questionId: string | undefined, active: boolean) {
+  const time = useRef({ questionId, activeSince: 0, elapsed: 0, visible: false });
   useEffect(() => {
-    if (submitted && focusOnFeedback.current) {
-      nextFeedback.current?.focus();
-      focusOnFeedback.current = false;
-    }
-  }, [submitted]);
-  useEffect(() => {
-    if (!prompt.current || !timedSeparately || submitted) return;
+    if (time.current.questionId !== questionId) time.current = { questionId, activeSince: 0, elapsed: 0, visible: false };
+    if (!prompt.current || !active) return;
     const tracker = time.current;
     function updateClock() {
       const now = performance.now();
@@ -93,15 +74,46 @@ export function QuestionCard({ question, mode, area, flagged, previous, onFlag, 
       tracker.visible = false;
       updateClock();
     };
-  }, [timedSeparately, submitted]);
+  }, [active, prompt, questionId]);
+  return () => {
+    const tracker = time.current;
+    const now = performance.now();
+    const elapsed = tracker.elapsed + (tracker.activeSince ? now - tracker.activeSince : 0);
+    tracker.elapsed = 0;
+    if (tracker.activeSince) tracker.activeSince = now;
+    return elapsed;
+  };
+}
+
+export function QuestionCard({ question, mode, area, flagged, previous, onFlag, onAttempt, timeInClass = false }: {
+  question: Question; mode: Exclude<Mode, "exam" | "review">; area: Lesson["area"]; flagged: boolean;
+  previous?: Attempt;
+  timeInClass?: boolean;
+  onFlag: () => void; onAttempt: (attempt: Attempt) => void;
+}) {
+  const [selection, setSelection] = useState<number | null>(previous?.selection ?? null);
+  const [hinted, setHinted] = useState(false);
+  const [guessed, setGuessed] = useState(false);
+  const [submitted, setSubmitted] = useState(previous?.selection !== undefined);
+  const prompt = useRef<HTMLLegendElement>(null);
+  const answered = useRef(previous?.selection !== undefined);
+  const focusOnFeedback = useRef(false);
+  const nextFeedback = useRef<HTMLDivElement>(null);
+  const timedSeparately = mode !== "live" && !timeInClass;
+  const takeElapsed = useQuestionTime(prompt, question.id, timedSeparately && !submitted);
+  useEffect(() => {
+    if (submitted && focusOnFeedback.current) {
+      nextFeedback.current?.focus();
+      focusOnFeedback.current = false;
+    }
+  }, [submitted]);
   function submit(event: React.FormEvent) {
     event.preventDefault();
     if (selection === null || answered.current) return;
     answered.current = true;
     focusOnFeedback.current = true;
     const at = Date.now();
-    const tracker = time.current;
-    const elapsed = tracker.elapsed + (tracker.activeSince ? performance.now() - tracker.activeSince : 0);
+    const elapsed = takeElapsed();
     onAttempt({
       id: crypto.randomUUID(), at, day: studyDay(new Date(at)), item: question.id, skill: question.skill,
       correct: selection === question.answer, help: hinted || guessed, selection,
@@ -112,7 +124,7 @@ export function QuestionCard({ question, mode, area, flagged, previous, onFlag, 
   }
   function retry() {
     answered.current = false;
-    time.current = { activeSince: 0, elapsed: 0, visible: false };
+    takeElapsed();
     setSelection(null);
     setHinted(false);
     setGuessed(false);
@@ -140,7 +152,7 @@ export function QuestionCard({ question, mode, area, flagged, previous, onFlag, 
         <label className="check-label"><input type="checkbox" checked={guessed} onChange={event => setGuessed(event.target.checked)} /> Estoy adivinando</label>
       </div>
     </>}
-    {submitted && mode !== "review" && <button type="button" className="button secondary retry-question" onClick={retry}>Volver a intentar</button>}
+    {submitted && <button type="button" className="button secondary retry-question" onClick={retry}>Volver a intentar</button>}
     <button type="button" className="flag-button" aria-pressed={flagged} onClick={onFlag}><Icon name="flag" size={15} />{flagged ? "Duda guardada" : "Guardar duda"}</button>
   </form>;
 }

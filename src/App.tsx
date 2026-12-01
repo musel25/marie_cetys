@@ -3,10 +3,10 @@ import { areas, areaOrder, byArea, curriculum, lessonById, miniQuestionCount, re
 import ClassTimerPanel from "./ClassTimerPanel";
 import { classTimerRecord, pauseClassTimer, readClassTimer, resumeClassTimer, startClassTimer, writeClassTimer, type ClassTimer } from "./classTimer";
 import { Exam } from "./Exam";
-import { addDays, classPlan, dateLabel, loadState, longReviewLimit, longReviewQuestions, periodStart, reviewCards, reviewQuestion, saveState, studyDay, studyMinutes, summary } from "./study";
-import type { Area, Attempt, ClassRecord, Lesson, MiniResult, Question, StudyState } from "./types";
-import { AreaTag, duration, elapsedTime, Icon, lessonHref, miniHref, PageHeading, type IconName } from "./ui";
-import { OrderDiagram, QuestionCard } from "./QuestionCard";
+import { addDays, classPlan, dateLabel, loadState, periodStart, reviewCards, saveState, studyDay, studyMinutes, summary } from "./study";
+import type { Area, Attempt, ClassRecord, MiniResult, StudyState } from "./types";
+import { AreaTag, duration, Icon, lessonHref, PageHeading, type IconName } from "./ui";
+import { OrderDiagram } from "./QuestionCard";
 import { mergeImportedProgress, mergePlanSettings, mergeProgress, sameProgress, type ProgressBaseline } from "./progressSync";
 import { isPreviousProgressPage, PreviousProgressPage, primaryOrigin, requestPreviousProgress } from "./previousProgress";
 import SyncPanel from "./SyncPanel";
@@ -20,6 +20,7 @@ const navigation: { id: string; label: string; icon: IconName }[] = [
   { id: "progreso", label: "Progreso", icon: "graph" },
   { id: "plan", label: "Plan", icon: "calendar" },
 ];
+const Review = lazy(() => import("./Review"));
 const MiniExam = lazy(() => import("./MiniExam"));
 const Workbook = lazy(() => import("./Workbook"));
 const Progress = lazy(() => import("./Progress"));
@@ -67,7 +68,7 @@ function Home({ state, today, dueCount, hasStudied, onStartClass }: {
           <div className="panel-icon"><Icon name="repeat"/></div>
           <h2>Repaso opcional</h2>
           <p>{dueCount ? `${dueCount} ${dueCount === 1 ? "tema disponible" : "temas disponibles"}`
-            : hasStudied ? "Puedes hacer un repaso largo con los temas que ya estudiaste." : "Tus temas aparecerán aquí cuando toque practicarlos."}</p>
+            : hasStudied ? "Puedes hacer un miniexamen con los temas que ya estudiaste." : "Practica un tema para poder repasarlo aquí."}</p>
           <a className="button secondary" href="#/repaso">{dueCount ? "Empezar repaso" : "Ver repaso"}</a>
         </section>
         <section className="panel week-summary">
@@ -119,112 +120,6 @@ function Curriculum({ filter, state }: { filter: Area | undefined; state: StudyS
     <section className="panel source-panel"><h2>Material de apoyo</h2>
       <ul className="plain-list">{resourceLinks.map(resource => <li key={resource.url}><div><a href={resource.url} target="_blank" rel="noreferrer">{resource.title}</a><p>{resource.description}</p></div></li>)}</ul>
     </section>
-  </>;
-}
-
-function dueReviewQuestions(due: Lesson[], attempts: Attempt[]) {
-  return due.slice(0, 8).flatMap(lesson => {
-    const question = reviewQuestion(lesson, attempts);
-    return question ? [question] : [];
-  });
-}
-
-function Review({ due, studied, state, classLesson, classRunning, onAttempt, onFlag }: {
-  due: Lesson[]; studied: Lesson[]; state: StudyState; classLesson?: Lesson; classRunning: boolean;
-  onAttempt: (item: Attempt) => void; onFlag: (id: string) => void;
-}) {
-  const [batch, setBatch] = useState<Question[]>(() => classLesson ? dueReviewQuestions(due, state.attempts) : []);
-  const [index, setIndex] = useState(0);
-  const [answered, setAnswered] = useState(false);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const started = batch.length > 0;
-  const question = batch[index];
-  const lesson = question && lessonById.get(question.skill);
-  const classHref = classLesson && lessonHref(classLesson.id);
-  const minis = new Map([...state.miniResults].sort((a, b) => a.at - b.at).map(entry => [entry.skill, entry]));
-  const available = curriculum.filter(item => minis.has(item.id) && !due.includes(item));
-
-  function move(next: number) {
-    setIndex(next);
-    setAnswered(false);
-    requestAnimationFrame(() => heading.current?.focus());
-  }
-
-  function start(long: boolean) {
-    const next = long
-      ? longReviewQuestions([...due, ...studied.filter(item => !due.includes(item))], state.attempts)
-      : dueReviewQuestions(due, state.attempts);
-    setBatch(next);
-    move(0);
-  }
-
-  function finish() {
-    setBatch(batch.slice(0, index + 1));
-    move(index + 1);
-  }
-
-  return <>
-    <PageHeading title={classLesson ? "Repaso de inicio" : "Repaso opcional"} />
-    {!started && classHref && <button className="button primary" onClick={() => { location.hash = classHref; }}>Continuar a la clase</button>}
-    {!started && !classLesson && <section className="panel review-state">
-      <div className="panel-icon"><Icon name="repeat" /></div>
-      <h2>{due.length ? `${due.length} ${due.length === 1 ? "tema para repasar" : "temas para repasar"}` : "Estás al día"}</h2>
-      {due.length > 0 && <p>El repaso diario usa una pregunta por tema pendiente, hasta ocho.</p>}
-      <p>{studied.length ? `Una ronda larga usa hasta ${longReviewLimit} preguntas de los temas que ya estudiaste.` : "Practica un tema para empezar a repasarlo aquí."}</p>
-      <div className="row">
-        {due.length > 0 && <button className="button primary" onClick={() => start(false)}>Empezar repaso</button>}
-        {studied.length > 0
-          ? <button className={`button ${due.length ? "secondary" : "primary"}`} onClick={() => start(true)}>Empezar repaso largo</button>
-          : <a className="button secondary" href="#/temario">Ver temario</a>}
-      </div>
-    </section>}
-    {started && lesson && question && <section className="worksheet review-work">
-      <div className="section-title"><AreaTag area={lesson.area}/><span>{index + 1} de {batch.length}</span></div>
-      <h2 ref={heading} tabIndex={-1}>{lesson.title}</h2>
-      <QuestionCard key={question.id} question={question} mode="review" area={lesson.area} timeInClass={classRunning}
-        flagged={state.flagged.includes(question.id)} onFlag={() => onFlag(question.id)} onAttempt={item => { onAttempt(item); setAnswered(true); }} />
-      <div className="row review-actions">
-        {classHref ? <>
-          {answered && index === batch.length - 1
-            ? <button className="button primary" onClick={() => { location.hash = classHref; }}>Continuar a la clase</button>
-            : <>
-              {answered && <button className="button primary" onClick={() => move(index + 1)}>Siguiente pregunta</button>}
-              <a className="button quiet" href={classHref}>Pasar a la clase</a>
-            </>}
-        </> : <>
-          <a className="button secondary" href={lessonHref(lesson.id)}>Abrir explicación</a>
-          <a className="button secondary" href={miniHref(lesson.id)}>Hacer miniexamen</a>
-          {answered && (index === batch.length - 1
-          ? <button className="button primary" onClick={finish}>Terminar repaso</button>
-          : <>
-            <button className="button primary" onClick={() => move(index + 1)}>Siguiente pregunta</button>
-            <button className="button quiet" onClick={finish}>Terminar ahora</button>
-          </>)}
-        </>}
-      </div>
-    </section>}
-    {started && !question && <section className="panel review-state">
-      <h2 ref={heading} tabIndex={-1}>Ronda terminada</h2>
-      <p>Respondiste {batch.length} {batch.length === 1 ? "pregunta" : "preguntas"}.</p>
-      <div className="row">
-        {due.length > 0 && <button className="button primary" onClick={() => start(false)}>Repasar más temas</button>}
-        {studied.length > 0 && <button className={`button ${due.length ? "secondary" : "primary"}`} onClick={() => start(true)}>Otra ronda larga</button>}
-        <a className="button secondary" href="#/progreso">Ver progreso</a>
-      </div>
-    </section>}
-    {!started && !classLesson && due.length > 0 && <section className="panel due-topics">
-      <h2>Temas disponibles</h2>
-      <ul className="plain-list">{due.map(item => <li key={item.id}>
-        <a href={lessonHref(item.id)}>{item.title}</a>
-        <a href={miniHref(item.id)} aria-label={`Miniexamen de ${item.title}`}>Miniexamen</a>
-      </li>)}</ul>
-    </section>}
-    {!started && !classLesson && available.length > 0 && <section className="panel due-topics">
-      <h2>Miniexámenes para repetir</h2>
-      <ul className="plain-list">{available.map(item => <li key={item.id}>
-        <a href={miniHref(item.id)}>{item.title}</a><span>{elapsedTime(minis.get(item.id)!.seconds)}</span>
-      </li>)}</ul>
-    </section>}
   </>;
 }
 
@@ -326,7 +221,7 @@ function StudyApp() {
   }
 
   function addAttempts(items: Attempt[]) {
-    update(before => {
+    return update(before => {
       const ids = new Set(before.attempts.map(attempt => attempt.id));
       return { ...before, attempts: [...before.attempts, ...items.filter(item => !ids.has(item.id))] };
     });
@@ -392,8 +287,11 @@ function StudyApp() {
     : page === "mini" && lesson ? <Suspense fallback={<p>Cargando miniexamen…</p>}>
       <MiniExam key={lesson.id} lesson={lesson} results={state.miniResults} onFinish={addMini} />
     </Suspense>
-    : page === "repaso" ? <Review key={reviewLesson?.id ?? "repaso"} due={due} studied={studied} state={state} classLesson={reviewLesson} classRunning={classRunning}
-      onAttempt={item => addAttempts([item])} onFlag={toggleFlag}/>
+    : page === "repaso" ? <Suspense fallback={<p>Cargando el repaso…</p>}>
+      <Review key={reviewLesson ? classTimer?.id : "repaso"} due={due} studied={studied} state={state}
+        classId={reviewLesson ? classTimer?.id : undefined} classLesson={reviewLesson} classRunning={classRunning}
+        onAttempts={addAttempts} onFlag={toggleFlag} />
+    </Suspense>
     : page === "simulacro" ? <Exam state={state} onAttempts={addAttempts}/>
     : page === "progreso" ? <Suspense fallback={<p>Cargando el progreso…</p>}>
       <Progress state={state} today={today} onFlag={toggleFlag}/>
