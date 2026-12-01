@@ -169,7 +169,7 @@ test("sync stores current and historical mini-exam lengths together", async t =>
   const day = "2026-11-25";
   const state = blankState(day);
   state.miniResults = [5, 10, 15].map(length => ({
-    id: `orthography-${length}`, skill: "es-ortografia", at: Date.parse(day) + length, day,
+    id: `mini-${length}`, skill: length === 10 ? "hc-orden" : "es-ortografia", at: Date.parse(day) + length, day,
     form: length === 5 ? 0 : 1, answers: Array<number>(length).fill(0), correct: 4, seconds: 120,
   }));
 

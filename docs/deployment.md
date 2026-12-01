@@ -19,7 +19,7 @@ npm run check
 
 The script compares the local commit with the current upstream branch on GitHub. It installs dependencies from the lockfile, runs the checks, and builds the sync service before upload. It uses the `my-vps` SSH alias with your existing SSH key and passwordless `sudo` access. The VPS needs nginx, systemd, and `/usr/bin/node` with `import.meta.main` support.
 
-This release needs the site and sync service from the same commit. The updated service accepts 15-question miniexamen results and earlier results. Reload open study tabs after the release.
+This release needs the site and sync service from the same commit. The updated service accepts the new 10-question miniexamen results and earlier results. Reload open study tabs after the release.
 
 Each frontend release goes in `/var/www/marie-cetys/releases/<commit>`. An atomic symlink switch updates `/var/www/marie-cetys/current`. The sync bundle uses a separate release directory under `/opt/marie-cetys-sync/releases/<commit>`.
 

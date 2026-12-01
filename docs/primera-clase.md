@@ -8,7 +8,7 @@ Pulsa **Iniciar clase** para arrancar el cronómetro. Si hay temas pendientes, l
 | --- | --- | --- |
 | 0–5 | Repaso o primer intento | Pídele que responda las preguntas que pueda en cinco minutos. Si ya está al día, pídele que intente el primer ejercicio guiado. Pregunta qué pista revisó primero. |
 | 5–30 | Explicación y práctica guiada | En cada bloque, resuelvan el ejemplo y revisen las pistas. Pídele que haga el ejercicio guiado. Abre **Practicar otra vez** para aplicar el método a otro orden. |
-| 30–50 | Miniexamen | Abre las 15 preguntas al final de la explicación. Pídele que las responda y entregue por su cuenta. El sitio guarda su tiempo y sus aciertos. |
+| 30–50 | Miniexamen | Abre las 10 preguntas al final de la explicación. Pídele que las responda y entregue por su cuenta. Solo cuenta la primera respuesta de cada pregunta. El sitio guarda su tiempo y sus aciertos. |
 | 50–60 | Corrección | Revisen hasta dos errores. Pídele que señale qué pista pasó por alto y que explique cómo la comprobaría en otra pregunta. |
 
 El cronómetro de clase sigue en el miniexamen. Usa **Pausar** durante un descanso. Pulsa **Reanudar** para seguir. Al terminar, pulsa **Guardar clase** para registrar los minutos medidos. El tiempo del miniexamen que coincide con la clase cuenta una sola vez. Usa **Ajustar minutos** para corregir el total. Usa **Registrar tiempo manual** para anotar una clase que ya terminó.
@@ -21,6 +21,6 @@ El cronómetro de clase sigue en el miniexamen. Usa **Pausar** durante un descan
 
 ## Próximo repaso
 
-Abre el miniexamen del tema desde **Repaso** o desde la lección. Los primeros tres intentos alternan las preguntas. Compara el tiempo y los aciertos con su intento anterior de 15 preguntas. Para practicar varios temas ya vistos, elige **Empezar repaso**. Al entregar, revisen las soluciones.
+Abre el miniexamen del tema desde **Repaso** o desde la lección. Los primeros tres intentos alternan las preguntas. Compara el tiempo y los aciertos con su intento anterior de 10 preguntas. Para practicar varios temas ya vistos, elige **Empezar repaso**. Al entregar, revisen las soluciones.
 
 Las páginas 2–3 de la práctica oficial muestran el tipo de pregunta que se trabaja en esta clase. [Prueba de práctica PIENSE II](https://www.cetys.mx/wp-content/uploads/2024/03/PRUEBA-DE-PRACTICA-PIENSE-II-corregido.pdf#page=2)

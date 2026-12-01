@@ -49,6 +49,7 @@ export default function MiniExam({ lesson, results, onFinish }: {
   const history = miniHistory(results, lesson.id);
   const result = history.find(entry => entry.id === run?.id);
   const active = run !== null && !run.saved && !result;
+  const items = run ? miniQuestions(lesson.id, run.form, run.answers.length) : [];
 
   useEffect(() => {
     if (!active) return;
@@ -96,7 +97,6 @@ export default function MiniExam({ lesson, results, onFinish }: {
   async function finish() {
     if (!run || result || saving.current || run.answers.some(answer => answer === null)) return;
     const at = Date.now();
-    const items = miniQuestions(lesson.id, run.form);
     const answers = run.answers.map(answer => answer!);
     saving.current = true;
     try {
@@ -112,7 +112,7 @@ export default function MiniExam({ lesson, results, onFinish }: {
 
   const previous = result && history.slice(history.indexOf(result) + 1)
     .find(entry => entry.answers.length === result.answers.length);
-  const question = run && miniQuestions(lesson.id, run.form)[run.current];
+  const question = run && items[run.current];
   const selection = run?.answers[run.current] ?? null;
   const correct = selection === question?.answer;
   const spent = run ? Math.max(0, Math.floor((now - run.started) / 1000)) : 0;
@@ -125,8 +125,8 @@ export default function MiniExam({ lesson, results, onFinish }: {
     </header>
     {!active && !result && <section className="worksheet mini-sheet">
       <h2 ref={heading} tabIndex={-1}>{miniQuestionCount} preguntas</h2>
-      <p>El cronómetro va desde que empiezas hasta que entregas. Puedes volver a una pregunta para cambiar tu respuesta.</p>
-      <p>Al elegir una respuesta, verás si es correcta.</p>
+      <p>El cronómetro va desde que empiezas hasta que entregas.</p>
+      <p>Al elegir una respuesta, verás si es correcta. Tu primera respuesta es definitiva.</p>
       <p>Al terminar verás tu tiempo, tus aciertos y las soluciones.</p>
       {history[0] && <p className="mini-previous">Último intento · {history[0].correct} de {history[0].answers.length} · {elapsedTime(history[0].seconds)}</p>}
       <button className="button primary" onClick={start}>Empezar miniexamen</button>
@@ -136,16 +136,16 @@ export default function MiniExam({ lesson, results, onFinish }: {
         <h2 ref={heading} tabIndex={-1}>Pregunta {run.current + 1} de {run.answers.length}</h2>
         <span className="timer" role="timer" aria-label="Tiempo transcurrido"><Icon name="clock" size={17}/><time dateTime={`PT${spent}S`}>{elapsedTime(spent)}</time></span>
       </div>
-      <fieldset lang={questionLanguage}>
+      <fieldset lang={questionLanguage} disabled={selection !== null}>
         <legend className="exercise-prompt">{questionText(question.prompt)}</legend>
         <QuestionVisual prompt={question.prompt} />
         <div className="answers">
-          {question.options.map((option, index) => <label className="answer" key={option}
-            data-correct={selection === index && correct} data-wrong={selection === index && !correct}>
-            <input type="radio" name={question.id} checked={selection === index}
-              onChange={() => update({ ...run, answers: run.answers.map((answer, position) => position === run.current ? index : answer) })} />
-            <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span><span>{option}</span>
-          </label>)}
+          {question.options.map((option, index) => <button type="button" className="answer" key={option}
+            data-correct={selection === index && correct} data-wrong={selection === index && !correct}
+            onClick={() => update({ ...run, answers: run.answers.map((answer, position) => position === run.current ? index : answer) })}>
+            <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
+            <span>{option}{selection === index && <span className="sr-only"> (Tu respuesta)</span>}</span>
+          </button>)}
         </div>
       </fieldset>
       <div role="status">
@@ -182,7 +182,7 @@ export default function MiniExam({ lesson, results, onFinish }: {
       </section>
       <section className="practice-stack mini-solutions" aria-labelledby="mini-solutions">
         <h2 id="mini-solutions">Soluciones</h2>
-        {miniQuestions(lesson.id, result.form).slice(0, result.answers.length).map((item, index) => <details className="question-details" key={item.id}>
+        {miniQuestions(lesson.id, result.form, result.answers.length).map((item, index) => <details className="question-details" key={item.id}>
           <summary>Pregunta {index + 1} · {result.answers[index] === item.answer ? "Correcta" : "Incorrecta"}</summary>
           <div className="exercise">
             <p className="exercise-prompt" lang={questionLanguage}>{questionText(item.prompt)}</p>

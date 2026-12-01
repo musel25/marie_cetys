@@ -1,4 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+function miniAnswerOptions(page: Page) {
+  return page.locator(".mini-sheet").getByRole("group").getByRole("button");
+}
 
 test("gives feedback and keeps the attempt in all progress periods after a reload", async ({ page }) => {
   await page.goto("/");
@@ -366,7 +370,7 @@ test("shows the diagram with equivalent labels in diagram exercises", async ({ p
   await expect(diagram.locator("[data-venn-label]")).toHaveText(["A", "B", "C", "1", "2", "3", "4", "5", "6", "7"]);
 });
 
-test("times fifteen cognitive questions and compares with the next form", async ({ page }) => {
+test("times ten cognitive questions and compares with the next form", async ({ page }) => {
   const firstStart = new Date("2026-11-23T20:00:00Z");
   await page.clock.setFixedTime(firstStart);
   await page.goto("/#/clase/hc-orden");
@@ -374,9 +378,9 @@ test("times fifteen cognitive questions and compares with the next form", async 
   await page.getByRole("link", { name: "Hacer miniexamen", exact: true }).first().click();
   await page.getByRole("button", { name: "Empezar miniexamen" }).click();
   const fill = async (startAt: number) => {
-    for (let index = startAt; index < 15; index++) {
-      await page.getByRole("radio").first().check();
-      if (index < 14) await page.getByRole("button", { name: "Siguiente" }).click();
+    for (let index = startAt; index < 10; index++) {
+      await miniAnswerOptions(page).first().click();
+      if (index < 9) await page.getByRole("button", { name: "Siguiente" }).click();
     }
   };
   const firstQuestion = await page.locator("legend").textContent();
@@ -386,10 +390,10 @@ test("times fifteen cognitive questions and compares with the next form", async 
   await expect(page.getByRole("button", { name: "Reiniciar prueba" })).toBeFocused();
   await expect(page.getByRole("button", { name: "Entregar miniexamen" })).toBeDisabled();
   await expect(page.getByText("Respuesta correcta", { exact: true })).toHaveCount(0);
-  await page.getByRole("radio").first().check();
+  await miniAnswerOptions(page).first().click();
   await page.getByRole("button", { name: "Siguiente" }).click();
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Pregunta 2 de 15" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pregunta 2 de 10" })).toBeVisible();
   await fill(1);
   await page.clock.setFixedTime(new Date(firstStart.getTime() + 80_000));
   await page.getByRole("button", { name: "Entregar miniexamen" }).click();
@@ -448,9 +452,9 @@ test("saves measured class time across pauses, a reload and a miniexam", async (
   await expect(clock).toHaveText("12 min");
   await runningClass.getByRole("button", { name: "Reanudar", exact: true }).click();
   await page.getByRole("button", { name: "Empezar miniexamen", exact: true }).click();
-  for (let index = 0; index < 15; index++) {
-    await page.getByRole("radio").first().check();
-    if (index < 14) await page.getByRole("button", { name: "Siguiente", exact: true }).click();
+  for (let index = 0; index < 10; index++) {
+    await miniAnswerOptions(page).first().click();
+    if (index < 9) await page.getByRole("button", { name: "Siguiente", exact: true }).click();
   }
   await setMinutesSinceStart(26);
   await page.getByRole("button", { name: "Entregar miniexamen", exact: true }).click();
@@ -541,7 +545,7 @@ test("starts the due review with a class and returns to the selected lesson", as
   await expect(answers.locator("strong")).toHaveText("1");
 });
 
-test("the orthography lesson goes from guided practice straight to a fifteen-question mini-exam", async ({ page }) => {
+test("the orthography lesson goes from guided practice straight to a ten-question mini-exam", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.clock.setFixedTime(new Date("2026-11-24T20:00:00Z"));
   await page.goto("/#/clase/es-ortografia");
@@ -560,39 +564,36 @@ test("the orthography lesson goes from guided practice straight to a fifteen-que
   const miniLink = page.locator("#explicacion + section").getByRole("link", { name: "Hacer miniexamen", exact: true });
   await expect(miniLink).toHaveAttribute("href", "#/mini/es-ortografia");
   await miniLink.click();
-  await expect(page.getByRole("heading", { name: "15 preguntas", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "10 preguntas", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Empezar miniexamen" }).click();
   const feedback = page.getByRole("status").filter({ hasText: /^(Correcto|Incorrecto)$/ });
   let correct = 0;
-  for (let index = 0; index < 15; index++) {
-    await expect(page.getByRole("heading", { name: `Pregunta ${index + 1} de 15` })).toBeVisible();
+  for (let index = 0; index < 10; index++) {
+    await expect(page.getByRole("heading", { name: `Pregunta ${index + 1} de 10` })).toBeVisible();
     await expect(feedback).toHaveCount(0);
-    const options = page.getByRole("radio");
-    await options.first().check();
-    if (index === 0) {
-      await expect(feedback).toHaveText("Incorrecto", { timeout: 3000 });
-      await page.getByRole("radio", { name: "El jueves, Félix irá a Ensenada.", exact: true }).check();
-      await expect(feedback).toHaveText("Correcto");
-    }
+    const options = miniAnswerOptions(page);
+    await options.first().click();
     await expect(feedback).toBeVisible();
     const answerFeedback = await feedback.innerText();
     if (answerFeedback === "Correcto") correct++;
-    if (index === 12) {
+    if (index === 7) {
       await page.reload();
-      await expect(options.first()).toBeChecked();
+      await expect(options.first()).toHaveAccessibleName(/\(Tu respuesta\)$/);
       await expect(feedback).toHaveText(answerFeedback);
       await expect(page.getByRole("button", { name: "Entregar miniexamen" })).toBeDisabled();
     }
-    if (index < 14) await page.getByRole("button", { name: "Siguiente", exact: true }).click();
+    if (index < 9) await page.getByRole("button", { name: "Siguiente", exact: true }).click();
   }
   await page.getByRole("button", { name: "Entregar miniexamen" }).click();
   await expect(page.getByRole("heading", { name: "Resultado del miniexamen" })).toBeVisible();
-  await expect(page.getByText(`${correct} de 15`, { exact: true })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Soluciones" }).locator("details")).toHaveCount(15);
+  await expect(page.getByText(`${correct} de 10`, { exact: true })).toBeVisible();
+  const solutions = page.getByRole("region", { name: "Soluciones" });
+  await expect(solutions.locator("details")).toHaveCount(10);
+  await expect(solutions.getByText("Pregunta 1 · Incorrecta", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Ver progreso", exact: true }).click();
   await page.reload();
   await expect(page.getByRole("region", { name: "Miniexámenes", exact: true }).getByRole("link", { name: "Mayúsculas y acentuación", exact: true })).toHaveAttribute("href", "#/mini/es-ortografia");
-  await expect(page.getByText("Español", { exact: true }).locator("..")).toContainText("de 15");
+  await expect(page.getByText("Español", { exact: true }).locator("..")).toContainText("de 10");
 
   await page.clock.setFixedTime(new Date("2026-11-25T20:00:00Z"));
   await page.goto("/#/repaso");
@@ -600,13 +601,39 @@ test("the orthography lesson goes from guided practice straight to a fifteen-que
   await expect(page.getByRole("link", { name: "Miniexamen de Mayúsculas y acentuación" })).toHaveAttribute("href", "#/mini/es-ortografia");
 });
 
+test("keeps the first mini-exam answer after feedback and navigation", async ({ page }) => {
+  await page.goto("/#/mini/es-ortografia");
+  await page.getByRole("button", { name: "Empezar miniexamen" }).click();
+  await expect(page.getByRole("heading", { name: "Pregunta 1 de 10", exact: true })).toBeFocused();
+  const wrongText = "El jueves, Félix ira a Ensenada.";
+  const wrongAnswer = page.getByRole("button", { name: wrongText, exact: true });
+  const correctText = "El jueves, Félix irá a Ensenada.";
+  const correctLabel = page.getByText(correctText, { exact: true });
+  for (let index = 0; index < 4; index++) await page.keyboard.press("Tab");
+  await expect(wrongAnswer).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(page.getByText("Incorrecto", { exact: true })).toBeVisible();
+  const correctAnswer = page.getByRole("button", { name: correctText, exact: true });
+  const chosenAnswer = page.getByRole("button", { name: wrongText + " (Tu respuesta)", exact: true });
+  await expect(correctAnswer).toBeDisabled();
+  await correctLabel.click({ force: true });
+  await expect(chosenAnswer).toBeVisible();
+
+  await page.getByRole("button", { name: "Siguiente", exact: true }).click();
+  await page.reload();
+  await page.getByRole("button", { name: "Anterior", exact: true }).click();
+  await expect(chosenAnswer).toBeVisible();
+  await expect(correctAnswer).toBeDisabled();
+  await expect(page.getByText("Incorrecto", { exact: true })).toBeVisible();
+});
+
 for (const skill of ["mat-enteros", "en-sentence-order"]) {
   test(`opens the mini-exam from the class guide for ${skill}`, async ({ page }) => {
     await page.goto(`/#/clase/${skill}`);
     await page.getByRole("link", { name: "Ir al miniexamen", exact: true }).click();
     await page.getByRole("button", { name: "Empezar miniexamen" }).click();
-    await expect(page.getByRole("heading", { name: "Pregunta 1 de 15" })).toBeVisible();
-    await expect(page.getByRole("radio")).toHaveCount(4);
+    await expect(page.getByRole("heading", { name: "Pregunta 1 de 10" })).toBeVisible();
+    await expect(miniAnswerOptions(page)).toHaveCount(4);
   });
 }
 
@@ -626,21 +653,21 @@ test("finishes a five-question legacy draft and rotates through expanded orthogr
   await expect(page.getByText("5 de 5", { exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "Soluciones" }).locator("details")).toHaveCount(5);
   await page.getByRole("button", { name: "Hacer otro miniexamen" }).click();
-  await expect(page.getByRole("heading", { name: "15 preguntas", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "10 preguntas", exact: true })).toBeVisible();
   await expect(page.getByText(/Último intento · 5 de 5/)).toBeVisible();
   await page.getByRole("button", { name: "Empezar miniexamen" }).click();
-  await expect(page.getByRole("heading", { name: "Pregunta 1 de 15" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pregunta 1 de 10" })).toBeVisible();
   const retakePrompts: string[] = [];
-  for (let index = 0; index < 15; index++) {
+  for (let index = 0; index < 10; index++) {
     retakePrompts.push(await page.locator("legend").innerText());
-    await page.getByRole("radio").first().check();
-    if (index < 14) await page.getByRole("button", { name: "Siguiente", exact: true }).click();
+    await miniAnswerOptions(page).first().click();
+    if (index < 9) await page.getByRole("button", { name: "Siguiente", exact: true }).click();
   }
   expect(retakePrompts).not.toContain(previousPrompt);
   await page.getByRole("button", { name: "Entregar miniexamen", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Resultado del miniexamen" })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("region", { name: "Soluciones" }).locator("details")).toHaveCount(15);
+  await expect(page.getByRole("region", { name: "Soluciones" }).locator("details")).toHaveCount(10);
   await page.getByRole("button", { name: "Hacer otro miniexamen" }).click();
   await page.getByRole("button", { name: "Empezar miniexamen" }).click();
   await expect(page.locator("legend")).not.toHaveText(retakePrompts[0]);
@@ -661,6 +688,27 @@ test("finishes a ten-question legacy draft on a later orthography form", async (
   await expect(page.getByRole("region", { name: "Soluciones" }).locator("details")).toHaveCount(10);
   await page.reload();
   await expect(page.getByRole("heading", { name: "Resultado del miniexamen" })).toBeVisible();
+});
+
+test("keeps the question order and solutions of a fifteen-question legacy draft", async ({ page }) => {
+  await page.addInitScript(() => {
+    const key = "marie-cetys:mini:hc-orden";
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, JSON.stringify({
+      id: "legacy-cognitive-fifteen", form: 1, current: 14, started: Date.now() - 60_000,
+      answers: [3, 0, 3, 2, 0, 2, 1, 3, 0, 1, 3, 0, 2, 0, 1],
+    }));
+  });
+  await page.goto("/#/mini/hc-orden");
+  await expect(page.getByRole("heading", { name: "Pregunta 15 de 15" })).toBeVisible();
+  await expect(page.locator("legend")).toContainText("F va entre D y H.");
+  await page.getByRole("button", { name: "Entregar miniexamen", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Resultado del miniexamen" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("15 de 15", { exact: true })).toBeVisible();
+  const solutions = page.getByRole("region", { name: "Soluciones" });
+  await expect(solutions.locator("details")).toHaveCount(15);
+  await expect(solutions.getByText("Pregunta 15 · Correcta", { exact: true })).toBeVisible();
 });
 
 test("remembers a guided answer and opens its saved doubt inside the explanation", async ({ page }) => {
