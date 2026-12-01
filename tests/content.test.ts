@@ -49,7 +49,7 @@ test("each exam area has enough original questions for a timed section and order
   }
 });
 
-test("every mini-exam has fifteen distinct questions with alternatives to the guided practice", () => {
+test("every mini-exam has ten distinct questions with alternatives to the guided practice", () => {
   const prompts = new Set(curriculum.flatMap(lesson => [...questions(lesson), ...guidedSections(lesson).flatMap(section => [section.question, section.followUpQuestion])].map(item => item.prompt)));
   for (const lesson of curriculum) {
     const bank = new Map(lesson.exercises.map(item => [item.prompt, item]));
@@ -61,7 +61,7 @@ test("every mini-exam has fifteen distinct questions with alternatives to the gu
     for (let form = 0; form < formCount; form++) {
       const items = miniQuestions(lesson.id, form);
       assert.equal(items.length, miniQuestionCount, lesson.id);
-      assert.equal(items.length, 15, lesson.id);
+      assert.equal(items.length, 10, lesson.id);
       assert.equal(new Set(items.map(item => item.prompt)).size, items.length, lesson.id);
       if (lesson.area === "hc") {
         assert.deepEqual(items.slice(0, originalCount).map(item => item.difficulty), ["base", "base", "exam", "exam", "exam"]);
@@ -80,9 +80,11 @@ test("every mini-exam has fifteen distinct questions with alternatives to the gu
         assert.equal(skill, lesson.id, id);
         assert.deepEqual(exercise, bank.get(exercise.prompt), id);
       }
-      const promptSet = JSON.stringify(extension.map(item => item.prompt).sort());
-      assert.ok(!extensions.has(promptSet), lesson.id);
-      extensions.add(promptSet);
+      if (extension.length) {
+        const promptSet = JSON.stringify(extension.map(item => item.prompt).sort());
+        assert.ok(!extensions.has(promptSet), lesson.id);
+        extensions.add(promptSet);
+      }
     }
   }
 });

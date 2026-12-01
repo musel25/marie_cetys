@@ -160,6 +160,8 @@ progress::-webkit-progress-value { background: var(--forest); }
 .mini-sheet { max-inline-size: 50rem; }
 .mini-sheet > p { margin-block: .65rem .9rem; }
 .mini-feedback { margin-block-start: .75rem; }
+.mini-sheet .answer { grid-template-columns: auto minmax(0, 1fr); text-align: start; color: inherit; background: var(--white); }
+.mini-sheet .answer:disabled { opacity: 1; }
 .mini-stats { gap: .7rem 2.2rem; margin-block: 1rem; }
 .mini-stats div { display: grid; gap: .2rem; }
 .mini-stats strong { font-size: 1.45rem; font-variant-numeric: tabular-nums; }

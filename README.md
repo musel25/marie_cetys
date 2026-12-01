@@ -8,7 +8,7 @@ The default plan includes sixty minutes per day from Monday through Friday. The 
 
 - Abre **Clase de hoy** para ver la lección sugerida. En una lección, elige **Fijar como clase de hoy** o copia el enlace para compartirla.
 - Pulsa **Iniciar clase** en **Clase de hoy** o en una lección para arrancar el cronómetro. Si tienes temas pendientes, la app abre el repaso. Puedes entregarlo o elegir **Pasar a la clase**. Si estás al día, la app abre la lección directamente.
-- En cada bloque de la lección, resuelve el ejemplo y el ejercicio guiado. Abre **Practicar otra vez** para resolver un segundo ejercicio. Al final de la explicación, haz el **Miniexamen** de 15 preguntas.
+- En cada bloque de la lección, resuelve el ejemplo y el ejercicio guiado. Abre **Practicar otra vez** para resolver un segundo ejercicio. Al final de la explicación, haz el **Miniexamen** de 10 preguntas. Solo cuenta la primera respuesta de cada pregunta.
 - El cronómetro de clase sigue en el miniexamen. Usa **Pausar** y **Reanudar** durante un descanso. Pulsa **Guardar clase** para registrar los minutos medidos. Usa **Ajustar minutos** si necesitas corregirlos. Usa **Registrar tiempo manual** para anotar una clase que ya terminó.
 - Abre **Guía para la clase** para ver la secuencia de la sesión.
 - En **Repaso**, elige **Empezar repaso** para resolver hasta 15 preguntas de temas que ya estudiaste. La ronda da prioridad a los temas pendientes e incluye más preguntas de los temas en los que te equivocas o tardas más. Al entregar, puedes ver tus aciertos y las soluciones.

@@ -32,12 +32,14 @@ export function expectedMiniFormCount(lesson: Lesson) {
 }
 
 const originalMiniQuestionCount = 5;
-export const miniQuestionCount = 15;
+export const previousMiniQuestionCount = 15;
+export const miniQuestionCount = 10;
 
 export function acceptsMiniQuestionCount(lesson: Lesson, form: unknown, count: number) {
-  const previousCount = lesson.legacyMiniQuestionCount ?? originalMiniQuestionCount;
+  const legacyCount = lesson.legacyMiniQuestionCount ?? originalMiniQuestionCount;
   // Orthography originally had five questions in form zero before it expanded to ten.
-  return count === miniQuestionCount || count === previousCount || (form === 0 && count === originalMiniQuestionCount);
+  return count === miniQuestionCount || count === previousMiniQuestionCount ||
+    count === legacyCount || (form === 0 && count === originalMiniQuestionCount);
 }
 
 export const resourceLinks = [
