@@ -15,11 +15,30 @@ export function OrderDiagram({ step = 0, preview = false }: { step?: number; pre
 
 const vennPrefix = "Sectores del diagrama.";
 
+function readMatrix(prompt: string) {
+  const lines = prompt.trimEnd().split("\n");
+  const firstRow = lines.findIndex(line => line.includes(" | "));
+  if (firstRow < 1) return null;
+  const rows = lines.slice(firstRow).map(line => line.split(" | ").map(cell => cell.trim()));
+  const columns = rows[0].length;
+  if (rows.length < 2 || rows.some(row => row.length !== columns || row.some(cell => !cell))) return null;
+  return { text: lines.slice(0, firstRow).join("\n").trimEnd(), rows, columns };
+}
+
 export function questionText(prompt: string) {
-  return prompt.startsWith(vennPrefix) ? prompt.slice(prompt.indexOf("\n") + 1) : prompt;
+  if (prompt.startsWith(vennPrefix)) return prompt.slice(prompt.indexOf("\n") + 1);
+  return readMatrix(prompt)?.text ?? prompt;
 }
 
 export function QuestionVisual({ prompt }: { prompt: string }) {
+  const matrix = readMatrix(prompt);
+  if (matrix) return <table className="question-matrix">
+    <caption className="sr-only">Matriz de {matrix.rows.length} filas y {matrix.columns} columnas</caption>
+    <tbody>{matrix.rows.map((row, rowIndex) => <tr key={rowIndex}>
+      {row.map((cell, columnIndex) => <td key={columnIndex}
+        aria-label={/^_+$/.test(cell) ? "Casilla por completar" : undefined}>{cell}</td>)}
+    </tr>)}</tbody>
+  </table>;
   if (!prompt.startsWith(vennPrefix)) return null;
   const alt = prompt.slice(0, prompt.indexOf("\n"));
   return <div className="venn-diagram" role="img" aria-label={alt}>

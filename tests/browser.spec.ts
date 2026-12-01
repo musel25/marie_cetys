@@ -312,6 +312,51 @@ test("restores a submitted question and opens its saved doubt directly", async (
   await expect(exercise.getByRole("button", { name: "Comprobar", exact: true })).toBeDisabled();
 });
 
+test("renders matrix rows and columns in the lesson, review and mini-exam", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/#/clase/hc-matrices");
+  const rule = page.getByRole("region", { name: "Regla horizontal y regla vertical", exact: true });
+  const example = rule.locator(".worked-example");
+  const matrix = example.getByRole("table", { name: "Matriz de 3 filas y 3 columnas", exact: true });
+  const rows = matrix.getByRole("row");
+  await expect(rows).toHaveCount(3);
+  await expect(rows.nth(0).getByRole("cell")).toHaveText(["6", "9", "12"]);
+  await expect(rows.nth(1).getByRole("cell")).toHaveText(["10", "13", "16"]);
+  const missing = rows.nth(2).getByRole("cell").nth(2);
+  await expect(missing).toHaveAccessibleName("Casilla por completar");
+  await expect(missing).toHaveText("___");
+  await example.getByRole("radio", { name: "Sumar 3", exact: true }).check();
+  await example.getByRole("button", { name: "Comprobar paso", exact: true }).click();
+  await example.getByRole("button", { name: "Siguiente paso", exact: true }).click();
+  await expect(example.getByText("Paso 2 de 2", { exact: true })).toBeVisible();
+  await expect(matrix).toBeVisible();
+  await expect(example.getByText(/Completa esta matriz/)).not.toContainText("6 | 9 | 12");
+
+  const practice = rule.locator(".lesson-guided-practice");
+  await practice.getByRole("radio", { name: "20", exact: true }).check();
+  await practice.getByRole("button", { name: "Comprobar", exact: true }).click();
+  await expect(practice.getByText("Correcto", { exact: true })).toBeVisible();
+  await page.goto("/#/clase/hc-matrices/6");
+  const bank = page.getByRole("region", { name: "Pregunta del banco", exact: true });
+  await expect(bank.getByRole("table", { name: "Matriz de 4 filas y 4 columnas", exact: true })
+    .getByRole("row").nth(3).getByRole("cell")).toHaveText(["5", "6", "4", "___"]);
+
+  await page.getByRole("link", { name: /^Repaso/ }).click();
+  await page.getByRole("button", { name: "Empezar repaso", exact: true }).click();
+  await expect(page.getByRole("table", { name: "Matriz de 3 filas y 4 columnas", exact: true })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
+  await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
+  const solutions = page.getByRole("region", { name: "Soluciones", exact: true });
+  await solutions.getByText(/^Pregunta 1 ·/).click();
+  await expect(solutions.getByRole("table", { name: "Matriz de 3 filas y 4 columnas", exact: true })).toBeVisible();
+
+  await page.goto("/#/mini/hc-matrices");
+  await page.getByRole("button", { name: "Empezar miniexamen", exact: true }).click();
+  await expect(page.getByRole("table", { name: "Matriz de 3 filas y 3 columnas", exact: true })).toBeVisible();
+});
+
 test("shows the diagram with equivalent labels in diagram exercises", async ({ page }) => {
   await page.goto("/#/clase/hc-diagramas");
   const followUp = page.locator(".guided-follow-up").first();
