@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blankState, classPlan, longReviewQuestions, miniHistory, nextMiniForm, nextQuestion, parseBackup, periodStart, reviewCards, studyMinutes, summary } from "../src/study";
+import { blankState, classPlan, reviewQuestions, miniHistory, nextMiniForm, nextQuestion, parseBackup, periodStart, reviewCards, studyMinutes, summary } from "../src/study";
 import type { Attempt, Lesson, MiniResult } from "../src/types";
 const lesson = (id: string): Lesson => ({
   id, area: "hc", title: id, objective: "goal", source: "source",
@@ -75,22 +75,41 @@ test("a missed skill returns next day and the review prefers an unseen variant",
   assert.equal(nextQuestion(lesson("hc-order"), [attempt])?.id, "hc-order:1");
 });
 
-test("long review alternates topics, prefers unseen questions and stops when the bank runs out", () => {
+test("review alternates topics, prefers unseen questions and stops when the bank runs out", () => {
   const first = lesson("hc-first");
   const second = lesson("hc-second");
   const seen: Attempt = { id: "seen", at: 1, day: "2026-11-23", skill: first.id, item: "hc-first:0", correct: false, help: false, seconds: 20, mode: "practice" };
-  const batch = longReviewQuestions([first, second], [seen]);
+  const batch = reviewQuestions([first, second], [seen]);
   assert.deepEqual(batch.map(question => question.id), ["hc-first:1", "hc-second:0", "hc-first:0", "hc-second:1"]);
-  assert.deepEqual(longReviewQuestions([first], [seen]).map(question => question.id), ["hc-first:1", "hc-first:0"]);
-  assert.deepEqual(longReviewQuestions([], []), []);
+  assert.deepEqual(reviewQuestions([first], [seen]).map(question => question.id), ["hc-first:1", "hc-first:0"]);
+  assert.deepEqual(reviewQuestions([], []), []);
 });
 
-test("long review stops at fifteen distinct questions when more are available", () => {
-  const topics = Array.from({ length: 10 }, (_, index) => lesson(`hc-${index}`));
-  const batch = longReviewQuestions(topics, []);
+test("review gives due topics priority and rotates studied topics across rounds", () => {
+  const topics = Array.from({ length: 18 }, (_, index) => lesson(`hc-${index}`));
+  const reviewed: Attempt = { id: "seen", at: 1, day: "2026-11-23", skill: topics[0].id, item: "hc-0:0", correct: true, help: false, seconds: 0, mode: "review" };
+  const batch = reviewQuestions(topics, [reviewed], [topics[17]]);
   assert.equal(batch.length, 15);
   assert.equal(new Set(batch.map(question => question.id)).size, 15);
-  assert.deepEqual(batch.slice(0, 10).map(question => question.skill), topics.map(topic => topic.id));
+  assert.deepEqual(batch.map(question => question.skill), [topics[17], ...topics.slice(1, 15)].map(topic => topic.id));
+});
+
+test("review gives extra questions for topics with errors and topics that take longer", () => {
+  const topics = ["hc-fast", "hc-errors", "hc-slow"].map(id => {
+    const topic = lesson(id);
+    return { ...topic, exercises: Array.from({ length: 10 }, () => topic.exercises[0]) };
+  });
+  const attempts = topics.slice(0, 2).map((topic, index): Attempt => ({
+    id: topic.id, item: topic.id + ":0", skill: topic.id, at: 1, day: "2026-11-23",
+    correct: index === 0, help: false, seconds: 10, mode: "practice",
+  }));
+  const slowMini: MiniResult = { id: "slow", skill: "hc-slow", at: 1, day: "2026-11-23",
+    correct: 5, answers: [0, 0, 0, 0, 0], seconds: 450, form: 0 };
+  const batch = reviewQuestions(topics, attempts, [], [slowMini]);
+  const count = (skill: string) => batch.filter(question => question.skill === skill).length;
+  assert.deepEqual(batch.slice(0, 3).map(question => question.skill), topics.map(topic => topic.id));
+  assert.ok(count("hc-errors") > count("hc-fast"));
+  assert.ok(count("hc-slow") > count("hc-fast"));
 });
 
 test("calendar periods use local Monday weeks and calendar months", () => {
@@ -366,4 +385,16 @@ test("mini-tests with five or ten answers use the same score thresholds for revi
     const long = { ...short, correct: correct * 2, answers: Array(10).fill(0) };
     assert.deepEqual(reviewCards([], [long]).get(skill), reviewCards([], [short]).get(skill));
   }
+});
+
+test("a mixed review schedules each topic from all its answers in the round", () => {
+  const answers: Attempt[] = [
+    { ...practiceAttempt, id: "round:a", correct: true, mode: "review", reviewId: "round" },
+    { ...practiceAttempt, id: "round:b", item: "hc-orden:1", correct: false, mode: "review", reviewId: "round" },
+    { ...practiceAttempt, id: "round:c", item: "mat-enteros:0", correct: true, mode: "review", reviewId: "round", skill: "mat-enteros" },
+  ];
+  const backup = { ...blankState("2026-11-23"), attempts: answers };
+  const cards = reviewCards(parseBackup(JSON.stringify(backup)).attempts);
+  assert.equal(cards.get("hc-orden")?.due, "2026-11-24");
+  assert.equal(cards.get("mat-enteros")?.due, "2026-11-26");
 });

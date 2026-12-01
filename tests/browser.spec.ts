@@ -122,36 +122,67 @@ test.describe("narrow mobile viewport", () => {
   });
 });
 
-test("brings back a missed skill with a fresh question on the following day", async ({ page }) => {
+test("mixes due and recent topics in one review exam and saves the result", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
   await page.clock.setFixedTime(new Date("2026-11-23T20:00:00Z"));
   await page.goto("/#/clase/hc-orden/0");
   const practice = page.getByRole("region", { name: "Pregunta del banco", exact: true });
   await practice.getByRole("radio", { name: "A, B, C", exact: true }).check();
   await practice.getByRole("button", { name: "Comprobar", exact: true }).click();
-  await expect(page.getByText("Respuesta correcta: B", { exact: true })).toBeVisible();
+  await expect(practice.getByText("Respuesta correcta: B", { exact: true })).toBeVisible();
 
   await page.clock.setFixedTime(new Date("2026-11-24T20:00:00Z"));
+  await page.goto("/#/clase/mat-enteros");
   await page.reload();
+  const math = page.locator(".lesson-guided-practice").first();
+  await math.getByRole("radio").first().check();
+  await math.getByRole("button", { name: "Comprobar", exact: true }).click();
+
   await page.getByRole("link", { name: /^Repaso/ }).click();
-  await page.getByRole("button", { name: "Empezar repaso", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Ordenar con pistas" })).toBeVisible();
-  await expect(page.getByText(/7 va después de 4/)).toBeVisible();
-  await expect(page.getByRole("radio", { name: "A, B, C", exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Ver pista", exact: true }).click();
-  await expect(page.locator(".hint")).toBeVisible();
-  await page.getByRole("radio").first().check();
-  await page.getByRole("button", { name: "Comprobar", exact: true }).click();
-  await page.getByRole("button", { name: "Terminar repaso", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Ronda terminada" })).toBeVisible();
+  await page.getByRole("button", { name: "Empezar repaso", exact: true }).press("Enter");
+  const first = page.getByRole("heading", { name: "Pregunta 1 de 15", exact: true });
+  await expect(first).toBeFocused();
+  await expect(page.getByText("Ordenar con pistas", { exact: true })).toBeVisible();
+  const rightAnswer = page.getByRole("radio", { name: "4, 2, 7", exact: true });
+  await rightAnswer.check();
+  await expect(page.getByText(/Respuesta correcta/)).toHaveCount(0);
+  await page.reload();
+  await expect(rightAnswer).toBeChecked();
+
+  const next = page.getByRole("button", { name: "Siguiente", exact: true });
+  await next.click();
+  await expect(page.getByRole("heading", { name: "Pregunta 2 de 15", exact: true })).toBeFocused();
+  await expect(page.getByText("Números reales y operaciones", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Anterior", exact: true }).click();
+  await expect(rightAnswer).toBeChecked();
+  await next.click();
+
+  const prompts = new Set(["7 va después de 4. 2 va entre 4 y 7. ¿Qué orden cumple las dos pistas?"]);
+  for (let index = 2; index <= 15; index++) {
+    await expect(page.getByRole("heading", { name: `Pregunta ${index} de 15`, exact: true })).toBeVisible();
+    prompts.add(await page.locator("legend").innerText());
+    await page.getByRole("radio").first().check();
+    if (index < 15) await next.click();
+  }
+  expect(prompts.size).toBe(15);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+
+  await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Resultado del repaso" })).toBeFocused();
+  const solutions = page.getByRole("region", { name: "Soluciones" });
+  await expect(solutions.locator("details")).toHaveCount(15);
+  await solutions.getByText("Pregunta 1 · Correcta · Ordenar con pistas", { exact: true }).click();
+  await expect(solutions.getByText("Tu respuesta: 4, 2, 7", { exact: true })).toBeVisible();
+  await expect(solutions.getByText(/La segunda pista pone a 2/)).toBeVisible();
+  await page.getByRole("link", { name: "Ver progreso", exact: true }).click();
+  const answers = page.getByText("Preguntas resueltas", { exact: true }).locator("..");
+  await expect(answers.locator("strong")).toHaveText("17");
+  await page.reload();
+  await expect(answers.locator("strong")).toHaveText("17");
 });
 
-test("starts a long review before the next due date and lets the learner finish early", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 800 });
-  await page.clock.setFixedTime(new Date("2026-11-23T20:00:00Z"));
-  await page.goto("/#/plan");
-  await page.getByLabel("Minutos al día").fill("15");
-  await page.getByRole("button", { name: "Guardar plan", exact: true }).click();
-
+test("starts a review before the next due date and can deliver a partial round", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-11-23T20:00:00Z") });
   await page.goto("/#/clase/hc-orden/0");
   const practice = page.getByRole("region", { name: "Pregunta del banco", exact: true });
   await practice.getByRole("radio", { name: "A, B, C", exact: true }).check();
@@ -159,27 +190,41 @@ test("starts a long review before the next due date and lets the learner finish 
   await expect(practice.getByText("Respuesta correcta: B", { exact: true })).toBeVisible();
 
   await page.getByRole("link", { name: "Clase de hoy", exact: true }).click();
-  await expect(page.getByText("Puedes hacer un repaso largo con los temas que ya estudiaste.", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Ver repaso", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Estás al día" })).toBeVisible();
-  await page.getByRole("button", { name: "Empezar repaso largo", exact: true }).press("Enter");
-  const heading = page.getByRole("heading", { name: "Ordenar con pistas", exact: true });
-  const prompts = new Set<string>();
-  for (let index = 1; index <= 3; index++) {
-    await expect(page.getByText(`${index} de 14`, { exact: true })).toBeVisible();
-    await expect(heading).toBeFocused();
-    prompts.add(await page.locator("legend").innerText());
-    await page.getByRole("radio").first().check();
-    await page.getByRole("button", { name: "Comprobar", exact: true }).click();
-    if (index < 3) await page.getByRole("button", { name: "Siguiente pregunta", exact: true }).click();
-  }
-  expect(prompts.size).toBe(3);
-  await page.getByRole("button", { name: "Terminar ahora", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Ronda terminada" })).toBeFocused();
-  await expect(page.getByText("Respondiste 3 preguntas.", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Otra ronda larga", exact: true }).click();
-  await expect(page.getByText("1 de 14", { exact: true })).toBeVisible();
-  expect(prompts.has(await page.locator("legend").innerText())).toBe(false);
+  await page.getByRole("button", { name: "Empezar repaso", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Pregunta 1 de 14" })).toBeVisible();
+  const legend = page.locator("legend");
+  await expect(legend).toBeInViewport();
+  const prompt = await legend.innerText();
+  await page.clock.runFor(6000);
+  await page.getByRole("radio", { name: "4, 2, 7", exact: true }).check();
+  await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
+  await expect(page.getByText("13 preguntas sin responder.", { exact: true })).toBeVisible();
+  await page.evaluate(() => {
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (this === localStorage && key === "marie-cetys:study:v1") throw new DOMException("Test", "QuotaExceededError");
+      setItem.call(this, key, value);
+    };
+  });
+  await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
+  await expect(page.getByText(/Este navegador no pudo guardar el progreso/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("radio", { name: "4, 2, 7", exact: true })).toBeChecked();
+  await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
+  await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
+  await expect(page.getByText("1 de 14 correctas", { exact: true })).toBeVisible();
+  await expect(page.getByText("13 sin responder", { exact: true })).toBeVisible();
+  const attempts = await page.evaluate(() => {
+    const stored = JSON.parse(localStorage.getItem("marie-cetys:study:v1")!);
+    return stored.attempts.filter((item: { mode: string }) => item.mode === "review");
+  });
+  expect(attempts).toHaveLength(1);
+  expect(attempts[0].seconds).toBeGreaterThanOrEqual(5);
+  await page.getByRole("button", { name: "Otra ronda", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Pregunta 1 de 14" })).toBeVisible();
+  await expect(page.locator("legend")).not.toHaveText(prompt);
 });
 
 test("shows both guided exercises with the worked example and opens a saved follow-up", async ({ page }) => {
@@ -265,6 +310,51 @@ test("restores a submitted question and opens its saved doubt directly", async (
   await expect(exercise.getByText("Correcto", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Volver a intentar", exact: true }).click();
   await expect(exercise.getByRole("button", { name: "Comprobar", exact: true })).toBeDisabled();
+});
+
+test("renders matrix rows and columns in the lesson, review and mini-exam", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/#/clase/hc-matrices");
+  const rule = page.getByRole("region", { name: "Regla horizontal y regla vertical", exact: true });
+  const example = rule.locator(".worked-example");
+  const matrix = example.getByRole("table", { name: "Matriz de 3 filas y 3 columnas", exact: true });
+  const rows = matrix.getByRole("row");
+  await expect(rows).toHaveCount(3);
+  await expect(rows.nth(0).getByRole("cell")).toHaveText(["6", "9", "12"]);
+  await expect(rows.nth(1).getByRole("cell")).toHaveText(["10", "13", "16"]);
+  const missing = rows.nth(2).getByRole("cell").nth(2);
+  await expect(missing).toHaveAccessibleName("Casilla por completar");
+  await expect(missing).toHaveText("___");
+  await example.getByRole("radio", { name: "Sumar 3", exact: true }).check();
+  await example.getByRole("button", { name: "Comprobar paso", exact: true }).click();
+  await example.getByRole("button", { name: "Siguiente paso", exact: true }).click();
+  await expect(example.getByText("Paso 2 de 2", { exact: true })).toBeVisible();
+  await expect(matrix).toBeVisible();
+  await expect(example.getByText(/Completa esta matriz/)).not.toContainText("6 | 9 | 12");
+
+  const practice = rule.locator(".lesson-guided-practice");
+  await practice.getByRole("radio", { name: "20", exact: true }).check();
+  await practice.getByRole("button", { name: "Comprobar", exact: true }).click();
+  await expect(practice.getByText("Correcto", { exact: true })).toBeVisible();
+  await page.goto("/#/clase/hc-matrices/6");
+  const bank = page.getByRole("region", { name: "Pregunta del banco", exact: true });
+  await expect(bank.getByRole("table", { name: "Matriz de 4 filas y 4 columnas", exact: true })
+    .getByRole("row").nth(3).getByRole("cell")).toHaveText(["5", "6", "4", "___"]);
+
+  await page.getByRole("link", { name: /^Repaso/ }).click();
+  await page.getByRole("button", { name: "Empezar repaso", exact: true }).click();
+  await expect(page.getByRole("table", { name: "Matriz de 3 filas y 4 columnas", exact: true })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
+  await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
+  const solutions = page.getByRole("region", { name: "Soluciones", exact: true });
+  await solutions.getByText(/^Pregunta 1 ·/).click();
+  await expect(solutions.getByRole("table", { name: "Matriz de 3 filas y 4 columnas", exact: true })).toBeVisible();
+
+  await page.goto("/#/mini/hc-matrices");
+  await page.getByRole("button", { name: "Empezar miniexamen", exact: true }).click();
+  await expect(page.getByRole("table", { name: "Matriz de 3 filas y 3 columnas", exact: true })).toBeVisible();
 });
 
 test("shows the diagram with equivalent labels in diagram exercises", async ({ page }) => {
@@ -425,15 +515,16 @@ test("starts the due review with a class and returns to the selected lesson", as
   await page.getByRole("button", { name: "Iniciar clase", exact: true }).click();
   await expect(page).toHaveURL(/#\/repaso\/clase$/);
   await expect(page.getByRole("button", { name: "Empezar repaso", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Ordenar con pistas", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pregunta 1 de 14", exact: true })).toBeVisible();
 
   const runningClass = page.getByRole("region", { name: "Clase en curso", exact: true });
   const clock = runningClass.getByRole("timer", { name: "Tiempo de clase", exact: true });
   await page.getByRole("radio").first().check();
   await page.clock.fastForward("03:00");
   await expect(clock).toContainText("3 min");
-  await page.getByRole("button", { name: "Comprobar", exact: true }).click();
-  await page.getByRole("button", { name: "Continuar a la clase", exact: true }).click();
+  await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
+  await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
+  await page.getByRole("link", { name: "Continuar a la clase", exact: true }).click();
   await expect(page).toHaveURL(/#\/clase\/mat-enteros$/);
   await expect(page.getByRole("heading", { name: "Números reales y operaciones", level: 1 })).toBeVisible();
 

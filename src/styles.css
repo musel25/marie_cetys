@@ -179,6 +179,8 @@ progress::-webkit-progress-value { background: var(--forest); }
 .question-details[open] > summary { border-block-end: 1px solid var(--line); }
 .exercise { padding: 1.1rem; display: grid; gap: .65rem; }
 .exercise-prompt { white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 650; line-height: 1.58; max-inline-size: 100%; }
+.question-matrix { inline-size: min(100%, 13rem); margin-block: .7rem; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.question-matrix td { border: 1px solid #a4b5a8; padding: .4rem .25rem; background: var(--white); text-align: center; overflow-wrap: anywhere; }
 .answers { display: grid; gap: .5rem; margin-block-start: .85rem; }
 .answer { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: .5rem; align-items: center; min-block-size: 2.75rem; padding: .46rem .65rem; border: 1px solid #ced9ce; border-radius: .55rem; cursor: pointer; }
 .answer:has(input:checked) { border-color: #40775e; background: #edf4e7; }
@@ -217,7 +219,7 @@ progress::-webkit-progress-value { background: var(--forest); }
 .source-panel, .due-topics, .backups { margin-block-start: 1.1rem; }
 .review-state { max-inline-size: 46rem; }
 .review-work { max-inline-size: 53rem; }
-.review-work .exercise { padding-inline: 0; }
+.review-work .question-actions { margin-block-start: .9rem; }
 .review-actions { margin-block-start: .7rem; }
 .exam-area p, .timer { display: flex; gap: .5rem; align-items: center; }
 .timer { font-variant-numeric: tabular-nums; font-weight: 800; }
