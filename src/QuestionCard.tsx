@@ -51,19 +51,47 @@ export function QuestionVisual({ prompt }: { prompt: string }) {
   </div>;
 }
 
-export function AnswerOptions({ options, selection, answer, revealed, lang, required = true, onSelect }: {
+export function AnswerOptions({ options, selection, answer, revealed, lang, onSelect }: {
   options: string[]; selection: number | null; answer: number; revealed: boolean;
-  lang?: string; required?: boolean; onSelect: (index: number) => void;
+  lang?: string; onSelect: (index: number) => void;
 }) {
   const group = useId();
   return <div className="answers">{options.map((option, index) => (
     <label className="answer" key={option} data-correct={revealed && index === answer}
       data-wrong={revealed && selection === index && index !== answer}>
-      <input type="radio" name={group} required={required} checked={selection === index} onChange={() => onSelect(index)} />
+      <input type="radio" name={group} required checked={selection === index} onChange={() => onSelect(index)} />
       <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
       <span lang={lang}>{option}</span>
     </label>
   ))}</div>;
+}
+
+export function FirstAnswerQuestion({ question, selection, lang, disabled, promptRef, onSelect }: {
+  question: Question; selection: number | null; lang?: string; disabled?: boolean;
+  promptRef?: RefObject<HTMLLegendElement | null>; onSelect: (index: number) => void;
+}) {
+  const answered = selection !== null;
+  const correct = selection === question.answer;
+  return <>
+    <fieldset lang={lang} disabled={disabled || answered}>
+      <legend ref={promptRef} className="exercise-prompt">{questionText(question.prompt)}</legend>
+      <QuestionVisual prompt={question.prompt} />
+      <div className="answers">
+        {question.options.map((option, index) => <button type="button" className="answer" key={option}
+          data-correct={answered && index === question.answer} data-wrong={selection === index && !correct}
+          onClick={() => onSelect(index)}>
+          <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
+          <span>{option}{selection === index && <span className="sr-only" lang="es"> (Tu respuesta)</span>}</span>
+        </button>)}
+      </div>
+    </fieldset>
+    <div role="status">
+      {answered && <div className={`feedback answer-feedback ${correct ? "correct" : "wrong"}`}>
+        <strong>{correct ? "Correcto" : "Incorrecto"}</strong>
+        {!correct && <p>Respuesta correcta: <span lang={lang}>{question.options[question.answer]}</span></p>}
+      </div>}
+    </div>
+  </>;
 }
 
 export function useQuestionTime(prompt: RefObject<HTMLLegendElement | null>, questionId: string | undefined, active: boolean) {

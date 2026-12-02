@@ -159,9 +159,6 @@ progress::-webkit-progress-value { background: var(--forest); }
 .lesson-rail .check-label { display: flex; margin-block: .4rem .65rem; }
 .mini-sheet { max-inline-size: 50rem; }
 .mini-sheet > p { margin-block: .65rem .9rem; }
-.mini-feedback { margin-block-start: .75rem; }
-.mini-sheet .answer { grid-template-columns: auto minmax(0, 1fr); text-align: start; color: inherit; background: var(--white); }
-.mini-sheet .answer:disabled { opacity: 1; }
 .mini-stats { gap: .7rem 2.2rem; margin-block: 1rem; }
 .mini-stats div { display: grid; gap: .2rem; }
 .mini-stats strong { font-size: 1.45rem; font-variant-numeric: tabular-nums; }
@@ -185,6 +182,8 @@ progress::-webkit-progress-value { background: var(--forest); }
 .question-matrix td { border: 1px solid #a4b5a8; padding: .4rem .25rem; background: var(--white); text-align: center; overflow-wrap: anywhere; }
 .answers { display: grid; gap: .5rem; margin-block-start: .85rem; }
 .answer { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: .5rem; align-items: center; min-block-size: 2.75rem; padding: .46rem .65rem; border: 1px solid #ced9ce; border-radius: .55rem; cursor: pointer; }
+button.answer { grid-template-columns: auto minmax(0, 1fr); text-align: start; color: inherit; background: var(--white); }
+button.answer:disabled { opacity: 1; cursor: default; }
 .answer:has(input:checked) { border-color: #40775e; background: #edf4e7; }
 .answer[data-correct=true] { border-color: #4f8355; background: #e7f2e2; }
 .answer[data-wrong=true] { border-color: #a55544; background: #fff0e9; }
@@ -192,6 +191,7 @@ progress::-webkit-progress-value { background: var(--forest); }
 .answer-letter { display: grid; place-items: center; inline-size: 1.55rem; block-size: 1.55rem; border-radius: .35rem; background: #e8eee5; color: var(--forest); font-size: .78rem; font-weight: 750; }
 .answer span:last-child { overflow-wrap: anywhere; }
 .feedback { padding: .75rem .85rem; border-radius: .55rem; border-inline-start: 4px solid; }
+.answer-feedback { margin-block-start: .75rem; }
 .feedback p { margin-block-start: .25rem; }
 .feedback.correct { background: #e7f2e2; border-color: #4f8355; }
 .feedback.wrong { background: #fff0e9; border-color: #a55544; }

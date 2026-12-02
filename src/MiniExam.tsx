@@ -4,7 +4,7 @@ import { miniFormCount, miniQuestions } from "./content/mini";
 import { miniHistory, nextMiniForm, studyDay } from "./study";
 import type { Lesson, MiniResult } from "./types";
 import { AreaTag, elapsedTime, Icon, lessonHref } from "./ui";
-import { QuestionVisual, questionText } from "./QuestionCard";
+import { FirstAnswerQuestion, QuestionVisual, questionText } from "./QuestionCard";
 
 type MiniRun = {
   id: string;
@@ -94,6 +94,11 @@ export default function MiniExam({ lesson, results, onFinish }: {
     focusHeading();
   }
 
+  function answerQuestion(index: number) {
+    if (!run || run.answers[run.current] !== null) return;
+    update({ ...run, answers: run.answers.map((answer, position) => position === run.current ? index : answer) });
+  }
+
   async function finish() {
     if (!run || result || saving.current || run.answers.some(answer => answer === null)) return;
     const at = Date.now();
@@ -113,8 +118,6 @@ export default function MiniExam({ lesson, results, onFinish }: {
   const previous = result && history.slice(history.indexOf(result) + 1)
     .find(entry => entry.answers.length === result.answers.length);
   const question = run && items[run.current];
-  const selection = run?.answers[run.current] ?? null;
-  const correct = selection === question?.answer;
   const spent = run ? Math.max(0, Math.floor((now - run.started) / 1000)) : 0;
   return <>
     <header className="lesson-header">
@@ -126,7 +129,7 @@ export default function MiniExam({ lesson, results, onFinish }: {
     {!active && !result && <section className="worksheet mini-sheet">
       <h2 ref={heading} tabIndex={-1}>{miniQuestionCount} preguntas</h2>
       <p>El cronómetro va desde que empiezas hasta que entregas.</p>
-      <p>Al elegir una respuesta, verás si es correcta. Tu primera respuesta es definitiva.</p>
+      <p>Solo cuenta tu primera respuesta. Si te equivocas, verás la respuesta correcta en la misma pregunta.</p>
       <p>Al terminar verás tu tiempo, tus aciertos y las soluciones.</p>
       {history[0] && <p className="mini-previous">Último intento · {history[0].correct} de {history[0].answers.length} · {elapsedTime(history[0].seconds)}</p>}
       <button className="button primary" onClick={start}>Empezar miniexamen</button>
@@ -136,23 +139,7 @@ export default function MiniExam({ lesson, results, onFinish }: {
         <h2 ref={heading} tabIndex={-1}>Pregunta {run.current + 1} de {run.answers.length}</h2>
         <span className="timer" role="timer" aria-label="Tiempo transcurrido"><Icon name="clock" size={17}/><time dateTime={`PT${spent}S`}>{elapsedTime(spent)}</time></span>
       </div>
-      <fieldset lang={questionLanguage} disabled={selection !== null}>
-        <legend className="exercise-prompt">{questionText(question.prompt)}</legend>
-        <QuestionVisual prompt={question.prompt} />
-        <div className="answers">
-          {question.options.map((option, index) => <button type="button" className="answer" key={option}
-            data-correct={selection === index && correct} data-wrong={selection === index && !correct}
-            onClick={() => update({ ...run, answers: run.answers.map((answer, position) => position === run.current ? index : answer) })}>
-            <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
-            <span>{option}{selection === index && <span className="sr-only"> (Tu respuesta)</span>}</span>
-          </button>)}
-        </div>
-      </fieldset>
-      <div role="status">
-        {selection !== null && <p className={`feedback mini-feedback ${correct ? "correct" : "wrong"}`}>
-          <strong>{correct ? "Correcto" : "Incorrecto"}</strong>
-        </p>}
-      </div>
+      <FirstAnswerQuestion question={question} selection={run.answers[run.current]} lang={questionLanguage} onSelect={answerQuestion} />
       <div className="row question-actions">
         <button className="button secondary" disabled={run.current === 0} onClick={() => changeQuestion(run.current - 1)}>Anterior</button>
         {run.current < run.answers.length - 1 && <button className="button primary" disabled={run.answers[run.current] === null} onClick={() => changeQuestion(run.current + 1)}>Siguiente</button>}

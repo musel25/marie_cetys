@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { curriculum, lessonById } from "./content";
 import { questions, reviewLimit, reviewQuestions, studyDay } from "./study";
-import { AnswerOptions, QuestionVisual, questionText, useQuestionTime } from "./QuestionCard";
+import { FirstAnswerQuestion, QuestionVisual, questionText, useQuestionTime } from "./QuestionCard";
 import { AreaTag, elapsedTime, Icon, lessonHref, miniHref, PageHeading } from "./ui";
 import type { Attempt, Lesson, Question, StudyState } from "./types";
 
@@ -106,7 +106,7 @@ export default function Review({ due, studied, state, classId, classLesson, clas
   }
 
   function edit(index: number, selection?: number) {
-    if (!run) return;
+    if (!run || (selection !== undefined && run.answers[run.index] !== null)) return;
     const elapsed = takeElapsed();
     const elapsedMs = run.elapsedMs.map((time, position) =>
       position === run.index ? Math.min(maxQuestionTime, time + elapsed) : time);
@@ -194,12 +194,8 @@ export default function Review({ due, studied, state, classId, classLesson, clas
           <span>{items.length - unanswered} de {items.length} respondidas</span>
         </div>
         <div className="section-title"><span>{lesson.title}</span><AreaTag area={lesson.area} /></div>
-        <fieldset disabled={saving}>
-          <legend ref={prompt} className="exercise-prompt" lang={lang}>{questionText(question.prompt)}</legend>
-          <QuestionVisual prompt={question.prompt} />
-          <AnswerOptions options={question.options} selection={run.answers[run.index]} answer={question.answer}
-            revealed={false} required={false} lang={lang} onSelect={selection => edit(run.index, selection)} />
-        </fieldset>
+        <FirstAnswerQuestion question={question} selection={run.answers[run.index]} lang={lang} disabled={saving}
+          promptRef={prompt} onSelect={selection => edit(run.index, selection)} />
         <div className="row question-actions">
           <button className="button secondary" disabled={saving || run.index === 0} onClick={() => edit(run.index - 1)}>Anterior</button>
           {run.index < items.length - 1 && <button className="button primary" disabled={saving} onClick={() => edit(run.index + 1)}>Siguiente</button>}
@@ -226,7 +222,7 @@ export default function Review({ due, studied, state, classId, classLesson, clas
     <section className="panel review-state">
       <h2 ref={heading} tabIndex={-1}>{due.length ? `${due.length} ${due.length === 1 ? "tema pendiente" : "temas pendientes"}`
         : count ? "Estás al día" : "Aún no tienes temas para repasar"}</h2>
-      {count > 0 ? <p>{count} preguntas de temas ya vistos. Practica más los temas en los que te equivocas o tardas más. Verás tus aciertos y las soluciones al entregar.</p>
+      {count > 0 ? <p>{count} preguntas de temas ya vistos. Solo cuenta tu primera respuesta. Si te equivocas, verás la respuesta correcta en la misma pregunta. Al entregar, verás tus aciertos y las soluciones.</p>
         : !classHref && <p>Practica un tema para poder repasarlo aquí.</p>}
       <div className="row">
         {classHref ? <a className="button primary" href={classHref}>Continuar a la clase</a>

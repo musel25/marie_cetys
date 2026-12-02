@@ -147,25 +147,27 @@ test("mixes due and recent topics in one review exam and saves the result", asyn
   const first = page.getByRole("heading", { name: "Pregunta 1 de 15", exact: true });
   await expect(first).toBeFocused();
   await expect(page.getByText("Ordenar con pistas", { exact: true })).toBeVisible();
-  const rightAnswer = page.getByRole("radio", { name: "4, 2, 7", exact: true });
-  await rightAnswer.check();
   await expect(page.getByText(/Respuesta correcta/)).toHaveCount(0);
+  const rightAnswer = page.getByRole("button", { name: "4, 2, 7", exact: true });
+  await rightAnswer.click();
+  const selectedAnswer = page.getByRole("button", { name: "4, 2, 7 (Tu respuesta)", exact: true });
+  await expect(page.getByText("Correcto", { exact: true })).toBeVisible();
   await page.reload();
-  await expect(rightAnswer).toBeChecked();
+  await expect(selectedAnswer).toBeDisabled();
 
   const next = page.getByRole("button", { name: "Siguiente", exact: true });
   await next.click();
   await expect(page.getByRole("heading", { name: "Pregunta 2 de 15", exact: true })).toBeFocused();
   await expect(page.getByText("Números reales y operaciones", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Anterior", exact: true }).click();
-  await expect(rightAnswer).toBeChecked();
+  await expect(selectedAnswer).toBeDisabled();
   await next.click();
 
   const prompts = new Set(["7 va después de 4. 2 va entre 4 y 7. ¿Qué orden cumple las dos pistas?"]);
   for (let index = 2; index <= 15; index++) {
     await expect(page.getByRole("heading", { name: `Pregunta ${index} de 15`, exact: true })).toBeVisible();
     prompts.add(await page.locator("legend").innerText());
-    await page.getByRole("radio").first().check();
+    await page.getByRole("group").getByRole("button").first().click();
     if (index < 15) await next.click();
   }
   expect(prompts.size).toBe(15);
@@ -202,7 +204,14 @@ test("starts a review before the next due date and can deliver a partial round",
   await expect(legend).toBeInViewport();
   const prompt = await legend.innerText();
   await page.clock.runFor(6000);
-  await page.getByRole("radio", { name: "4, 2, 7", exact: true }).check();
+  await page.getByText("4, 7, 2", { exact: true }).click();
+  const feedback = page.getByRole("status").filter({ hasText: "Incorrecto" });
+  await expect(feedback).toHaveText("Incorrecto Respuesta correcta: 4, 2, 7", { useInnerText: true });
+  const correctAnswer = page.getByRole("button", { name: "4, 2, 7", exact: true });
+  const firstAnswer = page.getByRole("button", { name: "4, 7, 2 (Tu respuesta)", exact: true });
+  await expect(correctAnswer).toBeDisabled();
+  await correctAnswer.click({ force: true });
+  await expect(firstAnswer).toBeVisible();
   await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
   await expect(page.getByText("13 preguntas sin responder.", { exact: true })).toBeVisible();
   await page.evaluate(() => {
@@ -215,16 +224,22 @@ test("starts a review before the next due date and can deliver a partial round",
   await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
   await expect(page.getByText(/Este navegador no pudo guardar el progreso/)).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("radio", { name: "4, 2, 7", exact: true })).toBeChecked();
+  await expect(firstAnswer).toBeVisible();
+  await expect(feedback).toHaveText("Incorrecto Respuesta correcta: 4, 2, 7", { useInnerText: true });
   await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
   await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
-  await expect(page.getByText("1 de 14 correctas", { exact: true })).toBeVisible();
+  await expect(page.getByText("0 de 14 correctas", { exact: true })).toBeVisible();
   await expect(page.getByText("13 sin responder", { exact: true })).toBeVisible();
+  const solutions = page.getByRole("region", { name: "Soluciones" });
+  await solutions.getByText("Pregunta 1 · Incorrecta · Ordenar con pistas", { exact: true }).click();
+  await expect(solutions.getByText("Tu respuesta: 4, 7, 2", { exact: true })).toBeVisible();
+  await expect(solutions.getByText("4, 2, 7", { exact: true })).toBeVisible();
   const attempts = await page.evaluate(() => {
     const stored = JSON.parse(localStorage.getItem("marie-cetys:study:v1")!);
     return stored.attempts.filter((item: { mode: string }) => item.mode === "review");
   });
   expect(attempts).toHaveLength(1);
+  expect(attempts[0]).toMatchObject({ correct: false, selection: 0 });
   expect(attempts[0].seconds).toBeGreaterThanOrEqual(5);
   await page.getByRole("button", { name: "Otra ronda", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Pregunta 1 de 14" })).toBeVisible();
@@ -349,7 +364,7 @@ test("renders matrix rows and columns in the lesson, review and mini-exam", asyn
   await page.getByRole("button", { name: "Empezar repaso", exact: true }).click();
   await expect(page.getByRole("table", { name: "Matriz de 3 filas y 4 columnas", exact: true })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
-  await page.getByRole("radio").first().check();
+  await page.getByRole("group").getByRole("button").first().click();
   await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
   await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
   const solutions = page.getByRole("region", { name: "Soluciones", exact: true });
@@ -523,7 +538,7 @@ test("starts the due review with a class and returns to the selected lesson", as
 
   const runningClass = page.getByRole("region", { name: "Clase en curso", exact: true });
   const clock = runningClass.getByRole("timer", { name: "Tiempo de clase", exact: true });
-  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "4, 7, 2", exact: true }).click();
   await page.clock.fastForward("03:00");
   await expect(clock).toContainText("3 min");
   await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
@@ -566,7 +581,7 @@ test("the orthography lesson goes from guided practice straight to a ten-questio
   await miniLink.click();
   await expect(page.getByRole("heading", { name: "10 preguntas", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Empezar miniexamen" }).click();
-  const feedback = page.getByRole("status").filter({ hasText: /^(Correcto|Incorrecto)$/ });
+  const feedback = page.getByRole("status").filter({ hasText: /^(Correcto|Incorrecto)/ });
   let correct = 0;
   for (let index = 0; index < 10; index++) {
     await expect(page.getByRole("heading", { name: `Pregunta ${index + 1} de 10` })).toBeVisible();
@@ -579,7 +594,7 @@ test("the orthography lesson goes from guided practice straight to a ten-questio
     if (index === 7) {
       await page.reload();
       await expect(options.first()).toHaveAccessibleName(/\(Tu respuesta\)$/);
-      await expect(feedback).toHaveText(answerFeedback);
+      await expect(feedback).toHaveText(answerFeedback, { useInnerText: true });
       await expect(page.getByRole("button", { name: "Entregar miniexamen" })).toBeDisabled();
     }
     if (index < 9) await page.getByRole("button", { name: "Siguiente", exact: true }).click();
@@ -608,15 +623,15 @@ test("keeps the first mini-exam answer after feedback and navigation", async ({ 
   const wrongText = "El jueves, Félix ira a Ensenada.";
   const wrongAnswer = page.getByRole("button", { name: wrongText, exact: true });
   const correctText = "El jueves, Félix irá a Ensenada.";
-  const correctLabel = page.getByText(correctText, { exact: true });
+  const feedback = page.getByRole("status").filter({ hasText: "Incorrecto" });
   for (let index = 0; index < 4; index++) await page.keyboard.press("Tab");
   await expect(wrongAnswer).toBeFocused();
   await page.keyboard.press("Space");
-  await expect(page.getByText("Incorrecto", { exact: true })).toBeVisible();
+  await expect(feedback).toHaveText(`Incorrecto Respuesta correcta: ${correctText}`, { useInnerText: true });
   const correctAnswer = page.getByRole("button", { name: correctText, exact: true });
   const chosenAnswer = page.getByRole("button", { name: wrongText + " (Tu respuesta)", exact: true });
   await expect(correctAnswer).toBeDisabled();
-  await correctLabel.click({ force: true });
+  await correctAnswer.click({ force: true });
   await expect(chosenAnswer).toBeVisible();
 
   await page.getByRole("button", { name: "Siguiente", exact: true }).click();
@@ -624,7 +639,7 @@ test("keeps the first mini-exam answer after feedback and navigation", async ({ 
   await page.getByRole("button", { name: "Anterior", exact: true }).click();
   await expect(chosenAnswer).toBeVisible();
   await expect(correctAnswer).toBeDisabled();
-  await expect(page.getByText("Incorrecto", { exact: true })).toBeVisible();
+  await expect(feedback).toHaveText(`Incorrecto Respuesta correcta: ${correctText}`, { useInnerText: true });
 });
 
 for (const skill of ["mat-enteros", "en-sentence-order"]) {
