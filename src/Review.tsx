@@ -1,6 +1,11 @@
 import { useRef, useState } from "react";
 import { curriculum, lessonById } from "./content";
-import { questions, reviewLimit, reviewQuestions, studyDay } from "./study";
+import { allLessonQuestions, hashString, resolveQuestion, shuffleOptionOrder } from "./content/bank";
+import { hasGenerator } from "./content/generators";
+import {
+  paceStatus, retryQuestionFor, reviewLimit, reviewQuestions, studyDay,
+  targetSecondsForSkill, type ReviewBacklog,
+} from "./study";
 import { FirstAnswerQuestion, QuestionVisual, questionText, useQuestionTime } from "./QuestionCard";
 import { AreaTag, elapsedTime, Icon, lessonHref, miniHref, PageHeading } from "./ui";
 import type { Attempt, Lesson, Question, StudyState } from "./types";
@@ -11,51 +16,132 @@ type ReviewRun = {
   questionIds: string[];
   answers: (number | null)[];
   elapsedMs: number[];
+  optionOrders: number[][];
+  retryFlags: boolean[];
   classId?: string;
   finished?: boolean;
 };
 
-const bank = new Map(curriculum.flatMap(lesson => questions(lesson).map(item => [item.id, item] as const)));
 const maxQuestionTime = 300_000;
+
+function readStorage(key: string): string | null {
+  try {
+    return localStorage.getItem(key) ?? sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage(key: string, value: ReviewRun | null) {
+  for (const store of [localStorage, sessionStorage]) {
+    try {
+      if (value) store.setItem(key, JSON.stringify(value));
+      else store.removeItem(key);
+    } catch { /* continue if browser storage is full or unavailable */ }
+  }
+}
+
+function validOptionOrder(order: unknown, length: number): order is number[] {
+  return Array.isArray(order) && order.length === length &&
+    order.every(value => Number.isInteger(value) && value >= 0 && value < length) &&
+    new Set(order).size === length;
+}
 
 function loadRun(key: string, classId: string | undefined): ReviewRun | null {
   try {
-    const run = JSON.parse(sessionStorage.getItem(key) ?? "null") as ReviewRun | null;
-    if (run && run.classId === classId && typeof run.id === "string" &&
-        (run.finished === undefined || typeof run.finished === "boolean") &&
-        Array.isArray(run.questionIds) && run.questionIds.length <= reviewLimit &&
-        new Set(run.questionIds).size === run.questionIds.length &&
-        Number.isInteger(run.index) && run.index >= 0 && run.index < run.questionIds.length &&
-        Array.isArray(run.answers) && run.answers.length === run.questionIds.length &&
-        Array.isArray(run.elapsedMs) && run.elapsedMs.length === run.questionIds.length &&
-        run.questionIds.every((id, index) => {
-          const item = bank.get(id);
-          const selection = run.answers[index];
-          const time = run.elapsedMs[index];
-          return item && (selection === null || (Number.isInteger(selection) && selection >= 0 && selection < item.options.length)) &&
-            Number.isFinite(time) && time >= 0 && time <= maxQuestionTime;
-        })) return run;
+    const run = JSON.parse(readStorage(key) ?? "null") as Partial<ReviewRun> | null;
+    if (!run || run.classId !== classId || typeof run.id !== "string" ||
+        (run.finished !== undefined && typeof run.finished !== "boolean") ||
+        !Array.isArray(run.questionIds) || run.questionIds.length === 0 || run.questionIds.length > reviewLimit * 2 ||
+        !Number.isInteger(run.index) || run.index! < 0 || run.index! >= run.questionIds.length ||
+        !Array.isArray(run.answers) || run.answers.length !== run.questionIds.length ||
+        !Array.isArray(run.elapsedMs) || run.elapsedMs.length !== run.questionIds.length) {
+      return null;
+    }
+    const optionOrders: number[][] = [];
+    const retryFlags: boolean[] = [];
+    for (let index = 0; index < run.questionIds.length; index++) {
+      const id = run.questionIds[index];
+      const item = typeof id === "string" ? resolveQuestion(id) : undefined;
+      const selection = run.answers[index];
+      const time = run.elapsedMs[index];
+      if (!item) return null;
+      if (selection !== null && (!Number.isInteger(selection) || selection < 0 || selection >= item.options.length)) return null;
+      if (!Number.isFinite(time) || time < 0 || time > maxQuestionTime) return null;
+      const rawOrder = run.optionOrders?.[index];
+      optionOrders.push(validOptionOrder(rawOrder, item.options.length)
+        ? rawOrder
+        : shuffleOptionOrder(`${run.id}:${item.id}:${index}`, item.options.length));
+      retryFlags.push(Boolean(run.retryFlags?.[index]));
+    }
+    return {
+      id: run.id,
+      index: run.index!,
+      questionIds: run.questionIds,
+      answers: run.answers,
+      elapsedMs: run.elapsedMs,
+      optionOrders,
+      retryFlags,
+      classId,
+      finished: run.finished,
+    };
   } catch { /* a new review can start without a saved draft */ }
   return null;
 }
 
 function createRun(items: Question[], classId: string | undefined): ReviewRun | null {
-  return items.length ? {
-    id: crypto.randomUUID(), index: 0, classId,
-    questionIds: items.map(item => item.id), answers: items.map(() => null), elapsedMs: items.map(() => 0),
-  } : null;
+  if (!items.length) return null;
+  const id = crypto.randomUUID();
+  return {
+    id,
+    index: 0,
+    classId,
+    questionIds: items.map(item => item.id),
+    answers: items.map(() => null),
+    elapsedMs: items.map(() => 0),
+    optionOrders: items.map((item, index) => shuffleOptionOrder(`${id}:${item.id}:${index}`, item.options.length)),
+    retryFlags: items.map(() => false),
+  };
 }
 
-function Topics({ due, results }: { due: Lesson[]; results: StudyState["miniResults"] }) {
+function displayQuestion(item: Question, order: number[]): Question {
+  return {
+    ...item,
+    options: order.map(position => item.options[position]),
+    answer: order.indexOf(item.answer),
+  };
+}
+
+function formatPaceNote(seconds: number, targetSeconds: number) {
+  if (seconds <= 0) return undefined;
+  const pace = paceStatus(seconds, targetSeconds);
+  const label = elapsedTime(seconds);
+  if (pace === "on_pace") return `Tiempo: ${label} · A tiempo (meta: ${targetSeconds} s)`;
+  if (pace === "slow") return `Tiempo: ${label} · Lento (meta: ${targetSeconds} s)`;
+  if (pace === "very_slow") return `Tiempo: ${label} · Muy lento (meta: ${targetSeconds} s)`;
+  return undefined;
+}
+
+function Topics({ due, backlog, results }: {
+  due: Lesson[]; backlog: ReviewBacklog; results: StudyState["miniResults"];
+}) {
   const minis = new Map([...results].sort((a, b) => a.at - b.at).map(entry => [entry.skill, entry]));
   const available = curriculum.filter(item => minis.has(item.id) && !due.includes(item));
+  const overdueIds = new Set(backlog.overdueTopics.map(topic => topic.id));
   return <>
     {due.length > 0 && <section className="panel due-topics">
       <h2>Temas pendientes</h2>
-      <ul className="plain-list">{due.map(item => <li key={item.id}>
-        <a href={lessonHref(item.id)}>{item.title}</a>
-        <a href={miniHref(item.id)} aria-label={`Miniexamen de ${item.title}`}>Miniexamen</a>
-      </li>)}</ul>
+      <ul className="plain-list">{due.map(item => {
+        const quota = backlog.topicQuotas.get(item.id) ?? 0;
+        const overdue = overdueIds.has(item.id);
+        return <li key={item.id}>
+          <div>
+            <a href={lessonHref(item.id)}>{item.title}</a>
+            {quota > 0 && <p>{quota} {quota === 1 ? "pregunta pendiente" : "preguntas pendientes"}{overdue ? " · de días anteriores" : ""}</p>}
+          </div>
+          <a href={miniHref(item.id)} aria-label={`Miniexamen de ${item.title}`}>Miniexamen</a>
+        </li>;
+      })}</ul>
     </section>}
     {available.length > 0 && <section className="panel due-topics">
       <h2>Miniexámenes para repetir</h2>
@@ -66,18 +152,24 @@ function Topics({ due, results }: { due: Lesson[]; results: StudyState["miniResu
   </>;
 }
 
-export default function Review({ due, studied, state, classId, classLesson, classRunning, onAttempts, onFlag }: {
-  due: Lesson[]; studied: Lesson[]; state: StudyState; classId?: string; classLesson?: Lesson; classRunning: boolean;
+export default function Review({ due, studied, backlog, today, state, classId, classLesson, classRunning, onAttempts, onFlag }: {
+  due: Lesson[]; studied: Lesson[]; backlog: ReviewBacklog; today: string; state: StudyState;
+  classId?: string; classLesson?: Lesson; classRunning: boolean;
   onAttempts: (items: Attempt[]) => Promise<boolean>; onFlag: (id: string) => void;
 }) {
-  const key = classId ? "marie-cetys:review:class:v1" : "marie-cetys:review:v1";
-  const selectRound = () => createRun(reviewQuestions(studied, state.attempts, due, state.miniResults), classId);
+  const key = classId ? "marie-cetys:review:class:v2" : "marie-cetys:review:v2";
+  const selectRound = () => createRun(
+    reviewQuestions(studied, state.attempts, due, state.miniResults, {
+      today, flagged: state.flagged, seed: Date.now() % 900_000 + state.attempts.length * 37,
+    }),
+    classId,
+  );
   const [run, setRun] = useState(() => loadRun(key, classId) ?? (classId ? selectRound() : null));
   const [confirm, setConfirm] = useState(false);
   const [saving, setSaving] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const prompt = useRef<HTMLLegendElement>(null);
-  const items = run?.questionIds.map(id => bank.get(id)!) ?? [];
+  const items = run?.questionIds.map(id => resolveQuestion(id)!) ?? [];
   const question = run && items[run.index];
   const lesson = question && lessonById.get(question.skill);
   const classHref = classLesson && lessonHref(classLesson.id);
@@ -87,10 +179,7 @@ export default function Review({ due, studied, state, classId, classLesson, clas
 
   function update(next: ReviewRun | null) {
     setRun(next);
-    try {
-      if (next) sessionStorage.setItem(key, JSON.stringify(next));
-      else sessionStorage.removeItem(key);
-    } catch { /* continue in memory */ }
+    writeStorage(key, next);
   }
 
   function focusHeading() {
@@ -105,14 +194,49 @@ export default function Review({ due, studied, state, classId, classLesson, clas
     }
   }
 
-  function edit(index: number, selection?: number) {
-    if (!run || (selection !== undefined && run.answers[run.index] !== null)) return;
+  function edit(index: number, displayedSelection?: number) {
+    if (!run || (displayedSelection !== undefined && run.answers[run.index] !== null)) return;
     const elapsed = takeElapsed();
     const elapsedMs = run.elapsedMs.map((time, position) =>
       position === run.index ? Math.min(maxQuestionTime, time + elapsed) : time);
-    const answers = run.answers.map((answer, position) => position === run.index ? selection ?? answer : answer);
+    const currentItem = items[run.index];
+    const order = run.optionOrders[run.index];
+    const canonicalSelection = displayedSelection !== undefined && order ? order[displayedSelection] : undefined;
+    const answers = run.answers.map((answer, position) => position === run.index ? canonicalSelection ?? answer : answer);
+
+    let questionIds = run.questionIds;
+    let optionOrders = run.optionOrders;
+    let retryFlags = run.retryFlags;
+    let nextAnswers = answers;
+    let nextElapsed = elapsedMs;
+
+    // Queue a fresh variation at the end of the round when the first answer is wrong.
+    if (canonicalSelection !== undefined && currentItem && canonicalSelection !== currentItem.answer &&
+        !run.retryFlags[run.index] && run.questionIds.length < reviewLimit * 2) {
+      const excludedIds = new Set(run.questionIds);
+      const excludedPrompts = new Set(items.map(item => item.prompt));
+      const retry = retryQuestionFor(
+        currentItem, excludedIds, excludedPrompts,
+        hashString(run.id) + run.questionIds.length * 101,
+      );
+      const retryIndex = run.questionIds.length;
+      questionIds = [...run.questionIds, retry.id];
+      nextAnswers = [...answers, null];
+      nextElapsed = [...elapsedMs, 0];
+      optionOrders = [...run.optionOrders, shuffleOptionOrder(`${run.id}:retry:${retryIndex}:${retry.id}`, retry.options.length)];
+      retryFlags = [...run.retryFlags, true];
+    }
+
     setConfirm(false);
-    update({ ...run, index, answers, elapsedMs });
+    update({
+      ...run,
+      index,
+      questionIds,
+      answers: nextAnswers,
+      elapsedMs: nextElapsed,
+      optionOrders,
+      retryFlags,
+    });
     if (index !== run.index) focusHeading();
   }
 
@@ -129,8 +253,16 @@ export default function Review({ due, studied, state, classId, classLesson, clas
       if (selection === null) return [];
       const elapsed = run.elapsedMs[index];
       return [{
-        id: `${run.id}:${item.id}`, skill: item.skill, item: item.id, mode: "review", reviewId: run.id,
-        at, day, selection, correct: selection === item.answer, help: false,
+        id: `${run.id}:${index}`,
+        skill: item.skill,
+        item: item.id,
+        mode: "review",
+        reviewId: run.id,
+        at: at + index,
+        day,
+        selection,
+        correct: selection === item.answer,
+        help: false,
         seconds: elapsed > 0 ? Math.max(1, Math.round(elapsed / 1000)) : 0,
       }];
     });
@@ -148,14 +280,35 @@ export default function Review({ due, studied, state, classId, classLesson, clas
   const title = classHref ? "Repaso de inicio" : "Repaso";
   if (run?.finished) {
     const correct = items.filter((item, index) => item.answer === run.answers[index]).length;
+    const onPace = items.filter((item, index) => {
+      if (item.answer !== run.answers[index]) return false;
+      const secs = run.elapsedMs[index] > 0 ? Math.max(1, Math.round(run.elapsedMs[index] / 1000)) : 0;
+      return secs > 0 && secs <= targetSecondsForSkill(item.skill);
+    }).length;
+    const timedAnswered = items.filter((_, index) => run.answers[index] !== null && run.elapsedMs[index] > 0).length;
+    const nextRoundLabel = backlog.totalPending > 0
+      ? `Otra ronda (${backlog.totalPending} ${backlog.totalPending === 1 ? "pendiente" : "pendientes"})`
+      : "Otra ronda";
+
     return <>
       <PageHeading title={title} />
       <section className="panel review-state">
         <h2 ref={heading} tabIndex={-1}>Resultado del repaso</h2>
-        <p><strong>{correct} de {items.length} correctas</strong>{unanswered > 0 && <> · <span>{unanswered} sin responder</span></>}</p>
+        <p>
+          <strong>{correct} de {items.length} correctas</strong>
+          {timedAnswered > 0 && <> · <span>{onPace} a tiempo</span></>}
+          {unanswered > 0 && <> · <span>{unanswered} sin responder</span></>}
+        </p>
+        <p className="muted">
+          {backlog.totalPending > 0
+            ? `Te quedan ${backlog.totalPending} ${backlog.totalPending === 1 ? "pregunta pendiente" : "preguntas pendientes"}${backlog.carriedOver > 0 ? ` (${backlog.carriedOver} de días anteriores)` : ""}.`
+            : "Completaste tus pendientes de hoy."}
+        </p>
         <div className="row">
-          {classHref ? <a className="button primary" href={classHref}>Continuar a la clase</a>
-            : <button className="button primary" onClick={start}>Otra ronda</button>}
+          {classHref ? <>
+            <a className="button primary" href={classHref}>Continuar a la clase</a>
+            {backlog.totalPending > 0 && <button className="button secondary" onClick={start}>{nextRoundLabel}</button>}
+          </> : <button className="button primary" onClick={start}>{nextRoundLabel}</button>}
           <a className="button secondary" href="#/progreso">Ver progreso</a>
           {!classHref && <button className="button quiet" onClick={() => { update(null); focusHeading(); }}>Ver temas</button>}
         </div>
@@ -165,10 +318,18 @@ export default function Review({ due, studied, state, classId, classLesson, clas
         {items.map((item, index) => {
           const topic = lessonById.get(item.skill)!;
           const answer = run.answers[index];
+          const seconds = run.elapsedMs[index] > 0 ? Math.max(1, Math.round(run.elapsedMs[index] / 1000)) : 0;
+          const target = targetSecondsForSkill(item.skill);
+          const pace = paceStatus(seconds, target);
+          const paceTag = seconds > 0
+            ? (pace === "slow" ? ` · Lento (${elapsedTime(seconds)})`
+              : pace === "very_slow" ? ` · Muy lento (${elapsedTime(seconds)})`
+              : ` · ${elapsedTime(seconds)}`)
+            : "";
           const status = answer === null ? "Sin responder" : answer === item.answer ? "Correcta" : "Incorrecta";
           const lang = topic.area === "en" ? "en" : undefined;
-          return <details className="question-details" key={item.id}>
-            <summary>Pregunta {index + 1} · {status} · {topic.title}</summary>
+          return <details className="question-details" key={`${item.id}-${index}`}>
+            <summary>Pregunta {index + 1} · {status}{paceTag} · {topic.title}{run.retryFlags[index] ? " · Refuerzo" : ""}</summary>
             <div className="exercise">
               <p className="exercise-prompt" lang={lang}>{questionText(item.prompt)}</p>
               <QuestionVisual prompt={item.prompt} />
@@ -186,16 +347,31 @@ export default function Review({ due, studied, state, classId, classLesson, clas
   if (run && question && lesson) {
     const lang = lesson.area === "en" ? "en" : undefined;
     const flagged = state.flagged.includes(question.id);
+    const order = run.optionOrders[run.index];
+    const shown = displayQuestion(question, order);
+    const canonicalSelection = run.answers[run.index];
+    const displayedSelection = canonicalSelection === null ? null : order.indexOf(canonicalSelection);
+    const answeredSeconds = run.elapsedMs[run.index] > 0 ? Math.max(1, Math.round(run.elapsedMs[run.index] / 1000)) : 0;
+    const targetSeconds = targetSecondsForSkill(question.skill);
+    const paceNote = canonicalSelection !== null ? formatPaceNote(answeredSeconds, targetSeconds) : undefined;
+    const retryNote = !run.retryFlags[run.index]
+      ? "Al final de la ronda practicarás una variación de este tema."
+      : undefined;
+
     return <>
       <PageHeading title={title} />
       <section className="worksheet review-work">
         <div className="section-title">
           <h2 ref={heading} tabIndex={-1}>Pregunta {run.index + 1} de {items.length}</h2>
-          <span>{items.length - unanswered} de {items.length} respondidas</span>
+          <span>{items.length - unanswered} de {items.length} respondidas · Meta {targetSeconds} s</span>
         </div>
-        <div className="section-title"><span>{lesson.title}</span><AreaTag area={lesson.area} /></div>
-        <FirstAnswerQuestion question={question} selection={run.answers[run.index]} lang={lang} disabled={saving}
-          promptRef={prompt} onSelect={selection => edit(run.index, selection)} />
+        <div className="section-title">
+          <span>{lesson.title}{run.retryFlags[run.index] ? " · Variación de refuerzo" : ""}</span>
+          <AreaTag area={lesson.area} />
+        </div>
+        <FirstAnswerQuestion question={shown} selection={displayedSelection} lang={lang} disabled={saving}
+          promptRef={prompt} explanation={question.explanation} paceNote={paceNote} retryNote={retryNote}
+          onSelect={selection => edit(run.index, selection)} />
         <div className="row question-actions">
           <button className="button secondary" disabled={saving || run.index === 0} onClick={() => edit(run.index - 1)}>Anterior</button>
           {run.index < items.length - 1 && <button className="button primary" disabled={saving} onClick={() => edit(run.index + 1)}>Siguiente</button>}
@@ -216,20 +392,36 @@ export default function Review({ due, studied, state, classId, classLesson, clas
     </>;
   }
 
-  const count = Math.min(reviewLimit, studied.reduce((total, topic) => total + topic.exercises.length, 0));
+  const nextRoundSize = backlog.totalPending > 0
+    ? Math.min(reviewLimit, backlog.totalPending)
+    : studied.length > 0
+      ? Math.min(reviewLimit, studied.reduce((total, topic) =>
+        total + (hasGenerator(topic.id) ? reviewLimit : allLessonQuestions(topic).length), 0))
+      : 0;
   return <>
     <PageHeading title={title} />
     <section className="panel review-state">
-      <h2 ref={heading} tabIndex={-1}>{due.length ? `${due.length} ${due.length === 1 ? "tema pendiente" : "temas pendientes"}`
-        : count ? "Estás al día" : "Aún no tienes temas para repasar"}</h2>
-      {count > 0 ? <p>{count} preguntas de temas ya vistos. Solo cuenta tu primera respuesta. Si te equivocas, verás la respuesta correcta en la misma pregunta. Al entregar, verás tus aciertos y las soluciones.</p>
-        : !classHref && <p>Practica un tema para poder repasarlo aquí.</p>}
+      <h2 ref={heading} tabIndex={-1}>
+        {backlog.totalPending > 0
+          ? `${backlog.totalPending} ${backlog.totalPending === 1 ? "pregunta pendiente" : "preguntas pendientes"}`
+          : nextRoundSize > 0 ? "Estás al día" : "Aún no tienes temas para repasar"}
+      </h2>
+      {backlog.totalPending > 0 && <p>
+        {backlog.carriedOver > 0
+          ? `Incluye ${backlog.carriedOver} ${backlog.carriedOver === 1 ? "pregunta" : "preguntas"} acumuladas de días anteriores (${due.length} ${due.length === 1 ? "tema pendiente" : "temas pendientes"}). `
+          : `${due.length} ${due.length === 1 ? "tema pendiente" : "temas pendientes"} para hoy. `}
+        Esta ronda incluye {nextRoundSize} {nextRoundSize === 1 ? "pregunta" : "preguntas"} enfocadas en errores, ritmo de examen y variaciones nuevas.
+      </p>}
+      {backlog.totalPending === 0 && nextRoundSize > 0 && <p>
+        Puedes hacer una ronda extra de {nextRoundSize} preguntas con variaciones de tus temas ya vistos. Solo cuenta tu primera respuesta y se mide tu ritmo de examen.
+      </p>}
+      {nextRoundSize === 0 && !classHref && <p>Practica un tema para poder repasarlo aquí.</p>}
       <div className="row">
         {classHref ? <a className="button primary" href={classHref}>Continuar a la clase</a>
-          : count > 0 ? <button className="button primary" onClick={start}>Empezar repaso</button>
+          : nextRoundSize > 0 ? <button className="button primary" onClick={start}>Empezar repaso</button>
           : <a className="button secondary" href="#/temario">Ver temario</a>}
       </div>
     </section>
-    {!classHref && <Topics due={due} results={state.miniResults} />}
+    {!classHref && <Topics due={due} backlog={backlog} results={state.miniResults} />}
   </>;
 }

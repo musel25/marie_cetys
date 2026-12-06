@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blankState, classPlan, reviewQuestions, miniHistory, nextMiniForm, nextQuestion, parseBackup, periodStart, reviewCards, studyMinutes, summary } from "../src/study";
+import { answerRating, blankState, classPlan, miniHistory, nextMiniForm, nextQuestion, paceStatus, paceSummary, parseBackup, periodStart, retryQuestionFor, reviewBacklog, reviewCards, reviewQuestions, studyMinutes, summary, targetSecondsForArea, targetSecondsForSkill } from "../src/study";
+import { lessonById } from "../src/content";
+import { parseGeneratedQuestionId } from "../src/content/generators";
+import { resolveQuestion, shuffleOptionOrder } from "../src/content/bank";
 import type { Attempt, Lesson, MiniResult } from "../src/types";
 const lesson = (id: string): Lesson => ({
   id, area: "hc", title: id, objective: "goal", source: "source",
@@ -75,41 +78,123 @@ test("a missed skill returns next day and the review prefers an unseen variant",
   assert.equal(nextQuestion(lesson("hc-order"), [attempt])?.id, "hc-order:1");
 });
 
-test("review alternates topics, prefers unseen questions and stops when the bank runs out", () => {
+test("review focuses on due topics first and alternates studied topics when caught up", () => {
   const first = lesson("hc-first");
   const second = lesson("hc-second");
   const seen: Attempt = { id: "seen", at: 1, day: "2026-11-23", skill: first.id, item: "hc-first:0", correct: false, help: false, seconds: 20, mode: "practice" };
-  const batch = reviewQuestions([first, second], [seen]);
-  assert.deepEqual(batch.map(question => question.id), ["hc-first:1", "hc-second:0", "hc-first:0", "hc-second:1"]);
-  assert.deepEqual(reviewQuestions([first], [seen]).map(question => question.id), ["hc-first:1", "hc-first:0"]);
+  // On 2026-11-23, hc-first is not due yet (due tomorrow), so optional review alternates studied topics with extra weight on errors.
+  const sameDay = reviewQuestions([first, second], [seen], [], [], { today: "2026-11-23" });
+  assert.deepEqual(sameDay.map(question => question.id), ["hc-first:1", "hc-first:0", "hc-second:0", "hc-second:1"]);
+  // On 2026-11-24, hc-first is due and gets focused without diluting with non-due hc-second.
+  const nextDay = reviewQuestions([first, second], [seen], [first], [], { today: "2026-11-24" });
+  assert.deepEqual(nextDay.map(question => question.id), ["hc-first:1", "hc-first:0"]);
   assert.deepEqual(reviewQuestions([], []), []);
 });
 
-test("review gives due topics priority and rotates studied topics across rounds", () => {
-  const topics = Array.from({ length: 18 }, (_, index) => lesson(`hc-${index}`));
-  const reviewed: Attempt = { id: "seen", at: 1, day: "2026-11-23", skill: topics[0].id, item: "hc-0:0", correct: true, help: false, seconds: 0, mode: "review" };
-  const batch = reviewQuestions(topics, [reviewed], [topics[17]]);
-  assert.equal(batch.length, 15);
-  assert.equal(new Set(batch.map(question => question.id)).size, 15);
-  assert.deepEqual(batch.map(question => question.skill), [topics[17], ...topics.slice(1, 15)].map(topic => topic.id));
+test("review packs complete due-topic quotas into 15-question rounds and carries the rest over", () => {
+  const topics = Array.from({ length: 10 }, (_, index) => {
+    const base = lesson(`hc-t-${index}`);
+    return { ...base, exercises: Array.from({ length: 6 }, (_, i) => ({ ...base.exercises[i % 2], prompt: `q-${index}-${i}` })) };
+  });
+  const attempts: Attempt[] = topics.map((topic, index) => ({
+    id: `a-${index}`, at: index + 1, day: "2026-11-20", skill: topic.id, item: `${topic.id}:0`,
+    correct: false, help: false, seconds: 20, mode: "practice",
+  }));
+  // On 2026-11-25, all 10 topics are overdue (due 2026-11-21 < 2026-11-25), needing 4 each = 40 carried-over questions.
+  const backlog = reviewBacklog(topics, { attempts, miniResults: [], flagged: [] }, "2026-11-25");
+  assert.equal(backlog.totalPending, 40);
+  assert.equal(backlog.carriedOver, 40);
+  assert.equal(backlog.dueToday, 0);
+  assert.equal(backlog.roundsLeft, 3);
+
+  const round1 = reviewQuestions(topics, attempts, backlog.dueTopics, [], { today: "2026-11-25" });
+  assert.equal(round1.length, 15);
+  assert.equal(new Set(round1.map(question => question.id)).size, 15);
+  const perTopic = new Map<string, number>();
+  for (const q of round1) perTopic.set(q.skill, (perTopic.get(q.skill) ?? 0) + 1);
+  // Every topic included in round 1 gets at least 2 questions so it can clear cleanly.
+  for (const count of perTopic.values()) assert.ok(count >= 2);
 });
 
-test("review gives extra questions for topics with errors and topics that take longer", () => {
+test("review gives extra questions for topics with errors and topics that exceed exam pace", () => {
   const topics = ["hc-fast", "hc-errors", "hc-slow"].map(id => {
     const topic = lesson(id);
-    return { ...topic, exercises: Array.from({ length: 10 }, () => topic.exercises[0]) };
+    return { ...topic, exercises: Array.from({ length: 10 }, (_, i) => ({ ...topic.exercises[0], prompt: `${id}-${i}` })) };
   });
   const attempts = topics.slice(0, 2).map((topic, index): Attempt => ({
     id: topic.id, item: topic.id + ":0", skill: topic.id, at: 1, day: "2026-11-23",
-    correct: index === 0, help: false, seconds: 10, mode: "practice",
+    correct: index === 0, help: false, seconds: 25, mode: "practice",
   }));
   const slowMini: MiniResult = { id: "slow", skill: "hc-slow", at: 1, day: "2026-11-23",
     correct: 5, answers: [0, 0, 0, 0, 0], seconds: 450, form: 0 };
-  const batch = reviewQuestions(topics, attempts, [], [slowMini]);
+  const batch = reviewQuestions(topics, attempts, [], [slowMini], { today: "2026-11-23" });
   const count = (skill: string) => batch.filter(question => question.skill === skill).length;
-  assert.deepEqual(batch.slice(0, 3).map(question => question.skill), topics.map(topic => topic.id));
   assert.ok(count("hc-errors") > count("hc-fast"));
   assert.ok(count("hc-slow") > count("hc-fast"));
+});
+
+test("exam-pace fluency grades slow correct answers as Hard or Again based on section target time", () => {
+  assert.equal(targetSecondsForArea("hc"), 50);
+  assert.equal(targetSecondsForArea("mat"), 60);
+  assert.equal(targetSecondsForArea("es"), 49);
+  assert.equal(targetSecondsForArea("en"), 45);
+  assert.equal(targetSecondsForSkill("mat-ecuaciones"), 60);
+
+  assert.equal(paceStatus(60, 60), "on_pace");
+  assert.equal(paceStatus(75, 60), "slow");
+  assert.equal(paceStatus(91, 60), "very_slow");
+  assert.equal(paceStatus(0, 60), "unknown");
+
+  // Correct on pace -> Good; slow -> Hard; very slow -> Again; wrong -> Again.
+  const fastCard = reviewCards([{ id: "a", at: 1, day: "2026-11-23", skill: "mat-ecuaciones", item: "mat-ecuaciones:0", correct: true, help: false, seconds: 50, mode: "practice" }]);
+  const slowCard = reviewCards([{ id: "b", at: 1, day: "2026-11-23", skill: "mat-ecuaciones", item: "mat-ecuaciones:0", correct: true, help: false, seconds: 75, mode: "practice" }]);
+  const verySlowCard = reviewCards([{ id: "c", at: 1, day: "2026-11-23", skill: "mat-ecuaciones", item: "mat-ecuaciones:0", correct: true, help: false, seconds: 95, mode: "practice" }]);
+  assert.equal(fastCard.get("mat-ecuaciones")?.due, "2026-11-26");
+  assert.equal(slowCard.get("mat-ecuaciones")?.due, "2026-11-25");
+  assert.equal(verySlowCard.get("mat-ecuaciones")?.due, "2026-11-24");
+  assert.notEqual(answerRating(true, false, 45, 45), answerRating(true, false, 70, 45));
+});
+
+test("a single review question does not clear an already-due topic and overdue intervals are capped", () => {
+  const miss: Attempt = { id: "m1", at: 1, day: "2026-11-20", skill: "hc-orden", item: "hc-orden:0", correct: false, help: false, seconds: 30, mode: "practice" };
+  // Due 2026-11-21; on 2026-11-26 (5 days overdue), one right answer is not enough to clear it.
+  const oneRight: Attempt = { id: "r1", at: 100, day: "2026-11-26", skill: "hc-orden", item: "hc-orden:1", correct: true, help: false, seconds: 25, mode: "review", reviewId: "rev-1" };
+  const afterOne = reviewCards([miss, oneRight]);
+  assert.equal(afterOne.get("hc-orden")?.due, "2026-11-21");
+
+  // A second right answer on the same day clears it, with a capped overdue interval (not jumping to 10+ days).
+  const secondRight: Attempt = { id: "r2", at: 200, day: "2026-11-26", skill: "hc-orden", item: "hc-orden:2", correct: true, help: false, seconds: 25, mode: "review", reviewId: "rev-2" };
+  const afterTwo = reviewCards([miss, oneRight, secondRight]);
+  assert.equal(afterTwo.get("hc-orden")?.due, "2026-11-29");
+});
+
+test("missed generator-backed topics receive fresh parametric variations and retry variations", () => {
+  const mathLesson = lessonById.get("mat-ecuaciones")!;
+  const miss: Attempt = { id: "m1", at: 1, day: "2026-11-23", skill: "mat-ecuaciones", item: "mat-ecuaciones:0", correct: false, help: false, seconds: 40, mode: "practice" };
+  const batch = reviewQuestions([mathLesson], [miss], [mathLesson], [], { today: "2026-11-24", seed: 123 });
+  assert.equal(batch.length, 4);
+  assert.ok(batch.some(question => parseGeneratedQuestionId(question.id) !== null));
+  for (const item of batch) {
+    assert.deepEqual(resolveQuestion(item.id), item);
+  }
+  const retry = retryQuestionFor(batch[0], new Set(batch.map(q => q.id)), new Set(batch.map(q => q.prompt)), 999);
+  assert.notEqual(retry.id, batch[0].id);
+  assert.notEqual(retry.prompt, batch[0].prompt);
+  assert.equal(retry.skill, "mat-ecuaciones");
+  assert.equal(shuffleOptionOrder("run:q1").length, 4);
+});
+
+test("paceSummary computes on-pace accuracy and identifies slow topics", () => {
+  const state = blankState("2026-11-23");
+  state.attempts = [
+    { id: "a1", at: 1, day: "2026-11-23", skill: "mat-ecuaciones", item: "mat-ecuaciones:0", correct: true, help: false, seconds: 45, mode: "review", reviewId: "r1" },
+    { id: "a2", at: 2, day: "2026-11-23", skill: "hc-orden", item: "hc-orden:0", correct: true, help: false, seconds: 80, mode: "review", reviewId: "r1" },
+  ];
+  const stats = paceSummary(state, "2026-11-23", "2026-11-23");
+  assert.equal(stats.timedQuestions, 2);
+  assert.equal(stats.onPaceCorrect, 1);
+  assert.equal(stats.slowTopics.length, 1);
+  assert.equal(stats.slowTopics[0].skill, "hc-orden");
 });
 
 test("calendar periods use local Monday weeks and calendar months", () => {

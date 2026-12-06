@@ -1,6 +1,9 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from "ts-fsrs";
-import { acceptsMiniQuestionCount, expectedMiniFormCount, lessonById } from "./content";
-import type { Attempt, ClassRecord, Difficulty, Lesson, MiniResult, Period, Question, Settings, StudyState } from "./types";
+import { acceptsMiniQuestionCount, areas, expectedMiniFormCount, lessonById } from "./content";
+import { allLessonQuestions, hashString } from "./content/bank";
+import { generateVariant, hasGenerator } from "./content/generators";
+import { miniQuestions } from "./content/mini";
+import type { Area, Attempt, ClassRecord, Difficulty, Lesson, MiniResult, Period, Question, Settings, StudyState } from "./types";
 
 const dayMs = 86_400_000;
 const storageKey = "marie-cetys:study:v1";
@@ -213,6 +216,33 @@ export function questions(lesson: Lesson): Question[] {
   }));
 }
 
+export type PaceGrade = "on_pace" | "slow" | "very_slow" | "unknown";
+
+export function targetSecondsForArea(area: Area): number {
+  const info = areas[area];
+  return Math.round((info.time * 60) / info.count);
+}
+
+export function targetSecondsForSkill(skill: string): number {
+  const area = lessonById.get(skill)?.area;
+  return area ? targetSecondsForArea(area) : 50;
+}
+
+export function paceStatus(seconds: number, targetSeconds: number): PaceGrade {
+  if (!Number.isFinite(seconds) || seconds <= 0 || targetSeconds <= 0) return "unknown";
+  if (seconds <= targetSeconds) return "on_pace";
+  if (seconds <= Math.round(targetSeconds * 1.5)) return "slow";
+  return "very_slow";
+}
+
+export function answerRating(correct: boolean, help: boolean, seconds: number, targetSeconds: number): Grade {
+  if (!correct) return Rating.Again;
+  const pace = paceStatus(seconds, targetSeconds);
+  if (pace === "very_slow") return Rating.Again;
+  if (help || pace === "slow") return Rating.Hard;
+  return Rating.Good;
+}
+
 const difficultyRank = { base: 0, exam: 1, challenge: 2 };
 
 export function nextQuestion(lesson: Lesson, attempts: Attempt[], excluded = new Set<string>(), preferred: Difficulty = "challenge") {
@@ -225,76 +255,522 @@ export function nextQuestion(lesson: Lesson, attempts: Attempt[], excluded = new
   })[0];
 }
 
-function reviewQuestion(lesson: Lesson, attempts: Attempt[], excluded: Set<string>) {
-  const last = attempts.filter(item => item.skill === lesson.id && item.selection !== -1).at(-1);
-  const difficulty = questions(lesson).find(item => item.id === last?.item)?.difficulty ?? "base";
-  const preferred = last?.correct && !last.help && difficulty === "base" ? "exam" : difficulty;
-  return nextQuestion(lesson, attempts, excluded, preferred);
+export const reviewLimit = 15;
+const recentWindow = 12;
+
+export interface TopicWeakness {
+  skill: string;
+  recentAnswers: number;
+  recentErrors: number;
+  recentErrorRate: number;
+  avgSeconds: number;
+  targetSeconds: number;
+  paceRatio: number;
+  slow: boolean;
+  priority: number;
+  lastReview: number;
 }
 
-export const reviewLimit = 15;
-const focusReviewLimit = 5;
+export interface WeakItem {
+  id: string;
+  skill: string;
+  reason: "missed" | "slow" | "flagged";
+  dueDay: string;
+  lastAt: number;
+  difficulty: Difficulty;
+}
 
-function reviewPriorities(topics: Lesson[], attempts: Attempt[], miniResults: MiniResult[]) {
-  const stats = new Map(topics.map(topic => [topic.id, { errors: 0, answers: 0, seconds: 0, timed: 0, lastReview: -1 }]));
+export interface ReviewBacklog {
+  totalPending: number;
+  carriedOver: number;
+  dueToday: number;
+  overdueTopics: Lesson[];
+  dueTopics: Lesson[];
+  topicQuotas: Map<string, number>;
+  weakItems: WeakItem[];
+  roundsLeft: number;
+}
+
+export interface ReviewSelectionOptions {
+  today?: string;
+  flagged?: string[];
+  seed?: number;
+  limit?: number;
+  explicitDueOnly?: boolean;
+}
+
+type RecentOutcome = { at: number; correct: boolean; seconds: number };
+
+export function topicWeaknesses(topics: Lesson[], attempts: Attempt[], miniResults: MiniResult[] = []) {
+  const buckets = new Map(topics.map(topic => [topic.id, {
+    outcomes: [] as RecentOutcome[],
+    lastReview: -1,
+    targetSeconds: targetSecondsForSkill(topic.id),
+  }]));
   for (const attempt of attempts) {
-    const topic = stats.get(attempt.skill);
-    if (!topic || attempt.selection === -1) continue;
-    topic.answers++;
-    if (!attempt.correct) topic.errors++;
-    if (attempt.mode === "review") topic.lastReview = Math.max(topic.lastReview, attempt.at);
-    // A simulacro records the whole section's time on a single attempt.
-    if (attempt.seconds > 0 && attempt.mode !== "exam") {
-      topic.seconds += attempt.seconds;
-      topic.timed++;
-    }
+    const bucket = buckets.get(attempt.skill);
+    if (!bucket || attempt.selection === -1) continue;
+    if (attempt.mode === "review") bucket.lastReview = Math.max(bucket.lastReview, attempt.at);
+    const seconds = attempt.mode !== "exam" && attempt.seconds > 0 ? attempt.seconds : 0;
+    bucket.outcomes.push({ at: attempt.at, correct: attempt.correct && !attempt.help, seconds });
   }
   for (const result of miniResults) {
-    const topic = stats.get(result.skill);
-    if (!topic) continue;
-    topic.answers += result.answers.length;
-    topic.errors += result.answers.length - result.correct;
-    topic.seconds += Math.min(result.seconds, 300 * result.answers.length);
-    topic.timed += result.answers.length;
-  }
-  const averages = [...stats.values()].filter(topic => topic.timed > 0).map(topic => topic.seconds / topic.timed);
-  const typical = averages.length ? averages.reduce((sum, seconds) => sum + seconds, 0) / averages.length : 0;
-  const longest = Math.max(1, ...averages);
-  return new Map([...stats].map(([id, topic]) => {
-    const errorRate = topic.answers ? topic.errors / topic.answers : 0;
-    const slower = topic.timed ? Math.max(0, topic.seconds / topic.timed - typical) / longest : 0;
-    return [id, { priority: errorRate + slower, lastReview: topic.lastReview }];
-  }));
-}
-
-export function reviewQuestions(studied: Lesson[], attempts: Attempt[], due: Lesson[] = [], miniResults: MiniResult[] = []) {
-  const dueIds = new Set(due.map(topic => topic.id));
-  const priorities = reviewPriorities(studied, attempts, miniResults);
-  const byRecency = (a: Lesson, b: Lesson) => priorities.get(a.id)!.lastReview - priorities.get(b.id)!.lastReview;
-  const topics = [...due, ...studied.filter(topic => !dueIds.has(topic.id)).sort(byRecency)];
-  const focus = studied.filter(topic => priorities.get(topic.id)!.priority > 0).sort((a, b) =>
-    priorities.get(b.id)!.priority - priorities.get(a.id)!.priority || byRecency(a, b));
-  const batch: Question[] = [];
-  const selected = new Set<string>();
-  function fill(pool: Lesson[], limit: number) {
-    while (batch.length < limit) {
-      const previousSize = batch.length;
-      for (const topic of pool) {
-        const question = reviewQuestion(topic, attempts, selected);
-        if (!question) continue;
-        batch.push(question);
-        selected.add(question.id);
-        if (batch.length === limit) break;
-      }
-      if (batch.length === previousSize) break;
+    const bucket = buckets.get(result.skill);
+    if (!bucket || !result.answers.length) continue;
+    const perQuestion = Math.min(300, result.seconds / result.answers.length);
+    const wrongCount = result.answers.length - result.correct;
+    for (let index = 0; index < result.answers.length; index++) {
+      bucket.outcomes.push({ at: result.at + index * 0.001, correct: index >= wrongCount, seconds: perQuestion });
     }
   }
-  if (focus.length) {
-    fill(topics, reviewLimit - focusReviewLimit);
-    fill(focus, batch.length + focusReviewLimit);
+  const map = new Map<string, TopicWeakness>();
+  for (const [skill, bucket] of buckets) {
+    bucket.outcomes.sort((a, b) => a.at - b.at);
+    const recent = bucket.outcomes.slice(-recentWindow);
+    const recentAnswers = recent.length;
+    const recentErrors = recent.filter(item => !item.correct).length;
+    const recentErrorRate = recentAnswers ? recentErrors / recentAnswers : 0;
+    const timed = recent.filter(item => item.seconds > 0);
+    const avgSeconds = timed.length ? timed.reduce((sum, item) => sum + item.seconds, 0) / timed.length : 0;
+    const paceRatio = avgSeconds > 0 ? avgSeconds / bucket.targetSeconds : 0;
+    const pacePenalty = paceRatio > 1 ? Math.min(1.5, paceRatio - 1) : 0;
+    const slow = paceRatio > 1;
+    map.set(skill, {
+      skill,
+      recentAnswers,
+      recentErrors,
+      recentErrorRate,
+      avgSeconds,
+      targetSeconds: bucket.targetSeconds,
+      paceRatio,
+      slow,
+      priority: recentErrorRate * 1.4 + pacePenalty,
+      lastReview: bucket.lastReview,
+    });
   }
-  fill(topics, reviewLimit);
+  return map;
+}
+
+function difficultyOfItem(lesson: Lesson, itemId: string): Difficulty {
+  const found = allLessonQuestions(lesson).find(item => item.id === itemId);
+  if (found) return found.difficulty;
+  const fallback = questions(lesson).find(item => item.id === itemId);
+  return fallback?.difficulty ?? "base";
+}
+
+function preferredDifficulty(lesson: Lesson, attempts: Attempt[]): Difficulty {
+  const relevant = attempts.filter(item => item.skill === lesson.id && item.selection !== -1);
+  const last = relevant.at(-1);
+  if (!last) return "base";
+  const current = difficultyOfItem(lesson, last.item);
+  const target = targetSecondsForSkill(lesson.id);
+  const pace = paceStatus(last.seconds, target);
+  if (!last.correct || last.help || pace === "very_slow" || pace === "slow") return current;
+  if (current === "base") return "exam";
+  return "challenge";
+}
+
+export function weakItemsFromHistory(
+  studied: Lesson[],
+  attempts: Attempt[],
+  miniResults: MiniResult[] = [],
+  flagged: string[] = [],
+  today = studyDay(),
+): WeakItem[] {
+  const studiedById = new Map(studied.map(topic => [topic.id, topic]));
+  const status = new Map<string, {
+    id: string; skill: string; lastAt: number; lastDay: string;
+    needsWork: boolean; reason: "missed" | "slow"; difficulty: Difficulty;
+  }>();
+
+  type ItemEvent = {
+    id: string; skill: string; at: number; day: string;
+    correct: boolean; help: boolean; seconds: number; difficulty: Difficulty;
+  };
+  const events: ItemEvent[] = [];
+
+  for (const attempt of attempts) {
+    if (attempt.selection === -1) continue;
+    const lesson = studiedById.get(attempt.skill);
+    if (!lesson) continue;
+    events.push({
+      id: attempt.item,
+      skill: attempt.skill,
+      at: attempt.at,
+      day: attempt.day,
+      correct: attempt.correct,
+      help: attempt.help,
+      seconds: attempt.mode !== "exam" ? attempt.seconds : 0,
+      difficulty: difficultyOfItem(lesson, attempt.item),
+    });
+  }
+
+  for (const result of miniResults) {
+    const lesson = studiedById.get(result.skill);
+    if (!lesson || !result.answers.length) continue;
+    const items = miniQuestions(result.skill, result.form, result.answers.length);
+    const perQuestion = Math.round(result.seconds / result.answers.length);
+    items.forEach((question, index) => {
+      const answer = result.answers[index];
+      if (answer === undefined) return;
+      events.push({
+        id: question.id,
+        skill: result.skill,
+        at: result.at + index,
+        day: result.day,
+        correct: answer === question.answer,
+        help: false,
+        seconds: perQuestion,
+        difficulty: question.difficulty,
+      });
+    });
+  }
+
+  events.sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
+  for (const event of events) {
+    const target = targetSecondsForSkill(event.skill);
+    const pace = paceStatus(event.seconds, target);
+    const missed = !event.correct;
+    const slow = event.help || pace === "slow" || pace === "very_slow";
+    status.set(event.id, {
+      id: event.id,
+      skill: event.skill,
+      lastAt: event.at,
+      lastDay: event.day,
+      needsWork: missed || slow,
+      reason: missed ? "missed" : "slow",
+      difficulty: event.difficulty,
+    });
+  }
+
+  const weak: WeakItem[] = [];
+  const seen = new Set<string>();
+  for (const flaggedId of flagged) {
+    const skill = flaggedId.split(":")[0];
+    const lesson = studiedById.get(skill);
+    if (!lesson) continue;
+    seen.add(flaggedId);
+    weak.push({
+      id: flaggedId,
+      skill,
+      reason: "flagged",
+      dueDay: today,
+      lastAt: 0,
+      difficulty: difficultyOfItem(lesson, flaggedId),
+    });
+  }
+  for (const entry of status.values()) {
+    if (!entry.needsWork || seen.has(entry.id)) continue;
+    const dueDay = addDays(entry.lastDay, 1);
+    if (dueDay > today) continue;
+    weak.push({
+      id: entry.id,
+      skill: entry.skill,
+      reason: entry.reason,
+      dueDay,
+      lastAt: entry.lastAt,
+      difficulty: entry.difficulty,
+    });
+  }
+  return weak.sort((a, b) =>
+    (a.reason === "flagged" ? 0 : a.reason === "missed" ? 1 : 2) -
+    (b.reason === "flagged" ? 0 : b.reason === "missed" ? 1 : 2) ||
+    a.dueDay.localeCompare(b.dueDay) ||
+    a.lastAt - b.lastAt,
+  );
+}
+
+export function reviewBacklog(
+  studied: Lesson[],
+  state: Pick<StudyState, "attempts" | "miniResults" | "flagged">,
+  today = studyDay(),
+  explicitDue?: Lesson[],
+): ReviewBacklog {
+  const cards = reviewCards(state.attempts, state.miniResults);
+  const weaknesses = topicWeaknesses(studied, state.attempts, state.miniResults);
+  const weakItems = weakItemsFromHistory(studied, state.attempts, state.miniResults, state.flagged, today);
+  const answeredToday = new Map<string, number>();
+  for (const attempt of state.attempts) {
+    if (attempt.mode === "review" && attempt.day === today && attempt.selection !== -1) {
+      answeredToday.set(attempt.skill, (answeredToday.get(attempt.skill) ?? 0) + 1);
+    }
+  }
+
+  const dueSet = new Set<string>();
+  const dueTopics: Lesson[] = [];
+  if (explicitDue) {
+    for (const topic of explicitDue) {
+      if (!dueSet.has(topic.id)) {
+        dueSet.add(topic.id);
+        dueTopics.push(topic);
+      }
+    }
+  } else {
+    for (const topic of studied) {
+      const due = cards.get(topic.id)?.due;
+      if (due && due <= today) {
+        dueSet.add(topic.id);
+        dueTopics.push(topic);
+      }
+    }
+  }
+  dueTopics.sort((a, b) =>
+    (cards.get(a.id)?.due ?? today).localeCompare(cards.get(b.id)?.due ?? today) ||
+    (weaknesses.get(b.id)?.priority ?? 0) - (weaknesses.get(a.id)?.priority ?? 0),
+  );
+
+  const overdueTopics = dueTopics.filter(topic => {
+    const due = cards.get(topic.id)?.due;
+    return Boolean(due && due < today);
+  });
+
+  const topicQuotas = new Map<string, number>();
+  let carriedOver = 0;
+  let dueToday = 0;
+
+  for (const topic of dueTopics) {
+    const cardDue = cards.get(topic.id)?.due ?? today;
+    const overdue = cardDue < today;
+    const stats = weaknesses.get(topic.id);
+    const struggling = Boolean(stats && (stats.recentErrorRate >= 0.3 || stats.paceRatio > 1.2));
+    const needsReinforcement = Boolean(stats && (stats.recentErrors > 0 || stats.slow));
+    const targetQuota = overdue || struggling ? 4 : needsReinforcement ? 3 : 2;
+    const done = answeredToday.get(topic.id) ?? 0;
+    const remaining = Math.max(done < 2 ? 2 - done : 0, targetQuota - done);
+    if (remaining > 0) {
+      topicQuotas.set(topic.id, remaining);
+      if (overdue) carriedOver += remaining;
+      else dueToday += remaining;
+    }
+  }
+
+  const extraWeakBySkill = new Map<string, { carried: number; today: number }>();
+  for (const item of weakItems) {
+    if (topicQuotas.has(item.skill)) continue;
+    const entry = extraWeakBySkill.get(item.skill) ?? { carried: 0, today: 0 };
+    if (entry.carried + entry.today >= 2) continue;
+    if (item.dueDay < today) entry.carried++;
+    else entry.today++;
+    extraWeakBySkill.set(item.skill, entry);
+  }
+  for (const [skill, counts] of extraWeakBySkill) {
+    const total = counts.carried + counts.today;
+    const done = answeredToday.get(skill) ?? 0;
+    const remaining = Math.max(0, total - done);
+    if (remaining <= 0) continue;
+    topicQuotas.set(skill, remaining);
+    const carried = Math.min(remaining, counts.carried);
+    carriedOver += carried;
+    dueToday += remaining - carried;
+  }
+
+  const totalPending = carriedOver + dueToday;
+  return {
+    totalPending,
+    carriedOver,
+    dueToday,
+    overdueTopics,
+    dueTopics,
+    topicQuotas,
+    weakItems,
+    roundsLeft: totalPending > 0 ? Math.ceil(totalPending / reviewLimit) : 0,
+  };
+}
+
+function pickTopicQuestion(
+  topic: Lesson,
+  attempts: Attempt[],
+  excludedIds: Set<string>,
+  excludedPrompts: Set<string>,
+  weakQueue: WeakItem[],
+  slotIndex: number,
+  seed: number,
+): Question | undefined {
+  const pool = allLessonQuestions(topic);
+  const poolById = new Map(pool.map(item => [item.id, item]));
+  const lastUsed = new Map<string, number>();
+  for (const attempt of attempts) {
+    if (attempt.skill === topic.id) {
+      lastUsed.set(attempt.item, Math.max(attempt.at, lastUsed.get(attempt.item) ?? 0));
+    }
+  }
+
+  const pickUnseenFromPool = (preferred: Difficulty) => {
+    const rank = difficultyRank[preferred];
+    return pool
+      .filter(question => !excludedIds.has(question.id) && !lastUsed.has(question.id))
+      .sort((a, b) => Math.abs(difficultyRank[a.difficulty] - rank) - Math.abs(difficultyRank[b.difficulty] - rank))[0];
+  };
+
+  const pickAnyFromPool = (preferred: Difficulty) => {
+    const rank = difficultyRank[preferred];
+    return pool
+      .filter(question => !excludedIds.has(question.id))
+      .sort((a, b) => {
+        const recency = (lastUsed.get(a.id) ?? -1) - (lastUsed.get(b.id) ?? -1);
+        return recency || Math.abs(difficultyRank[a.difficulty] - rank) - Math.abs(difficultyRank[b.difficulty] - rank);
+      })[0];
+  };
+
+  const nextWeakIndex = weakQueue.findIndex(item => item.skill === topic.id);
+  if (nextWeakIndex >= 0) {
+    const [weak] = weakQueue.splice(nextWeakIndex, 1);
+    if (weak.reason === "flagged") {
+      const exact = poolById.get(weak.id);
+      if (exact && !excludedIds.has(exact.id)) return exact;
+    }
+    if (hasGenerator(topic.id)) {
+      const generated = generateVariant(
+        topic.id, weak.difficulty,
+        seed + hashString(`${topic.id}:${weak.id}:${slotIndex}`),
+        excludedIds, excludedPrompts,
+      );
+      if (generated) return generated;
+    }
+    const sibling = pickUnseenFromPool(weak.difficulty);
+    if (sibling) return sibling;
+    const exact = poolById.get(weak.id);
+    if (exact && !excludedIds.has(exact.id)) return exact;
+  }
+
+  const preferred = preferredDifficulty(topic, attempts);
+  // Mix fresh generated variations on repeated slots or once the static bank has been seen.
+  if (hasGenerator(topic.id) && slotIndex > 0) {
+    const generated = generateVariant(
+      topic.id, preferred,
+      seed + hashString(`${topic.id}:slot:${slotIndex}`),
+      excludedIds, excludedPrompts,
+    );
+    if (generated) return generated;
+  }
+
+  const unseen = pickUnseenFromPool(preferred);
+  if (unseen) return unseen;
+
+  if (hasGenerator(topic.id)) {
+    const generated = generateVariant(
+      topic.id, preferred,
+      seed + hashString(`${topic.id}:extra:${slotIndex}`),
+      excludedIds, excludedPrompts,
+    );
+    if (generated) return generated;
+  }
+
+  return pickAnyFromPool(preferred);
+}
+
+export function reviewQuestions(
+  studied: Lesson[],
+  attempts: Attempt[],
+  due: Lesson[] = [],
+  miniResults: MiniResult[] = [],
+  options: ReviewSelectionOptions = {},
+): Question[] {
+  if (!studied.length) return [];
+  const limit = options.limit ?? reviewLimit;
+  const today = options.today ?? studyDay();
+  const flagged = options.flagged ?? [];
+  const seed = options.seed ?? (attempts.length * 97 + miniResults.length * 31 + hashString(today));
+  const weaknesses = topicWeaknesses(studied, attempts, miniResults);
+  const byRecency = (a: Lesson, b: Lesson) => (weaknesses.get(a.id)?.lastReview ?? -1) - (weaknesses.get(b.id)?.lastReview ?? -1);
+  const weakQueue = weakItemsFromHistory(studied, attempts, miniResults, flagged, today);
+  const backlog = reviewBacklog(studied, { attempts, miniResults, flagged }, today, due.length ? due : undefined);
+
+  const batch: Question[] = [];
+  const selectedIds = new Set<string>();
+  const selectedPrompts = new Set<string>();
+  const topicSlotCount = new Map<string, number>();
+
+  const takeForTopic = (topic: Lesson) => {
+    const slotIndex = topicSlotCount.get(topic.id) ?? 0;
+    const question = pickTopicQuestion(topic, attempts, selectedIds, selectedPrompts, weakQueue, slotIndex, seed);
+    if (!question) return false;
+    batch.push(question);
+    selectedIds.add(question.id);
+    selectedPrompts.add(question.prompt);
+    topicSlotCount.set(topic.id, slotIndex + 1);
+    return true;
+  };
+
+  // Backlog mode: pack complete topic quotas into this round, interleaved across those topics.
+  if (backlog.topicQuotas.size > 0) {
+    const studiedById = new Map(studied.map(topic => [topic.id, topic]));
+    const orderedIds = [
+      ...backlog.dueTopics.map(topic => topic.id),
+      ...[...backlog.topicQuotas.keys()].filter(id => !backlog.dueTopics.some(topic => topic.id === id)),
+    ].filter((id, index, list) => backlog.topicQuotas.has(id) && list.indexOf(id) === index);
+
+    const activePlan: { topic: Lesson; left: number }[] = [];
+    let planned = 0;
+    for (const id of orderedIds) {
+      const topic = studiedById.get(id);
+      const quota = backlog.topicQuotas.get(id) ?? 0;
+      if (!topic || quota <= 0) continue;
+      const room = limit - planned;
+      if (room <= 0) break;
+      // Avoid leaving a due topic with only 1 question when other topics already filled the round.
+      if (room === 1 && quota >= 2 && activePlan.length > 0) continue;
+      const take = Math.min(quota, room);
+      activePlan.push({ topic, left: take });
+      planned += take;
+    }
+
+    while (batch.length < limit) {
+      let added = false;
+      for (const entry of activePlan) {
+        if (entry.left <= 0 || batch.length >= limit) continue;
+        if (takeForTopic(entry.topic)) {
+          entry.left--;
+          added = true;
+        } else {
+          entry.left = 0;
+        }
+      }
+      if (!added) break;
+    }
+    return batch;
+  }
+
+  // Extra optional practice when caught up: prioritize weakest/slowest studied topics with extra weight.
+  const ordered = [...studied].sort((a, b) =>
+    (weaknesses.get(b.id)?.priority ?? 0) - (weaknesses.get(a.id)?.priority ?? 0) || byRecency(a, b));
+  while (batch.length < limit) {
+    const previousSize = batch.length;
+    for (const topic of ordered) {
+      if (batch.length >= limit) break;
+      const weight = (weaknesses.get(topic.id)?.priority ?? 0) > 0 ? 2 : 1;
+      for (let rep = 0; rep < weight && batch.length < limit; rep++) {
+        takeForTopic(topic);
+      }
+    }
+    if (batch.length === previousSize) break;
+  }
   return batch;
+}
+
+export function retryQuestionFor(
+  question: Question,
+  excludedIds: Set<string>,
+  excludedPrompts: Set<string>,
+  seed: number,
+): Question {
+  if (hasGenerator(question.skill)) {
+    const generated = generateVariant(
+      question.skill, question.difficulty,
+      seed + hashString(question.id),
+      excludedIds, excludedPrompts,
+    );
+    if (generated) return generated;
+  }
+  const lesson = lessonById.get(question.skill);
+  if (lesson) {
+    const rank = difficultyRank[question.difficulty];
+    const sibling = allLessonQuestions(lesson)
+      .filter(item => !excludedIds.has(item.id) && !excludedPrompts.has(item.prompt))
+      .sort((a, b) => Math.abs(difficultyRank[a.difficulty] - rank) - Math.abs(difficultyRank[b.difficulty] - rank))[0];
+    if (sibling) return sibling;
+  }
+  return question;
 }
 
 function compareEventTime(a: StudyEvent, b: StudyEvent) {
@@ -314,49 +790,134 @@ interface ReviewEvent {
   event: StudyEvent;
   priority: number;
   rating: Grade;
+  count: number;
+  isReview: boolean;
 }
 
-function scoreRating(correct: number, total: number): Grade {
-  if (correct === total) return Rating.Good;
-  return correct / total >= 0.8 ? Rating.Hard : Rating.Again;
+function scoreRating(correct: number, total: number, avgSeconds = 0, targetSeconds = 0): Grade {
+  if (correct / total < 0.8) return Rating.Again;
+  if (correct < total) return Rating.Hard;
+  if (avgSeconds > 0 && targetSeconds > 0) {
+    const pace = paceStatus(avgSeconds, targetSeconds);
+    if (pace === "very_slow") return Rating.Again;
+    if (pace === "slow") return Rating.Hard;
+  }
+  return Rating.Good;
 }
 
 export function reviewCards(attempts: Attempt[], miniResults: MiniResult[] = []) {
   const cards = new Map<string, { due: string; card: Card }>();
-  const eventRatings = miniResults.map<ReviewEvent>(result => ({
-    event: result, priority: 0, rating: scoreRating(result.correct, result.answers.length),
-  }));
-  const rounds = new Map<string, { event: Attempt; correct: number; total: number }>();
+  const eventRatings: ReviewEvent[] = miniResults.map(result => {
+    const avgSeconds = result.answers.length ? result.seconds / result.answers.length : 0;
+    return {
+      event: result,
+      priority: 0,
+      rating: scoreRating(result.correct, result.answers.length, avgSeconds, targetSecondsForSkill(result.skill)),
+      count: result.answers.length,
+      isReview: false,
+    };
+  });
+  const dailyReviews = new Map<string, {
+    event: Attempt; correct: number; total: number; timedSeconds: number; timedCount: number;
+  }>();
   for (const attempt of attempts) {
     if (attempt.selection === -1) continue;
     if (attempt.reviewId) {
-      const key = JSON.stringify([attempt.reviewId, attempt.skill, attempt.day]);
-      const round = rounds.get(key) ?? { event: attempt, correct: 0, total: 0 };
+      const key = JSON.stringify([attempt.skill, attempt.day]);
+      const round = dailyReviews.get(key) ?? {
+        event: attempt, correct: 0, total: 0, timedSeconds: 0, timedCount: 0,
+      };
+      if (compareEventTime(attempt, round.event) < 0) round.event = attempt;
       round.correct += Number(attempt.correct);
       round.total++;
-      rounds.set(key, round);
+      if (attempt.seconds > 0) {
+        round.timedSeconds += attempt.seconds;
+        round.timedCount++;
+      }
+      dailyReviews.set(key, round);
     } else {
-      eventRatings.push({ event: attempt, priority: 1,
-        rating: !attempt.correct ? Rating.Again : attempt.help ? Rating.Hard : Rating.Good });
+      const timed = attempt.mode !== "exam" ? attempt.seconds : 0;
+      eventRatings.push({
+        event: attempt,
+        priority: 1,
+        rating: answerRating(attempt.correct, attempt.help, timed, targetSecondsForSkill(attempt.skill)),
+        count: 1,
+        isReview: false,
+      });
     }
   }
-  for (const { event, correct, total } of rounds.values()) {
-    eventRatings.push({ event, priority: 0, rating: scoreRating(correct, total) });
+  for (const { event, correct, total, timedSeconds, timedCount } of dailyReviews.values()) {
+    const avgSeconds = timedCount ? timedSeconds / timedCount : 0;
+    eventRatings.push({
+      event,
+      priority: 0,
+      rating: scoreRating(correct, total, avgSeconds, targetSecondsForSkill(event.skill)),
+      count: total,
+      isReview: true,
+    });
   }
   eventRatings.sort((a, b) => a.event.day.localeCompare(b.event.day) || a.priority - b.priority || compareEventTime(a.event, b.event));
-  for (const { event, rating } of eventRatings) {
+  for (const { event, rating, count, isReview } of eventRatings) {
     const previous = cards.get(event.skill);
     // The day's first graded round or mini-test takes priority over individual practice.
     if (previous?.card.last_review?.toISOString().slice(0, 10) === event.day) continue;
+    // A single review question does not clear or defer an already-due topic.
+    if (isReview && previous && previous.due <= event.day && count < 2) continue;
     const date = noon(event.day);
     const card = engine.next(previous?.card ?? createEmptyCard(date), date, rating).card;
-    const days = rating === Rating.Again ? 1 : Math.max(rating === Rating.Hard ? 1 : 2, card.scheduled_days);
+    let days = rating === Rating.Again ? 1 : Math.max(rating === Rating.Hard ? 1 : 2, card.scheduled_days);
+    if (previous && event.day > previous.due && rating !== Rating.Again) {
+      days = Math.min(days, Math.max(3, Math.ceil((previous.card.scheduled_days || 1) * 1.5)));
+    }
     const due = addDays(event.day, days);
     card.due = noon(due);
     card.scheduled_days = days;
     cards.set(event.skill, { due, card });
   }
   return cards;
+}
+
+export function paceSummary(state: StudyState, first: string, last: string) {
+  const attempts = state.attempts.filter(event =>
+    event.day >= first && event.day <= last && event.selection !== -1 && event.mode !== "exam" && event.seconds > 0);
+  const minis = state.miniResults.filter(event => event.day >= first && event.day <= last && event.answers.length > 0);
+  let timedQuestions = 0;
+  let onPaceCorrect = 0;
+  const bySkill = new Map<string, { seconds: number; count: number; target: number }>();
+
+  for (const attempt of attempts) {
+    const target = targetSecondsForSkill(attempt.skill);
+    timedQuestions++;
+    if (attempt.correct && !attempt.help && attempt.seconds <= target) onPaceCorrect++;
+    const entry = bySkill.get(attempt.skill) ?? { seconds: 0, count: 0, target };
+    entry.seconds += Math.min(attempt.seconds, 300);
+    entry.count++;
+    bySkill.set(attempt.skill, entry);
+  }
+
+  for (const mini of minis) {
+    const target = targetSecondsForSkill(mini.skill);
+    const avg = mini.seconds / mini.answers.length;
+    timedQuestions += mini.answers.length;
+    if (avg <= target) onPaceCorrect += mini.correct;
+    const entry = bySkill.get(mini.skill) ?? { seconds: 0, count: 0, target };
+    entry.seconds += Math.min(mini.seconds, 300 * mini.answers.length);
+    entry.count += mini.answers.length;
+    bySkill.set(mini.skill, entry);
+  }
+
+  const slowTopics = [...bySkill.entries()]
+    .map(([skill, entry]) => ({
+      skill,
+      avgSeconds: Math.round(entry.seconds / entry.count),
+      targetSeconds: entry.target,
+      count: entry.count,
+      ratio: entry.seconds / entry.count / entry.target,
+    }))
+    .filter(item => item.avgSeconds > item.targetSeconds)
+    .sort((a, b) => b.ratio - a.ratio);
+
+  return { timedQuestions, onPaceCorrect, slowTopics };
 }
 
 function secondsOutsideClasses(event: Pick<MiniResult, "at" | "day" | "skill" | "seconds">, classes: ClassRecord[], includeManual = false) {

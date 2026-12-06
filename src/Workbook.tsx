@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AreaTag, Icon, lessonHref, miniHref } from "./ui";
 import { lessonById, miniQuestionCount } from "./content";
+import { resolveQuestion } from "./content/bank";
 import { guidedSections } from "./content/guides";
 import { AnswerOptions, OrderDiagram, QuestionCard, QuestionVisual, questionText } from "./QuestionCard";
 import { questions, studyDay } from "./study";
@@ -84,8 +85,12 @@ export default function Workbook({ lesson, target, state, classRunning, onStartC
   const [saving, setSaving] = useState(false);
   const manualRecordId = useRef<string | null>(null);
   const guided = guidedSections(lesson);
-  const targetId = target && lesson.id + ":" + target;
-  const bankQuestion = targetId && questions(lesson).find(item => item.id === targetId);
+  const decodedTarget = target ? decodeURIComponent(target) : undefined;
+  const targetId = decodedTarget && lesson.id + ":" + decodedTarget;
+  const guidedIds = new Set(guided.flatMap(section => [section.question.id, section.followUpQuestion.id]));
+  const bankQuestion = targetId && !guidedIds.has(targetId)
+    ? (questions(lesson).find(item => item.id === targetId) ?? resolveQuestion(targetId))
+    : undefined;
   const latestAnswers = new Map(state.attempts
     .filter(attempt => attempt.skill === lesson.id && attempt.selection !== undefined && attempt.selection >= 0 && ["live", "practice"].includes(attempt.mode))
     .map(attempt => [attempt.item, attempt]));
