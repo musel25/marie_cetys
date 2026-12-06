@@ -1,6 +1,6 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from "ts-fsrs";
 import { acceptsMiniQuestionCount, areas, expectedMiniFormCount, lessonById } from "./content";
-import { allLessonQuestions, hashString } from "./content/bank";
+import { allLessonQuestions, hashString, ruleOfQuestionId } from "./content/bank";
 import { generateVariant, hasGenerator } from "./content/generators";
 import { miniQuestions } from "./content/mini";
 import type { Area, Attempt, ClassRecord, Difficulty, Lesson, MiniResult, Period, Question, Settings, StudyState } from "./types";
@@ -595,11 +595,16 @@ function pickTopicQuestion(
     }
   }
 
-  const pickUnseenFromPool = (preferred: Difficulty) => {
+  const pickUnseenFromPool = (preferred: Difficulty, preferredRule?: string) => {
     const rank = difficultyRank[preferred];
     return pool
       .filter(question => !excludedIds.has(question.id) && !lastUsed.has(question.id))
-      .sort((a, b) => Math.abs(difficultyRank[a.difficulty] - rank) - Math.abs(difficultyRank[b.difficulty] - rank))[0];
+      .sort((a, b) => {
+        const ruleMatchA = preferredRule && ruleOfQuestionId(a.id) === preferredRule ? 0 : 1;
+        const ruleMatchB = preferredRule && ruleOfQuestionId(b.id) === preferredRule ? 0 : 1;
+        return (ruleMatchA - ruleMatchB) ||
+          Math.abs(difficultyRank[a.difficulty] - rank) - Math.abs(difficultyRank[b.difficulty] - rank);
+      })[0];
   };
 
   const pickAnyFromPool = (preferred: Difficulty) => {
@@ -627,7 +632,7 @@ function pickTopicQuestion(
       );
       if (generated) return generated;
     }
-    const sibling = pickUnseenFromPool(weak.difficulty);
+    const sibling = pickUnseenFromPool(weak.difficulty, ruleOfQuestionId(weak.id));
     if (sibling) return sibling;
     const exact = poolById.get(weak.id);
     if (exact && !excludedIds.has(exact.id)) return exact;
@@ -765,9 +770,15 @@ export function retryQuestionFor(
   const lesson = lessonById.get(question.skill);
   if (lesson) {
     const rank = difficultyRank[question.difficulty];
+    const targetRule = ruleOfQuestionId(question.id);
     const sibling = allLessonQuestions(lesson)
       .filter(item => !excludedIds.has(item.id) && !excludedPrompts.has(item.prompt))
-      .sort((a, b) => Math.abs(difficultyRank[a.difficulty] - rank) - Math.abs(difficultyRank[b.difficulty] - rank))[0];
+      .sort((a, b) => {
+        const ruleA = targetRule && ruleOfQuestionId(a.id) === targetRule ? 0 : 1;
+        const ruleB = targetRule && ruleOfQuestionId(b.id) === targetRule ? 0 : 1;
+        return (ruleA - ruleB) ||
+          Math.abs(difficultyRank[a.difficulty] - rank) - Math.abs(difficultyRank[b.difficulty] - rank);
+      })[0];
     if (sibling) return sibling;
   }
   return question;

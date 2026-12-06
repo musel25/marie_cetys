@@ -2,6 +2,7 @@ import { curriculum, lessonById } from "./index";
 import { guidedSections } from "./guides";
 import { miniFormCount, miniQuestions } from "./mini";
 import { parseGeneratedQuestionId, resolveGeneratedQuestion } from "./generators";
+import { lessonVariations } from "./variations";
 import type { Lesson, Question } from "../types";
 
 const staticById = new Map<string, Question>();
@@ -46,6 +47,11 @@ function buildStaticIndex() {
       register(section.followUpQuestion, `${section.title} · Práctica adicional`, true);
     }
 
+    for (const variation of lessonVariations(lesson.id)) {
+      const ruleTitle = guidedSections(lesson).find(section => section.id === variation.rule)?.title;
+      register(variation, ruleTitle ? `${ruleTitle} · Variación` : "Variación de repaso", true);
+    }
+
     staticByLesson.set(lesson.id, list);
   }
 }
@@ -69,6 +75,14 @@ export function questionLabel(id: string): string {
   if (parseGeneratedQuestionId(id)) return "Variación de repaso";
   buildStaticIndex();
   return labelById.get(id) ?? "Ejercicio";
+}
+
+export function ruleOfQuestionId(id: string): string | undefined {
+  const varMatch = /:var:([a-z-]+):\d+$/.exec(id);
+  if (varMatch) return varMatch[1];
+  const guidedMatch = /:guiado-([a-z-]+?)(?:-practica)?$/.exec(id);
+  if (guidedMatch) return guidedMatch[1];
+  return undefined;
 }
 
 export function hashString(text: string): number {

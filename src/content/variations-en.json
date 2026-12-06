@@ -1,0 +1,450 @@
+{
+  "en-sentence-order": [
+    {
+      "rule": "orden-auxiliar",
+      "prompt": "Choose the grammatically correct question.",
+      "options": ["Does your sister practice piano every afternoon?", "Your sister does practice piano every afternoon?", "Does practice your sister piano every afternoon?", "Practice your sister piano every afternoon?"],
+      "answer": 0,
+      "explanation": "In a direct yes/no question, the auxiliary «Does» comes before the subject and base verb.",
+      "hint": "Follow the order: Auxiliary + Subject + Base verb.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "orden-auxiliar",
+      "prompt": "Choose the correct negative sentence.",
+      "options": ["They did not finish the science poster yesterday.", "They not did finish the science poster yesterday.", "They did finish not the science poster yesterday.", "Did not they finish the science poster yesterday."],
+      "answer": 0,
+      "explanation": "In past simple negative sentences, «did not» goes between the subject and the base verb.",
+      "hint": "Place «did not» directly after the subject and before the base verb.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "preguntas-directas",
+      "prompt": "Complete the indirect question: “Could you tell me ____?”",
+      "options": ["where the bus stop is", "where is the bus stop", "is where the bus stop", "where does the bus stop is"],
+      "answer": 0,
+      "explanation": "An indirect question keeps normal affirmative word order (subject + verb) after the question word.",
+      "hint": "After «Could you tell me», do not invert the subject and verb.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "instrucciones-peticiones",
+      "prompt": "Choose the sentence that makes a polite request for the red folder.",
+      "options": ["Could you pass me the red folder, please?", "Pass immediately the red folder you.", "You pass could me the red folder?", "To pass me the red folder, please."],
+      "answer": 0,
+      "explanation": "«Could you + base verb» forms a clear, standard polite request.",
+      "hint": "Check for «Could you» followed by the base verb.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "preguntas-directas",
+      "prompt": "Complete the indirect question: “I wonder what time ____.”",
+      "options": ["the museum closes", "does the museum close", "closes the museum", "is closing the museum"],
+      "answer": 0,
+      "explanation": "Embedded questions after «I wonder» use subject + conjugated verb without «does».",
+      "hint": "Use statement order («the museum closes») inside «I wonder...».",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "instrucciones-peticiones",
+      "prompt": "Choose the clearest imperative instruction for a lab sign.",
+      "options": ["Label every sample before placing it on the shelf.", "You labeling every sample before placing it on the shelf.", "Every sample labels before placing it on the shelf.", "To label every sample before you are place it on the shelf."],
+      "answer": 0,
+      "explanation": "An English instruction begins directly with the base verb («Label»).",
+      "hint": "Direct instructions start with the base form of the verb.",
+      "difficulty": "challenge"
+    }
+  ],
+  "en-verb-forms": [
+    {
+      "rule": "tiempos-y-aspecto",
+      "prompt": "Complete the sentence: “Right now, the students ____ their notes for the quiz.”",
+      "options": ["are reviewing", "reviewing", "reviewed", "reviews"],
+      "answer": 0,
+      "explanation": "«Right now» signals an action in progress, which requires the present continuous («are reviewing»).",
+      "hint": "Look at the time marker «Right now» and the plural subject «students».",
+      "difficulty": "base"
+    },
+    {
+      "rule": "tiempos-y-aspecto",
+      "prompt": "Complete the sentence: “Last Friday, Maya ____ her notebook on the bench.”",
+      "options": ["left", "leaves", "leaving", "has leave"],
+      "answer": 0,
+      "explanation": "«Last Friday» is a finished past time, so the past simple irregular form «left» is required.",
+      "hint": "Use the simple past form of «leave» with «Last Friday».",
+      "difficulty": "base"
+    },
+    {
+      "rule": "activa-pasiva",
+      "prompt": "Complete the passive sentence: “The school mural ____ by eighth-grade students in May.”",
+      "options": ["was painted", "painted", "were painted", "is painting"],
+      "answer": 0,
+      "explanation": "The singular subject «mural» receives the action in the past, so «was painted» is correct.",
+      "hint": "Use «was/were + past participle» for past passive voice with a singular subject.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "condicion-pasada",
+      "prompt": "Complete the conditional sentence: “If I ____ closer to the park, I would walk there daily.”",
+      "options": ["lived", "live", "will live", "am living"],
+      "answer": 0,
+      "explanation": "An imaginary present condition uses past simple in the «if» clause and «would + verb» in the main clause.",
+      "hint": "Notice «would walk» in the second clause; match it with a second conditional form.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "activa-pasiva",
+      "prompt": "Choose the active-voice version of “The schedule was updated by the coach.”",
+      "options": ["The coach updated the schedule.", "The schedule updated the coach.", "The coach was updating by the schedule.", "The coach is updated the schedule."],
+      "answer": 0,
+      "explanation": "In active voice, the doer («The coach») becomes the subject and performs the past action («updated»).",
+      "hint": "Make the person who did the action the subject of the sentence.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "condicion-pasada",
+      "prompt": "Complete the sentence: “By the time we arrived at the station, the train ____.”",
+      "options": ["had already left", "already leaves", "has already left", "was already leave"],
+      "answer": 0,
+      "explanation": "An action completed before another past moment («arrived») uses the past perfect («had already left»).",
+      "hint": "Which verb form shows an earlier past event before «we arrived»?",
+      "difficulty": "challenge"
+    }
+  ],
+  "en-word-forms": [
+    {
+      "rule": "plural-posesivo",
+      "prompt": "Complete the sentence: “Two ____ waited quietly near the library door.”",
+      "options": ["children", "childs", "childrens", "child's"],
+      "answer": 0,
+      "explanation": "«Children» is the irregular plural of «child» without adding -s.",
+      "hint": "Remember that «child» has an irregular plural form.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "plural-posesivo",
+      "prompt": "Choose the sentence that correctly shows possession for one teacher.",
+      "options": ["The teacher's desk is near the window.", "The teachers desk is near the window.", "The teacher desk's is near the window.", "The teachers' desk is belong to one teacher."],
+      "answer": 0,
+      "explanation": "A singular possessive noun adds «'s» («teacher's»).",
+      "hint": "For one owner, put the apostrophe before the s.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "orden-y-comparacion",
+      "prompt": "Complete the comparison: “This trail is ____ than the steep path by the creek.”",
+      "options": ["easier", "more easy", "easiest", "most easy"],
+      "answer": 0,
+      "explanation": "Two-syllable adjectives ending in -y form the comparative with -ier («easier»).",
+      "hint": "Use «-ier» instead of «more» with «easy» before «than».",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "sensaciones-y-modo",
+      "prompt": "Complete the sentence: “Nora checked every calculation ____ before turning in her test.”",
+      "options": ["carefully", "careful", "carefulness", "more careful"],
+      "answer": 0,
+      "explanation": "An adverb of manner («carefully») modifies the verb «checked».",
+      "hint": "Ask «how did she check?» to choose between an adjective and an adverb.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "orden-y-comparacion",
+      "prompt": "Choose the most natural adjective order.",
+      "options": ["a small blue wooden box", "a wooden blue small box", "a blue small wooden box", "a small wooden blue box"],
+      "answer": 0,
+      "explanation": "Standard English adjective order puts size before color and material («small blue wooden»).",
+      "hint": "Order adjectives as: size → color → material.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "sensaciones-y-modo",
+      "prompt": "Choose the sentence that uses -ed and -ing adjectives correctly.",
+      "options": ["The long hike was tiring, so the hikers felt tired.", "The long hike was tired, so the hikers felt tiring.", "The long hike was tiring, so the hikers felt tiring.", "The long hike was tired, so the hikers felt tired."],
+      "answer": 0,
+      "explanation": "«Tiring» describes the cause (the hike); «tired» describes the feeling of the people.",
+      "hint": "Use -ing for what causes the feeling and -ed for how people feel.",
+      "difficulty": "challenge"
+    }
+  ],
+  "en-function-words": [
+    {
+      "rule": "tiempo-y-lugar",
+      "prompt": "Complete the sentence: “Our robotics club meets ____ Wednesdays ____ 4:00 p.m.”",
+      "options": ["on / at", "in / on", "at / in", "on / in"],
+      "answer": 0,
+      "explanation": "Use «on» for days of the week and «at» for exact clock times.",
+      "hint": "Days take «on» and exact hours take «at».",
+      "difficulty": "base"
+    },
+    {
+      "rule": "personales-y-posesivos",
+      "prompt": "Complete the sentence: “Diego lent ____ calculator to Sofia because she forgot ____.”",
+      "options": ["his / hers", "him / her", "his / her", "he / hers"],
+      "answer": 0,
+      "explanation": "«His» modifies the noun «calculator»; «hers» is a possessive pronoun standing alone without a noun.",
+      "hint": "Notice whether a noun follows the blank or not.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "cantidad-y-enlace",
+      "prompt": "Complete the sentence: “There is not ____ time left, so we only have ____ minutes to check.”",
+      "options": ["much / a few", "many / a little", "much / a little", "many / a few"],
+      "answer": 0,
+      "explanation": "«Time» is uncountable («much»), while «minutes» is countable plural («a few»).",
+      "hint": "Decide which noun is uncountable and which is countable plural.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "personales-y-posesivos",
+      "prompt": "Complete the sentence: “The coach praised Daniel and ____ for staying after practice.”",
+      "options": ["me", "I", "my", "mine"],
+      "answer": 0,
+      "explanation": "After the verb «praised», use the object pronoun «me» («praised me»).",
+      "hint": "Remove «Daniel and» temporarily: «The coach praised me».",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "cantidad-y-enlace",
+      "prompt": "Complete the sentence: “____ the rain started suddenly, the runners finished the race.”",
+      "options": ["Although", "Because", "Therefore", "During"],
+      "answer": 0,
+      "explanation": "«Although» introduces a contrast between the rain and finishing the race.",
+      "hint": "Choose the word that shows contrast before a full clause.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "tiempo-y-lugar",
+      "prompt": "Complete the sentence: “She has lived in Tijuana ____ 2021, which is ____ five years.”",
+      "options": ["since / about", "for / since", "since / during", "from / since"],
+      "answer": 0,
+      "explanation": "«Since» marks a starting year (2021), while «about five years» gives an approximate duration.",
+      "hint": "Use «since» with a specific starting point in time.",
+      "difficulty": "challenge"
+    }
+  ],
+  "en-reading-evidence": [
+    {
+      "rule": "detalle-y-secuencia",
+      "prompt": "Before planting herbs, the garden club tested the soil. Next, they mixed in compost and built wooden borders. Finally, they labeled each row. What did the club do right after testing the soil?",
+      "options": ["Mixed in compost and built wooden borders", "Labeled each row", "Harvested the herbs", "Watered the seeds first"],
+      "answer": 0,
+      "explanation": "The transition «Next» directly follows testing the soil.",
+      "hint": "Track the sequence markers: Before → Next → Finally.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "causa-e-inferencia",
+      "prompt": "Because the gym floor was freshly varnished on Monday, indoor practices moved to the courtyard until Thursday. Why were practices held in the courtyard?",
+      "options": ["The gym floor had just been varnished.", "The courtyard was larger than the gym.", "Students preferred sunny weather on Monday.", "The gym roof was being repaired."],
+      "answer": 0,
+      "explanation": "The clause starting with «Because» gives the exact reason for the change.",
+      "hint": "Read the clause introduced by «Because».",
+      "difficulty": "base"
+    },
+    {
+      "rule": "hechos-opiniones-y-enfoque",
+      "prompt": "Which sentence states a verifiable fact rather than an opinion?",
+      "options": ["The ferry crosses the bay in 35 minutes.", "The ferry ride is the most relaxing trip in the region.", "Passengers should always sit on the upper deck.", "The new seats look far better than the old benches."],
+      "answer": 0,
+      "explanation": "Crossing duration can be measured objectively; the other options express personal judgments.",
+      "hint": "Look for a statement that can be checked with a clock or record.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "causa-e-inferencia",
+      "prompt": "At 7:15 a.m., the bakery's tray of cinnamon rolls was already empty while three other trays were nearly full. What can best be inferred?",
+      "options": ["Cinnamon rolls were selling faster than the other items that morning.", "The baker forgot to bake cinnamon rolls that day.", "No customers visited the bakery before 7:15 a.m.", "Cinnamon rolls cost more than every other pastry."],
+      "answer": 0,
+      "explanation": "An empty tray beside nearly full trays indicates stronger demand for that item.",
+      "hint": "Choose the inference most directly supported by the empty vs. full trays.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "hechos-opiniones-y-enfoque",
+      "prompt": "A newsletter article lists solar panel costs, kilowatt output, and maintenance steps for a school roof. What is the main focus of the article?",
+      "options": ["Explaining practical details of installing solar panels at school", "Entertaining readers with a fictional story about electricity", "Arguing that schools should stop using classrooms", "Describing how sunlight affects ocean tides"],
+      "answer": 0,
+      "explanation": "Costs, output, and maintenance are practical informational details about a school solar project.",
+      "hint": "Look at what all three listed details have in common.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "detalle-y-secuencia",
+      "prompt": "When the museum extended evening hours on Thursdays, adult attendance rose by 28%, while weekend family visits stayed unchanged. Which claim is best supported by this evidence?",
+      "options": ["Longer Thursday hours attracted more adult visitors without reducing weekend family visits.", "Weekend visitors switched completely to Thursday evenings.", "Children stopped attending the museum on Thursdays.", "The museum lowered ticket prices on weekends."],
+      "answer": 0,
+      "explanation": "The data show an increase in adult attendance and stable weekend family visits.",
+      "hint": "Match both pieces of evidence without inventing extra causes.",
+      "difficulty": "challenge"
+    }
+  ],
+  "en-reading-literary": [
+    {
+      "rule": "narrador-y-ambiente",
+      "prompt": "“I tightened my scarf as gray fog rolled across the empty pier and the distant bell clanged twice.” What point of view and setting are shown?",
+      "options": ["First-person narrator at a foggy pier", "Third-person narrator in a crowded market", "First-person narrator inside a sunny classroom", "Third-person narrator on a desert highway"],
+      "answer": 0,
+      "explanation": "The pronoun «I» signals first-person narration, and the fog, pier, and bell set a misty waterfront scene.",
+      "hint": "Check the pronoun («I») and the sensory details of the place.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "conflicto-y-tono",
+      "prompt": "“Marco wanted to join the debate team, yet he froze every time he imagined speaking in front of an audience.” What kind of conflict is this?",
+      "options": ["Internal conflict (character vs. self)", "External conflict (character vs. nature)", "External conflict (character vs. machine)", "No conflict is present"],
+      "answer": 0,
+      "explanation": "Marco's struggle is against his own fear and hesitation.",
+      "hint": "Ask whether the obstacle comes from inside the character or from the outside world.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "proposito-y-recursos",
+      "prompt": "“The old clock groaned as its tired hands climbed toward midnight.” Which literary device is used?",
+      "options": ["Personification", "Simile", "Hyperbole", "Alliteration"],
+      "answer": 0,
+      "explanation": "Giving human actions and feelings («groaned», «tired hands climbed») to a clock is personification.",
+      "hint": "Notice the human traits assigned to an inanimate clock.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "conflicto-y-tono",
+      "prompt": "“Even after two flat tires and a sudden drizzle, Elena grinned and said, ‘Well, at least the hill is behind us!’” What is Elena's tone?",
+      "options": ["Optimistic and resilient", "Bitter and resentful", "Fearful and panicked", "Cold and indifferent"],
+      "answer": 0,
+      "explanation": "Smiling and finding a bright side despite setbacks creates an optimistic tone.",
+      "hint": "Look at her facial expression and how she frames the setback.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "proposito-y-recursos",
+      "prompt": "“Her laughter spilled across the quiet hallway like marbles on tile.” What does this simile suggest?",
+      "options": ["Her laughter sounded bright, sudden, and lively.", "She dropped a bag of glass toys on the floor.", "The hallway was completely silent and empty.", "Her voice was too quiet for anyone to hear."],
+      "answer": 0,
+      "explanation": "Comparing laughter to rolling marbles on tile evokes a clear, bouncing, lively sound.",
+      "hint": "Imagine the sound of marbles scattering on tile and connect it to laughter.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "narrador-y-ambiente",
+      "prompt": "“Sam folded the note carefully, unaware that across the street, Tessa was already racing back with the real key.” What narrative perspective is used?",
+      "options": ["Third-person omniscient", "First-person participant", "Second-person instructional", "Third-person limited solely to Sam"],
+      "answer": 0,
+      "explanation": "The narrator knows Sam's unawareness and simultaneously reveals Tessa's actions elsewhere.",
+      "hint": "Notice that the narrator sees beyond what Sam himself can know.",
+      "difficulty": "challenge"
+    }
+  ],
+  "en-writing-organization": [
+    {
+      "rule": "apertura-y-cierre",
+      "prompt": "Choose the best topic sentence for a paragraph describing how to pack a backpack for a day hike.",
+      "options": ["Packing a few essentials makes any short hike safer and more comfortable.", "My cousin bought a green tent last summer.", "Some mountains are taller than three thousand meters.", "Finally, always check your shoelaces before leaving."],
+      "answer": 0,
+      "explanation": "It introduces the main idea clearly without jumping to a closing detail or unrelated topic.",
+      "hint": "A topic sentence states the overall subject of the whole paragraph.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "contraste-y-resultado",
+      "prompt": "Choose the best transition: “The library had limited space; ____, the staff created a quiet reading corner.”",
+      "options": ["nevertheless", "for instance", "similarly", "as a result"],
+      "answer": 0,
+      "explanation": "«Nevertheless» signals contrast between limited space and still creating a reading corner.",
+      "hint": "Check whether the second clause contrasts with or exemplifies the first.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "secuencia-y-referencias",
+      "prompt": "Which order forms the clearest paragraph? (1) After drying, it is ready to hang. (2) Making a paper lantern takes three simple steps. (3) First, fold a sheet of sturdy paper in half. (4) Next, cut even slits along the fold and tape the edges into a cylinder.",
+      "options": ["2, 3, 4, 1", "3, 4, 1, 2", "2, 4, 3, 1", "1, 2, 3, 4"],
+      "answer": 0,
+      "explanation": "Sentence 2 introduces the process, followed by «First» (3), «Next» (4), and the final step (1).",
+      "hint": "Start with the overview sentence, then follow «First» and «Next».",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "contraste-y-resultado",
+      "prompt": "Choose the best transition: “Solar lights recharge during the afternoon; ____, they illuminate the pathway all evening.”",
+      "options": ["consequently", "however", "in contrast", "instead"],
+      "answer": 0,
+      "explanation": "«Consequently» links the cause (recharging) to its direct result (lighting the pathway).",
+      "hint": "Identify whether the second idea is a result or a contrast.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "secuencia-y-referencias",
+      "prompt": "Which revision fixes the unclear pronoun in “When Maya handed Clara her notebook, she smiled”?",
+      "options": ["Clara smiled when Maya handed her the notebook.", "When Maya handed Clara her notebook, her smiled.", "Maya handed Clara her notebook, and she smiled again.", "Handing Clara her notebook, she was smiling."],
+      "answer": 0,
+      "explanation": "Naming «Clara» as the subject of «smiled» removes the ambiguity about who smiled.",
+      "hint": "Replace the ambiguous «she» with the specific person's name.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "apertura-y-cierre",
+      "prompt": "Choose the strongest closing sentence for a paragraph explaining why small daily review sessions beat cramming.",
+      "options": ["In short, steady daily practice builds stronger recall with far less stress.", "First, gather your highlighters and index cards on Sunday.", "For example, flash cards can be sorted by color.", "Some students prefer drinking tea while reading."],
+      "answer": 0,
+      "explanation": "It wraps up the paragraph's core claim using a clear concluding transition («In short»).",
+      "hint": "Look for a sentence that summarizes the main takeaway rather than starting a new detail.",
+      "difficulty": "challenge"
+    }
+  ],
+  "en-writing-editing": [
+    {
+      "rule": "puntuacion-clausulas",
+      "prompt": "Choose the sentence that punctuates the introductory time clause correctly.",
+      "options": ["After the final bell rang, the hallway filled with students.", "After the final bell rang the hallway, filled with students.", "After, the final bell rang the hallway filled with students.", "After the final bell rang; the hallway filled with students."],
+      "answer": 0,
+      "explanation": "A comma follows an introductory dependent clause («After the final bell rang,»).",
+      "hint": "Place the comma right after the introductory time clause.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "enlace-de-oraciones",
+      "prompt": "Which option correctly fixes the comma splice “The rain stopped, the team returned to the field”?",
+      "options": ["The rain stopped, so the team returned to the field.", "The rain stopped, the team, returned to the field.", "The rain stopped the team returned to the field.", "The rain stopped; and so, the team returned to the field."],
+      "answer": 0,
+      "explanation": "Joining two independent clauses with a comma requires a coordinating conjunction such as «so».",
+      "hint": "Two complete sentences cannot be joined by a comma alone.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "puntuacion-clausulas",
+      "prompt": "Choose the sentence that correctly sets off the nonessential phrase.",
+      "options": ["My uncle, an experienced carpenter, built the bookshelves.", "My uncle an experienced carpenter, built the bookshelves.", "My uncle, an experienced carpenter built the bookshelves.", "My uncle, an experienced carpenter, built, the bookshelves."],
+      "answer": 0,
+      "explanation": "A nonessential appositive («an experienced carpenter») needs commas on both sides.",
+      "hint": "Pair the opening and closing commas around the extra description.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "precision-y-concision",
+      "prompt": "Which revision removes wordiness from “Due to the fact that it was cold, we closed the window”?",
+      "options": ["Because it was cold, we closed the window.", "Due to the exact fact that it was cold, we closed the window.", "On account of the cold fact, we closed the window.", "It was cold because of the fact that we closed the window."],
+      "answer": 0,
+      "explanation": "«Because» expresses the same cause cleanly in one word instead of five.",
+      "hint": "Replace the wordy phrase «Due to the fact that» with a single conjunction.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "enlace-de-oraciones",
+      "prompt": "Choose the correctly punctuated compound sentence using a semicolon.",
+      "options": ["The museum closes at six; however, the courtyard stays open until eight.", "The museum closes at six, however, the courtyard stays open until eight.", "The museum closes at six; however the courtyard stays open until eight.", "The museum closes at six however; the courtyard stays open until eight."],
+      "answer": 0,
+      "explanation": "Use a semicolon before «however» and a comma after it when joining two independent clauses.",
+      "hint": "Pattern: independent clause + ; however, + independent clause.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "precision-y-concision",
+      "prompt": "Which sentence eliminates redundancy while keeping the exact meaning?",
+      "options": ["The committee reviewed the final draft together.", "The committee reviewed the final end draft together as a group.", "The committee looked again to review the final draft together.", "The committee collaboratively reviewed the final end draft."],
+      "answer": 0,
+      "explanation": "Removes repeated words («final end», «together as a group», «looked again to review»).",
+      "hint": "Cut words that repeat an idea already stated in another word.",
+      "difficulty": "challenge"
+    }
+  ]
+}
