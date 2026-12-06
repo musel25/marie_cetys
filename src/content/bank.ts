@@ -1,0 +1,102 @@
+import { curriculum, lessonById } from "./index";
+import { guidedSections } from "./guides";
+import { miniFormCount, miniQuestions } from "./mini";
+import { parseGeneratedQuestionId, resolveGeneratedQuestion } from "./generators";
+import type { Lesson, Question } from "../types";
+
+const staticById = new Map<string, Question>();
+const staticByLesson = new Map<string, Question[]>();
+const labelById = new Map<string, string>();
+
+function buildStaticIndex() {
+  if (staticById.size > 0) return;
+  for (const lesson of curriculum) {
+    const seenPrompts = new Set<string>();
+    const list: Question[] = [];
+    const register = (question: Question, label: string, includeInPool = true) => {
+      if (!staticById.has(question.id)) {
+        staticById.set(question.id, question);
+        labelById.set(question.id, label);
+      }
+      if (includeInPool && !seenPrompts.has(question.prompt)) {
+        seenPrompts.add(question.prompt);
+        list.push(question);
+      }
+    };
+
+    let exerciseNum = 0;
+    lesson.exercises.forEach((exercise, index) => {
+      const id = `${lesson.id}:${index}`;
+      const label = exercise.difficulty === "challenge"
+        ? "Ejercicio de reto"
+        : `Ejercicio ${++exerciseNum}`;
+      register({ ...exercise, id, skill: lesson.id }, label, true);
+    });
+
+    const forms = miniFormCount(lesson.id);
+    for (let form = 0; form < forms; form++) {
+      const items = miniQuestions(lesson.id, form);
+      items.forEach((item, index) => {
+        register(item, `Miniexamen · Pregunta ${index + 1}`, true);
+      });
+    }
+
+    for (const section of guidedSections(lesson)) {
+      register(section.question, section.title, true);
+      register(section.followUpQuestion, `${section.title} · Práctica adicional`, true);
+    }
+
+    staticByLesson.set(lesson.id, list);
+  }
+}
+
+export function allLessonQuestions(lesson: Lesson): Question[] {
+  buildStaticIndex();
+  const cached = staticByLesson.get(lesson.id);
+  if (cached) return cached;
+  return lesson.exercises.map((exercise, index) => ({
+    ...exercise, id: `${lesson.id}:${index}`, skill: lesson.id,
+  }));
+}
+
+export function resolveQuestion(id: string): Question | undefined {
+  if (parseGeneratedQuestionId(id)) return resolveGeneratedQuestion(id);
+  buildStaticIndex();
+  return staticById.get(id);
+}
+
+export function questionLabel(id: string): string {
+  if (parseGeneratedQuestionId(id)) return "Variación de repaso";
+  buildStaticIndex();
+  return labelById.get(id) ?? "Ejercicio";
+}
+
+export function hashString(text: string): number {
+  let hash = 2166136261;
+  for (let index = 0; index < text.length; index++) {
+    hash ^= text.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+export function shuffleOptionOrder(seedText: string, length = 4): number[] {
+  const order = Array.from({ length }, (_, index) => index);
+  let state = hashString(seedText) || 1;
+  const next = () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  for (let index = order.length - 1; index > 0; index--) {
+    const swap = Math.floor(next() * (index + 1));
+    [order[index], order[swap]] = [order[swap], order[index]];
+  }
+  return order;
+}
+
+export function lessonForQuestionId(id: string) {
+  const skill = id.split(":")[0];
+  return lessonById.get(skill);
+}
