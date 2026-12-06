@@ -66,9 +66,10 @@ export function AnswerOptions({ options, selection, answer, revealed, lang, onSe
   ))}</div>;
 }
 
-export function FirstAnswerQuestion({ question, selection, lang, disabled, promptRef, onSelect }: {
+export function FirstAnswerQuestion({ question, selection, lang, disabled, promptRef, paceNote, retryNote, explanation, onSelect }: {
   question: Question; selection: number | null; lang?: string; disabled?: boolean;
-  promptRef?: RefObject<HTMLLegendElement | null>; onSelect: (index: number) => void;
+  promptRef?: RefObject<HTMLLegendElement | null>; paceNote?: string; retryNote?: string; explanation?: string;
+  onSelect: (index: number) => void;
 }) {
   const answered = selection !== null;
   const correct = selection === question.answer;
@@ -89,6 +90,9 @@ export function FirstAnswerQuestion({ question, selection, lang, disabled, promp
       {answered && <div className={`feedback answer-feedback ${correct ? "correct" : "wrong"}`}>
         <strong>{correct ? "Correcto" : "Incorrecto"}</strong>
         {!correct && <p>Respuesta correcta: <span lang={lang}>{question.options[question.answer]}</span></p>}
+        {explanation && !correct && <p>{explanation}</p>}
+        {paceNote && <p className="muted">{paceNote}</p>}
+        {retryNote && !correct && <p className="muted">{retryNote}</p>}
       </div>}
     </div>
   </>;

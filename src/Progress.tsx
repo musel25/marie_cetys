@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { areaOrder, areas, curriculum, lessonById } from "./content";
-import { guidedSections } from "./content/guides";
-import { addDays, dateLabel, periodStart, questions, summary } from "./study";
+import { questionLabel, resolveQuestion } from "./content/bank";
+import { addDays, dateLabel, paceSummary, periodStart, summary } from "./study";
 import { duration, elapsedTime, Icon, miniHref, PageHeading, lessonHref, questionHref } from "./ui";
 import type { Period, StudyState } from "./types";
 
@@ -21,6 +21,7 @@ export default function Progress({ state, today, onFlag }: { state: StudyState; 
   const first = periodStart(selected, period);
   const last = addDays(shiftPeriod(first, period, 1), -1);
   const results = summary(state, first, last);
+  const pace = paceSummary(state, first, last);
   const minis = [...results.miniResults].sort((a, b) => b.at - a.at || b.id.localeCompare(a.id));
   const miniCount = minis.reduce((sum, item) => sum + item.answers.length, 0);
   const miniCorrect = minis.reduce((sum, item) => sum + item.correct, 0);
@@ -28,6 +29,7 @@ export default function Progress({ state, today, onFlag }: { state: StudyState; 
   const correct = results.correct + miniCorrect;
   const minutes = results.classMinutes + Math.round(results.seconds / 60);
   const completed = new Set(state.classes.filter(entry => entry.complete).map(entry => entry.skill)).size;
+  const slowBySkill = new Map(pace.slowTopics.map(entry => [entry.skill, entry]));
   const mistakeCounts = new Map<string, number>();
   for (const attempt of results.attempts) if (!attempt.correct || attempt.help) {
     mistakeCounts.set(attempt.skill, (mistakeCounts.get(attempt.skill) ?? 0) + 1);
@@ -35,20 +37,19 @@ export default function Progress({ state, today, onFlag }: { state: StudyState; 
   for (const mini of minis) if (mini.correct < mini.answers.length) {
     mistakeCounts.set(mini.skill, (mistakeCounts.get(mini.skill) ?? 0) + mini.answers.length - mini.correct);
   }
-  const revisit = Array.from(mistakeCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const revisitIds = new Set([...mistakeCounts.keys(), ...slowBySkill.keys()]);
+  const revisit = [...revisitIds]
+    .map(skill => ({
+      skill,
+      errors: mistakeCounts.get(skill) ?? 0,
+      slow: slowBySkill.get(skill),
+    }))
+    .sort((a, b) => (b.errors * 2 + (b.slow ? b.slow.ratio : 0)) - (a.errors * 2 + (a.slow ? a.slow.ratio : 0)))
+    .slice(0, 6);
   const flagged = state.flagged.flatMap(id => {
     const lesson = lessonById.get(id.split(":")[0]);
-    if (!lesson) return [];
-    const guided = guidedSections(lesson).find(section => section.question.id === id || section.followUpQuestion.id === id);
-    if (guided) {
-      const extra = guided.followUpQuestion.id === id;
-      return [{ question: extra ? guided.followUpQuestion : guided.question, lesson,
-        label: extra ? `${guided.title} · Práctica adicional` : guided.title }];
-    }
-    const practice = questions(lesson);
-    const question = practice.find(item => item.id === id);
-    const number = practice.filter(item => item.difficulty !== "challenge").findIndex(item => item.id === id) + 1;
-    return question ? [{ question, lesson, label: number ? `Ejercicio ${number}` : "Ejercicio de reto" }] : [];
+    const question = resolveQuestion(id);
+    return lesson && question ? [{ question, lesson, label: questionLabel(id) }] : [];
   });
 
   const bars = period === "day" ? [] : Array.from({ length: period === "week" ? 7 : 5 }, (_, index) => {
@@ -73,7 +74,7 @@ export default function Progress({ state, today, onFlag }: { state: StudyState; 
     <div className="metric-grid">
       <div className="metric"><span>Tiempo de estudio</span><strong>{duration(minutes, results.seconds > 0)}</strong><span>{duration(results.classMinutes)} de clase · {results.activeDays} {results.activeDays === 1 ? "día activo" : "días activos"}</span></div>
       <div className="metric"><span>Preguntas resueltas</span><strong>{totalQuestions}</strong><span>{correct} {correct === 1 ? "correcta" : "correctas"}</span></div>
-      <div className="metric"><span>Porcentaje de aciertos</span><strong>{totalQuestions ? Math.round(100 * correct / totalQuestions) + "%" : "—"}</strong><span>En el periodo</span></div>
+      <div className="metric"><span>Porcentaje de aciertos</span><strong>{totalQuestions ? Math.round(100 * correct / totalQuestions) + "%" : "—"}</strong><span>{pace.timedQuestions ? `${Math.round(100 * pace.onPaceCorrect / pace.timedQuestions)}% a ritmo de examen` : "En el periodo"}</span></div>
       <div className="metric"><span>Clases completadas</span><strong>{results.complete}</strong><span>{completed} de {curriculum.length} en total</span></div>
     </div>
     <div className="progress-grid">
@@ -101,8 +102,14 @@ export default function Progress({ state, today, onFlag }: { state: StudyState; 
       </section>
       <section className="panel">
         <h2>Temas para retomar</h2>
-        {revisit.length === 0 ? <p className="muted">Aquí verás los temas con errores o respuestas con ayuda.</p> :
-          <ul className="plain-list">{revisit.map(([id, count]) => <li key={id}><a href={lessonHref(id)}>{lessonById.get(id)?.title ?? id}</a> <span className="muted">{count} {count === 1 ? "respuesta" : "respuestas"}</span></li>)}</ul>}
+        {revisit.length === 0 ? <p className="muted">Aquí verás los temas con errores, ayuda o ritmo lento.</p> :
+          <ul className="plain-list">{revisit.map(({ skill, errors, slow }) => {
+            const notes = [
+              errors > 0 ? `${errors} ${errors === 1 ? "error" : "errores"}` : "",
+              slow ? `Lento · ${slow.avgSeconds} s (meta ${slow.targetSeconds} s)` : "",
+            ].filter(Boolean).join(" · ");
+            return <li key={skill}><a href={lessonHref(skill)}>{lessonById.get(skill)?.title ?? skill}</a> <span className="muted">{notes}</span></li>;
+          })}</ul>}
       </section>
       <section className="panel">
         <h2><Icon name="flag" size={20}/> Dudas guardadas</h2>

@@ -3,7 +3,7 @@ import { areas, areaOrder, byArea, curriculum, lessonById, miniQuestionCount, re
 import ClassTimerPanel from "./ClassTimerPanel";
 import { classTimerRecord, pauseClassTimer, readClassTimer, resumeClassTimer, startClassTimer, writeClassTimer, type ClassTimer } from "./classTimer";
 import { Exam } from "./Exam";
-import { addDays, classPlan, dateLabel, loadState, periodStart, reviewCards, saveState, studyDay, studyMinutes, summary } from "./study";
+import { addDays, classPlan, dateLabel, loadState, periodStart, reviewBacklog, reviewCards, saveState, studyDay, studyMinutes, summary, type ReviewBacklog } from "./study";
 import type { Area, Attempt, ClassRecord, MiniResult, StudyState } from "./types";
 import { AreaTag, duration, Icon, lessonHref, PageHeading, type IconName } from "./ui";
 import { OrderDiagram } from "./QuestionCard";
@@ -27,8 +27,8 @@ const Progress = lazy(() => import("./Progress"));
 const Planner = lazy(() => import("./Planner"));
 function readRoute() { return location.hash.replace(/^#\/?/, "").split("/").slice(0, 3); }
 
-function Home({ state, today, dueCount, hasStudied, onStartClass }: {
-  state: StudyState; today: string; dueCount: number; hasStudied: boolean; onStartClass?: (skill: string) => void;
+function Home({ state, today, backlog, hasStudied, onStartClass }: {
+  state: StudyState; today: string; backlog: ReviewBacklog; hasStudied: boolean; onStartClass?: (skill: string) => void;
 }) {
   const plan = classPlan(curriculum, state, today);
   const slot = plan.slots[0];
@@ -66,10 +66,11 @@ function Home({ state, today, dueCount, hasStudied, onStartClass }: {
       <aside className="home-rail">
         <section className="panel review-preview">
           <div className="panel-icon"><Icon name="repeat"/></div>
-          <h2>Repaso opcional</h2>
-          <p>{dueCount ? `${dueCount} ${dueCount === 1 ? "tema disponible" : "temas disponibles"}`
-            : hasStudied ? "Puedes hacer un miniexamen con los temas que ya estudiaste." : "Practica un tema para poder repasarlo aquí."}</p>
-          <a className="button secondary" href="#/repaso">{dueCount ? "Empezar repaso" : "Ver repaso"}</a>
+          <h2>{backlog.totalPending > 0 ? "Repaso pendiente" : "Repaso opcional"}</h2>
+          <p>{backlog.totalPending > 0
+            ? `${backlog.totalPending} ${backlog.totalPending === 1 ? "pregunta pendiente" : "preguntas pendientes"}${backlog.carriedOver > 0 ? ` · ${backlog.carriedOver} de días anteriores` : ""}`
+            : hasStudied ? "Estás al día. Puedes practicar más variaciones de los temas que ya estudiaste." : "Practica un tema para poder repasarlo aquí."}</p>
+          <a className="button secondary" href="#/repaso">{backlog.totalPending > 0 ? "Empezar repaso" : "Ver repaso"}</a>
         </section>
         <section className="panel week-summary">
           <h2>Esta semana</h2>
@@ -146,12 +147,12 @@ function StudyApp() {
   const main = useRef<HTMLElement>(null);
   const [page = "", id, target] = route;
   const cards = useMemo(() => reviewCards(state.attempts, state.miniResults), [state.attempts, state.miniResults]);
-  const due = useMemo(() => curriculum.filter(item => (cards.get(item.id)?.due ?? "9999") <= today)
-    .sort((a, b) => (cards.get(a.id)?.due ?? "").localeCompare(cards.get(b.id)?.due ?? "")), [cards, today]);
   const studied = useMemo(() => {
     const completed = new Set(state.classes.filter(record => record.complete).map(record => record.skill));
     return curriculum.filter(item => cards.has(item.id) || completed.has(item.id));
   }, [cards, state.classes]);
+  const backlog = useMemo(() => reviewBacklog(studied, state, today), [studied, state, today]);
+  const due = backlog.dueTopics;
 
   useEffect(() => {
     function navigate() {
@@ -251,7 +252,7 @@ function StudyApp() {
   function startClass(skill: string) {
     if (classTimer) return;
     updateClassTimer(startClassTimer(crypto.randomUUID(), skill, Date.now()));
-    if (due.length) location.hash = "/repaso/clase";
+    if (backlog.totalPending > 0) location.hash = "/repaso/clase";
     else if (page !== "clase" || id !== skill) location.hash = lessonHref(skill);
     else requestAnimationFrame(() => document.getElementById("class-timer-title")?.focus());
   }
@@ -279,7 +280,7 @@ function StudyApp() {
   const classRunning = !!classTimer && classTimer.startedAt !== null;
   const reviewLesson = page === "repaso" && id === "clase" ? timedLesson : undefined;
   const active = page === "clase" || page === "mini" ? "temario" : page;
-  const content = page === "" ? <Home state={state} today={today} dueCount={due.length} hasStudied={studied.length > 0}
+  const content = page === "" ? <Home state={state} today={today} backlog={backlog} hasStudied={studied.length > 0}
     onStartClass={classTimer ? undefined : startClass} />
     : page === "temario" ? <Curriculum state={state} filter={areaOrder.find(area => area === id)}/>
     : page === "clase" && lesson ? <Suspense fallback={<p>Cargando la lección…</p>}>
@@ -291,7 +292,7 @@ function StudyApp() {
       <MiniExam key={lesson.id} lesson={lesson} results={state.miniResults} onFinish={addMini} />
     </Suspense>
     : page === "repaso" ? <Suspense fallback={<p>Cargando el repaso…</p>}>
-      <Review key={reviewLesson ? classTimer?.id : "repaso"} due={due} studied={studied} state={state}
+      <Review key={reviewLesson ? classTimer?.id : "repaso"} due={due} studied={studied} backlog={backlog} today={today} state={state}
         classId={reviewLesson ? classTimer?.id : undefined} classLesson={reviewLesson} classRunning={classRunning}
         onAttempts={addAttempts} onFlag={toggleFlag} />
     </Suspense>
@@ -318,7 +319,7 @@ function StudyApp() {
       <a className="brand" href="#/" aria-label="Marie PIENSE II, inicio"><span className="brand-mark"><Icon name="book" size={22}/></span><span><strong>Marie</strong><small>PIENSE II</small></span></a>
       <nav aria-label="Navegación principal">
         {navigation.map(item => <a href={`#/${item.id}`} aria-current={active === item.id ? "page" : undefined} key={item.id}>
-          <Icon name={item.icon} size={20}/><span>{item.label}</span>{item.id === "repaso" && due.length > 0 && <span className="nav-count">{due.length}</span>}
+          <Icon name={item.icon} size={20}/><span>{item.label}</span>{item.id === "repaso" && backlog.totalPending > 0 && <span className="nav-count">{backlog.totalPending}</span>}
         </a>)}
         {connected && <a href="#/sesion" aria-current={page === "sesion" ? "page" : undefined}>
           <Icon name="user" size={20}/><span>Mi sesión</span>

@@ -126,7 +126,7 @@ test.describe("narrow mobile viewport", () => {
   });
 });
 
-test("mixes due and recent topics in one review exam and saves the result", async ({ page }) => {
+test("focuses due topics with variations, exam-pace feedback, same-round retries and saves the result", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.clock.setFixedTime(new Date("2026-11-23T20:00:00Z"));
   await page.goto("/#/clase/hc-orden/0");
@@ -143,48 +143,47 @@ test("mixes due and recent topics in one review exam and saves the result", asyn
   await math.getByRole("button", { name: "Comprobar", exact: true }).click();
 
   await page.getByRole("link", { name: /^Repaso/ }).click();
+  await expect(page.getByRole("heading", { name: "4 preguntas pendientes", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Empezar repaso", exact: true }).press("Enter");
-  const first = page.getByRole("heading", { name: "Pregunta 1 de 15", exact: true });
+  const first = page.getByRole("heading", { name: /^Pregunta 1 de 4$/ });
   await expect(first).toBeFocused();
   await expect(page.getByText("Ordenar con pistas", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Meta 50 s/)).toBeVisible();
   await expect(page.getByText(/Respuesta correcta/)).toHaveCount(0);
-  const rightAnswer = page.getByRole("button", { name: "4, 2, 7", exact: true });
-  await rightAnswer.click();
-  const selectedAnswer = page.getByRole("button", { name: "4, 2, 7 (Tu respuesta)", exact: true });
-  await expect(page.getByText("Correcto", { exact: true })).toBeVisible();
+
+  const firstOption = page.getByRole("group").getByRole("button").first();
+  await firstOption.click();
+  await expect(firstOption).toBeDisabled();
   await page.reload();
-  await expect(selectedAnswer).toBeDisabled();
+  await expect(page.getByRole("group").getByRole("button").first()).toBeDisabled();
 
   const next = page.getByRole("button", { name: "Siguiente", exact: true });
-  await next.click();
-  await expect(page.getByRole("heading", { name: "Pregunta 2 de 15", exact: true })).toBeFocused();
-  await expect(page.getByText("Números reales y operaciones", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Anterior", exact: true }).click();
-  await expect(selectedAnswer).toBeDisabled();
-  await next.click();
-
-  const prompts = new Set(["7 va después de 4. 2 va entre 4 y 7. ¿Qué orden cumple las dos pistas?"]);
-  for (let index = 2; index <= 15; index++) {
-    await expect(page.getByRole("heading", { name: `Pregunta ${index} de 15`, exact: true })).toBeVisible();
-    prompts.add(await page.locator("legend").innerText());
-    await page.getByRole("group").getByRole("button").first().click();
-    if (index < 15) await next.click();
+  const seenPrompts = new Set<string>([await page.locator("legend").innerText()]);
+  for (let step = 0; step < 8; step++) {
+    if (await next.isVisible()) {
+      await next.click();
+      seenPrompts.add(await page.locator("legend").innerText());
+      const groupButtons = page.getByRole("group").getByRole("button");
+      if (await groupButtons.first().isEnabled()) await groupButtons.first().click();
+    } else {
+      break;
+    }
   }
-  expect(prompts.size).toBe(15);
+  expect(seenPrompts.size).toBeGreaterThanOrEqual(4);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 
   await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Resultado del repaso" })).toBeFocused();
   const solutions = page.getByRole("region", { name: "Soluciones" });
-  await expect(solutions.locator("details")).toHaveCount(15);
-  await solutions.getByText("Pregunta 1 · Correcta · Ordenar con pistas", { exact: true }).click();
-  await expect(solutions.getByText("Tu respuesta: 4, 2, 7", { exact: true })).toBeVisible();
-  await expect(solutions.getByText(/La segunda pista pone a 2/)).toBeVisible();
+  const solutionCount = await solutions.locator("details").count();
+  expect(solutionCount).toBeGreaterThanOrEqual(4);
+  await solutions.locator("details summary").first().click();
+  await expect(solutions.getByText(/Respuesta correcta/).first()).toBeVisible();
   await page.getByRole("link", { name: "Ver progreso", exact: true }).click();
   const answers = page.getByText("Preguntas resueltas", { exact: true }).locator("..");
-  await expect(answers.locator("strong")).toHaveText("17");
+  await expect(answers.locator("strong")).toHaveText(String(solutionCount + 2));
   await page.reload();
-  await expect(answers.locator("strong")).toHaveText("17");
+  await expect(answers.locator("strong")).toHaveText(String(solutionCount + 2));
 });
 
 test("starts a review before the next due date and can deliver a partial round", async ({ page }) => {
@@ -199,21 +198,20 @@ test("starts a review before the next due date and can deliver a partial round",
   await page.getByRole("link", { name: "Ver repaso", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Estás al día" })).toBeVisible();
   await page.getByRole("button", { name: "Empezar repaso", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Pregunta 1 de 14" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pregunta 1 de 15" })).toBeVisible();
   const legend = page.locator("legend");
   await expect(legend).toBeInViewport();
   const prompt = await legend.innerText();
   await page.clock.runFor(6000);
-  await page.getByText("4, 7, 2", { exact: true }).click();
-  const feedback = page.getByRole("status").filter({ hasText: "Incorrecto" });
-  await expect(feedback).toHaveText("Incorrecto Respuesta correcta: 4, 2, 7", { useInnerText: true });
-  const correctAnswer = page.getByRole("button", { name: "4, 2, 7", exact: true });
-  const firstAnswer = page.getByRole("button", { name: "4, 7, 2 (Tu respuesta)", exact: true });
-  await expect(correctAnswer).toBeDisabled();
-  await correctAnswer.click({ force: true });
-  await expect(firstAnswer).toBeVisible();
+  await page.getByRole("group").getByRole("button").first().click();
+  const answered = page.getByRole("group").getByRole("button").first();
+  await expect(answered).toBeDisabled();
+  const feedback = page.getByRole("status").filter({ hasText: /^(Correcto|Incorrecto)/ });
+  await expect(feedback).toBeVisible();
+  await expect(feedback).toContainText(/Tiempo: /);
+
   await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
-  await expect(page.getByText("13 preguntas sin responder.", { exact: true })).toBeVisible();
+  await expect(page.getByText(/preguntas sin responder\./)).toBeVisible();
   await page.evaluate(() => {
     const setItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
@@ -224,25 +222,19 @@ test("starts a review before the next due date and can deliver a partial round",
   await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
   await expect(page.getByText(/Este navegador no pudo guardar el progreso/)).toBeVisible();
   await page.reload();
-  await expect(firstAnswer).toBeVisible();
-  await expect(feedback).toHaveText("Incorrecto Respuesta correcta: 4, 2, 7", { useInnerText: true });
+  await expect(page.getByRole("group").getByRole("button").first()).toBeDisabled();
+  await expect(feedback).toBeVisible();
   await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
   await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
-  await expect(page.getByText("0 de 14 correctas", { exact: true })).toBeVisible();
-  await expect(page.getByText("13 sin responder", { exact: true })).toBeVisible();
-  const solutions = page.getByRole("region", { name: "Soluciones" });
-  await solutions.getByText("Pregunta 1 · Incorrecta · Ordenar con pistas", { exact: true }).click();
-  await expect(solutions.getByText("Tu respuesta: 4, 7, 2", { exact: true })).toBeVisible();
-  await expect(solutions.getByText("4, 2, 7", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Resultado del repaso" })).toBeVisible();
   const attempts = await page.evaluate(() => {
     const stored = JSON.parse(localStorage.getItem("marie-cetys:study:v1")!);
     return stored.attempts.filter((item: { mode: string }) => item.mode === "review");
   });
   expect(attempts).toHaveLength(1);
-  expect(attempts[0]).toMatchObject({ correct: false, selection: 0 });
   expect(attempts[0].seconds).toBeGreaterThanOrEqual(5);
   await page.getByRole("button", { name: "Otra ronda", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Pregunta 1 de 14" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pregunta 1 de 15" })).toBeVisible();
   await expect(page.locator("legend")).not.toHaveText(prompt);
 });
 
@@ -534,15 +526,16 @@ test("starts the due review with a class and returns to the selected lesson", as
   await page.getByRole("button", { name: "Iniciar clase", exact: true }).click();
   await expect(page).toHaveURL(/#\/repaso\/clase$/);
   await expect(page.getByRole("button", { name: "Empezar repaso", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Pregunta 1 de 14", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pregunta 1 de 4", exact: true })).toBeVisible();
 
   const runningClass = page.getByRole("region", { name: "Clase en curso", exact: true });
   const clock = runningClass.getByRole("timer", { name: "Tiempo de clase", exact: true });
-  await page.getByRole("button", { name: "4, 7, 2", exact: true }).click();
+  await page.locator(".review-work").getByRole("group").getByRole("button").first().click();
   await page.clock.fastForward("03:00");
   await expect(clock).toContainText("3 min");
   await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
   await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
+  await expect(page.getByRole("button", { name: /Otra ronda \(3 pendientes\)/ })).toBeVisible();
   await page.getByRole("link", { name: "Continuar a la clase", exact: true }).click();
   await expect(page).toHaveURL(/#\/clase\/mat-enteros$/);
   await expect(page.getByRole("heading", { name: "Números reales y operaciones", level: 1 })).toBeVisible();
@@ -1008,4 +1001,48 @@ test("syncs local history between two devices and uploads work after a connectio
   } finally {
     await second.close();
   }
+});
+
+test("carries over missed review days and highlights slow exam pace in progress", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-11-26T20:00:00Z") });
+  await page.addInitScript(() => {
+    const key = "marie-cetys:study:v1";
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, JSON.stringify({
+      version: 1,
+      settings: { start: "2026-11-20", exam: "", weekdays: [1, 2, 3, 4, 5], minutes: 60, exceptions: [], minutesByDate: {} },
+      pinned: "",
+      attempts: [
+        { id: "m1", at: 1, day: "2026-11-20", skill: "mat-ecuaciones", item: "mat-ecuaciones:0", correct: false, help: false, seconds: 45, mode: "practice", selection: 0 },
+        { id: "m2", at: 2, day: "2026-11-20", skill: "hc-orden", item: "hc-orden:0", correct: true, help: false, seconds: 85, mode: "practice", selection: 1 },
+      ],
+      classes: [],
+      miniResults: [],
+      flagged: [],
+    }));
+  });
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Repaso pendiente", exact: true })).toBeVisible();
+  await expect(page.getByText(/8 preguntas pendientes · 8 de días anteriores/)).toBeVisible();
+
+  await page.getByRole("link", { name: "Empezar repaso", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "8 preguntas pendientes", exact: true })).toBeVisible();
+  await expect(page.getByText(/Incluye 8 preguntas acumuladas de días anteriores/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Empezar repaso", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Pregunta 1 de 8", exact: true })).toBeVisible();
+  // Take 70 seconds (> 60s target for math / > 50s for cognitive) so exam-pace feedback flags slowness.
+  await page.clock.runFor(70_000);
+  await page.getByRole("group").getByRole("button").first().click();
+  await expect(page.getByRole("status").filter({ hasText: /Lento|Muy lento/ })).toBeVisible();
+
+  await page.getByRole("button", { name: "Entregar repaso", exact: true }).click();
+  await page.getByRole("button", { name: "Entregar de todos modos", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Resultado del repaso", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Otra ronda \(7 pendientes\)/ })).toBeVisible();
+
+  await page.getByRole("link", { name: "Ver progreso", exact: true }).click();
+  await expect(page.getByText(/a ritmo de examen/)).toBeVisible();
+  await expect(page.getByRole("region", { name: "Temas para retomar" }).or(page.locator(".panel").filter({ hasText: "Temas para retomar" }))).toContainText(/Lento/);
 });

@@ -32,8 +32,9 @@ export function PageHeading({ title, description }: { title: string; description
 export function lessonHref(id: string) { return "#/clase/" + id; }
 export function miniHref(id: string) { return "#/mini/" + id; }
 export function questionHref(id: string) {
-  const [lesson, index] = id.split(":");
-  return lessonHref(lesson) + "/" + index;
+  const split = id.indexOf(":");
+  if (split < 0) return lessonHref(id);
+  return lessonHref(id.slice(0, split)) + "/" + encodeURIComponent(id.slice(split + 1));
 }
 
 export function duration(minutes: number, hasSeconds = false) {
