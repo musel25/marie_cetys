@@ -7,6 +7,7 @@ import {
   targetSecondsForSkill, type ReviewBacklog,
 } from "./study";
 import { FirstAnswerQuestion, QuestionVisual, questionText, useQuestionTime } from "./QuestionCard";
+import { MathText } from "./MathText";
 import { AreaTag, elapsedTime, Icon, lessonHref, miniHref, PageHeading } from "./ui";
 import type { Attempt, Lesson, Question, StudyState } from "./types";
 
@@ -331,11 +332,11 @@ export default function Review({ due, studied, backlog, today, state, classId, c
           return <details className="question-details" key={`${item.id}-${index}`}>
             <summary>Pregunta {index + 1} · {status}{paceTag} · {topic.title}{run.retryFlags[index] ? " · Refuerzo" : ""}</summary>
             <div className="exercise">
-              <p className="exercise-prompt" lang={lang}>{questionText(item.prompt)}</p>
+              <p className="exercise-prompt" lang={lang}><MathText text={questionText(item.prompt)} math={topic.area === "mat"} /></p>
               <QuestionVisual prompt={item.prompt} />
-              {answer !== null && <p>Tu respuesta: <span lang={lang}>{item.options[answer]}</span></p>}
-              <p><strong>Respuesta correcta</strong> · <span lang={lang}>{item.options[item.answer]}</span></p>
-              <p>{item.explanation}</p>
+              {answer !== null && <p>Tu respuesta: <span lang={lang}><MathText text={item.options[answer]} math={topic.area === "mat"} /></span></p>}
+              <p><strong>Respuesta correcta</strong> · <span lang={lang}><MathText text={item.options[item.answer]} math={topic.area === "mat"} /></span></p>
+              <p><MathText text={item.explanation} math={topic.area === "mat"} /></p>
               <a href={lessonHref(topic.id)}>Abrir lección</a>
             </div>
           </details>;
@@ -369,7 +370,7 @@ export default function Review({ due, studied, backlog, today, state, classId, c
           <span>{lesson.title}{run.retryFlags[run.index] ? " · Variación de refuerzo" : ""}</span>
           <AreaTag area={lesson.area} />
         </div>
-        <FirstAnswerQuestion question={shown} selection={displayedSelection} lang={lang} disabled={saving}
+        <FirstAnswerQuestion question={shown} selection={displayedSelection} lang={lang} math={lesson.area === "mat"} disabled={saving}
           promptRef={prompt} explanation={question.explanation} paceNote={paceNote} retryNote={retryNote}
           onSelect={selection => edit(run.index, selection)} />
         <div className="row question-actions">

@@ -5,6 +5,7 @@ import { miniHistory, nextMiniForm, studyDay } from "./study";
 import type { Lesson, MiniResult } from "./types";
 import { AreaTag, elapsedTime, Icon, lessonHref } from "./ui";
 import { FirstAnswerQuestion, QuestionVisual, questionText } from "./QuestionCard";
+import { MathText } from "./MathText";
 
 type MiniRun = {
   id: string;
@@ -139,7 +140,7 @@ export default function MiniExam({ lesson, results, onFinish }: {
         <h2 ref={heading} tabIndex={-1}>Pregunta {run.current + 1} de {run.answers.length}</h2>
         <span className="timer" role="timer" aria-label="Tiempo transcurrido"><Icon name="clock" size={17}/><time dateTime={`PT${spent}S`}>{elapsedTime(spent)}</time></span>
       </div>
-      <FirstAnswerQuestion question={question} selection={run.answers[run.current]} lang={questionLanguage} onSelect={answerQuestion} />
+      <FirstAnswerQuestion question={question} selection={run.answers[run.current]} lang={questionLanguage} math={lesson.area === "mat"} onSelect={answerQuestion} />
       <div className="row question-actions">
         <button className="button secondary" disabled={run.current === 0} onClick={() => changeQuestion(run.current - 1)}>Anterior</button>
         {run.current < run.answers.length - 1 && <button className="button primary" disabled={run.answers[run.current] === null} onClick={() => changeQuestion(run.current + 1)}>Siguiente</button>}
@@ -172,11 +173,11 @@ export default function MiniExam({ lesson, results, onFinish }: {
         {miniQuestions(lesson.id, result.form, result.answers.length).map((item, index) => <details className="question-details" key={item.id}>
           <summary>Pregunta {index + 1} · {result.answers[index] === item.answer ? "Correcta" : "Incorrecta"}</summary>
           <div className="exercise">
-            <p className="exercise-prompt" lang={questionLanguage}>{questionText(item.prompt)}</p>
+            <p className="exercise-prompt" lang={questionLanguage}><MathText text={questionText(item.prompt)} math={lesson.area === "mat"} /></p>
             <QuestionVisual prompt={item.prompt} />
-            <p>Tu respuesta: <span lang={questionLanguage}>{item.options[result.answers[index]]}</span></p>
-            <p><strong>Respuesta correcta</strong> · <span lang={questionLanguage}>{item.options[item.answer]}</span></p>
-            <p>{item.explanation}</p>
+            <p>Tu respuesta: <span lang={questionLanguage}><MathText text={item.options[result.answers[index]]} math={lesson.area === "mat"} /></span></p>
+            <p><strong>Respuesta correcta</strong> · <span lang={questionLanguage}><MathText text={item.options[item.answer]} math={lesson.area === "mat"} /></span></p>
+            <p><MathText text={item.explanation} math={lesson.area === "mat"} /></p>
           </div>
         </details>)}
       </section>

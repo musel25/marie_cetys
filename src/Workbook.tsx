@@ -4,6 +4,7 @@ import { lessonById, miniQuestionCount } from "./content";
 import { resolveQuestion } from "./content/bank";
 import { guidedSections } from "./content/guides";
 import { AnswerOptions, OrderDiagram, QuestionCard, QuestionVisual, questionText } from "./QuestionCard";
+import { MathText } from "./MathText";
 import { questions, studyDay } from "./study";
 import type { Attempt, ClassRecord, InteractiveExample, Lesson, Question, StudyState } from "./types";
 
@@ -51,18 +52,18 @@ function WorkedExampleSteps({ example, area }: { example: InteractiveExample; ar
 
   return <div className="worked-example">
     <h4 id={headingId}>Ejemplo resuelto</h4>
-    <p lang={example.lang}>{questionText(example.prompt)}</p>
+    <p lang={example.lang}><MathText text={questionText(example.prompt)} math={area === "mat"} /></p>
     {example.visual === "order-slots" ? <OrderDiagram step={index + Number(revealed)} /> : <QuestionVisual prompt={example.prompt} />}
     <form className="exercise example-steps" aria-labelledby={headingId} onSubmit={check}>
       <p className="muted">Paso {index + 1} de {example.steps.length}</p>
       <fieldset disabled={revealed}>
-        <legend className="exercise-prompt" ref={prompt} tabIndex={-1} lang={language}>{step.prompt}</legend>
+        <legend className="exercise-prompt" ref={prompt} tabIndex={-1} lang={language}><MathText text={step.prompt} math={area === "mat"} /></legend>
         <AnswerOptions options={step.options} answer={step.answer} selection={response?.selection ?? null}
-          revealed={revealed} lang={language} onSelect={selection => setResponses({ ...responses, [index]: { selection, revealed: false } })} />
+          revealed={revealed} lang={language} math={area === "mat"} onSelect={selection => setResponses({ ...responses, [index]: { selection, revealed: false } })} />
       </fieldset>
       {revealed && <div className={`feedback ${correct ? "correct" : "wrong"}`} ref={feedback} tabIndex={-1}>
         <strong>{correct ? "Correcto" : `Respuesta correcta: ${String.fromCharCode(65 + step.answer)}`}</strong>
-        <p>{step.explanation}</p>
+        <p><MathText text={step.explanation} math={area === "mat"} /></p>
       </div>}
       <div className="row">
         {index > 0 && <button className="button secondary" type="button" onClick={() => move(index - 1)}>Paso anterior</button>}
@@ -134,7 +135,7 @@ export default function Workbook({ lesson, target, state, classRunning, onStartC
     {guided.map(({ id, title, points, example, question, followUpQuestion }) => <section className="lesson-rule" key={id}
         aria-labelledby={`regla-${id}`} id={question.id === targetId ? "pregunta-marcada" : undefined} tabIndex={-1}>
         <h3 id={`regla-${id}`}>{title}</h3>
-        <ul className="lesson-steps">{points.map(point => <li key={point}>{point}</li>)}</ul>
+        <ul className="lesson-steps">{points.map(point => <li key={point}><MathText text={point} math={lesson.area === "mat"} /></li>)}</ul>
         <WorkedExampleSteps example={example} area={lesson.area} />
         <div className="lesson-guided-practice">
           <h4>Ejercicio guiado</h4>

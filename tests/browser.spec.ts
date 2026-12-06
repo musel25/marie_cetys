@@ -1046,3 +1046,17 @@ test("carries over missed review days and highlights slow exam pace in progress"
   await expect(page.getByText(/a ritmo de examen/)).toBeVisible();
   await expect(page.getByRole("region", { name: "Temas para retomar" }).or(page.locator(".panel").filter({ hasText: "Temas para retomar" }))).toContainText(/Lento/);
 });
+
+test("renders powers, stacked fractions, and radicals cleanly without raw carets or mobile overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/#/clase/mat-potencias");
+  await expect(page.locator("sup.math-sup").first()).toBeVisible();
+  await expect(page.locator(".math-rad").first()).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("^");
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+
+  await page.goto("/#/clase/mat-fracciones-algebraicas");
+  await expect(page.locator(".math-frac").first()).toBeVisible();
+  await expect(page.locator("sup.math-sup").first()).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});

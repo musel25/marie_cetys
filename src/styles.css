@@ -178,6 +178,15 @@ progress::-webkit-progress-value { background: var(--forest); }
 .question-details[open] > summary { border-block-end: 1px solid var(--line); }
 .exercise { padding: 1.1rem; display: grid; gap: .65rem; }
 .exercise-prompt { white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 650; line-height: 1.58; max-inline-size: 100%; }
+.math-sup, .math-sub { font-size: .72em; line-height: 0; position: relative; vertical-align: baseline; font-variant-numeric: tabular-nums; }
+.math-sup { top: -.45em; }
+.math-sub { bottom: -.22em; }
+.math-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.08; margin-inline: .12em; font-size: .88em; font-variant-numeric: tabular-nums; max-inline-size: 100%; }
+.math-num { padding-inline: .22em; padding-block-end: .08em; border-block-end: 1.4px solid currentColor; text-align: center; }
+.math-den { padding-inline: .22em; padding-block-start: .08em; text-align: center; }
+.math-rad { display: inline-flex; align-items: baseline; vertical-align: baseline; margin-inline: .08em; font-variant-numeric: tabular-nums; max-inline-size: 100%; }
+.math-rad-sign { font-size: 1.1em; line-height: 1; margin-inline-end: -.04em; }
+.math-rad-body { border-block-start: 1.4px solid currentColor; padding-inline: .18em .22em; padding-block-start: .04em; line-height: 1.15; }
 .question-matrix { inline-size: min(100%, 13rem); margin-block: .7rem; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
 .question-matrix td { border: 1px solid #a4b5a8; padding: .4rem .25rem; background: var(--white); text-align: center; overflow-wrap: anywhere; }
 .answers { display: grid; gap: .5rem; margin-block-start: .85rem; }

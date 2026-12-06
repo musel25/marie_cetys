@@ -3,6 +3,7 @@ import { areas, areaOrder, byArea, lessonById } from "./content";
 import { questions, studyDay } from "./study";
 import { AreaTag, Icon, PageHeading, lessonHref } from "./ui";
 import { QuestionVisual, questionText } from "./QuestionCard";
+import { MathText } from "./MathText";
 import type { Area, Attempt, Question, StudyState } from "./types";
 
 interface ExamRun {
@@ -126,10 +127,11 @@ export function Exam({ state, onAttempts }: { state: StudyState; onAttempts: (it
         {review.map(question => <details className="question-details" key={question.id}>
           <summary>{run.answers[question.id] === question.answer ? "Correcta" : run.answers[question.id] === undefined ? "Sin responder" : "Incorrecta"} · {lessonById.get(question.skill)?.title}</summary>
           <div className="exercise">
-            <p className="exercise-prompt" lang={run.area === "en" ? "en" : undefined}>{questionText(question.prompt)}</p>
+            <p className="exercise-prompt" lang={run.area === "en" ? "en" : undefined}><MathText text={questionText(question.prompt)} math={run.area === "mat"} /></p>
             <QuestionVisual prompt={question.prompt} />
-            {run.answers[question.id] !== undefined && <p>Tu respuesta: {question.options[run.answers[question.id]]}</p>}
-            <p><strong>Respuesta correcta</strong> · {question.options[question.answer]}</p><p>{question.explanation}</p>
+            {run.answers[question.id] !== undefined && <p>Tu respuesta: <span lang={run.area === "en" ? "en" : undefined}><MathText text={question.options[run.answers[question.id]]} math={run.area === "mat"} /></span></p>}
+            <p><strong>Respuesta correcta</strong> · <span lang={run.area === "en" ? "en" : undefined}><MathText text={question.options[question.answer]} math={run.area === "mat"} /></span></p>
+            <p><MathText text={question.explanation} math={run.area === "mat"} /></p>
             <a href={lessonHref(question.skill)}>Abrir lección</a>
           </div>
         </details>)}
@@ -148,13 +150,13 @@ export function Exam({ state, onAttempts }: { state: StudyState; onAttempts: (it
       <section className="worksheet">
         <div className="section-title"><h2>Pregunta {run.index + 1} de {run.items.length}</h2><span className="timer" aria-label={`Tiempo restante ${Math.floor(seconds / 60)} minutos y ${seconds % 60} segundos`}><Icon name="clock"/>{timer}</span></div>
         <fieldset>
-          <legend className="exercise-prompt" lang={run.area === "en" ? "en" : undefined}>{questionText(item.prompt)}</legend>
+          <legend className="exercise-prompt" lang={run.area === "en" ? "en" : undefined}><MathText text={questionText(item.prompt)} math={run.area === "mat"} /></legend>
           <QuestionVisual prompt={item.prompt} />
           <div className="answers">{item.options.map((option, index) => <label className="answer" key={option}>
             <input type="radio" name="exam-answer" checked={run.answers[item.id] === index} onChange={() => {
               if (Date.now() < run.end) update({ ...run, answers: { ...run.answers, [item.id]: index } });
             }} />
-            <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span><span lang={run.area === "en" ? "en" : undefined}>{option}</span>
+            <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span><span lang={run.area === "en" ? "en" : undefined}><MathText text={option} math={run.area === "mat"} /></span>
           </label>)}</div>
         </fieldset>
         <div className="row question-actions">
