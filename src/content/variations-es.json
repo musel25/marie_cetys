@@ -1,0 +1,450 @@
+{
+  "es-ortografia": [
+    {
+      "rule": "nombres",
+      "prompt": "¿En qué oración se usan correctamente las mayúsculas?",
+      "options": ["El martes viajaremos a Oaxaca con la profesora Ruiz.", "El Martes viajaremos a Oaxaca con la Profesora Ruiz.", "El martes viajaremos a oaxaca con la profesora Ruiz.", "El Martes viajaremos a oaxaca con la profesora ruiz."],
+      "answer": 0,
+      "explanation": "Los días de la semana y los cargos van en minúscula; los lugares y apellidos van en mayúscula.",
+      "hint": "Días y cargos comunes se escriben con minúscula.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "hiato",
+      "prompt": "¿Qué par contiene una palabra con hiato acentuado y otra con diptongo sin tilde?",
+      "options": ["baúl y ciudad", "país y raíz", "aire y puerta", "maíz y frío"],
+      "answer": 0,
+      "explanation": "«Baúl» lleva tilde porque la vocal cerrada tónica rompe el diptongo; «ciudad» forma diptongo de dos vocales cerradas.",
+      "hint": "Busca la palabra donde la vocal cerrada (i, u) suena fuerte junto a una abierta.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "porques",
+      "prompt": "Completa correctamente: «Nadie explicó el ____ de la demora ____ el sistema falló».",
+      "options": ["porqué / porque", "por qué / porqué", "porque / por qué", "por que / porque"],
+      "answer": 0,
+      "explanation": "«El porqué» es sustantivo (el motivo) y lleva tilde; «porque» introduce la causa.",
+      "hint": "Cuando lleva artículo delante («el»), funciona como sustantivo.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "silaba-tonica",
+      "prompt": "¿Qué serie tiene todas las palabras acentuadas correctamente?",
+      "options": ["lápiz, compás, médico", "lapiz, compás, médico", "lápiz, compas, médico", "lápiz, compás, medico"],
+      "answer": 0,
+      "explanation": "«Lápiz» (grave acabada en z), «compás» (aguda acabada en s) y «médico» (esdrújula) llevan tilde.",
+      "hint": "Identifica la sílaba tónica de cada palabra y revisa en qué letra termina.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "funciones",
+      "prompt": "¿En qué oración la tilde diacrítica está usada correctamente?",
+      "options": ["Sé que él te avisará si aún queda lugar.", "Se que el te avisará si aun queda lugar.", "Sé que el te avisará si aún queda lugar.", "Se que él te avisará si aún queda lugar."],
+      "answer": 0,
+      "explanation": "«Sé» (verbo saber), «él» (pronombre) y «aún» (todavía) llevan tilde; «te» y «si» condicional no la llevan.",
+      "hint": "Comprueba si «sé» viene del verbo saber y si «aún» puede sustituirse por «todavía».",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "porques",
+      "prompt": "¿En qué oración es correcto escribir «por qué» separado y con tilde?",
+      "options": ["No entiendo por qué cancelaron el ensayo.", "Llegamos temprano por qué había tráfico.", "Ese es el por qué de nuestra decisión.", "Lucharon por qué hubiera más árboles."],
+      "answer": 0,
+      "explanation": "Es una pregunta indirecta que indaga la causa: «por qué» separado y con tilde.",
+      "hint": "Verifica en cuál oración hay una pregunta directa o indirecta.",
+      "difficulty": "challenge"
+    }
+  ],
+  "es-formacion-palabras": [
+    {
+      "rule": "prefijo-sufijo",
+      "prompt": "¿Qué significa el prefijo des- en la palabra «desordenar»?",
+      "options": ["Acción contraria o inversión", "Repetición de una acción", "Antes de tiempo", "De tamaño pequeño"],
+      "answer": 0,
+      "explanation": "El prefijo «des-» indica negación o inversión de la acción expresada por la raíz («ordenar»).",
+      "hint": "Compara «ordenar» con «desordenar».",
+      "difficulty": "base"
+    },
+    {
+      "rule": "sonido-escritura",
+      "prompt": "Completa la oración: «El barco dejó una estela blanca al cruzar la ____».",
+      "options": ["ola", "hola", "olla", "hoya"],
+      "answer": 0,
+      "explanation": "«Ola» sin h significa onda de agua; «hola» con h es un saludo.",
+      "hint": "Distingue los homófonos según el contexto marino.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "sino-si-no",
+      "prompt": "Completa correctamente: «No estudia medicina, ____ ingeniería; ____ practica hoy, se atrasará».",
+      "options": ["sino / si no", "si no / sino", "sino / sino", "si no / si no"],
+      "answer": 0,
+      "explanation": "«Sino» junta contrapone dos ideas tras una negación; «si no» introduce una condición negativa.",
+      "hint": "En el segundo espacio puedes probar «si él no practica hoy».",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "sonido-escritura",
+      "prompt": "¿Qué palabra completa correctamente «La jueza ____ a los testigos antes de decidir»?",
+      "options": ["oyó", "huyó", "halló", "hayó"],
+      "answer": 0,
+      "explanation": "«Oyó» viene del verbo oír (escuchar a los testigos). «Hayó» no existe.",
+      "hint": "Piensa qué verbo indica escuchar a los testigos.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "prefijo-sufijo",
+      "prompt": "¿Qué opción agrupa solo palabras formadas con sufijo que indica oficio o profesión?",
+      "options": ["panadero, pianista, escultor", "rehacer, subsuelo, prehistoria", "arbolito, casita, cuadernillo", "velozmente, suavemente, fácilmente"],
+      "answer": 0,
+      "explanation": "Los sufijos -ero, -ista y -or forman sustantivos que nombran a quien realiza una actividad u oficio.",
+      "hint": "Fíjate en la terminación de cada palabra y qué significado aporta.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "sino-si-no",
+      "prompt": "¿En qué oración «si no» está usado de forma correcta?",
+      "options": ["Avísame si no puedes llegar a la junta.", "No era un error, si no una prueba.", "No quería descansar, si no terminar el informe.", "Nadie supo el si no del viaje."],
+      "answer": 0,
+      "explanation": "Introduce una condición negativa («en caso de que no puedas llegar»).",
+      "hint": "Comprueba si puedes intercalar el sujeto entre «si» y «no».",
+      "difficulty": "challenge"
+    }
+  ],
+  "es-verbos": [
+    {
+      "rule": "momento-sujeto",
+      "prompt": "Completa la oración: «Anoche ustedes ____ la maqueta antes de la lluvia» (traer).",
+      "options": ["trajeron", "trayeron", "traieron", "trajieron"],
+      "answer": 0,
+      "explanation": "El pretérito irregular de «traer» en tercera persona plural es «trajeron» (sin i después de la j).",
+      "hint": "Los verbos con raíz en -j en pasado (traj-, dij-, conduj-) no llevan «i» antes de «eron».",
+      "difficulty": "base"
+    },
+    {
+      "rule": "participio-concordancia",
+      "prompt": "Completa la oración: «Las cartas fueron ____ ayer por la mañana» (escribir).",
+      "options": ["escritas", "escribidas", "escrito", "escritos"],
+      "answer": 0,
+      "explanation": "El participio irregular de «escribir» es «escrito» y en voz pasiva concuerda en género y número con «las cartas»: «escritas».",
+      "hint": "En voz pasiva con «ser», el participio concuerda con el sujeto femenino plural.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "momento-sujeto",
+      "prompt": "Elige la forma correcta: «Ojalá que el paquete ____ en la caja pequeña» (caber).",
+      "options": ["quepa", "caba", "cupa", "cabe"],
+      "answer": 0,
+      "explanation": "El presente de subjuntivo del verbo irregular «caber» es «quepa».",
+      "hint": "Tras «ojalá que» se usa subjuntivo; recuerda la raíz irregular quep-.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "participio-concordancia",
+      "prompt": "¿En qué oración el participio funciona correctamente con el auxiliar «haber»?",
+      "options": ["Ellas han resuelto todos los problemas.", "Ellas han resueltas todos los problemas.", "Ellas han resolvido todos los problemas.", "Ellas ha resuelto todos los problemas."],
+      "answer": 0,
+      "explanation": "Con el auxiliar «haber», el participio permanece invariable en masculino singular («resuelto»).",
+      "hint": "Con «haber», el participio nunca cambia de género ni número.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "gerundio-secuencia",
+      "prompt": "¿En qué oración el gerundio se emplea correctamente para una acción simultánea o anterior?",
+      "options": ["Caminando por el parque, encontró una llave.", "Firmó el contrato, viajando una semana después.", "Cayó la rama, rompiendo la ventana al día siguiente.", "Compró una caja conteniendo diez herramientas."],
+      "answer": 0,
+      "explanation": "Encontrar la llave ocurre mientras camina; las otras opciones usan gerundio de posterioridad o como adjetivo incorrecto.",
+      "hint": "El gerundio no debe expresar una consecuencia posterior separada en el tiempo.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "gerundio-secuencia",
+      "prompt": "¿Cuál oración corrige mejor el gerundio de posterioridad en «Salió de casa, llegando al teatro dos horas después»?",
+      "options": ["Salió de casa y llegó al teatro dos horas después.", "Saliendo de casa, llegando al teatro dos horas después.", "Salió de casa, habiendo llegando dos horas después.", "Salió de casa para llegando al teatro dos horas después."],
+      "answer": 0,
+      "explanation": "Dos acciones sucesivas se enlazan con una conjunción y verbo conjugado («y llegó»).",
+      "hint": "Sustituye el gerundio posterior por un verbo conjugado unido con «y».",
+      "difficulty": "challenge"
+    }
+  ],
+  "es-oracion": [
+    {
+      "rule": "nucleo-cercania",
+      "prompt": "Completa con concordancia correcta: «El grupo de estudiantes ____ la exposición hoy».",
+      "options": ["presenta", "presentan", "presentaron ayer", "presentaremos"],
+      "answer": 0,
+      "explanation": "El núcleo del sujeto es «grupo» (singular), por lo que el verbo va en singular: «presenta».",
+      "hint": "Identifica el núcleo del sujeto antes de «de estudiantes».",
+      "difficulty": "base"
+    },
+    {
+      "rule": "complementos",
+      "prompt": "En «Mateo entregó el cuaderno a su tutora ayer», ¿qué función cumple «el cuaderno»?",
+      "options": ["Complemento directo", "Complemento indirecto", "Complemento circunstancial de tiempo", "Sujeto de la oración"],
+      "answer": 0,
+      "explanation": "Recibe directamente la acción del verbo y se puede sustituir por «lo» («Mateo lo entregó»).",
+      "hint": "Prueba a sustituir esa frase por el pronombre «lo».",
+      "difficulty": "base"
+    },
+    {
+      "rule": "preposicion",
+      "prompt": "¿En qué oración la preposición se usa sin caer en dequeísmo ni queísmo?",
+      "options": ["Me alegro de que hayas llegado a tiempo.", "Pienso de que el plan funcionará bien.", "Estoy seguro que mañana hará sol.", "Dijeron de que la clase empieza a las ocho."],
+      "answer": 0,
+      "explanation": "«Alegrarse» rige la preposición «de» («me alegro de eso»), mientras que «pensar» y «decir» no la llevan.",
+      "hint": "Sustituye toda la cláusula por «eso» para comprobar si el verbo pide «de».",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "nucleo-cercania",
+      "prompt": "Elige la oración con concordancia correcta entre sujeto y verbo.",
+      "options": ["La lista de materiales necesarios está sobre la mesa.", "La lista de materiales necesarios están sobre la mesa.", "Una caja con veinte frascos llegaron rotas.", "El conjunto de pruebas antiguas resultaron útiles."],
+      "answer": 0,
+      "explanation": "El núcleo del sujeto es «lista» (singular) y concuerda con el verbo singular «está».",
+      "hint": "No dejes que los sustantivos plurales después de «de» o «con» cambien el verbo.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "modificador",
+      "prompt": "En «La atleta corrió velozmente hacia la meta», ¿a qué palabra modifica «velozmente»?",
+      "options": ["Al verbo «corrió»", "Al sustantivo «atleta»", "Al sustantivo «meta»", "A la preposición «hacia»"],
+      "answer": 0,
+      "explanation": "«Velozmente» es un adverbio de modo que indica cómo realizó la acción del verbo «corrió».",
+      "hint": "Pregunta «¿cómo corrió?» para identificar qué palabra modifica el adverbio.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "complementos",
+      "prompt": "En «El jurado otorgó el primer premio a los participantes de Tijuana», ¿qué pronombre sustituye correctamente a «a los participantes de Tijuana»?",
+      "options": ["les", "los", "las", "se lo"],
+      "answer": 0,
+      "explanation": "«A los participantes de Tijuana» es complemento indirecto plural; su pronombre correspondiente es «les» («El jurado les otorgó el primer premio»).",
+      "hint": "Identifica a quién se destina el premio (complemento indirecto plural).",
+      "difficulty": "challenge"
+    }
+  ],
+  "es-comprension": [
+    {
+      "rule": "tema-detalle",
+      "prompt": "En la escuela colocaron bebederos con filtro en cada patio y repartieron botellas reutilizables. En un mes, la basura de envases plásticos bajó a la mitad. ¿Cuál es la idea principal del texto?",
+      "options": ["Los bebederos y botellas reutilizables redujeron el plástico desechable.", "La escuela construyó un patio nuevo para los estudiantes.", "Los envases plásticos son más costosos que las botellas.", "El agua filtrada sabe diferente en cada patio."],
+      "answer": 0,
+      "explanation": "Resume la medida tomada y su resultado principal en toda la nota.",
+      "hint": "Busca la oración que abarca tanto la acción como su efecto principal.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "dato-inferencia",
+      "prompt": "Al entrar al auditorio, Sofía vio las luces encendidas y varias carpetas abiertas sobre las butacas, aunque todavía no había público. ¿Qué puede inferirse con mayor apoyo?",
+      "options": ["El lugar ya se preparaba para una actividad próxima.", "La función había sido cancelada definitivamente.", "Nadie asistirá al evento durante todo el día.", "Las luces quedaron encendidas desde la semana anterior."],
+      "answer": 0,
+      "explanation": "Las luces encendidas y carpetas dispuestas sugieren preparación previa a la llegada del público.",
+      "hint": "Combina las dos pistas concretas sin inventar extremos.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "contexto-valoracion",
+      "prompt": "«El informe era tan conciso que el comité lo revisó en cinco minutos sin perder ningún dato esencial». En este contexto, ¿qué significa «conciso»?",
+      "options": ["Breve y preciso", "Confuso e incompleto", "Extenso y detallado", "Antiguo y repetitivo"],
+      "answer": 0,
+      "explanation": "Que se leyera en cinco minutos sin perder datos esenciales muestra brevedad y precisión.",
+      "hint": "Usa las dos pistas de la oración: cinco minutos y sin perder datos esenciales.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "contexto-valoracion",
+      "prompt": "¿Cuál de las siguientes afirmaciones expresa un hecho verificable y no una opinión?",
+      "options": ["La biblioteca abre de lunes a sábado de 8:00 a 19:00.", "La biblioteca es el lugar más acogedor de toda la ciudad.", "Leer novelas históricas resulta más entretenido que leer ensayos.", "El nuevo horario parece demasiado corto para los lectores."],
+      "answer": 0,
+      "explanation": "El horario de apertura se puede comprobar objetivamente; las otras opciones expresan juicios de valor.",
+      "hint": "Distingue datos medibles o comprobables de valoraciones personales.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "comparar-textos",
+      "prompt": "Texto 1: «Las ciclovías separadas reducen accidentes en avenidas rápidas». Texto 2: «Las ciclovías requieren mantenimiento constante para que las señales sigan visibles». ¿En qué coinciden ambos textos?",
+      "options": ["Ambos abordan aspectos prácticos sobre el uso de las ciclovías.", "Ambos proponen eliminar las ciclovías de las avenidas.", "Ambos afirman que las ciclovías no necesitan señalización.", "Ambos comparan bicicletas con transporte ferroviario."],
+      "answer": 0,
+      "explanation": "El primero destaca seguridad y el segundo señala una necesidad de mantenimiento; ambos tratan el funcionamiento práctico de las ciclovías.",
+      "hint": "Evita exagerar desacuerdos y busca el tema común real.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "dato-inferencia",
+      "prompt": "Una clínica cambió sus recordatorios de llamadas telefónicas a mensajes de texto 24 horas antes de la cita. Las faltas disminuyeron 35%, sobre todo entre pacientes menores de 40 años. ¿Qué afirmación está mejor respaldada?",
+      "options": ["Los mensajes de texto resultaron más efectivos para reducir inasistencias que las llamadas previas.", "Los pacientes mayores de 40 años dejaron de asistir a la clínica.", "Las llamadas telefónicas están prohibidas en las clínicas modernas.", "Enviar mensajes tres días antes eliminaría todas las faltas."],
+      "answer": 0,
+      "explanation": "El cambio de canal coincidió con una baja del 35% en las inasistencias.",
+      "hint": "Descarta afirmaciones absolutas o sobre datos que el texto no menciona.",
+      "difficulty": "challenge"
+    }
+  ],
+  "es-literatura": [
+    {
+      "rule": "genero-proposito",
+      "prompt": "«(Se abre la cortina. CLARA observa el reloj de la estación.) CLARA: Si el tren no llega en cinco minutos, perderemos el transbordo». ¿A qué género pertenece el fragmento?",
+      "options": ["Texto dramático", "Poema lírico", "Ensayo informativo", "Crónica periodística"],
+      "answer": 0,
+      "explanation": "Presenta acotación escénica entre paréntesis y diálogo directo de un personaje.",
+      "hint": "Fíjate en la acotación entre paréntesis y el nombre del personaje antes del diálogo.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "recursos",
+      "prompt": "En «El viento susurraba secretos entre las persianas», ¿qué recurso literario predomina?",
+      "options": ["Personificación", "Símil", "Hipérbole", "Paradoja"],
+      "answer": 0,
+      "explanation": "Atribuye una acción humana («susurrar secretos») a un elemento inanimado (el viento).",
+      "hint": "Observa qué acción humana se asigna a la naturaleza.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "estructura-narracion",
+      "prompt": "En un relato, el protagonista descubre que el mapa está roto justo antes de cruzar el desierto y debe decidir qué ruta tomar. ¿A qué parte de la estructura corresponde este momento?",
+      "options": ["Conflicto o nudo", "Desenlace", "Introducción del escenario", "Epílogo"],
+      "answer": 0,
+      "explanation": "Introduce el problema central que obliga al protagonista a actuar.",
+      "hint": "Identifica si presenta un obstáculo clave o si cierra la historia.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "recursos",
+      "prompt": "¿Cuál frase contiene un símil?",
+      "options": ["Sus pasos sonaban como gotas sobre un tejado de lámina.", "El tejado lloraba toda la noche sin descanso.", "El silencio era una muralla de piedra.", "Esperó mil siglos en la esquina."],
+      "answer": 0,
+      "explanation": "El símil compara dos elementos usando un nexo explícito como «como».",
+      "hint": "Busca la comparación explícita con «como» o «parece».",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "percepcion-exageracion",
+      "prompt": "«Llevaba una mochila tan pesada que podía hundir el pavimento». ¿Qué recurso se usa aquí?",
+      "options": ["Hipérbole", "Paradoja", "Onomatopeya", "Aliteración"],
+      "answer": 0,
+      "explanation": "Es una exageración intencionada para resaltar el peso de la mochila.",
+      "hint": "Identifica si la frase exagera una cualidad más allá de lo literal.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "percepcion-exageracion",
+      "prompt": "¿Cuál expresión contiene una paradoja?",
+      "options": ["Cuanto más silencio había en la sala, más fuerte escuchaba sus pensamientos.", "El aroma a pan recién horneado llenó toda la esquina.", "Sus ojos brillaban como dos linternas encendidas.", "Corrió tan rápido que llegó antes que su propia sombra."],
+      "answer": 0,
+      "explanation": "Plantea una aparente contradicción (más silencio produce algo que suena más fuerte) que revela un sentido profundo.",
+      "hint": "Busca dos ideas aparentemente opuestas que juntas cobran sentido.",
+      "difficulty": "challenge"
+    }
+  ],
+  "es-coherencia": [
+    {
+      "rule": "relacion",
+      "prompt": "Completa con un conector de contraste: «El entrenamiento fue exigente; ____, todo el equipo mantuvo buen ánimo».",
+      "options": ["sin embargo", "por lo tanto", "porque", "además"],
+      "answer": 0,
+      "explanation": "«Sin embargo» expresa oposición entre la exigencia y el buen ánimo.",
+      "hint": "La segunda idea contradice lo que normalmente esperarías tras la primera.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "relacion",
+      "prompt": "Completa con un conector de consecuencia: «Se averió el autobús escolar; ____, la excursión inició media hora después».",
+      "options": ["por consiguiente", "aunque", "en cambio", "mientras tanto"],
+      "answer": 0,
+      "explanation": "«Por consiguiente» introduce el efecto directo de la avería.",
+      "hint": "La segunda oración muestra el resultado de la primera.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "relevancia",
+      "prompt": "(1) La composta aprovecha restos vegetales para nutrir el suelo. (2) Reduce la basura orgánica que llega al relleno sanitario. (3) En 1998 se inauguró el estadio municipal. (4) Además, ayuda a retener la humedad en las plantas. ¿Qué oración rompe la coherencia del párrafo?",
+      "options": ["La oración 3", "La oración 1", "La oración 2", "La oración 4"],
+      "answer": 0,
+      "explanation": "La oración 3 habla de un estadio y no guarda relación con la composta.",
+      "hint": "Busca el dato que cambia bruscamente de tema.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "inicio-cierre",
+      "prompt": "¿Qué orden construye un párrafo coherente? (1) Por último, se revisa la ortografía antes de entregar. (2) Redactar un resumen claro requiere seguir tres pasos. (3) Primero se subrayan las ideas centrales del texto. (4) Después se unen esas ideas con palabras propias.",
+      "options": ["2, 3, 4, 1", "3, 2, 4, 1", "2, 4, 3, 1", "3, 4, 1, 2"],
+      "answer": 0,
+      "explanation": "La oración 2 presenta el tema; luego 3 («Primero»), 4 («Después») y 1 («Por último») siguen la secuencia.",
+      "hint": "Ubica la oración introductoria general y sigue los marcadores de orden.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "relacion",
+      "prompt": "Completa con un conector condicional: «____ revisas tus errores cada viernes, evitarás repetirlos en el examen».",
+      "options": ["Si", "Aunque", "Porque", "Sino"],
+      "answer": 0,
+      "explanation": "«Si» introduce la condición necesaria para lograr el resultado.",
+      "hint": "Observa que la primera parte establece un requisito para la segunda.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "inicio-cierre",
+      "prompt": "¿Cuál oración funciona mejor como cierre para un párrafo sobre los beneficios de dormir ocho horas antes de un examen?",
+      "options": ["En suma, descansar bien fortalece la memoria y mejora la concentración durante la prueba.", "Por ejemplo, algunos estudiantes prefieren estudiar con música clásica.", "Además, los lápices del número 2 deben llevar buena punta.", "Primero conviene revisar el calendario de inscripciones."],
+      "answer": 0,
+      "explanation": "Sintetiza la idea central del párrafo usando un conector de cierre («En suma»).",
+      "hint": "Un buen cierre recapitula el punto principal sin introducir un tema nuevo.",
+      "difficulty": "challenge"
+    }
+  ],
+  "es-edicion": [
+    {
+      "rule": "coma-funcion",
+      "prompt": "¿Cuál oración usa correctamente la coma de vocativo?",
+      "options": ["Elena, recuerda traer la guía mañana.", "Elena recuerda, traer la guía mañana.", "Elena recuerda traer, la guía mañana.", "Elena recuerda traer la guía, mañana."],
+      "answer": 0,
+      "explanation": "El vocativo («Elena», la persona a quien se dirige el mensaje) se separa con coma del resto de la oración.",
+      "hint": "Separa con coma únicamente el nombre de la persona a quien hablas.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "coma-funcion",
+      "prompt": "¿Qué oración evita el error de colocar coma entre el sujeto y el verbo?",
+      "options": ["Los estudiantes de segundo grado entregaron su proyecto a tiempo.", "Los estudiantes de segundo grado, entregaron su proyecto a tiempo.", "Los estudiantes, de segundo grado entregaron su proyecto a tiempo.", "Los estudiantes de segundo grado entregaron, su proyecto a tiempo."],
+      "answer": 0,
+      "explanation": "Nunca se coloca una coma solitaria entre el sujeto y el verbo principal.",
+      "hint": "Localiza el sujeto completo y el verbo principal; no los separes con una sola coma.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "dos-puntos-punto-coma",
+      "prompt": "¿En qué oración se usan correctamente los dos puntos?",
+      "options": ["Traje tres materiales: regla, compás y escuadra.", "Traje: regla, compás y escuadra.", "Traje tres materiales, regla: compás y escuadra.", "Los materiales son: regla, compás y escuadra."],
+      "answer": 0,
+      "explanation": "Los dos puntos anuncian una enumeración precedida de un elemento anticipador («tres materiales»).",
+      "hint": "Antes de los dos puntos en una lista debe haber una palabra que anticipe la enumeración.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "precision-concision",
+      "prompt": "¿Qué versión elimina la redundancia en «Subió arriba para volver a repetir el experimento otra vez»?",
+      "options": ["Subió para repetir el experimento.", "Subió arriba para repetir el experimento otra vez.", "Subió para volver a repetir el experimento.", "Subió arriba para volver a hacer el experimento de nuevo."],
+      "answer": 0,
+      "explanation": "«Subir» ya implica ir arriba y «repetir» ya significa hacer otra vez.",
+      "hint": "Elimina las palabras que repiten un significado ya contenido en el verbo.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "dos-puntos-punto-coma",
+      "prompt": "¿Qué oración usa correctamente el punto y coma para separar elementos complejos con comas internas?",
+      "options": ["En el taller participaron Ana, de Mexicali; Luis, de Tecate; y Sofía, de Ensenada.", "En el taller participaron Ana; de Mexicali, Luis; de Tecate, y Sofía; de Ensenada.", "En el taller participaron; Ana, de Mexicali, Luis, de Tecate, y Sofía, de Ensenada.", "En el taller participaron Ana, de Mexicali, Luis, de Tecate; y Sofía, de Ensenada."],
+      "answer": 0,
+      "explanation": "Cuando los elementos de una enumeración ya contienen comas internas, se separan entre sí con punto y coma.",
+      "hint": "Coloca punto y coma entre cada persona completa (nombre + ciudad).",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "precision-concision",
+      "prompt": "¿Qué oración sustituye el verbo vago «hacer» por una opción más precisa?",
+      "options": ["El comité redactó un reglamento claro para el laboratorio.", "El comité hizo un reglamento claro para el laboratorio.", "El comité hizo una cosa clara para el laboratorio.", "El comité realizó una cosa de reglamento para el laboratorio."],
+      "answer": 0,
+      "explanation": "«Redactar» precisa exactamente la acción de escribir un reglamento.",
+      "hint": "Elige el verbo específico para elaborar un documento escrito.",
+      "difficulty": "challenge"
+    }
+  ]
+}

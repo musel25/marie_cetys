@@ -1,0 +1,170 @@
+{
+  "hc-metaforas": [
+    {
+      "rule": "sentido",
+      "prompt": "¿Qué representa mejor la expresión «manto blanco sobre los pinos»?",
+      "options": ["Una capa de nieve", "Un grupo de tiendas de campaña", "Una nube lejana en el mar", "Un camino de grava"],
+      "answer": 0,
+      "explanation": "Un manto cubre por completo una superficie y el color blanco sobre pinos remite a la nieve.",
+      "hint": "Combina la forma en que cubre un manto con el color blanco en un bosque de pinos.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "sentido",
+      "prompt": "¿Qué representa mejor «espejo de agua entre montañas»?",
+      "options": ["Un lago en calma", "Una cascada ruidosa", "Un puente colgante", "Una lluvia torrencial"],
+      "answer": 0,
+      "explanation": "Un espejo refleja con nitidez, cualidad propia del agua quieta de un lago en calma.",
+      "hint": "Piensa qué cuerpo de agua puede reflejar el paisaje como un espejo.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "rasgos",
+      "prompt": "¿Qué opción coincide con todos los rasgos de «reloj de pétalos que abre con el alba»?",
+      "options": ["Una flor que se despliega al amanecer", "Un despertador pintado de colores", "Un árbol alto que pierde sus hojas", "Un calendario colgado en el jardín"],
+      "answer": 0,
+      "explanation": "Reúne las tres pistas: tiene pétalos, marca el paso del tiempo y se abre al amanecer.",
+      "hint": "Descarta las opciones que solo cumplen una pista y no tienen pétalos reales.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "rasgos",
+      "prompt": "¿Qué representa mejor «ejército diminuto en fila hacia la migaja»?",
+      "options": ["Una hilera de hormigas", "Un enjambre de abejas en vuelo", "Un grupo de hojas movidas por el viento", "Una colección de botones en un frasco"],
+      "answer": 0,
+      "explanation": "Coincide con todos los rasgos: son diminutas, avanzan en fila ordenada y buscan alimento.",
+      "hint": "Busca el ser vivo diminuto que marcha en fila hacia la comida.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "sentido",
+      "prompt": "¿Qué idea expresa mejor «la rutina era un ancla oxidada para sus planes»?",
+      "options": ["Sus hábitos diarios le impedían avanzar", "Sus planes estaban relacionados con el mar", "Trabajaba todos los días en un puerto", "Necesitaba reparar un objeto antiguo"],
+      "answer": 0,
+      "explanation": "Un ancla detiene el avance de un barco; en sentido figurado, la rutina frena sus proyectos.",
+      "hint": "Piensa qué función tiene un ancla y trasládala a un proyecto personal.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "rasgos",
+      "prompt": "¿Qué opción conserva todas las pistas de «brújula silenciosa hecha de notas y fechas»?",
+      "options": ["Una agenda que orienta la semana", "Un mapa antiguo de navegación", "Una alarma sonora para despertar", "Una libreta en blanco sin escribir"],
+      "answer": 0,
+      "explanation": "Orienta como una brújula, no hace ruido y está formada por notas y fechas.",
+      "hint": "Comprueba que la opción cumpla tres rasgos: orientar, ser silenciosa y contener notas y fechas.",
+      "difficulty": "challenge"
+    }
+  ],
+  "hc-analogias": [
+    {
+      "rule": "relacion",
+      "prompt": "Tijeras es a cortar como aguja es a ___.",
+      "options": ["coser", "hilo", "tela", "botón"],
+      "answer": 0,
+      "explanation": "La relación es herramienta a acción principal: las tijeras sirven para cortar y la aguja para coser.",
+      "hint": "Busca un verbo que indique la acción principal de la aguja.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "relacion",
+      "prompt": "Báscula es a masa como velocímetro es a ___.",
+      "options": ["rapidez", "gasolina", "carretera", "distancia"],
+      "answer": 0,
+      "explanation": "Ambos son instrumentos de medición: la báscula mide masa y el velocímetro mide rapidez.",
+      "hint": "Identifica qué magnitud exacta mide cada instrumento.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "direccion",
+      "prompt": "Capítulo es a libro como escena es a ___.",
+      "options": ["obra de teatro", "actor", "escenario", "público"],
+      "answer": 0,
+      "explanation": "La dirección es parte a conjunto: un capítulo forma parte de un libro y una escena forma parte de una obra de teatro.",
+      "hint": "Comprueba que el segundo término sea el conjunto que contiene al primero.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "direccion",
+      "prompt": "Archipiélago es a isla como constelación es a ___.",
+      "options": ["estrella", "galaxia", "telescopio", "noche"],
+      "answer": 0,
+      "explanation": "La dirección es conjunto a elemento: un archipiélago agrupa islas y una constelación agrupa estrellas.",
+      "hint": "Cuida el orden: primero va el conjunto y después un solo elemento.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "material",
+      "prompt": "Harina es a pan como arcilla es a ___.",
+      "options": ["vasija", "horno", "agua", "alfarero"],
+      "answer": 0,
+      "explanation": "La relación es materia prima a producto elaborado: con harina se hace pan y con arcilla se hace una vasija.",
+      "hint": "Distingue el producto terminado de la herramienta o de la persona que lo fabrica.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "material",
+      "prompt": "Semilla es a árbol como boceto es a ___.",
+      "options": ["pintura", "pincel", "museo", "marco"],
+      "answer": 0,
+      "explanation": "Una semilla origina un árbol al desarrollarse, igual que un boceto origina una pintura terminada.",
+      "hint": "Busca el resultado desarrollado que nace del primer término.",
+      "difficulty": "challenge"
+    }
+  ],
+  "hc-practico": [
+    {
+      "rule": "requisitos",
+      "prompt": "Una beca exige promedio mínimo de 9.0 y asistencia de 95%. Ana tiene 9.4 y 92%; Bruno tiene 9.1 y 96%; Carla tiene 8.9 y 99%. ¿Quién cumple todos los requisitos?",
+      "options": ["Solo Bruno", "Solo Ana", "Ana y Bruno", "Solo Carla"],
+      "answer": 0,
+      "explanation": "Solo Bruno alcanza ambos mínimos (9.1 ≥ 9.0 y 96% ≥ 95%). Ana falla asistencia y Carla falla promedio.",
+      "hint": "Verifica ambos requisitos por separado antes de elegir.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "comparacion",
+      "prompt": "La tienda A vende 4 cuadernos por $100. La tienda B vende 6 cuadernos iguales por $138. ¿Dónde cuesta menos cada cuaderno?",
+      "options": ["En la tienda B ($23 cada uno)", "En la tienda A ($25 cada uno)", "Cuestan exactamente lo mismo", "En la tienda A porque el paquete cuesta menos"],
+      "answer": 0,
+      "explanation": "En A cada cuaderno cuesta 100/4 = $25; en B cuesta 138/6 = $23. El precio unitario es menor en B.",
+      "hint": "Divide el precio total entre el número de cuadernos en cada tienda.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "evidencia",
+      "prompt": "Durante tres semanas, las ventas de jugo frío subieron cada vez que la temperatura superó los 30 °C y bajaron en los días nublados. ¿Qué explicación tiene mayor apoyo en los datos?",
+      "options": ["El calor influye en que aumente la compra de jugo frío.", "Los clientes prefieren jugo de naranja sobre otros sabores.", "La tienda bajó el precio del jugo durante las tres semanas.", "Todos los clientes compran jugo únicamente los fines de semana."],
+      "answer": 0,
+      "explanation": "Los datos relacionan directamente días calurosos con mayores ventas y días nublados con menores ventas.",
+      "hint": "Elige la conclusión respaldada por lo observado, sin añadir causas que no aparecen.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "requisitos",
+      "prompt": "Para rentar un salón se necesita espacio para 45 sillas y proyector incluido. El salón Norte tiene 50 sillas, sin proyector; el Sur tiene 40 sillas con proyector; el Este tiene 48 sillas con proyector y queda a 15 minutos. ¿Cuál conviene elegir?",
+      "options": ["El salón Este", "El salón Norte", "El salón Sur", "Ninguno cumple los requisitos"],
+      "answer": 0,
+      "explanation": "Solo el salón Este cumple los dos requisitos obligatorios: al menos 45 sillas y proyector incluido.",
+      "hint": "Descarta cualquier opción que incumpla un requisito obligatorio, aunque tenga otra ventaja.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "comparacion",
+      "prompt": "Dos impresoras trabajan al mismo tiempo. La impresora X imprime 15 páginas en 3 minutos; la impresora Y imprime 24 páginas en 4 minutos. ¿Cuál es más rápida?",
+      "options": ["La impresora Y (6 páginas por minuto)", "La impresora X (5 páginas por minuto)", "Tienen exactamente la misma rapidez", "La impresora X porque tarda menos minutos en total"],
+      "answer": 0,
+      "explanation": "X produce 15/3 = 5 páginas por minuto; Y produce 24/4 = 6 páginas por minuto.",
+      "hint": "Calcula cuántas páginas imprime cada máquina en un solo minuto.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "evidencia",
+      "prompt": "En un grupo de estudio, quienes resolvieron ejercicios con cronómetro terminaron el simulacro 10 minutos antes que quienes estudiaron sin medir tiempo. Ambos grupos tuvieron aciertos similares. ¿Qué conclusión respalda mejor estos datos?",
+      "options": ["Practicar con cronómetro se asoció con mayor rapidez sin reducir la precisión.", "Quienes no usaron cronómetro olvidaron la teoría del examen.", "Usar cronómetro garantiza obtener 100% de aciertos.", "Los ejercicios sin tiempo son más difíciles que el simulacro."],
+      "answer": 0,
+      "explanation": "Los datos muestran menor tiempo total manteniendo un nivel similar de aciertos.",
+      "hint": "Cíñete a las dos variables medidas: tiempo total y nivel de aciertos.",
+      "difficulty": "challenge"
+    }
+  ]
+}
