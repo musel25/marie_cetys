@@ -347,7 +347,7 @@
   "mat-fracciones-algebraicas": [
     [
       {
-        "prompt": "¿Qué valores quedan excluidos del dominio de 5/[(x − 3)(x + 8)]?",
+        "prompt": "¿Qué valores quedan excluidos del dominio de 5/((x − 3)(x + 8))?",
         "options": [
           "−3 y 8",
           "3 y 8",
@@ -580,7 +580,7 @@
         "difficulty": "base"
       },
       {
-        "prompt": "Resuelve el sistema 2x + y = 12 y x − y = 3.",
+        "prompt": "Resuelve el sistema:\n2x + y = 12\nx − y = 3",
         "options": [
           "(2, 5)",
           "(6, 0)",
@@ -593,7 +593,7 @@
         "difficulty": "exam"
       },
       {
-        "prompt": "¿Cuántas soluciones tiene el sistema 3x − y = 2 y 6x − 2y = 5?",
+        "prompt": "¿Cuántas soluciones tiene el sistema?\n3x − y = 2\n6x − 2y = 5",
         "options": [
           "Ninguna",
           "Una",

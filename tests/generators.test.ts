@@ -28,6 +28,9 @@ test("every math and structured cognitive generator produces valid deterministic
         assert.ok(Number.isInteger(question.answer) && question.answer >= 0 && question.answer < 4, id);
         assert.ok(question.explanation.trim().length > 10, id);
         assert.ok(question.hint.trim().length > 5, id);
+        for (const text of [question.prompt, ...question.options, question.explanation, question.hint]) {
+          assert.ok(!text.includes("^"), `Raw caret exponent found in ${id}: ${text}`);
+        }
         assert.deepEqual(resolveGeneratedQuestion(id), question);
         prompts.add(question.prompt);
       }

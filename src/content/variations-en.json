@@ -42,7 +42,7 @@
       "options": ["the museum closes", "does the museum close", "closes the museum", "is closing the museum"],
       "answer": 0,
       "explanation": "Embedded questions after «I wonder» use subject + conjugated verb without «does».",
-      "hint": "Use statement order («the museum closes») inside «I wonder...».",
+      "hint": "Use statement order («the museum closes») inside «I wonder…».",
       "difficulty": "exam"
     },
     {
@@ -115,7 +115,7 @@
     {
       "rule": "plural-posesivo",
       "prompt": "Complete the sentence: “Two ____ waited quietly near the library door.”",
-      "options": ["children", "childs", "childrens", "child's"],
+      "options": ["children", "childs", "childrens", "child’s"],
       "answer": 0,
       "explanation": "«Children» is the irregular plural of «child» without adding -s.",
       "hint": "Remember that «child» has an irregular plural form.",
@@ -124,9 +124,9 @@
     {
       "rule": "plural-posesivo",
       "prompt": "Choose the sentence that correctly shows possession for one teacher.",
-      "options": ["The teacher's desk is near the window.", "The teachers desk is near the window.", "The teacher desk's is near the window.", "The teachers' desk is belong to one teacher."],
+      "options": ["The teacher’s desk is near the window.", "The teachers desk is near the window.", "The teacher desk’s is near the window.", "The teachers’ desk is belong to one teacher."],
       "answer": 0,
-      "explanation": "A singular possessive noun adds «'s» («teacher's»).",
+      "explanation": "A singular possessive noun adds «’s» («teacher’s»).",
       "hint": "For one owner, put the apostrophe before the s.",
       "difficulty": "base"
     },
@@ -253,7 +253,7 @@
     },
     {
       "rule": "causa-e-inferencia",
-      "prompt": "At 7:15 a.m., the bakery's tray of cinnamon rolls was already empty while three other trays were nearly full. What can best be inferred?",
+      "prompt": "At 7:15 a.m., the bakery’s tray of cinnamon rolls was already empty while three other trays were nearly full. What can best be inferred?",
       "options": ["Cinnamon rolls were selling faster than the other items that morning.", "The baker forgot to bake cinnamon rolls that day.", "No customers visited the bakery before 7:15 a.m.", "Cinnamon rolls cost more than every other pastry."],
       "answer": 0,
       "explanation": "An empty tray beside nearly full trays indicates stronger demand for that item.",
@@ -294,7 +294,7 @@
       "prompt": "“Marco wanted to join the debate team, yet he froze every time he imagined speaking in front of an audience.” What kind of conflict is this?",
       "options": ["Internal conflict (character vs. self)", "External conflict (character vs. nature)", "External conflict (character vs. machine)", "No conflict is present"],
       "answer": 0,
-      "explanation": "Marco's struggle is against his own fear and hesitation.",
+      "explanation": "Marco’s struggle is against his own fear and hesitation.",
       "hint": "Ask whether the obstacle comes from inside the character or from the outside world.",
       "difficulty": "base"
     },
@@ -309,7 +309,7 @@
     },
     {
       "rule": "conflicto-y-tono",
-      "prompt": "“Even after two flat tires and a sudden drizzle, Elena grinned and said, ‘Well, at least the hill is behind us!’” What is Elena's tone?",
+      "prompt": "“Even after two flat tires and a sudden drizzle, Elena grinned and said, ‘Well, at least the hill is behind us!’” What is Elena’s tone?",
       "options": ["Optimistic and resilient", "Bitter and resentful", "Fearful and panicked", "Cold and indifferent"],
       "answer": 0,
       "explanation": "Smiling and finding a bright side despite setbacks creates an optimistic tone.",
@@ -330,7 +330,7 @@
       "prompt": "“Sam folded the note carefully, unaware that across the street, Tessa was already racing back with the real key.” What narrative perspective is used?",
       "options": ["Third-person omniscient", "First-person participant", "Second-person instructional", "Third-person limited solely to Sam"],
       "answer": 0,
-      "explanation": "The narrator knows Sam's unawareness and simultaneously reveals Tessa's actions elsewhere.",
+      "explanation": "The narrator knows Sam’s unawareness and simultaneously reveals Tessa’s actions elsewhere.",
       "hint": "Notice that the narrator sees beyond what Sam himself can know.",
       "difficulty": "challenge"
     }
@@ -378,7 +378,7 @@
       "options": ["Clara smiled when Maya handed her the notebook.", "When Maya handed Clara her notebook, her smiled.", "Maya handed Clara her notebook, and she smiled again.", "Handing Clara her notebook, she was smiling."],
       "answer": 0,
       "explanation": "Naming «Clara» as the subject of «smiled» removes the ambiguity about who smiled.",
-      "hint": "Replace the ambiguous «she» with the specific person's name.",
+      "hint": "Replace the ambiguous «she» with the specific person’s name.",
       "difficulty": "exam"
     },
     {
@@ -386,7 +386,7 @@
       "prompt": "Choose the strongest closing sentence for a paragraph explaining why small daily review sessions beat cramming.",
       "options": ["In short, steady daily practice builds stronger recall with far less stress.", "First, gather your highlighters and index cards on Sunday.", "For example, flash cards can be sorted by color.", "Some students prefer drinking tea while reading."],
       "answer": 0,
-      "explanation": "It wraps up the paragraph's core claim using a clear concluding transition («In short»).",
+      "explanation": "It wraps up the paragraph’s core claim using a clear concluding transition («In short»).",
       "hint": "Look for a sentence that summarizes the main takeaway rather than starting a new detail.",
       "difficulty": "challenge"
     }
@@ -434,7 +434,7 @@
       "options": ["The museum closes at six; however, the courtyard stays open until eight.", "The museum closes at six, however, the courtyard stays open until eight.", "The museum closes at six; however the courtyard stays open until eight.", "The museum closes at six however; the courtyard stays open until eight."],
       "answer": 0,
       "explanation": "Use a semicolon before «however» and a comma after it when joining two independent clauses.",
-      "hint": "Pattern: independent clause + ; however, + independent clause.",
+      "hint": "Pattern: independent clause; however, independent clause.",
       "difficulty": "exam"
     },
     {

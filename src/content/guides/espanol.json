@@ -829,7 +829,7 @@
         ],
         "answer": 3,
         "explanation": "Confiar en algo exige la preposición en. La conservamos cuando el complemento empieza con que.",
-        "hint": "Completa primero «El equipo confía ___ el resultado».",
+        "hint": "Completa primero «El equipo confía ____ el resultado».",
         "difficulty": "base"
       }
     },
@@ -1593,7 +1593,7 @@
         "prompt": "El equipo prepara materiales y asigna tareas.",
         "steps": [
           {
-            "prompt": "«Necesitamos tres cosas __ papel, cinta y tijeras». ¿Qué signo introduce la lista anunciada?",
+            "prompt": "«Necesitamos tres cosas ____ papel, cinta y tijeras». ¿Qué signo introduce la lista anunciada?",
             "options": [
               "Dos puntos",
               "Punto y coma"
@@ -1602,7 +1602,7 @@
             "explanation": "La expresión tres cosas anuncia la lista. Los dos puntos marcan su inicio."
           },
           {
-            "prompt": "«Traerán cinta, Luis __ tijeras, Clara __ papel, Ana». ¿Qué signo distingue los grupos que ya tienen coma?",
+            "prompt": "«Traerán cinta, Luis ____ tijeras, Clara ____ papel, Ana». ¿Qué signo distingue los grupos que ya tienen coma?",
             "options": [
               "Comas",
               "Puntos y coma"
@@ -1613,7 +1613,7 @@
         ]
       },
       "exercise": {
-        "prompt": "Completa «Estos son los turnos: Ana, lunes ___ Luis, martes ___ Rosa, miércoles».",
+        "prompt": "Completa «Estos son los turnos: Ana, lunes ____ Luis, martes ____ Rosa, miércoles».",
         "options": [
           "coma en ambos espacios",
           "dos puntos en ambos espacios",
