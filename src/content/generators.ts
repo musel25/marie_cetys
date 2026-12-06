@@ -44,6 +44,15 @@ function gcd(a: number, b: number): number {
   return x || 1;
 }
 
+const superDigits: Record<string, string> = {
+  "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
+  "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻",
+};
+
+function formatExp(value: number) {
+  return [...String(value)].map(ch => superDigits[ch] ?? ch).join("");
+}
+
 function formatNum(value: number) {
   return value < 0 ? `−${Math.abs(value)}` : String(value);
 }
@@ -523,11 +532,11 @@ const templatesBySkill: Record<string, GeneratorTemplate[]> = {
         const d = int(rng, 1, 4);
         const e = int(rng, d + 2, d + 6);
         const ans = Math.abs(a - b) - c * (d - e);
-        const prompt = `Evalúa |${a} − ${b}| − ${c}(${d} − ${e}).`;
+        const prompt = `Evalúa ∣${a} − ${b}∣ − ${c}(${d} − ${e}).`;
         return makeExercise(
           rng, "challenge", prompt, formatNum(ans),
           [formatNum((a - b) - c * (d - e)), formatNum(Math.abs(a - b) + c * (d - e)), formatNum(Math.abs(a - b) - c * (e - d))],
-          `|${a} − ${b}| = |${formatNum(a - b)}| = ${Math.abs(a - b)}. Además −${c}(${formatNum(d - e)}) = +${c * (e - d)}. En total: ${Math.abs(a - b)} + ${c * (e - d)} = ${ans}.`,
+          `∣${a} − ${b}∣ = ∣${formatNum(a - b)}∣ = ${Math.abs(a - b)}. Además −${c}(${formatNum(d - e)}) = +${c * (e - d)}. En total: ${Math.abs(a - b)} + ${c * (e - d)} = ${ans}.`,
           `El valor absoluto convierte la resta en positiva; cuida el producto de dos signos negativos.`,
         );
       },
@@ -601,11 +610,11 @@ const templatesBySkill: Record<string, GeneratorTemplate[]> = {
         const n = int(rng, 2, 4);
         const k = int(rng, 2, m + n - 2);
         const exp = m + n - k;
-        const prompt = `Simplifica (${base}^${m} × ${base}^${n}) / ${base}^${k}.`;
+        const prompt = `Simplifica (${base}${formatExp(m)} × ${base}${formatExp(n)})/${base}${formatExp(k)}.`;
         return makeExercise(
-          rng, "base", prompt, `${base}^${exp}`,
-          [`${base}^${m * n - k}`, `${base}^${m + n + k}`, `${base}^${Math.max(1, exp - 1)}`],
-          `Al multiplicar potencias de igual base se suman los exponentes (${m} + ${n} = ${m + n}) y al dividir se resta ${k}: ${base}^${exp}.`,
+          rng, "base", prompt, `${base}${formatExp(exp)}`,
+          [`${base}${formatExp(m * n - k)}`, `${base}${formatExp(m + n + k)}`, `${base}${formatExp(Math.max(1, exp - 1))}`],
+          `Al multiplicar potencias de igual base se suman los exponentes (${m} + ${n} = ${m + n}) y al dividir se resta ${k}: ${base}${formatExp(exp)}.`,
           `Mantén la base ${base}; suma exponentes arriba y resta el exponente de abajo.`,
         );
       },
@@ -637,7 +646,7 @@ const templatesBySkill: Record<string, GeneratorTemplate[]> = {
         return makeExercise(
           rng, "challenge", prompt, `${k}√${m}`,
           [`${m}√${k}`, `${k * k}√${m}`, `${k}√${m * 2}`],
-          `Factoriza el mayor cuadrado perfecto: ${inside} = ${k * k} × ${m}. Entonces √${inside} = √${k * k} · √${m} = ${k}√${m}.`,
+          `Factoriza el mayor cuadrado perfecto: ${inside} = ${k * k} × ${m}. Entonces √${inside} = √${k * k} × √${m} = ${k}√${m}.`,
           `Busca el cuadrado perfecto más grande que divida exactamente a ${inside}.`,
         );
       },
@@ -773,7 +782,7 @@ const templatesBySkill: Record<string, GeneratorTemplate[]> = {
         const x = int(rng, 2, 8);
         const c = a * x;
         const num = int(rng, 1, 7);
-        const prompt = `¿Para qué valor de x NO está definida la expresión (x + ${num}) / (${a}x − ${c})?`;
+        const prompt = `¿Para qué valor de x NO está definida la expresión (x + ${num})/(${a}x − ${c})?`;
         return makeExercise(
           rng, "base", prompt, String(x),
           [String(-num), String(-x), String(c)],
@@ -787,11 +796,11 @@ const templatesBySkill: Record<string, GeneratorTemplate[]> = {
       difficulty: "exam",
       build(rng) {
         const a = int(rng, 2, 9);
-        const prompt = `Simplifica (x² − ${a * a}) / (x − ${a}) para x ≠ ${a}.`;
+        const prompt = `Simplifica (x² − ${a * a})/(x − ${a}) para x ≠ ${a}.`;
         return makeExercise(
           rng, "exam", prompt, `x + ${a}`,
           [`x − ${a}`, `x + ${a * a}`, `x² − ${a}`],
-          `Factoriza el numerador como diferencia de cuadrados: (x − ${a})(x + ${a}) / (x − ${a}) = x + ${a}.`,
+          `Factoriza el numerador como diferencia de cuadrados: ((x − ${a})(x + ${a}))/(x − ${a}) = x + ${a}.`,
           `Factoriza x² − ${a * a} antes de cancelar el factor común.`,
         );
       },
@@ -928,7 +937,7 @@ const templatesBySkill: Record<string, GeneratorTemplate[]> = {
         return makeExercise(
           rng, "challenge", prompt, formatNum(b),
           [formatNum(y + m * x), formatNum(-b || b + 2), formatNum(y - x)],
-          `Sustituye en y = mx + b: ${formatNum(y)} = ${formatNum(m)}(${x}) + b → b = ${formatNum(y)} − (${formatNum(m * x)}) = ${formatNum(b)}.`,
+          `Sustituye en y = mx + b: ${formatNum(y)} = ${formatNum(m)}(${x}) + b. Luego b = ${formatNum(y)} − (${formatNum(m * x)}) = ${formatNum(b)}.`,
           `Usa y = mx + b con el punto dado para despejar b.`,
         );
       },
@@ -966,7 +975,7 @@ const templatesBySkill: Record<string, GeneratorTemplate[]> = {
         return makeExercise(
           rng, "exam", prompt, String(y),
           [String(x), String(c1 - c2), String(y + 2)],
-          `Resta la segunda ecuación a la primera: ${a - 1}x = ${c1 - c2} → x = ${x}. Luego y = ${c2} − ${x} = ${y}.`,
+          `Resta la segunda ecuación a la primera: ${a - 1}x = ${c1 - c2}, así que x = ${x}. Luego y = ${c2} − ${x} = ${y}.`,
           `Resta las ecuaciones para eliminar y, halla x y sustituye para obtener y.`,
         );
       },
@@ -978,7 +987,7 @@ const templatesBySkill: Record<string, GeneratorTemplate[]> = {
         const m = int(rng, 2, 6);
         const b1 = int(rng, 1, 7);
         const b2 = b1 + int(rng, 2, 6);
-        const prompt = `¿Cuántas soluciones tiene el sistema formado por y = ${m}x + ${b1} y y = ${m}x + ${b2}?`;
+        const prompt = `¿Cuántas soluciones tiene el sistema:\ny = ${m}x + ${b1}\ny = ${m}x + ${b2}`;
         return makeExercise(
           rng, "challenge", prompt, "Ninguna solución",
           ["Una solución", "Dos soluciones", "Infinitas soluciones"],
@@ -1018,7 +1027,7 @@ const templatesBySkill: Record<string, GeneratorTemplate[]> = {
           return makeExercise(
             rng, "exam", prompt, String(x),
             [String(Math.round(90 / (a + c))), String(x + 5), String(a * x)],
-            `${a}x + ${c}x = 180 → ${a + c}x = 180 → x = ${x}.`,
+            `${a}x + ${c}x = 180, entonces ${a + c}x = 180 y x = ${x}.`,
             `Los ángulos sobre una línea recta suman 180°.`,
           );
         }
@@ -1027,7 +1036,7 @@ const templatesBySkill: Record<string, GeneratorTemplate[]> = {
         return makeExercise(
           rng, "exam", prompt, String(x),
           [String(x + 4), String(Math.max(1, x - 4)), String(c * x + 10)],
-          `Suman 180°: (${expr1}) + ${c === 1 ? "" : c}x = 180 → ${a + c}x = ${180 - b} → x = ${x}.`,
+          `Suman 180°: (${expr1}) + ${c === 1 ? "" : c}x = 180, entonces ${a + c}x = ${180 - b} y x = ${x}.`,
           `Suma las dos expresiones e iguala el resultado a 180.`,
         );
       },

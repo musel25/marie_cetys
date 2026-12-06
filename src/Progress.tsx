@@ -3,6 +3,8 @@ import { areaOrder, areas, curriculum, lessonById } from "./content";
 import { questionLabel, resolveQuestion } from "./content/bank";
 import { addDays, dateLabel, paceSummary, periodStart, summary } from "./study";
 import { duration, elapsedTime, Icon, miniHref, PageHeading, lessonHref, questionHref } from "./ui";
+import { questionText } from "./QuestionCard";
+import { MathText } from "./MathText";
 import type { Period, StudyState } from "./types";
 
 const periods = { day: "Día", week: "Semana", month: "Mes" };
@@ -115,7 +117,7 @@ export default function Progress({ state, today, onFlag }: { state: StudyState; 
         <h2><Icon name="flag" size={20}/> Dudas guardadas</h2>
         {!flagged.length ? <p className="muted">Guarda un ejercicio para comentarlo durante la clase.</p> :
           <ul className="plain-list">{flagged.map(({ question, lesson, label }) => <li key={question.id}>
-            <div><a href={questionHref(question.id)}>{lesson.title} · {label}</a><p className="excerpt">{question.prompt}</p></div>
+            <div><a href={questionHref(question.id)}>{lesson.title} · {label}</a><p className="excerpt"><MathText text={questionText(question.prompt)} math={lesson.area === "mat"} /></p></div>
             <button className="button quiet" onClick={() => onFlag(question.id)} aria-label={`Quitar duda de ${lesson.title}`}>Quitar</button>
           </li>)}</ul>}
       </section>

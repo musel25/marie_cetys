@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import { Icon } from "./ui";
+import { MathText } from "./MathText";
 import { studyDay } from "./study";
 import type { Attempt, Lesson, Mode, Question } from "./types";
 
@@ -51,9 +52,9 @@ export function QuestionVisual({ prompt }: { prompt: string }) {
   </div>;
 }
 
-export function AnswerOptions({ options, selection, answer, revealed, lang, onSelect }: {
+export function AnswerOptions({ options, selection, answer, revealed, lang, math = false, onSelect }: {
   options: string[]; selection: number | null; answer: number; revealed: boolean;
-  lang?: string; onSelect: (index: number) => void;
+  lang?: string; math?: boolean; onSelect: (index: number) => void;
 }) {
   const group = useId();
   return <div className="answers">{options.map((option, index) => (
@@ -61,13 +62,13 @@ export function AnswerOptions({ options, selection, answer, revealed, lang, onSe
       data-wrong={revealed && selection === index && index !== answer}>
       <input type="radio" name={group} required checked={selection === index} onChange={() => onSelect(index)} />
       <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
-      <span lang={lang}>{option}</span>
+      <span lang={lang}><MathText text={option} math={math} /></span>
     </label>
   ))}</div>;
 }
 
-export function FirstAnswerQuestion({ question, selection, lang, disabled, promptRef, paceNote, retryNote, explanation, onSelect }: {
-  question: Question; selection: number | null; lang?: string; disabled?: boolean;
+export function FirstAnswerQuestion({ question, selection, lang, math = false, disabled, promptRef, paceNote, retryNote, explanation, onSelect }: {
+  question: Question; selection: number | null; lang?: string; math?: boolean; disabled?: boolean;
   promptRef?: RefObject<HTMLLegendElement | null>; paceNote?: string; retryNote?: string; explanation?: string;
   onSelect: (index: number) => void;
 }) {
@@ -75,22 +76,22 @@ export function FirstAnswerQuestion({ question, selection, lang, disabled, promp
   const correct = selection === question.answer;
   return <>
     <fieldset lang={lang} disabled={disabled || answered}>
-      <legend ref={promptRef} className="exercise-prompt">{questionText(question.prompt)}</legend>
+      <legend ref={promptRef} className="exercise-prompt"><MathText text={questionText(question.prompt)} math={math} /></legend>
       <QuestionVisual prompt={question.prompt} />
       <div className="answers">
         {question.options.map((option, index) => <button type="button" className="answer" key={option}
           data-correct={answered && index === question.answer} data-wrong={selection === index && !correct}
           onClick={() => onSelect(index)}>
           <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
-          <span>{option}{selection === index && <span className="sr-only" lang="es"> (Tu respuesta)</span>}</span>
+          <span><MathText text={option} math={math} />{selection === index && <span className="sr-only" lang="es"> (Tu respuesta)</span>}</span>
         </button>)}
       </div>
     </fieldset>
     <div role="status">
       {answered && <div className={`feedback answer-feedback ${correct ? "correct" : "wrong"}`}>
         <strong>{correct ? "Correcto" : "Incorrecto"}</strong>
-        {!correct && <p>Respuesta correcta: <span lang={lang}>{question.options[question.answer]}</span></p>}
-        {explanation && !correct && <p>{explanation}</p>}
+        {!correct && <p>Respuesta correcta: <span lang={lang}><MathText text={question.options[question.answer]} math={math} /></span></p>}
+        {explanation && !correct && <p><MathText text={explanation} math={math} /></p>}
         {paceNote && <p className="muted">{paceNote}</p>}
         {retryNote && !correct && <p className="muted">{retryNote}</p>}
       </div>}
@@ -184,19 +185,19 @@ export function QuestionCard({ question, mode, area, flagged, previous, onFlag, 
   }
   return <form className="exercise" onSubmit={submit}>
     <fieldset disabled={submitted}>
-      <legend ref={prompt} tabIndex={-1} className="exercise-prompt" lang={area === "en" ? "en" : undefined}>{questionText(question.prompt)}</legend>
+      <legend ref={prompt} tabIndex={-1} className="exercise-prompt" lang={area === "en" ? "en" : undefined}><MathText text={questionText(question.prompt)} math={area === "mat"} /></legend>
       <QuestionVisual prompt={question.prompt} />
       <AnswerOptions options={question.options} answer={question.answer} selection={selection} revealed={submitted}
-        lang={area === "en" ? "en" : undefined} onSelect={setSelection} />
+        lang={area === "en" ? "en" : undefined} math={area === "mat"} onSelect={setSelection} />
     </fieldset>
     <div className="feedback-region" aria-live="polite">
       {submitted && <div tabIndex={-1} ref={nextFeedback} className={`feedback ${selection === question.answer ? "correct" : "wrong"}`}>
         <strong>{selection === question.answer ? "Correcto" : `Respuesta correcta: ${String.fromCharCode(65 + question.answer)}`}</strong>
-        <p>{question.explanation}</p>
+        <p><MathText text={question.explanation} math={area === "mat"} /></p>
       </div>}
     </div>
     {!submitted && <>
-      {hinted && <p className="hint">{question.hint}</p>}
+      {hinted && <p className="hint"><MathText text={question.hint} math={area === "mat"} /></p>}
       <div className="row question-actions">
         <button className="button primary" disabled={selection === null}>Comprobar</button>
         {!hinted && <button type="button" className="button secondary" onClick={() => setHinted(true)}>Ver pista</button>}

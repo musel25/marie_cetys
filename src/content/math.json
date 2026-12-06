@@ -317,13 +317,13 @@
       {
         "prompt": "¿Cuánto vale 2.7 × 10³?",
         "options": [
-          "2700",
+          "2,700",
           "27",
           "270",
-          "27000"
+          "27,000"
         ],
         "answer": 0,
-        "explanation": "10³ = 1000. Multiplicar 2.7 por 1000 da 2700.",
+        "explanation": "10³ = 1,000. Multiplicar 2.7 por 1,000 da 2,700.",
         "hint": "Calcula primero la potencia de 10.",
         "difficulty": "base"
       },
@@ -380,7 +380,7 @@
         "difficulty": "challenge"
       },
       {
-        "prompt": "Un sensor usa la fórmula t = √(s + 9)/2. Si s = 40, ¿cuál es t?",
+        "prompt": "Un sensor usa la fórmula t = (√(s + 9))/2. Si s = 40, ¿cuál es t?",
         "options": [
           "7",
           "12.5",
@@ -798,7 +798,7 @@
           "x/3, para todo número real",
           "x/3, con x ≠ 2",
           "3/x, con x ≠ 0",
-          "x/[3(x − 2)²], con x ≠ 2"
+          "x/(3(x − 2)²), con x ≠ 2"
         ],
         "answer": 1,
         "explanation": "Multiplica x/(x − 2) por (x − 2)/3. Conserva la restricción original x ≠ 2.",
@@ -924,10 +924,10 @@
       {
         "prompt": "¿Cuáles son las soluciones de x² − 4x + 1 = 0?",
         "options": [
-          "−2 − √3 y −2 + √3",
-          "4 − √3 y 4 + √3",
-          "2 − √3 y 2 + √3",
-          "2 − √6 y 2 + √6"
+          "{−2 − √3, −2 + √3}",
+          "{4 − √3, 4 + √3}",
+          "{2 − √3, 2 + √3}",
+          "{2 − √6, 2 + √6}"
         ],
         "answer": 2,
         "explanation": "Con a = 1, b = −4 y c = 1, D = 12. La fórmula da (4 ± √12)/2 = 2 ± √3.",
@@ -1193,7 +1193,7 @@
         "difficulty": "base"
       },
       {
-        "prompt": "¿Cuál par (x, y) resuelve el sistema x + y = 11 y x − y = 3?",
+        "prompt": "¿Cuál par (x, y) resuelve el sistema?\nx + y = 11\nx − y = 3",
         "options": [
           "(7, 4)",
           "(4, 7)",
@@ -1206,7 +1206,7 @@
         "difficulty": "exam"
       },
       {
-        "prompt": "¿Cuál es la solución del sistema y = 3x − 4 y y = x + 6?",
+        "prompt": "¿Cuál es la solución del sistema?\ny = 3x − 4\ny = x + 6",
         "options": [
           "(11, 5)",
           "(3, 9)",
@@ -1219,7 +1219,7 @@
         "difficulty": "exam"
       },
       {
-        "prompt": "¿Cuántas soluciones tiene el sistema y = 4x − 1 y y = 4x + 2?",
+        "prompt": "¿Cuántas soluciones tiene el sistema?\ny = 4x − 1\ny = 4x + 2",
         "options": [
           "Una",
           "Dos",
@@ -1245,7 +1245,7 @@
         "difficulty": "challenge"
       },
       {
-        "prompt": "¿Cuántas soluciones tiene el sistema 2x + y = 8 y 4x + 2y = 16?",
+        "prompt": "¿Cuántas soluciones tiene el sistema?\n2x + y = 8\n4x + 2y = 16",
         "options": [
           "Ninguna",
           "Una",
@@ -1828,13 +1828,13 @@
       {
         "prompt": "Una caja rectangular mide 0.5 m de largo, 40 cm de ancho y 20 cm de alto. ¿Cuál es su volumen en centímetros cúbicos?",
         "options": [
-          "40000 cm³",
+          "40,000 cm³",
           "400 cm³",
-          "4000 cm³",
-          "400000 cm³"
+          "4,000 cm³",
+          "400,000 cm³"
         ],
         "answer": 0,
-        "explanation": "Convierte 0.5 m en 50 cm. Multiplica 50 × 40 × 20 = 40000 cm³.",
+        "explanation": "Convierte 0.5 m en 50 cm. Multiplica 50 × 40 × 20 = 40,000 cm³.",
         "hint": "Usa centímetros para las tres longitudes.",
         "difficulty": "challenge"
       },
