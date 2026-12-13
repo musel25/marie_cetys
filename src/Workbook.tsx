@@ -131,11 +131,30 @@ export default function Workbook({ lesson, target, state, classRunning, onStartC
       previous={latestAnswers.get(question.id)} flagged={state.flagged.includes(question.id)}
       onFlag={() => onFlag(question.id)} onAttempt={onAttempt} />;
   }
+  const isMath = lesson.area === "mat";
   const rules = <>
-    {guided.map(({ id, title, points, example, question, followUpQuestion }) => <section className="lesson-rule" key={id}
+    {guided.map(({ id, title, intuition, points, quickTest, contrast, example, question, followUpQuestion }) => <section className="lesson-rule" key={id}
         aria-labelledby={`regla-${id}`} id={question.id === targetId ? "pregunta-marcada" : undefined} tabIndex={-1}>
         <h3 id={`regla-${id}`}>{title}</h3>
-        <ul className="lesson-steps">{points.map(point => <li key={point}><MathText text={point} math={lesson.area === "mat"} /></li>)}</ul>
+        {intuition && <p className="rule-intuition"><MathText text={intuition} math={isMath} /></p>}
+        <ol className="lesson-steps" role="list">
+          {points.map(point => <li key={point}><MathText text={point} math={isMath} /></li>)}
+        </ol>
+        {quickTest && <p className="rule-quick-test"><strong>Truco rápido:</strong> <MathText text={quickTest} math={isMath} /></p>}
+        {contrast && <div className="rule-contrast" role="note" aria-label="Ojo con esta trampa">
+          <p className="rule-contrast-title">Ojo con esta trampa</p>
+          <div className="rule-contrast-grid">
+            <div className="contrast-item contrast-wrong">
+              <strong>Así no</strong>
+              <p><MathText text={contrast.wrong} math={isMath} /></p>
+            </div>
+            <div className="contrast-item contrast-right">
+              <strong>Así sí</strong>
+              <p><MathText text={contrast.right} math={isMath} /></p>
+            </div>
+          </div>
+          <p className="rule-contrast-why"><strong>Por qué:</strong> <MathText text={contrast.why} math={isMath} /></p>
+        </div>}
         <WorkedExampleSteps example={example} area={lesson.area} />
         <div className="lesson-guided-practice">
           <h4>Ejercicio guiado</h4>

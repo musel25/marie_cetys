@@ -3,10 +3,18 @@
     {
       "id": "vecindad",
       "title": "Antes e inmediatamente antes",
+      "intuition": "Piensa en la fila del cine: si llegaste antes que tu amigo, puede haber diez personas entre ustedes; si estás inmediatamente antes que él, vas pegado a su espalda sin nadie en medio.",
       "points": [
-        "Dibuja una casilla por objeto y numéralas de izquierda a derecha. Si A va antes de B, la posición de A es menor que la de B. Puede haber casillas entre las dos.",
-        "Si A va inmediatamente antes de B, coloca el bloque A–B sin espacio. Si solo dice que van juntos, prueba ambos órdenes. Usa otra pista para decidir quién va primero."
+        "Dibuja una casilla por objeto y numéralas de izquierda a derecha.",
+        "Si la pista dice «A va antes de B», coloca a A a la izquierda de B dejando espacio abierto para que entren otros en medio.",
+        "Si dice «A va inmediatamente antes de B», amárralos como bloque pegado [A–B]; si solo dice que van «juntos», prueba [A–B] y [B–A] hasta que otra pista decida."
       ],
+      "quickTest": "Pregúntate: «¿Cabe alguien más entre los dos?» Con «antes», sí cabe; con «inmediatamente antes», cero espacios.",
+      "contrast": {
+        "wrong": "Leer «T va antes de M» y pegarlos como T–M sin dejar hueco.",
+        "right": "Anotar T ... M con espacio libre hasta que otra pista cierre la distancia.",
+        "why": "«Antes» solo fija el lado (izquierda), no la vecindad. Si los pegas por costumbre, bloqueas casillas donde sí puede entrar otro elemento."
+      },
       "example": {
         "visual": "order-slots",
         "prompt": "Ordena R, M, T y P. T va antes de M. R va después de M. P va entre T y M. R no puede quedar junto a T.",
@@ -18,7 +26,7 @@
               "M–T–R"
             ],
             "answer": 0,
-            "explanation": "T va a la izquierda de M. R va a la derecha de M. Anota el orden T–M–R y deja espacio para P. Las pistas no exigen que T y M sean vecinos."
+            "explanation": "«T va antes de M» pone a T a la izquierda de M, y «R va después de M» pone a R a la derecha de M. Así queda el orden parcial T–M–R (con espacios libres posibles entre ellos). M–T–R falla porque invierte la primera pista."
           },
           {
             "prompt": "¿Dónde puedes colocar P para cumplir también las dos pistas que faltan?",
@@ -27,7 +35,7 @@
               "Entre T y M"
             ],
             "answer": 1,
-            "explanation": "P va entre T y M. El orden T–P–M–R también deja a R lejos de T, tal como pide la última pista."
+            "explanation": "Como T y M no tenían que ir pegados, abrimos hueco entre ellos para colocar P y queda T–P–M–R. Además, así R queda separado de T, cumpliendo la última pista. Poner P entre M y R rompería «P va entre T y M»."
           }
         ]
       },
@@ -40,8 +48,8 @@
           "H–F–G–C"
         ],
         "answer": 2,
-        "explanation": "En H–G–C–F, C y F son vecinos en ese orden, y G queda a la izquierda de C.",
-        "hint": "Busca el bloque C–F. Después revisa la posición de G.",
+        "explanation": "Primero busca el bloque pegado C–F: eso descarta C–G–F–H, G–C–H–F (que separa a C y F con H) y H–F–G–C (donde F va antes de C). Solo queda H–G–C–F, donde además G está a la izquierda de C.",
+        "hint": "Empieza tachando cualquier fila donde C y F no vayan pegados exactamente como C–F.",
         "difficulty": "base"
       },
       "followUp": {
@@ -53,18 +61,26 @@
           "E, U, D, L"
         ],
         "answer": 2,
-        "explanation": "L y D ocupan dos casillas vecinas en ese orden. U queda antes de L y E queda antes de U. El orden es E, U, L, D.",
-        "hint": "Agrupa L y D en ese orden. Después usa las otras pistas para colocar E y U.",
+        "explanation": "«D va inmediatamente después de L» forma el bloque fijo L–D, lo que descarta E, L, U, D y E, U, D, L. Entre las dos restantes, «E va antes de U» y «U va antes de L» dan la cadena E–U–L–D, descartando U, E, L, D.",
+        "hint": "Ubica primero el bloque L–D pegado y luego ordena E y U a su izquierda.",
         "difficulty": "base"
       }
     },
     {
       "id": "extremos",
       "title": "Entre dos objetos frente a ocupar el centro",
+      "intuition": "En carretera de Tijuana a Ensenada, Rosarito queda «entre» las dos ciudades aunque no esté exactamente a la mitad del recorrido ni pegado a ambas.",
       "points": [
-        "Para probar «B va entre A y C», busca B a la derecha de uno de los extremos y a la izquierda del otro. A–B–C y C–B–A cumplen esa pista.",
-        "B puede estar lejos de ambos extremos. «Entre» tampoco exige ocupar la casilla central de toda la fila. Usa las otras pistas para escoger la orientación."
+        "Decide primero qué extremo va a la izquierda y cuál a la derecha usando la pista de orden.",
+        "Coloca el elemento intermedio en cualquier casilla libre dentro de ese tramo, aunque no sea el centro de la fila.",
+        "Recuerda que otros elementos pueden meterse entre ese objeto y cualquiera de los dos extremos sin romper la pista."
       ],
+      "quickTest": "Tapa mentalmente el resto de la fila: si lees extremo–elemento–extremo de izquierda a derecha, cumple «entre».",
+      "contrast": {
+        "wrong": "Creer que «X va entre Y y Z» exige poner a X en la casilla central o pegado a Y y Z.",
+        "right": "Aceptar cualquier casilla a la derecha de Y y a la izquierda de Z, aunque haya otras letras en medio.",
+        "why": "«Entre» define un tramo, no un punto exacto. En Y–R–S–X–Z, X está en la casilla 4 y sigue estando entre Y (casilla 1) y Z (casilla 5)."
+      },
       "example": {
         "prompt": "P queda entre M y V. M aparece después de V. Hay cuatro casillas y también se debe colocar D.",
         "steps": [
@@ -75,7 +91,7 @@
               "V–P–M"
             ],
             "answer": 1,
-            "explanation": "P queda entre ambos extremos. La pista «M después de V» deja a V a la izquierda."
+            "explanation": "«P queda entre M y V» permite M–P–V o V–P–M. La segunda pista («M aparece después de V») fija a V a la izquierda y a M a la derecha, dejando únicamente V–P–M."
           },
           {
             "prompt": "¿Puede D separar a V de P?",
@@ -84,7 +100,7 @@
               "No. V y P deben ir juntos."
             ],
             "answer": 0,
-            "explanation": "Entre los extremos V y M, P puede ocupar cualquier casilla disponible. V y P no tienen que ser vecinos."
+            "explanation": "En V–D–P–M, V sigue antes de M y P sigue a la derecha de V y a la izquierda de M. «Entre» nunca obliga a que P toque a los extremos."
           }
         ]
       },
@@ -97,8 +113,8 @@
           "J–X–Z–H"
         ],
         "answer": 3,
-        "explanation": "J va antes de H. La fila J–X–Z–H coloca a Z entre ambos, aunque X ocupe una casilla intermedia.",
-        "hint": "Decide qué extremo va primero. Luego revisa dónde queda Z.",
+        "explanation": "«H va después de J» exige J antes de H, así que H–Z–J–X queda descartada. Además Z debe ir entre ambos (J ... Z ... H), lo que elimina Z–J–H–X y J–H–X–Z. En J–X–Z–H se cumplen las dos pistas aunque X separe a J y Z.",
+        "hint": "Fija primero el orden de los extremos (J a la izquierda, H a la derecha) y luego busca en qué opción Z cae dentro de ese tramo.",
         "difficulty": "base"
       },
       "followUp": {
@@ -110,18 +126,26 @@
           "Y, R, Z, S, X"
         ],
         "answer": 0,
-        "explanation": "Y ocupa la casilla 1, X la 4 y Z la 5. X queda entre Y y Z aunque no ocupa el centro.",
-        "hint": "Busca Y a la izquierda de X y Z a su derecha.",
+        "explanation": "Necesitamos Y ... X ... Z de izquierda a derecha. Z, X, R, S, Y invierte los extremos; X, Y, R, S, Z y Y, R, Z, S, X dejan a X fuera del tramo. En Y, R, S, X, Z, X está en la casilla 4, que sigue entre la 1 (Y) y la 5 (Z).",
+        "hint": "Busca la única fila donde Y aparezca primero, Z al final del tramo y X en algún lugar entre los dos.",
         "difficulty": "base"
       }
     },
     {
       "id": "descarte",
       "title": "Una posición permitida y un orden que cumple todas las pistas",
+      "intuition": "Es como elegir horario para salir con tus amigos: que una hora le sirva a dos no basta si al tercero le choca; solo sirve la opción que pasa todos los filtros.",
       "points": [
-        "Transforma las prohibiciones en casillas que puedes tachar. Con objetos distintos, «Q no va antes de L» coloca a Q después de L. «Q no va junto a L» también elimina las dos casillas vecinas a L.",
-        "Una opción que pasa una pista aún puede fallar otra. Revisa una pista a la vez y conserva únicamente las opciones que cumplen todas."
+        "Convierte cada prohibición en casillas tachadas: con objetos distintos, «Q no va antes de L» significa que Q va después de L, y «no va junto a L» tacha las dos vecinas de L.",
+        "Aplica las pistas de una en una sobre las opciones y elimina cualquier fila que rompa una sola condición.",
+        "Quédate únicamente con la opción que sobrevive al último filtro."
       ],
+      "quickTest": "Antes de marcar tu respuesta, pásale el filtro de la última pista: las trampas suelen cumplir las primeras y romper la última.",
+      "contrast": {
+        "wrong": "Elegir A–N–D–K porque cumple que A va antes de N y D va después de N.",
+        "right": "Revisar también que D no toque a N y elegir A–N–K–D.",
+        "why": "Cumplir dos de tres condiciones sigue siendo falso. En A–N–D–K, D queda pegado a N y rompe la prohibición de vecindad."
+      },
       "example": {
         "prompt": "En una fila de cinco casillas, T ocupa la casilla 2. V no va antes de T y no va junto a T.",
         "steps": [
@@ -132,7 +156,7 @@
               "Solo en 4 o 5"
             ],
             "answer": 0,
-            "explanation": "Por ahora, la única condición es quedar a la derecha de T. La casilla 3 todavía entra."
+            "explanation": "T está en la casilla 2. «No va antes de T» tacha la casilla 1 (y la 2 ya está ocupada), así que en este primer paso todavía quedan libres 3, 4 y 5."
           },
           {
             "prompt": "¿Qué casillas quedan al aplicar también «V no va junto a T»?",
@@ -141,7 +165,7 @@
               "4 y 5"
             ],
             "answer": 1,
-            "explanation": "La casilla 3 es vecina de la 2. Al quitarla, quedan las posiciones 4 y 5."
+            "explanation": "Las vecinas de la casilla 2 son la 1 y la 3. Al tachar también la casilla 3 de las que quedaban (3, 4 y 5), sobreviven únicamente 4 y 5."
           }
         ]
       },
@@ -154,8 +178,8 @@
           "N–A–K–D"
         ],
         "answer": 0,
-        "explanation": "En A–N–K–D, A va antes de N y D va después de N. K separa a D de N.",
-        "hint": "Primero elimina las filas donde A no está antes de N. Después aplica las dos restricciones de D.",
+        "explanation": "«A antes de N» elimina N–A–K–D. «D no va antes de N» (es decir, D va después de N) elimina D–A–N–K. Por último, «D no va junto a N» elimina A–N–D–K porque D toca a N. Solo sobrevive A–N–K–D, con K separando a N y D.",
+        "hint": "Tacha primero las filas donde N aparece antes que A o donde D aparece a la izquierda de N; luego revisa las dos que queden.",
         "difficulty": "base"
       },
       "followUp": {
@@ -167,8 +191,8 @@
           "G, F, K, H"
         ],
         "answer": 3,
-        "explanation": "G va antes de H y F queda después de G. K separa a F y H.",
-        "hint": "Primero comprueba que G va antes de F y de H. Después revisa los vecinos de H.",
+        "explanation": "«F va después de G» descarta F, G, K, H. Luego, «F no va junto a H» descarta tanto G, F, H, K (F a la izquierda de H) como G, K, H, F (F a la derecha de H). Solo G, F, K, H mantiene a G antes de H y a K separando a F y H.",
+        "hint": "Recuerda que «no va junto a H» bloquea tanto la casilla izquierda como la derecha de H.",
         "difficulty": "base"
       }
     }
@@ -177,10 +201,18 @@
     {
       "id": "sentido",
       "title": "Sentido literal y sentido figurado",
+      "intuition": "Si un amigo dice «mi mochila pesa una tonelada», sabes que no trae mil kilos: toma una imagen exagerada para hacerte sentir un rasgo real de su mochila.",
       "points": [
-        "Lee primero la escena. Si la frase presenta un objeto como si fuera otro, prueba qué rasgo concreto pueden compartir.",
-        "Convierte la imagen en una descripción que sí pueda suceder en la escena. Conserva el rasgo señalado por las palabras, como la forma, el sonido o el movimiento."
+        "Lee la escena real primero para saber qué objeto o acción está ocurriendo de verdad.",
+        "Identifica con qué imagen se compara ese hecho real.",
+        "Traduce la imagen al rasgo concreto que ambos comparten dentro de la escena (sonido, peso, textura, movimiento o cobertura)."
       ],
+      "quickTest": "Cambia la palabra figurada por lo que ocurre en la escena y pregúntate: «¿En qué se parecen aquí y ahora?»",
+      "contrast": {
+        "wrong": "Leer «una sábana gris cubría el campo» y buscar tela o calor reales en la niebla.",
+        "right": "Traducir «sábana» al rasgo que sí comparte con la niebla: cubrir y tapar lo que queda debajo.",
+        "why": "La metáfora presta una cualidad, nunca el material literal. Si eliges algo que solo pertenece al objeto prestado, contradices la escena."
+      },
       "example": {
         "prompt": "A la salida de una función, el público aplaudió. La narradora dice «Un trueno llenó el teatro».",
         "steps": [
@@ -191,7 +223,7 @@
               "El aplauso"
             ],
             "answer": 1,
-            "explanation": "La escena menciona el aplauso del público. Trueno es la imagen elegida para describirlo."
+            "explanation": "La primera oración dice claramente que el público aplaudió dentro del teatro. No hay tormenta real: «trueno» es la imagen que usa la narradora para describir ese aplauso."
           },
           {
             "prompt": "¿Qué rasgo del aplauso destaca la imagen del trueno?",
@@ -200,7 +232,7 @@
               "La altura del público"
             ],
             "answer": 0,
-            "explanation": "El trueno sugiere un sonido fuerte. Ese rasgo también se puede aplicar al aplauso dentro del teatro."
+            "explanation": "Lo más característico de un trueno es su estruendo fuerte. Aplicado al aplauso, destaca que sonó con mucha fuerza; no tiene relación con la estatura del público."
           }
         ]
       },
@@ -213,8 +245,8 @@
           "La pelusa tiene el mismo peso que la mesa."
         ],
         "answer": 2,
-        "explanation": "La palabra copos sugiere pedazos ligeros que flotan o caen despacio. La escena solo describe pelusa suspendida.",
-        "hint": "Une la imagen de los copos con el movimiento que describe la escena.",
+        "explanation": "La escena dice que la pelusa estaba flotando. Un copo de algodón es muy ligero y desciende despacio, justo como esa pelusa. Cortar, endurecerse o pesar como una mesa contradicen tanto a la pelusa como al algodón.",
+        "hint": "Fíjate en el verbo «flotando» de la escena y pregúntate qué cualidad del algodón coincide con eso.",
         "difficulty": "base"
       },
       "followUp": {
@@ -226,18 +258,26 @@
           "Mantienen el campo caliente"
         ],
         "answer": 1,
-        "explanation": "La niebla oculta el suelo como una sábana cubre una superficie. La comparación destaca la cobertura.",
-        "hint": "Usa el verbo «cubría». Piensa en lo que deja de verse.",
+        "explanation": "La escena dice que la niebla «tapaba el campo» y la frase repite el verbo «cubría». Ese es el rasgo compartido con una sábana. «Están hechas de tela» es la trampa literal porque la niebla es agua, no tela.",
+        "hint": "Descarta lo que solo es verdad de una sábana literal (como la tela) y quédate con la acción que describe la escena.",
         "difficulty": "base"
       }
     },
     {
       "id": "rasgos",
       "title": "Parecido en un rasgo y coincidencia con todas las pistas",
+      "intuition": "Si alguien te pide buscar «un faro rojo en la esquina», un buzón rojo coincide en el color pero falla en todo lo demás; necesitas la opción que reúna todas las pistas.",
       "points": [
-        "Una opción puede compartir una característica con la metáfora y fallar en otra. Escribe una pista por palabra importante.",
-        "Separa las pistas de forma, posición, color o comportamiento. Da preferencia a la opción que reúna los rasgos específicos en el contexto."
+        "Separa la metáfora en pistas concretas: forma, color, posición o movimiento.",
+        "Compara cada opción contra todas esas pistas y no te detengas en la primera coincidencia.",
+        "Descarta las opciones que aciertan en una palabra llamativa pero rompen la forma o el lugar descritos."
       ],
+      "quickTest": "Cuenta cuántas palabras clave trae la metáfora y verifica que tu respuesta cumpla todas, no solo la mitad.",
+      "contrast": {
+        "wrong": "Elegir «un bote verde en mitad del río» para «un cinturón verde abrazaba el agua» solo porque coincide en el color.",
+        "right": "Elegir «una franja de hierba junto a la orilla», que cumple color (verde), forma (cinturón) y posición (abrazaba el borde).",
+        "why": "Un distractor típico comparte un rasgo obvio como el color y falla en los otros dos. «Cinturón» exige una tira continua alrededor, no un punto aislado al centro."
+      },
       "example": {
         "prompt": "Al borde de un río, una fotógrafa escribe «Un cinturón verde abrazaba el agua».",
         "steps": [
@@ -248,7 +288,7 @@
               "Un punto verde aislado"
             ],
             "answer": 0,
-            "explanation": "La imagen de un cinturón sugiere una tira continua colocada alrededor de algo."
+            "explanation": "Un cinturón es largo y rodea algo por fuera; junto con «abrazaba», describe una franja continua alrededor del río, no un punto suelto."
           },
           {
             "prompt": "¿Qué opción conserva la forma y el color?",
@@ -257,7 +297,7 @@
               "Un bote verde en mitad del río"
             ],
             "answer": 0,
-            "explanation": "La hierba forma una franja verde junto al agua. El bote comparte el color y falla en la posición y la forma."
+            "explanation": "La hierba junto a la orilla es verde, forma una franja y bordea el agua. El bote verde es la trampa clásica: acierta el color pero está en medio del río y no rodea nada."
           }
         ]
       },
@@ -270,8 +310,8 @@
           "La mesa larga y oscura del escenario"
         ],
         "answer": 1,
-        "explanation": "Un collar reúne cuentas distribuidas a lo largo de una línea. La fila de lámparas también alinea puntos brillantes.",
-        "hint": "Busca a la vez la disposición de un collar y el brillo de las luces.",
+        "explanation": "«Collar» pide elementos en fila uno tras otro (como cuentas) y «de luces» pide brillo. La fila de lámparas reúne ambas pistas. Una lámpara sola falla en la forma de collar, y la mesa larga falla porque es oscura.",
+        "hint": "Busca la opción que combine dos cosas a la vez: muchos puntos en línea (collar) y brillo (luces).",
         "difficulty": "base"
       },
       "followUp": {
@@ -283,8 +323,8 @@
           "Una fila de focos desde la entrada"
         ],
         "answer": 2,
-        "explanation": "La abertura parece una ventana iluminada y está en el extremo del túnel. Esa imagen conserva la forma y la posición.",
-        "hint": "Comprueba qué opción describe una abertura iluminada y la sitúa al final.",
+        "explanation": "Las pistas son «abertura iluminada» («se abrió una ventana de luz») y «al final del túnel». La abertura iluminada a la salida cumple todo. El foco falla por estar a la mitad y la puerta falla por estar cerrada.",
+        "hint": "Tacha primero las opciones que no estén al final del túnel y luego la que esté cerrada.",
         "difficulty": "base"
       }
     }
@@ -293,10 +333,18 @@
     {
       "id": "relacion",
       "title": "Relación específica y simple asociación",
+      "intuition": "La palabra «cuchillo» te hace pensar en «cocina», «plato» y «cortar», pero solo «cortar» explica para qué existe. Las analogías buscan ese vínculo exacto, no palabras del mismo tema.",
       "points": [
-        "Explica la primera pareja con un verbo. Es mejor decir «se usa para cortar» que «tiene algo que ver con».",
-        "Lee la misma frase con la segunda pareja. Elige la opción que reproduzca la función, la parte, el material, la oposición u otra relación específica."
+        "Describe la primera pareja con una frase corta que tenga un verbo preciso (por ejemplo, «una ___ se usa para ___»).",
+        "Inserta la segunda pareja en esa misma frase sin cambiar el verbo.",
+        "Descarta palabras que solo pertenezcan al mismo lugar o tema pero no encajen en la frase."
       ],
+      "quickTest": "Si tu explicación dice «tiene que ver con», es demasiado vaga: cámbiala por un verbo exacto antes de mirar las opciones.",
+      "contrast": {
+        "wrong": "Completar «llave es a abrir como pala es a jardín» porque las palas se ven en el jardín.",
+        "right": "Usar la frase «se usa para ___» y completar «pala es a cavar».",
+        "why": "«Abrir» es la acción que hace la llave. «Jardín» es un lugar donde puede estar la pala, no la acción que realiza."
+      },
       "example": {
         "prompt": "«Llave es a abrir como pala es a ___». Cubeta, cavar y jardín están relacionados con una pala.",
         "steps": [
@@ -307,7 +355,7 @@
               "Una llave se guarda en una caja."
             ],
             "answer": 0,
-            "explanation": "Abrir es la acción que se realiza con la llave. La relación va de herramienta a función."
+            "explanation": "«Abrir» nombra la función de la llave, así que la relación exacta es herramienta → acción («se usa para»). Guardar en una caja ni siquiera menciona «abrir»."
           },
           {
             "prompt": "¿Qué palabra completa la relación de herramienta a función?",
@@ -316,7 +364,7 @@
               "Cavar"
             ],
             "answer": 1,
-            "explanation": "Una pala se usa para cavar. Jardín es un lugar donde puede usarse, pero no es una tarea."
+            "explanation": "Al meter «pala» en la misma frase («una pala se usa para ___»), la palabra que encaja es «cavar». «Jardín» es el lugar donde se usa, no la acción."
           }
         ]
       },
@@ -329,8 +377,8 @@
           "Laboratorio"
         ],
         "answer": 1,
-        "explanation": "Una lupa se usa para ampliar una imagen. Un embudo se usa para trasvasar líquidos a otro recipiente.",
-        "hint": "Identifica la acción que se realiza con cada instrumento.",
+        "explanation": "Una lupa se usa para ampliar, así que buscamos la acción para la que se usa un embudo: trasvasar (pasar un líquido a otro recipiente). Vidrio es material, botella es otro objeto y laboratorio es un lugar.",
+        "hint": "Busca el único verbo de las opciones que complete la frase «un embudo se usa para ___».",
         "difficulty": "base"
       },
       "followUp": {
@@ -342,18 +390,26 @@
           "metal"
         ],
         "answer": 0,
-        "explanation": "Un colador sirve para colar. Un rallador sirve para rallar. Cada pareja va de herramienta a acción.",
-        "hint": "Completa «se usa para __» con una acción.",
+        "explanation": "La primera pareja va de utensilio a su acción («un colador se usa para colar»). Siguiendo la misma frase, «un rallador se usa para rallar». Queso es lo que rallas, cocina el lugar y metal el material.",
+        "hint": "No elijas lo que rallas ni dónde está el rallador; elige la acción que hace.",
         "difficulty": "base"
       }
     },
     {
       "id": "direccion",
       "title": "Parte a conjunto y conjunto a parte",
+      "intuition": "En un mapa no es lo mismo ir de colonia a ciudad que de ciudad a colonia: aunque conecten los mismos lugares, la flecha apunta en sentido contrario.",
       "points": [
-        "El orden de las palabras forma parte de la relación. Si la primera es una parte, la frase debe comenzar con «es una parte de». Si es el conjunto, empieza con «tiene como parte».",
-        "Antes de elegir, lee la frase al revés. Si el significado cambia, revisa en qué dirección va la segunda pareja."
+        "Identifica en la primera pareja cuál palabra es la pieza (parte) y cuál es el todo (conjunto).",
+        "Escribe la frase respetando ese orden exacto: «X es parte de Y» o «X tiene como parte a Y».",
+        "Elige la opción que mantenga la flecha apuntando en la misma dirección."
       ],
+      "quickTest": "Pregúntate: «¿Va de chiquito a grande o de grande a chiquito?» La segunda pareja tiene que ir igual.",
+      "contrast": {
+        "wrong": "En «teclado es a tecla como escalera es a ___», elegir «edificio» porque la escalera está dentro del edificio.",
+        "right": "Notar que «teclado → tecla» va de conjunto a parte y elegir «peldaño».",
+        "why": "«Edificio» invierte la dirección a parte → conjunto. Aunque la conexión sea real, apunta al revés de la primera pareja."
+      },
       "example": {
         "prompt": "«Teclado es a tecla como escalera es a ___».",
         "steps": [
@@ -364,7 +420,7 @@
               "Conjunto a parte"
             ],
             "answer": 1,
-            "explanation": "Un teclado tiene teclas. Primero aparece el conjunto y luego una de sus partes."
+            "explanation": "El teclado es el objeto completo y la tecla es una de sus piezas. Por eso la flecha va de conjunto a parte (grande → chiquito)."
           },
           {
             "prompt": "¿Qué opción mantiene la dirección con «escalera»?",
@@ -373,7 +429,7 @@
               "Edificio"
             ],
             "answer": 0,
-            "explanation": "Un peldaño es parte de una escalera. Un edificio puede contener una escalera y eso invierte la relación."
+            "explanation": "Necesitamos una pieza de la escalera: «peldaño». «Edificio» es más grande que la escalera, así que invertiría el orden."
           }
         ]
       },
@@ -386,8 +442,8 @@
           "Cierre"
         ],
         "answer": 2,
-        "explanation": "Un pétalo forma parte de una flor. Un eslabón es una pieza que, unida con otras, forma una cadena.",
-        "hint": "Empieza con «un pétalo es una parte de» y conserva ese orden.",
+        "explanation": "Un pétalo es una de las piezas repetidas que forman una flor (parte → conjunto). De igual modo, un eslabón es una de las piezas que unidas forman una cadena. Metal es el material y cierre es otra parte, no el conjunto.",
+        "hint": "La primera pareja va de pieza pequeña a todo completo: ¿qué conjunto forman varios eslabones unidos?",
         "difficulty": "base"
       },
       "followUp": {
@@ -399,18 +455,26 @@
           "rama"
         ],
         "answer": 3,
-        "explanation": "Una manga es parte de una camisa. Una rama es parte de un árbol. En ambas parejas, el conjunto aparece primero.",
-        "hint": "Completa «un árbol tiene como parte una ___».",
+        "explanation": "«Camisa → manga» va de conjunto a parte («una camisa tiene como parte una manga»). Con «árbol» en primer lugar, necesitamos una de sus partes: «rama». «Bosque» y «huerto» son la trampa invertida (un árbol es parte de ellos).",
+        "hint": "Como «camisa» es el todo y «manga» su parte, busca una parte del árbol y descarta los lugares que contienen muchos árboles.",
         "difficulty": "base"
       }
     },
     {
       "id": "material",
       "title": "Material y producto frente a herramienta y acción",
+      "intuition": "Si haces un avión de papel con unas tijeras, el papel se queda formando el avión (material), mientras que las tijeras solo ayudan a cortarlo y luego se guardan (herramienta).",
       "points": [
-        "Para reconocer una relación de material a producto, prueba «se fabrica con». El material permanece en el producto.",
-        "Para reconocer herramienta y acción, prueba «se usa para». El objeto facilita una acción y normalmente no pasa a formar parte del resultado."
+        "Para detectar material → producto, prueba la frase «el segundo se fabrica con el primero».",
+        "Para detectar herramienta → acción, prueba «el primero se usa para hacer el segundo».",
+        "Descarta distractores que cambian el tipo de vínculo, como poner una herramienta o un verbo donde toca un objeto terminado."
       ],
+      "quickTest": "Pregúntate: «¿El primero queda físicamente hecho parte del segundo?» Si sí, es material → producto; si solo hace una tarea, es herramienta → acción.",
+      "contrast": {
+        "wrong": "En «aluminio es a lata como papel es a ___», elegir «tijeras» o «recortar» porque se usan con el papel.",
+        "right": "Probar «un ___ se fabrica con papel» y elegir «sobre».",
+        "why": "El aluminio es la materia prima con la que está hecha la lata. Las tijeras no están hechas de papel y «recortar» es una acción, no un producto."
+      },
       "example": {
         "prompt": "Compara «madera → cajón» y «serrucho → cortar».",
         "steps": [
@@ -421,7 +485,7 @@
               "Serrucho → cortar"
             ],
             "answer": 0,
-            "explanation": "Un cajón puede estar hecho de madera. Esa es una relación de material a producto."
+            "explanation": "Un cajón está hecho de madera, así que la madera forma parte física del producto. En cambio, un serrucho es una herramienta y «cortar» es su acción."
           },
           {
             "prompt": "Si la pareja empieza con «termómetro», ¿qué término reproduce la relación de herramienta a acción?",
@@ -430,7 +494,7 @@
               "Medir"
             ],
             "answer": 1,
-            "explanation": "Para repetir «se usa para», el segundo término debe nombrar una acción. Un termómetro se usa para medir."
+            "explanation": "Un termómetro es un instrumento y su acción es «medir» («se usa para medir»). «Vidrio» sería su material, no su acción."
           }
         ]
       },
@@ -443,8 +507,8 @@
           "Sobre"
         ],
         "answer": 3,
-        "explanation": "Una lata puede fabricarse con aluminio y un sobre puede fabricarse con papel. Tijeras y recortar forman otra relación.",
-        "hint": "Prueba la frase «puede fabricarse con» con la primera pareja y con la segunda.",
+        "explanation": "Una lata se fabrica con aluminio, así que buscamos un producto fabricado con papel: «sobre». «Gramaje» es una propiedad del papel, «tijeras» es una herramienta y «recortar» es una acción.",
+        "hint": "Piensa qué objeto de las opciones está físicamente hecho de papel.",
         "difficulty": "base"
       },
       "followUp": {
@@ -456,8 +520,8 @@
           "Guante es a mano"
         ],
         "answer": 1,
-        "explanation": "La camiseta se fabrica con algodón. El cinturón se fabrica con cuero. Las dos parejas van de material a producto.",
-        "hint": "Busca un material que forme parte del objeto terminado.",
+        "explanation": "Una camiseta se fabrica con algodón (material → producto). Exactamente igual, un cinturón se fabrica con cuero. «Lápiz → dibujar» es herramienta → acción, «puerta → casa» es parte → conjunto y «guante → mano» es prenda → parte del cuerpo.",
+        "hint": "Prueba «el segundo está hecho de ___» en cada pareja y quédate con la única que suena natural.",
         "difficulty": "base"
       }
     }
@@ -466,10 +530,18 @@
     {
       "id": "operacion",
       "title": "Sumar lo mismo y multiplicar por lo mismo",
+      "intuition": "Ahorrar $50 cada semana hace crecer tu dinero a ritmo parejo (suma), mientras que duplicarlo cada semana lo dispara rapidísimo (multiplicación).",
       "points": [
-        "Calcula la diferencia entre dos términos vecinos. Si cada diferencia es igual, suma ese mismo cambio para continuar.",
-        "Si la diferencia cambia, prueba si hay un factor constante. Comprueba la regla con más de un salto y, si el hueco está en medio, verifica el término que sigue."
+        "Resta el segundo número menos el primero y revisa si esa misma diferencia se repite en el siguiente salto.",
+        "Si la diferencia cambia, divide un término entre el anterior para comprobar si hay un factor fijo de multiplicación.",
+        "Confirma siempre la regla en al menos dos saltos seguidos antes de calcular el hueco."
       ],
+      "quickTest": "Mira los dos primeros saltos: ¿avanza sumando/restando la misma cantidad o multiplicando por el mismo número?",
+      "contrast": {
+        "wrong": "En 4, 12, 36, ver que de 12 a 36 subió 24 y sumar 24 para responder 60.",
+        "right": "Revisar los dos saltos: 4 × 3 = 12 y 12 × 3 = 36, así que sigue 36 × 3 = 108.",
+        "why": "El primer salto fue +8 y el segundo fue +24, así que no hay suma constante. Cuando los saltos crecen cada vez más rápido, prueba multiplicación."
+      },
       "example": {
         "prompt": "Compara las series A: 4, 10, 16 y B: 4, 12, 36.",
         "steps": [
@@ -480,7 +552,7 @@
               "Multiplicar por 3"
             ],
             "answer": 0,
-            "explanation": "De 4 a 10 y de 10 a 16 el aumento es 6. El siguiente término sería 22."
+            "explanation": "Comprueba ambos saltos: 10 − 4 = 6 y 16 − 10 = 6. Como la diferencia es constante, la regla es sumar 6 (y el siguiente término sería 22)."
           },
           {
             "prompt": "¿Qué número sigue en la serie B?",
@@ -489,7 +561,7 @@
               "108"
             ],
             "answer": 1,
-            "explanation": "Cada término es el anterior multiplicado por 3: 4 × 3 = 12 y 12 × 3 = 36. Por eso sigue 36 × 3 = 108."
+            "explanation": "Las diferencias cambian (+8 y luego +24), así que probamos cocientes: 12 ÷ 4 = 3 y 36 ÷ 12 = 3. El factor fijo es ×3, por lo que sigue 36 × 3 = 108. El 60 viene de sumar 24 por error."
           }
         ]
       },
@@ -502,8 +574,8 @@
           "20 y 25"
         ],
         "answer": 1,
-        "explanation": "La primera suma 4 en cada salto y sigue con 17. La segunda multiplica por 2 en cada salto y sigue con 40.",
-        "hint": "Compara dos saltos de cada serie. Revisa la diferencia y el factor.",
+        "explanation": "En la primera serie los saltos son 9 − 5 = 4 y 13 − 9 = 4, así que suma 4: 13 + 4 = 17. En la segunda las diferencias cambian (+5 y +10), pero cada número se multiplica por 2 (5 × 2 = 10, 10 × 2 = 20), así que sigue 20 × 2 = 40. «17 y 30» cae en la trampa de sumar 10 a la segunda.",
+        "hint": "Revisa si en 5, 10, 20 la diferencia se mantiene igual o si el número se está duplicando.",
         "difficulty": "base"
       },
       "followUp": {
@@ -515,18 +587,26 @@
           "15 y 64"
         ],
         "answer": 2,
-        "explanation": "En A, cada término disminuye en 3. Sigue 9. En B, cada término se multiplica por 4. Sigue 128.",
-        "hint": "Compara las diferencias en A y los factores en B.",
+        "explanation": "En A, cada paso resta 3 (18 − 3 = 15, 15 − 3 = 12), así que 12 − 3 = 9. En B, 8 ÷ 2 = 4 y 32 ÷ 8 = 4, así que multiplica por 4: 32 × 4 = 128. «9 y 36» falla porque suma 4 en lugar de multiplicar por 4.",
+        "hint": "En A los números bajan de forma pareja; en B divídelos entre el anterior para hallar el factor.",
         "difficulty": "base"
       }
     },
     {
       "id": "alternancia",
       "title": "Una secuencia continua y dos secuencias intercaladas",
+      "intuition": "Es como dos pláticas cruzadas en un chat grupal: si lees todos los mensajes seguidos parece desorden, pero al separar los de cada persona todo tiene lógica.",
       "points": [
-        "Si los términos vecinos saltan en direcciones distintas, numera las posiciones. Compara 1, 3 y 5 por separado de 2, 4 y 6.",
-        "Completa cada grupo con su regla. Coloca cada respuesta en la posición que le toca. Una regla que solo explica el primer salto puede fallar en el siguiente."
+        "Si los términos vecinos suben y bajan de golpe, numera las posiciones (1, 2, 3, 4...).",
+        "Separa los lugares impares (1, 3, 5...) en una lista y los pares (2, 4, 6...) en otra para encontrar la regla de cada una.",
+        "Coloca cada resultado en el hueco exacto que le corresponde según si su posición es par o impar."
       ],
+      "quickTest": "Antes de marcar la respuesta, checa qué hueco va primero (¿par o impar?) para no invertir los dos números.",
+      "contrast": {
+        "wrong": "En 6, 40, 9, 35, 12, ___, ___, hallar 15 y 30 y elegir «15 y 30» sin revisar qué posición toca primero.",
+        "right": "Ver que el hueco 6 es par (40, 35, 30) y el hueco 7 es impar (6, 9, 12, 15), así que el orden correcto es «30 y 15».",
+        "why": "Calcular bien los dos números no basta si los pones al revés. Siempre revisa el número de posición de cada espacio en blanco."
+      },
       "example": {
         "prompt": "Completa los espacios de 6, 40, 9, 35, 12, ___, ___.",
         "steps": [
@@ -537,7 +617,7 @@
               "Restar 5"
             ],
             "answer": 0,
-            "explanation": "Los términos de las posiciones impares son 6, 9 y 12. Aumentan de 3 en 3."
+            "explanation": "Las posiciones 1, 3 y 5 son 6, 9 y 12. De 6 a 9 y de 9 a 12 sube 3 cada vez. Restar 5 pertenece a la otra serie (la de las posiciones pares)."
           },
           {
             "prompt": "¿Qué dos números faltan, en el orden que aparecen los huecos?",
@@ -546,7 +626,7 @@
               "30 y 15"
             ],
             "answer": 1,
-            "explanation": "La posición 6 es par: 40, 35, 30. La posición 7 es impar: 6, 9, 12, 15."
+            "explanation": "El primer hueco es la posición 6 (par): sigue la serie 40, 35, que resta 5 y da 30. El segundo hueco es la posición 7 (impar): sigue 6, 9, 12, que suma 3 y da 15. Por eso van como 30 y 15."
           }
         ]
       },
@@ -559,8 +639,8 @@
           "14 y 45"
         ],
         "answer": 2,
-        "explanation": "En posiciones impares, suma 4 y obtén 14. En las pares, resta 10 y obtén 40.",
-        "hint": "La posición 7 sigue la serie que empieza en 2. La posición 8 sigue la que empieza en 70.",
+        "explanation": "La posición 7 es impar: sigue 2, 6, 10 (suma 4), así que toca 10 + 4 = 14. La posición 8 es par: sigue 70, 60, 50 (resta 10), así que toca 50 − 10 = 40. En orden quedan 14 y 40; «40 y 14» los invierte.",
+        "hint": "Separa 2, 6, 10 (impares) de 70, 60, 50 (pares) y fíjate en que el primer hueco es la posición 7 (impar).",
         "difficulty": "base"
       },
       "followUp": {
@@ -572,18 +652,26 @@
           "27 y 18"
         ],
         "answer": 0,
-        "explanation": "Las posiciones impares suman 5: 3, 8, 13, 18. Las pares restan 9: 54, 45, 36, 27.",
-        "hint": "Escribe los términos de las posiciones impares en una línea y los pares en otra.",
+        "explanation": "El primer hueco es la posición 7 (impar): 3, 8, 13 suma 5 cada vez, así que 13 + 5 = 18. El segundo hueco es la posición 8 (par): 54, 45, 36 resta 9 cada vez, así que 36 − 9 = 27. En orden son 18 y 27 (no 27 y 18).",
+        "hint": "Anota arriba los impares (3, 8, 13, ___) y abajo los pares (54, 45, 36, ___); el primer hueco pertenece a los impares.",
         "difficulty": "base"
       }
     },
     {
       "id": "componentes",
       "title": "Letras y números con reglas separadas",
+      "intuition": "Una placa de auto combina letras y números que avanzan por su cuenta: para predecir la siguiente, revisas primero las letras y aparte los números.",
       "points": [
-        "Escribe las letras en una línea y los números en otra. Comprueba qué cambia en cada una.",
-        "Usa el alfabeto para contar saltos de letras y mira también el uso de mayúsculas. Termina la regla de cada línea antes de reunir ambas partes."
+        "Divide cada término en tres carriles: letra, mayúscula/minúscula y número.",
+        "Cuenta los saltos de letras con el alfabeto español completo (incluyendo la ñ si el problema lo indica).",
+        "Encuentra la regla de cada carril por separado y junta las tres piezas al final."
       ],
+      "quickTest": "Cuando ya tengas letra y número, revisa un segundo más si toca mayúscula o minúscula.",
+      "contrast": {
+        "wrong": "En a4, C7, e10, G13, ___, hallar la letra «i» y el número «16» y marcar I16 sin fijarse en las mayúsculas.",
+        "right": "Revisar los tres carriles: salto +2 (a, c, e, g, i), alternancia min–MAY–min–MAY–min, y números +3 (16) → i16.",
+        "why": "Las trampas casi siempre traen la letra y el número bien, pero con la mayúscula equivocada. Tratar mayúscula/minúscula como su propia regla evita ese tropiezo."
+      },
       "example": {
         "prompt": "Completa p3, R6, t12, V24, ___. Usa el orden del alfabeto español.",
         "steps": [
@@ -594,7 +682,7 @@
               "x"
             ],
             "answer": 1,
-            "explanation": "El patrón p, R, t, V avanza dos posiciones hasta x. Después de una mayúscula va una minúscula."
+            "explanation": "Las letras avanzan de dos en dos: p (salta q) → r (salta s) → t (salta u) → v (salta w) → x. Además alternan minúscula–mayúscula–minúscula–mayúscula, así que después de V toca x minúscula."
           },
           {
             "prompt": "¿Qué número corresponde al término que falta?",
@@ -603,7 +691,7 @@
               "27"
             ],
             "answer": 0,
-            "explanation": "Los números 3, 6, 12 y 24 se duplican. Sigue 48. El término completo es x48."
+            "explanation": "Los números son 3, 6, 12, 24: cada uno se multiplica por 2, así que sigue 24 × 2 = 48. El 27 viene de sumar 3 del primer salto sin revisar los siguientes. El término completo es x48."
           }
         ]
       },
@@ -616,8 +704,8 @@
           "h16"
         ],
         "answer": 0,
-        "explanation": "Las letras avanzan dos posiciones: a, c, e, g, i. Toca minúscula. Los números suben de tres en tres, así que sigue 16.",
-        "hint": "Separa las letras de los números y revisa la mayúscula después de G.",
+        "explanation": "Letras: a (b) c (d) e (f) g (h) i, saltan 2 lugares y llegan a i. Forma: min–MAY–min–MAY, así que toca minúscula (descarta I16). Números: 4, 7, 10, 13 suman 3, así que 13 + 3 = 16 (descarta i26). Queda i16.",
+        "hint": "Saca primero el número (+3), luego la letra (+2 desde g) y al final decide si después de G mayúscula toca minúscula.",
         "difficulty": "base"
       },
       "followUp": {
@@ -629,8 +717,8 @@
           "K4"
         ],
         "answer": 3,
-        "explanation": "Las letras avanzan dos posiciones y alternan mayúscula y minúscula. Después de i va K. Los números restan 2, así que después de 6 va 4.",
-        "hint": "Encuentra por separado el cambio de letra, el uso de mayúscula y el cambio de número.",
+        "explanation": "Letras: c (d) e (f) g (h) i (j) k, así que toca k. Forma: MAY–min–MAY–min, por lo que sigue mayúscula: K (esto descarta k4). Números: 12, 10, 8, 6 restan 2, así que sigue 4 (descarta K6). El resultado es K4.",
+        "hint": "Después de «i» minúscula toca mayúscula; revisa además que los números van bajando de 2 en 2.",
         "difficulty": "base"
       }
     }
@@ -639,10 +727,18 @@
     {
       "id": "filas-columnas",
       "title": "Regla horizontal y regla vertical",
+      "intuition": "En un calendario de pared, moverte a la derecha suma 1 día y bajar una fila suma 7 días: cada dirección tiene su propio paso, y las dos tienen que aterrizar en la misma fecha.",
       "points": [
-        "Lee las filas de izquierda a derecha. Lee las columnas de arriba abajo. El paso en una dirección puede ser distinto del paso en la otra.",
-        "Busca una fila y una columna que estén completas. Usa las dos reglas para comprobar el valor en su cruce."
+        "Calcula el paso horizontal (de izquierda a derecha) usando una fila que esté completa.",
+        "Calcula el paso vertical (de arriba abajo) usando una columna que esté completa.",
+        "Obtén el número que falta con una dirección y compruébalo con la otra: ambas deben dar exactamente el mismo valor."
       ],
+      "quickTest": "¿Tu respuesta coincide tanto siguiendo la fila como bajando por la columna? Si solo cuadra en una, revisa el paso.",
+      "contrast": {
+        "wrong": "Ver que las columnas bajan sumando 4 y aplicar ese mismo +4 hacia la derecha desde 17 para responder 21.",
+        "right": "Usar el paso de la fila (+3 desde 17) y comprobarlo con el paso de la columna (+4 desde 16): ambos dan 20.",
+        "why": "En una matriz, filas y columnas suelen tener pasos distintos. Aplicar el paso vertical en un movimiento horizontal genera el distractor más frecuente."
+      },
       "example": {
         "prompt": "Completa esta matriz. Cada línea es una fila.\n\n6 | 9 | 12\n10 | 13 | 16\n14 | 17 | ___",
         "steps": [
@@ -653,7 +749,7 @@
               "Sumar 4"
             ],
             "answer": 0,
-            "explanation": "Cada fila sube de tres en tres. El aumento de 4 corresponde al recorrido hacia abajo."
+            "explanation": "En la fila 1: 6 → 9 → 12 sube de 3 en 3. En la fila 2: 10 → 13 → 16 también sube de 3 en 3. Sumar 4 es el paso vertical (de arriba abajo)."
           },
           {
             "prompt": "¿Qué número cumple la regla horizontal desde 17 y la vertical desde 16?",
@@ -662,7 +758,7 @@
               "20"
             ],
             "answer": 1,
-            "explanation": "17 + 3 = 20 en la última fila. También 16 + 4 = 20 al bajar por la última columna."
+            "explanation": "En horizontal: 17 + 3 = 20. En vertical: 16 + 4 = 20. Como ambos caminos coinciden en 20, está verificado; 21 sale de sumar el paso vertical (+4) al 17."
           }
         ]
       },
@@ -675,8 +771,8 @@
           "25"
         ],
         "answer": 2,
-        "explanation": "Las filas suben 5 por casilla y las columnas suben 2 por fila. Desde 15 + 5 o desde 18 + 2 se llega a 20.",
-        "hint": "Calcula el paso hacia la derecha y el paso hacia abajo con líneas completas.",
+        "explanation": "Cada fila suma 5 hacia la derecha (6 → 11 → 16) y cada columna suma 2 hacia abajo (6 → 8 → 10). En la casilla vacía: 15 + 5 = 20 y 18 + 2 = 20. El 17 y el 23 resultan de cruzar los pasos por error.",
+        "hint": "Encuentra cuánto sube de 6 a 11 (fila) y cuánto sube de 6 a 8 (columna); luego aplica cada paso desde su vecino.",
         "difficulty": "base"
       },
       "followUp": {
@@ -688,18 +784,26 @@
           "36"
         ],
         "answer": 1,
-        "explanation": "En una fila, cada valor disminuye en 3. Desde 34 sigue 31. En la segunda columna, cada valor aumenta en 5. Después de 26 también sigue 31.",
-        "hint": "Usa la tercera fila para hallar el dato. Compruébalo con la segunda columna.",
+        "explanation": "Hacia la derecha cada fila resta 3 (24 → 21 → 18), así que 34 − 3 = 31 (y 31 − 3 = 28 confirma el final). Hacia abajo cada columna suma 5 (21 → 26), así que 26 + 5 = 31. Ambos caminos coinciden en 31.",
+        "hint": "Resta 3 desde 34 en la última fila y confirma que ese mismo número esté 5 arriba de 26.",
         "difficulty": "base"
       }
     },
     {
       "id": "operacion",
       "title": "Paso fijo y resultado de las primeras casillas",
+      "intuition": "Es como los renglones de un ticket de compra: «3 tacos × $20 = $60» en la primera línea y «2 aguas × $15 = $30» en la segunda; la regla opera dentro de cada fila, no entre filas.",
       "points": [
-        "Cuando la diferencia entre casillas cambia, prueba si las dos primeras determinan el resultado de la tercera. Una suma, una resta o un producto deben funcionar en más de una fila.",
-        "Elige una operación que explique todas las filas completas. Luego aplícala con los valores de la fila incompleta."
+        "Si las diferencias cambian de una fila a otra, prueba combinar las dos primeras casillas para producir la tercera.",
+        "Ensaya suma, resta o multiplicación en la primera fila completa.",
+        "Verifica que esa misma operación funcione en la segunda fila completa antes de aplicarla a la última."
       ],
+      "quickTest": "Nunca uses una operación que solo probaste en la fila 1: confírmala en la fila 2 en dos segundos.",
+      "contrast": {
+        "wrong": "En 6 | 2 | 12 y 5 | 3 | 15, ver 8 y 4 en la última fila y responder 12 porque 8 + 4 = 12.",
+        "right": "Comprobar las filas completas (6 × 2 = 12 y 5 × 3 = 15) y aplicar multiplicación: 8 × 4 = 32.",
+        "why": "Si la regla fuera sumar, las dos primeras filas darían 8 y 8, no 12 y 15. La operación correcta debe explicar todas las filas completas."
+      },
       "example": {
         "prompt": "Encuentra la regla de las filas.\n\n6 | 2 | 12\n5 | 3 | 15\n8 | 4 | ___",
         "steps": [
@@ -710,7 +814,7 @@
               "Suma"
             ],
             "answer": 0,
-            "explanation": "6 × 2 = 12 y 5 × 3 = 15. Las sumas darían 8 y 8."
+            "explanation": "6 × 2 = 12 y 5 × 3 = 15: la multiplicación explica ambas filas. La suma daría 6 + 2 = 8 y 5 + 3 = 8, así que queda descartada."
           },
           {
             "prompt": "¿Qué número resulta en la tercera fila?",
@@ -719,7 +823,7 @@
               "32"
             ],
             "answer": 1,
-            "explanation": "Aplica la misma operación a 8 y 4. Su producto es 32."
+            "explanation": "Aplicamos la misma operación (multiplicación) a 8 y 4: 8 × 4 = 32. El 12 es el distractor de sumar 8 + 4."
           }
         ]
       },
@@ -732,8 +836,8 @@
           "3"
         ],
         "answer": 0,
-        "explanation": "En cada fila, el tercer valor es el primero menos el segundo. 18 − 6 = 12, 10 − 3 = 7 y 25 − 8 = 17.",
-        "hint": "Prueba qué operación convierte 18 y 6 en 12 y comprueba la segunda fila.",
+        "explanation": "En la fila 1, 18 − 6 = 12. En la fila 2, 10 − 3 = 7. Como la resta funciona en ambas filas completas, la aplicamos a la tercera: 25 − 8 = 17. Los distractores 33 y 200 corresponden a sumar y multiplicar.",
+        "hint": "Fíjate en que el tercer número siempre es más chico que el primero: prueba restar el segundo al primero.",
         "difficulty": "base"
       },
       "followUp": {
@@ -745,18 +849,26 @@
           "66"
         ],
         "answer": 2,
-        "explanation": "La tercera casilla es la suma de las dos primeras. En la última fila, 6 más 11 da 17.",
-        "hint": "Prueba una operación con 8 y 5. Comprueba también la fila de 4 y 8.",
+        "explanation": "En la fila 1, 8 + 5 = 13. En la fila 2, 4 + 8 = 12. La operación común es la suma, así que en la última fila 6 + 11 = 17. El 66 viene de multiplicar y el 5 de restar.",
+        "hint": "Prueba sumar los dos primeros números en la fila 1 y revisa si también funciona en la fila 2.",
         "difficulty": "base"
       }
     },
     {
       "id": "mayusculas",
       "title": "Cambio de letra y cambio de mayúscula",
+      "intuition": "En un tablero de ajedrez, cada casilla tiene dos datos independientes: su posición y su color. En estas matrices, cada letra tiene su lugar en el alfabeto y su forma de mayúscula o minúscula.",
       "points": [
-        "En una matriz de letras, sigue el orden alfabético sin atender todavía a las mayúsculas. Encuentra el salto de letra por fila o por columna.",
-        "Después encuentra el patrón de mayúsculas y minúsculas. Una letra correcta con otra forma puede ser un distractor."
+        "Ignora primero las mayúsculas y encuentra el salto de letras en filas y columnas.",
+        "Determina qué letra exacta ocupa la casilla vacía.",
+        "Observa aparte qué filas o columnas llevan mayúscula para elegir la forma correcta."
       ],
+      "quickTest": "Haz siempre dos preguntas separadas: primero «¿qué letra es?» y luego «¿va mayúscula o minúscula?».",
+      "contrast": {
+        "wrong": "En A | b | C, C | d | E, E | f | ___, ver que después de f sigue g y marcar «g» minúscula.",
+        "right": "Hallar la letra g y luego revisar la tercera columna (C, E, ___) para ver que siempre va en mayúscula: G.",
+        "why": "Cada fila sigue el patrón Mayúscula–minúscula–Mayúscula. Responder «g» acierta el alfabeto pero falla en la forma visual."
+      },
       "example": {
         "prompt": "Continúa el patrón. Cada línea es una fila.\n\nb | D | f\nd | F | h\nf | H | ___",
         "steps": [
@@ -767,7 +879,7 @@
               "i"
             ],
             "answer": 0,
-            "explanation": "De f a h hay dos posiciones. De h, el mismo salto llega a j."
+            "explanation": "En cada fila las letras saltan de dos en dos: b→d→f, d→f→h, así que después de h (saltando la i) sigue j."
           },
           {
             "prompt": "¿Con qué forma debe ir esa letra?",
@@ -776,7 +888,7 @@
               "j"
             ],
             "answer": 1,
-            "explanation": "En cada fila, solo la casilla central lleva mayúscula. La respuesta es j minúscula."
+            "explanation": "En toda la matriz solo la columna del centro lleva mayúsculas (D, F, H); la tercera columna lleva minúsculas (f, h, j). Por eso es j minúscula."
           }
         ]
       },
@@ -789,8 +901,8 @@
           "G"
         ],
         "answer": 3,
-        "explanation": "Las letras avanzan una posición por casilla hacia la derecha. Después de f va g. Las casillas de los extremos llevan mayúscula, así que se escribe G.",
-        "hint": "Determina primero la letra que sigue a f. Luego observa el uso de mayúsculas de esa columna.",
+        "explanation": "En cada fila las letras avanzan de una en una (e → f → g), y en la tercera columna avanzan de dos en dos (C → E → G). Como la primera y tercera columnas llevan mayúscula, debe escribirse G (descartando el distractor g).",
+        "hint": "Primero saca qué letra va después de f y luego mira si la tercera columna usa mayúsculas o minúsculas.",
         "difficulty": "base"
       },
       "followUp": {
@@ -802,8 +914,8 @@
           "u"
         ],
         "answer": 0,
-        "explanation": "En cada fila hay saltos de dos letras. En la tercera fila sigue v después de r y t. La última columna usa mayúscula, por eso va V.",
-        "hint": "Revisa el salto de la tercera fila y la forma de las letras en la tercera columna.",
+        "explanation": "En horizontal cada fila salta 2 letras: r (salta s) → t (salta u) → v. En vertical la tercera columna sube de una en una: T → U → V. Ambas direcciones dan v, y como toda la tercera columna va en mayúscula, la respuesta es V (no v).",
+        "hint": "Confirma la letra tanto por la fila (r, t, ___) como por la columna (T, U, ___), y respeta las mayúsculas de esa columna.",
         "difficulty": "base"
       }
     }
@@ -812,10 +924,18 @@
     {
       "id": "pertenencia",
       "title": "Cumplir una condición y cumplir varias",
+      "intuition": "Es como filtrar productos en una tienda en línea: si activas «inalámbricos» y «negros» pero desactivas «con cable», el artículo debe cumplir todos los «sí» y quedar fuera de cada «no».",
       "points": [
-        "Un conjunto agrupa elementos con una propiedad. Una letra indica la propiedad que debes revisar. Antes de mirar un sector, marca sí o no para cada conjunto.",
-        "Si aparece más de un sí, busca la intersección de esos conjuntos. La zona también debe quedar fuera de los conjuntos que marcaste no."
+        "Antes de ver los sectores, marca «sí» o «no» para cada conjunto (A, B y C) según las características del objeto.",
+        "Busca la zona donde se cruzan todos los conjuntos marcados con «sí».",
+        "Confirma que esa misma zona quede completamente fuera de los conjuntos marcados con «no»."
       ],
+      "quickTest": "Convierte el objeto en un código de tres respuestas (por ejemplo, Sí–Sí–No) y busca el único sector con ese código exacto.",
+      "contrast": {
+        "wrong": "Meter un termo de metal (A), de 600 mL (B) y blanco (no C) en el centro de los tres conjuntos porque cumple varias características.",
+        "right": "Colocarlo en A y B fuera de C (sector 2), porque el centro exige cumplir también C.",
+        "why": "El centro de tres círculos solo guarda lo que tiene tres «sí». Si falla una sola condición, queda fuera de ese círculo y del centro."
+      },
       "example": {
         "prompt": "Sectores del diagrama. 1 solo A · 2 A y B sin C · 3 solo B · 4 A y C sin B · 5 A, B y C · 6 B y C sin A · 7 solo C.\nA reúne termos de metal. B reúne termos de más de 500 mL. C reúne termos de color verde. Un termo es de metal, mide 600 mL y es blanco.",
         "steps": [
@@ -826,7 +946,7 @@
               "Sí, no, sí"
             ],
             "answer": 0,
-            "explanation": "El material cumple A y el volumen cumple B. El color blanco no cumple C."
+            "explanation": "Es de metal (A: sí), mide 600 mL, que es más de 500 mL (B: sí), y es blanco, no verde (C: no). El código es Sí, sí, no."
           },
           {
             "prompt": "¿En qué zona queda el termo?",
@@ -835,7 +955,7 @@
               "Sector 2: dentro de A y B, fuera de C"
             ],
             "answer": 1,
-            "explanation": "La zona debe cumplir los dos sí y quedar fuera del conjunto C. Esa zona es el sector 2."
+            "explanation": "Buscamos la zona con código Sí, sí, no: dentro de A y B, pero fuera de C. Esa descripción corresponde al sector 2; el sector 5 exigiría que también fuera verde."
           }
         ]
       },
@@ -848,8 +968,8 @@
           "En B y C, fuera de A"
         ],
         "answer": 3,
-        "explanation": "La mochila pertenece a B por su color y a C por sus bolsillos. Como no tiene ruedas, queda fuera de A.",
-        "hint": "Marca sí o no para cada característica antes de elegir una zona.",
+        "explanation": "Revisamos en orden A, B, C: ¿tiene ruedas? No (A: no). ¿Es roja? Sí (B: sí). ¿Tiene dos bolsillos? Sí (C: sí). Entonces va dentro de B y C, y fuera de A. «Solo en B» olvida los dos bolsillos y «En los tres conjuntos» olvida que no tiene ruedas.",
+        "hint": "Anota sí o no en orden para A (ruedas), B (roja) y C (dos bolsillos), y busca la opción que diga exactamente eso.",
         "difficulty": "base"
       },
       "followUp": {
@@ -861,18 +981,26 @@
           "Sector 4"
         ],
         "answer": 3,
-        "explanation": "El llavero cumple A y C. Queda fuera de B porque no tiene letras. El sector 4 reúne esas condiciones.",
-        "hint": "Marca sí o no para metal, letras y forma redonda.",
+        "explanation": "Evaluamos A, B y C: es de metal (A: sí), no tiene letras (B: no) y es redondo (C: sí). En la lista de sectores, «A y C sin B» es el sector 4. El sector 1 dejaría fuera que es redondo.",
+        "hint": "Checa primero qué letra tiene «no» (sin letras = sin B) y busca en la lista el sector que excluye a B.",
         "difficulty": "base"
       }
     },
     {
       "id": "exacto",
       "title": "Solamente A y B frente a A y B con o sin C",
+      "intuition": "En tu escuela, «los que juegan futbol y básquet» incluye a quien además nada; en cambio, «solamente futbol y básquet» deja fuera a quien practica un tercer deporte.",
       "points": [
-        "«Solamente A y B» exige que el elemento pertenezca a A y B y quede fuera de C. «A y B, con o sin C» admite la intersección de los tres conjuntos.",
-        "Si te piden una cantidad, suma la de todas las zonas admitidas. Cada elemento ocupa una sola zona, así que no vuelvas a contar el centro."
+        "Busca palabras candado como «solamente», «únicamente» o «pero no»: esas excluyen el centro de los tres conjuntos.",
+        "Cuando diga «con o sin C» o «C es opcional», suma la zona de dos conjuntos más el centro de los tres.",
+        "Cada elemento vive en una sola zona del diagrama, así que suma únicamente las zonas permitidas sin contar ninguna dos veces."
       ],
+      "quickTest": "Pregúntate: «¿El centro de los tres círculos entra o se queda fuera?» Esa palabra decide si sumas o no.",
+      "contrast": {
+        "wrong": "Sumar 8 + 3 = 11 cuando preguntan cuántas entradas cumplen «únicamente A y B».",
+        "right": "Contar solo las 8 que están en A y B sin C, y sumar 8 + 3 = 11 únicamente cuando C es opcional.",
+        "why": "Las 3 entradas del centro también pertenecen a C, así que rompen la palabra «únicamente». Solo entran cuando C no importa."
+      },
       "example": {
         "prompt": "A = entradas de la mañana. B = entradas reservadas por internet. C = entradas con descuento. Hay 8 entradas de A y B fuera de C y 3 en la intersección de los tres conjuntos.",
         "steps": [
@@ -883,7 +1011,7 @@
               "8"
             ],
             "answer": 1,
-            "explanation": "Únicamente A y B deja fuera a las entradas con descuento. Cuenta las 8 que ocupan esa zona."
+            "explanation": "La palabra «únicamente» prohíbe incluir a C (descuento). Por eso excluimos las 3 del centro y nos quedamos solo con las 8 que están en A y B fuera de C."
           },
           {
             "prompt": "¿Cuántas entradas reúnen A y B, con o sin descuento?",
@@ -892,7 +1020,7 @@
               "8"
             ],
             "answer": 0,
-            "explanation": "Cuenta las 8 sin descuento y las 3 con descuento. 8 + 3 = 11."
+            "explanation": "Ahora «con o sin descuento» permite las dos zonas: las 8 sin C más las 3 que también tienen C. En total son 8 + 3 = 11."
           }
         ]
       },
@@ -905,8 +1033,8 @@
           "2"
         ],
         "answer": 1,
-        "explanation": "Con B opcional, sirven las dos zonas: las 4 fichas sin B y las 6 que están en los tres conjuntos. El total es 10.",
-        "hint": "Observa si la pregunta exige excluir B o permite ambas zonas.",
+        "explanation": "Como «B es opcional», cuentan tanto las fichas de A y C sin B (4) como las que tienen A, C y además B (6). Al sumar ambas zonas obtenemos 4 + 6 = 10. Responder 4 dejaría fuera las fichas que sí cumplen A y C en el centro.",
+        "hint": "Fíjate en «B es opcional»: eso significa que el centro de los tres conjuntos sí entra en la suma.",
         "difficulty": "base"
       },
       "followUp": {
@@ -918,8 +1046,8 @@
           "2"
         ],
         "answer": 1,
-        "explanation": "El sector 2 reúne A y B sin C y tiene 7 paquetes. El sector 5 incluye C, por lo que sus 9 paquetes quedan fuera del conteo.",
-        "hint": "Busca el sector que cumple A y B y deja fuera C.",
+        "explanation": "«Grandes y frágiles, pero no numerados» significa A y B sin C, que es exactamente el sector 2 (7 paquetes). El 16 es la trampa de sumar el sector 5, que sí incluye paquetes numerados (C).",
+        "hint": "La frase «pero no numerados» te dice que dejes fuera al sector 5 y tomes solo el sector 2.",
         "difficulty": "base"
       }
     }
@@ -928,10 +1056,18 @@
     {
       "id": "flecha",
       "title": "Aplicar una regla e invertirla",
+      "intuition": "«Si llueve, la calle se moja» no significa que cada calle mojada sea por lluvia: alguien pudo lavarla con manguera. Pero si la calle está seca, es 100% seguro que no llovió.",
       "points": [
-        "Escribe «si A, entonces B» como A → B. Si sabes que A ocurre, sigue la flecha hasta B. Si solo sabes que B ocurre, revisa si otra causa también podría producir B.",
-        "Si B no ocurre, A tampoco pudo ocurrir. Si A no ocurre y no sabes más, B aún podría ocurrir por otro motivo."
+        "Escribe «si A, entonces B» como una flecha de un solo sentido: A → B.",
+        "Tienes dos movimientos seguros: si pasa A, concluyes B; si NO pasa B, concluyes que NO pasó A.",
+        "Si solo sabes que pasó B (o que no pasó A), detente: otra causa distinta pudo provocar B."
       ],
+      "quickTest": "Nunca camines la flecha al revés: solo vale avanzar (A → B) o negar desde el final (no B → no A).",
+      "contrast": {
+        "wrong": "Ver la luz roja encendida y concluir que seguro hay humo porque «si hay humo, se enciende la luz».",
+        "right": "Revisar si otra causa también prende la luz (el botón de prueba) y concluir que la luz sola no confirma el humo.",
+        "why": "Una misma señal puede tener dos causas. La regla garantiza qué pasa si hay humo, pero no impide que el botón prenda la misma luz."
+      },
       "example": {
         "prompt": "Si la alarma detecta humo, enciende la luz roja. La luz roja también se enciende al pulsar el botón de prueba.",
         "steps": [
@@ -942,7 +1078,7 @@
               "Alguien pulsó el botón de prueba."
             ],
             "answer": 0,
-            "explanation": "Detectar humo alcanza para concluir que la luz se enciende. La regla no exige el botón."
+            "explanation": "La regla es humo → luz roja. Como ocurrió el inicio de la flecha (humo), seguimos la flecha y concluimos que la luz roja se enciende. No hace falta que nadie toque el botón."
           },
           {
             "prompt": "La luz roja está encendida. ¿Es seguro que hay humo?",
@@ -951,7 +1087,7 @@
               "No, el botón de prueba también puede encenderla."
             ],
             "answer": 1,
-            "explanation": "La misma señal tiene dos causas posibles. Ver B no te permite recorrer la flecha de regreso a A."
+            "explanation": "Ver la luz encendida es ver el final de la flecha (B). Como el botón de prueba también enciende la luz, no podemos caminar la flecha en reversa para asegurar que hay humo."
           }
         ]
       },
@@ -964,8 +1100,8 @@
           "La prueba se cancelará."
         ],
         "answer": 1,
-        "explanation": "Si la máquina hubiese terminado su ciclo, la campana habría sonado. Como no sonó, la máquina no completó el ciclo.",
-        "hint": "Busca qué condición habría obligado a que sonara la campana.",
+        "explanation": "La flecha es: termina ciclo → suena campana. Como la campana NO sonó (falló el final de la flecha), el inicio tampoco pudo ocurrir: la máquina no terminó su ciclo. «Terminó sin aviso» contradice directamente la regla.",
+        "hint": "Piensa al revés: si la máquina sí hubiera terminado su ciclo, ¿qué habría tenido que pasar con la campana?",
         "difficulty": "base"
       },
       "followUp": {
@@ -977,18 +1113,26 @@
           "Se abrió una aplicación y se reinició la computadora"
         ],
         "answer": 2,
-        "explanation": "Reiniciar produce el aviso, pero abrir una aplicación también puede producirlo. El aviso por sí solo no identifica la causa.",
-        "hint": "Comprueba si hay más de una manera de producir el aviso.",
+        "explanation": "El aviso puede deberse a un reinicio o a abrir una aplicación. Saber que apareció el aviso (el final de la flecha) no permite identificar cuál de las dos causas ocurrió, así que no basta para concluir ni que se reinició ni que no se reinició.",
+        "hint": "Pregúntate si existe otra causa que produzca el mismo aviso sin necesidad de reiniciar.",
         "difficulty": "base"
       }
     },
     {
       "id": "requisito",
       "title": "Un requisito y una condición que basta",
+      "intuition": "Para viajar en avión a otro país es obligatorio tener pasaporte, pero tener pasaporte no basta para subir: también necesitas boleto y llegar a tiempo.",
       "points": [
-        "«A solamente si B» significa que B es un requisito para A. Escribe A → B y comprueba qué pasa cuando B falta.",
-        "Una acción puede tener varios requisitos. Cumplir uno permite considerarla, pero solo una regla explícita permite afirmar que ese requisito basta."
+        "Cuando leas «solamente si» o «es obligatorio», trátalo como una condición indispensable: si falta, la acción no puede ocurrir.",
+        "Si la acción sí ocurrió, puedes asegurar que ese requisito obligatorio se cumplió.",
+        "Si solo sabes que se cumplió ese requisito, revisa si existen otras condiciones antes de dar la acción por segura."
       ],
+      "quickTest": "Pregúntate: «¿Es una llave obligatoria o la única llave que se necesita?» Si puede haber otra condición, cumplir una no garantiza el resultado.",
+      "contrast": {
+        "wrong": "Concluir que el equipo ya puede usar el salón solo porque tiene una reserva.",
+        "right": "Notar que la reserva es obligatoria, pero en algunos horarios también piden autorización, así que sola no garantiza el uso.",
+        "why": "Un requisito bloquea la acción cuando falta, pero no alcanza por sí solo cuando hay más requisitos posibles."
+      },
       "example": {
         "prompt": "El equipo puede usar el salón solamente si hay una reserva. En algunos horarios también se necesita autorización.",
         "steps": [
@@ -999,7 +1143,7 @@
               "Que se usó el horario de la mañana"
             ],
             "answer": 0,
-            "explanation": "La reserva es un requisito. El enunciado no informa a qué hora se usó el salón."
+            "explanation": "«Solamente si hay una reserva» significa que usar el salón exige reserva (usar → reserva). Si el equipo lo usó, tuvo que haber reserva. El texto nunca menciona un horario de mañana."
           },
           {
             "prompt": "Hay una reserva. ¿Eso garantiza que el equipo puede usar el salón?",
@@ -1008,7 +1152,7 @@
               "No, puede faltar autorización."
             ],
             "answer": 1,
-            "explanation": "La regla dice que tener reserva es necesario. En algunos horarios hay otro requisito."
+            "explanation": "Tener reserva cumple un requisito obligatorio, pero el enunciado avisa que en algunos horarios también hace falta autorización. Por eso la reserva sola no basta."
           }
         ]
       },
@@ -1021,8 +1165,8 @@
           "Tania tiene permiso para otra foto."
         ],
         "answer": 2,
-        "explanation": "El permiso es un requisito para publicar esa foto. Sin él, la publicación no puede hacerse, haya o no revisión.",
-        "hint": "Traduce «es obligatorio» como una condición que la acción no puede saltarse.",
+        "explanation": "El permiso es obligatorio (publicar → permiso). Como Tania no tiene permiso, falta un requisito indispensable y no puede publicar esa foto. Pasar la revisión no sustituye el permiso obligatorio.",
+        "hint": "Si falta un requisito obligatorio, ¿puede compensarlo otro trámite como la revisión?",
         "difficulty": "base"
       },
       "followUp": {
@@ -1034,18 +1178,26 @@
           "Mara no puede participar"
         ],
         "answer": 0,
-        "explanation": "El pase es necesario. Si el comité pide identificación, también hay que mostrarla. El pase de Mara no confirma por sí solo su participación.",
-        "hint": "Distingue un requisito de todo lo que se necesita para entrar.",
+        "explanation": "El pase es obligatorio, así que Mara cumple esa condición. Sin embargo, el comité también puede pedir identificación y no sabemos si la tiene, por lo que no se confirma que pueda participar con seguridad (ni que esté descalificada).",
+        "hint": "Tener el pase evita que quede fuera por falta de pase, pero revisa si el texto menciona otro posible requisito.",
         "difficulty": "base"
       }
     },
     {
       "id": "grupos",
       "title": "Todos, algunos y ningún",
+      "intuition": "Si todos los perros son mamíferos y algunos animales del parque son perros, sabes seguro que al menos un animal del parque es mamífero, aunque en el parque también haya palomas.",
       "points": [
-        "«Todos los A son B» coloca al grupo A dentro de B. «Ningún A es B» separa los grupos. «Algunos» confirma que hay por lo menos un caso que cumple.",
-        "Una conclusión necesaria debe funcionar en todas las escenas posibles. Para descartar una afirmación, basta un caso que respete los datos y la contradiga."
+        "Imagina «todos los A son B» como un círculo A dentro de B, «ningún A es B» como círculos separados y «algunos» como al menos un caso confirmado.",
+        "Aplica las reglas de «todos» o «ningún» solo al grupo exacto que confirman los datos.",
+        "Para descartar una opción, intenta construir un caso que respete las pistas y contradiga esa opción: si existe, no es segura."
       ],
+      "quickTest": "Si una opción salta de «algunos» a «todos» o «ninguno» sin que los datos cubran al grupo entero, descártala.",
+      "contrast": {
+        "wrong": "De «ninguna caja abierta está lista» y «algunas cajas del estante están abiertas», concluir que «ninguna caja del estante está lista».",
+        "right": "Concluir solo que «algunas cajas del estante no están listas», porque las cajas cerradas del estante sí podrían estar listas.",
+        "why": "«Algunas» solo garantiza al menos una caja abierta, no todas las del estante. Lo que ocurra con el resto del estante queda sin confirmar."
+      },
       "example": {
         "prompt": "Todos los libros de la colección Azul tienen etiqueta. Algunos libros de la mesa pertenecen a esa colección.",
         "steps": [
@@ -1056,7 +1208,7 @@
               "Son todos los libros de la mesa."
             ],
             "answer": 0,
-            "explanation": "Los libros de la colección Azul siempre tienen etiqueta. La regla no abarca al resto de la mesa."
+            "explanation": "Como todos los libros de la colección Azul tienen etiqueta, los de la mesa que son de esa colección también la tienen. «Algunos» no permite afirmar que sean todos los libros de la mesa."
           },
           {
             "prompt": "¿Qué conclusión sobre la mesa sí se puede afirmar?",
@@ -1065,7 +1217,7 @@
               "Al menos un libro tiene etiqueta."
             ],
             "answer": 1,
-            "explanation": "Hay al menos un libro de la colección Azul en la mesa. Ese libro tiene etiqueta. Los demás pueden tenerla o no."
+            "explanation": "Sabemos que hay al menos un libro de la colección Azul en la mesa, y ese libro tiene etiqueta. Los demás libros de la mesa podrían ser de otra colección sin etiqueta, así que no podemos decir «todos»."
           }
         ]
       },
@@ -1078,8 +1230,8 @@
           "Algunas cajas abiertas están listas para el envío."
         ],
         "answer": 0,
-        "explanation": "Las cajas abiertas del estante no están listas. El enunciado solo asegura que hay al menos una abierta, así que no podemos hablar de todas.",
-        "hint": "Toma una de las cajas abiertas que sí sabemos que está en el estante. Aplica la primera regla.",
+        "explanation": "Toma las cajas del estante que están abiertas (sabemos que hay al menos una). Por la primera regla, ninguna caja abierta está lista, así que esas cajas del estante no están listas. «Ninguna caja del estante está lista» exagera porque podría haber cajas cerradas y listas en el mismo estante.",
+        "hint": "Concéntrate solo en las cajas abiertas que sí están en el estante y pregúntate qué dice la primera regla sobre ellas.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1091,8 +1243,8 @@
           "Ningún vaso de la repisa se usa al aire libre"
         ],
         "answer": 3,
-        "explanation": "Cada vaso de la repisa pertenece al grupo de vidrio. Como ningún vaso de vidrio se usa al aire libre, tampoco se usa al aire libre un vaso de la repisa.",
-        "hint": "Aplica la segunda regla a los vasos de la repisa.",
+        "explanation": "Aquí las dos reglas sí cubren al grupo completo: cada vaso de la repisa está dentro del grupo «de vidrio», y el grupo «de vidrio» está totalmente separado de «al aire libre». Por lo tanto, ningún vaso de la repisa se usa al aire libre. «Todos los vasos de vidrio están en la repisa» invierte la primera regla sin permiso.",
+        "hint": "Si el círculo «repisa» está completamente dentro de «vidrio», y «vidrio» no toca «aire libre», ¿puede «repisa» tocar «aire libre»?",
         "difficulty": "base"
       }
     }
@@ -1101,10 +1253,18 @@
     {
       "id": "requisitos",
       "title": "Requisitos obligatorios y ventajas opcionales",
+      "intuition": "Si necesitas un cargador USB-C por menos de $300, uno con entrada distinta a $100 no te sirve por muy barato que esté: romper un requisito obligatorio te saca de inmediato.",
       "points": [
-        "Copia cada condición obligatoria. Descarta una opción si no cumple alguna, aunque sea la más barata o tenga ventajas.",
-        "Traduce las palabras límite con cuidado. «Al menos 20» permite 20. «Antes de las 16:00» no permite llegar exactamente a las 16:00."
+        "Anota cada condición obligatoria y tacha cualquier opción que falle aunque sea una, sin dejarte convencer por extras o precios bajos.",
+        "Interpreta con precisión los límites incluidos: «al menos 14», «$60 o menos» y «hasta $250» sí aceptan el número exacto.",
+        "Interpreta con precisión los límites estrictos: «antes de las 14:00» y «menos de $300» NO aceptan la igualdad exacta."
       ],
+      "quickTest": "Cuando un dato caiga justo en el límite, pregúntate si «exactamente igual» cuenta: con «al menos / hasta» sí; con «antes / menos de» no.",
+      "contrast": {
+        "wrong": "Elegir «Color a las 14:00 por $45» porque es más barata y cumple justo las 14:00.",
+        "right": "Descartarla porque «antes de las 14:00» excluye las 14:00 exactas, y elegir «Color a las 13:50 por $60».",
+        "why": "«$60 o menos» sí permite pagar $60, mientras que «antes de las 14:00» exige terminar al menos un minuto antes. Ahorrar $15 no compensa llegar tarde."
+      },
       "example": {
         "prompt": "Un equipo busca una cancha con techo para al menos 14 personas. Puede pagar hasta $250. La cancha Sol es abierta, admite 20 personas y cuesta $150. La cancha Luna es techada, admite 14 y cuesta $250.",
         "steps": [
@@ -1115,7 +1275,7 @@
               "No. Carece de techo."
             ],
             "answer": 1,
-            "explanation": "El techo es obligatorio. El precio y el cupo no compensan ese incumplimiento."
+            "explanation": "El techo es un requisito obligatorio. Aunque Sol tenga más cupo y cueste menos, al ser abierta queda descartada de inmediato."
           },
           {
             "prompt": "¿La cancha Luna cumple los límites de cupo y precio?",
@@ -1124,7 +1284,7 @@
               "No. Debe admitir más de 14 y costar menos de $250."
             ],
             "answer": 0,
-            "explanation": "Al menos 14 incluye 14. Hasta $250 incluye exactamente $250. Luna también cumple el requisito de techo."
+            "explanation": "«Al menos 14» significa 14 o más (acepta 14), y «hasta $250» significa $250 o menos (acepta $250). Además tiene techo, así que Luna cumple todo."
           }
         ]
       },
@@ -1137,8 +1297,8 @@
           "Color a las 13:45 por $65"
         ],
         "answer": 2,
-        "explanation": "La opción a las 13:50 llega antes de las 14:00, es a color y cuesta $60, una cantidad permitida.",
-        "hint": "Anota el límite de tiempo, el formato y el precio. Revisa los tres en cada opción.",
+        "explanation": "Revisamos los tres requisitos: «antes de las 14:00» descarta 14:00 exactas; «a color» descarta blanco y negro; «$60 o menos» descarta $65 pero sí acepta $60. La única que pasa los tres filtros es Color a las 13:50 por $60.",
+        "hint": "Ojo con los dos límites exactos: «antes de las 14:00» NO acepta 14:00, pero «$60 o menos» SÍ acepta $60.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1150,18 +1310,26 @@
           "Sala Oeste: 18:00, 11 personas, $220"
         ],
         "answer": 1,
-        "explanation": "Norte está disponible después de las 17:00, admite a 12 personas y cuesta menos de $300. Sur falla por precio, Este por hora y Oeste por cupo.",
-        "hint": "El cupo admite exactamente 12. El precio debe ser menor que $300.",
+        "explanation": "Sala Sur falla porque «menos de $300» excluye $300 exactos; Sala Este falla porque 16:45 es antes de las 17:00; Sala Oeste falla porque 11 es menos de 12. Sala Norte (17:30, 12 personas y $290) cumple los tres límites, ya que «al menos 12» incluye 12.",
+        "hint": "Tacha primero la sala que cuesta exactamente $300 («menos de $300» no lo acepta) y luego verifica hora y cupo.",
         "difficulty": "base"
       }
     },
     {
       "id": "evidencia",
       "title": "Explicación con apoyo y explicación posible",
+      "intuition": "Si tu internet falla en tu compu pero al cambiar solo el cable funciona perfecto, la evidencia señala al cable, no a una falla general imaginable pero sin pruebas.",
       "points": [
-        "En una pregunta de causa probable, conecta cada opción con un hecho que ayude a distinguirla de las otras.",
-        "Una explicación puede ser posible sin respaldo. Da prioridad a la que explica cuándo aparece la falla y cuándo deja de aparecer."
+        "Compara el caso donde aparece el problema con el caso donde desaparece.",
+        "Identifica qué único elemento cambió entre las dos situaciones.",
+        "Elige la explicación conectada con ese cambio y descarta causas posibles que no explican por qué el problema dejó de ocurrir."
       ],
+      "quickTest": "Pregúntate: «¿Qué fue lo único que cambió entre el intento que falló y el intento que funcionó?» Ahí apunta la evidencia.",
+      "contrast": {
+        "wrong": "Elegir «la bisagra estaba rota» porque en la vida real eso también puede hacer que una puerta roce.",
+        "right": "Elegir «el tapete impedía que abriera bien», porque al quitar solo el tapete la puerta abrió normal.",
+        "why": "Que una causa sea imaginable no le da pruebas. Si la bisagra siguiera rota, la puerta habría seguido rozando después de quitar el tapete."
+      },
       "example": {
         "prompt": "El sonido de una bocina se corta al mover su cable. Con la misma bocina y un segundo cable, no se corta.",
         "steps": [
@@ -1172,7 +1340,7 @@
               "El cable"
             ],
             "answer": 1,
-            "explanation": "Se probó la misma bocina con dos cables. El cambio observado acompaña al cable usado."
+            "explanation": "El enunciado dice «con la misma bocina y un segundo cable». La bocina se mantuvo igual; lo único que cambió fue el cable."
           },
           {
             "prompt": "¿Qué explicación recibe más apoyo de los datos?",
@@ -1181,7 +1349,7 @@
               "El volumen estaba demasiado bajo en todas las pruebas."
             ],
             "answer": 0,
-            "explanation": "La falla aparece con el primer cable y desaparece al sustituirlo. Esto señala al primer cable como la causa más probable."
+            "explanation": "La falla ocurre con el primer cable y desaparece al sustituirlo por otro. Eso respalda que el primer cable está defectuoso; un volumen bajo no explicaría por qué el sonido se corta solo con un cable."
           }
         ]
       },
@@ -1194,8 +1362,8 @@
           "El piso acaba de subir de nivel."
         ],
         "answer": 1,
-        "explanation": "Al retirar el tapete, desapareció el roce. El cambio observado apoya la explicación del tapete.",
-        "hint": "Busca qué elemento cambió cuando la puerta volvió a funcionar.",
+        "explanation": "La bisagra y la manija no cambiaron, y el roce desapareció en cuanto se retiró el tapete. Como la solución coincide exactamente con quitar el tapete, esa es la explicación con apoyo real.",
+        "hint": "Busca la opción que mencione exactamente el objeto que se movió cuando el problema desapareció.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1207,18 +1375,26 @@
           "La puerta pesa demasiado"
         ],
         "answer": 2,
-        "explanation": "La puerta cierra al retraer el pestillo. El cambio que coincide con la solución es la posición del pestillo.",
-        "hint": "Identifica qué cambió entre el intento que falló y el intento que funcionó.",
+        "explanation": "Lo único que cambió entre trabarse y cerrar bien fue retraer el pestillo. Las demás causas (suelo, temperatura o peso) no cambiaron entre ambos intentos, así que no tienen apoyo en los datos.",
+        "hint": "Descarta todo lo que no cambió entre el intento fallido y el exitoso.",
         "difficulty": "base"
       }
     },
     {
       "id": "comparacion",
       "title": "Total y cantidad por unidad",
+      "intuition": "Si 2 amigos se reparten 6 rebanadas de pizza y en otra mesa 6 amigos se reparten 12, la segunda mesa comió más en total, pero en la primera le tocaron 3 a cada quien y en la segunda solo 2.",
       "points": [
-        "Identifica qué se debe comparar. Si el problema pregunta «por cada persona», divide el total entre el número de personas de cada grupo.",
-        "Compara cantidades con la misma unidad. Un total mayor puede corresponder a un promedio menor si también hay más personas."
+        "Lee el final de la pregunta para saber si pide comparar el total o el promedio «por persona».",
+        "Si pide «por persona» (o «por unidad»), divide el total de cada grupo entre su número de integrantes antes de comparar.",
+        "Compara únicamente los resultados ya divididos: un total grande repartido entre muchas personas puede dar un promedio más chico."
       ],
+      "quickTest": "Si ves las palabras «por persona» o «por unidad», nunca elijas el total más grande sin dividir primero.",
+      "contrast": {
+        "wrong": "Elegir el equipo D (25 kg con 5 personas) porque juntó más kilogramos totales que B (18 kg con 3 personas).",
+        "right": "Dividir cada equipo entre sus personas (B: 18 ÷ 3 = 6 kg; D: 25 ÷ 5 = 5 kg) y elegir B.",
+        "why": "Un equipo más numeroso puede juntar más en total y rendir menos por integrante. Dividir pone a todos en la misma unidad."
+      },
       "example": {
         "prompt": "Una mesa de 3 personas armó 12 figuras. Otra mesa de 5 personas armó 15 figuras.",
         "steps": [
@@ -1229,7 +1405,7 @@
               "La mesa de 3 personas"
             ],
             "answer": 0,
-            "explanation": "La segunda mesa armó 15 figuras y la primera 12. Esta comparación solo usa el total."
+            "explanation": "Aquí solo comparamos totales: 15 figuras es mayor que 12 figuras, así que la mesa de 5 personas armó más en total."
           },
           {
             "prompt": "¿Cuál mesa armó más figuras por persona, en promedio?",
@@ -1238,7 +1414,7 @@
               "La mesa de 3 personas"
             ],
             "answer": 1,
-            "explanation": "La mesa de 3 hizo 12 ÷ 3 = 4 por persona. La mesa de 5 hizo 15 ÷ 5 = 3. La primera tuvo mayor promedio."
+            "explanation": "Ahora dividimos figuras entre personas: la mesa de 3 hizo 12 ÷ 3 = 4 por persona, mientras que la mesa de 5 hizo 15 ÷ 5 = 3 por persona. Por eso gana la mesa de 3."
           }
         ]
       },
@@ -1251,8 +1427,8 @@
           "D"
         ],
         "answer": 1,
-        "explanation": "Los resultados por persona son A: 3 kg, B: 6 kg, C: 4 kg y D: 5 kg. B tiene el mayor valor.",
-        "hint": "Divide los kilogramos de cada equipo entre su número de personas.",
+        "explanation": "Dividimos kilos entre personas en cada equipo: A = 24 ÷ 8 = 3 kg; B = 18 ÷ 3 = 6 kg; C = 20 ÷ 5 = 4 kg; D = 25 ÷ 5 = 5 kg. Aunque D juntó más kilos en total (25), B logra el mayor promedio por persona (6 kg).",
+        "hint": "Calcula las cuatro divisiones (kilos ÷ personas) y no te dejes engañar por el 25 de D.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1264,8 +1440,8 @@
           "D"
         ],
         "answer": 0,
-        "explanation": "Divide las tarjetas entre las personas. Los resultados son 6 para A, 4 para B, 5 para C y 4 para D.",
-        "hint": "Calcula las tarjetas por persona de cada grupo antes de comparar.",
+        "explanation": "Dividimos tarjetas entre personas: A = 36 ÷ 6 = 6; B = 32 ÷ 8 = 4; C = 25 ÷ 5 = 5; D = 28 ÷ 7 = 4. El grupo A tiene el mayor promedio con 6 tarjetas por persona.",
+        "hint": "Divide las tarjetas de cada grupo entre sus integrantes antes de decidir quién gana.",
         "difficulty": "base"
       }
     }

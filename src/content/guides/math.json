@@ -3,10 +3,18 @@
     {
       "id": "recta-y-distancia",
       "title": "Orden en la recta y distancia a cero",
+      "intuition": "Imagina un termómetro: −5 °C es más frío que 2 °C porque está más abajo del cero, aunque esté a 5 grados de distancia de cero y 2 °C solo a 2. La posición en la recta te dice qué número es menor; el valor absoluto solo mide cuántos pasos hay hasta cero, sin importar el lado.",
       "points": [
-        "En la recta, el número situado a la izquierda es menor. El valor absoluto mide la distancia a cero y nunca es negativo.",
-        "Un racional se escribe como fracción de enteros con denominador distinto de cero. Los decimales finitos y periódicos son racionales. Los números π y √3 son irracionales."
+        "Para ordenar de menor a mayor, lee la recta de izquierda a derecha: todo negativo es menor que cero y que cualquier positivo.",
+        "Para medir la distancia a cero (valor absoluto ∣x∣), quita el signo negativo: ∣−6∣ = 6 y ∣4∣ = 4.",
+        "Verifica siempre si la pregunta pide ordenar por posición en la recta o por distancia a cero."
       ],
+      "quickTest": "Entre dos negativos, el que tiene el número más grande sin signo está más lejos de cero y por eso es menor: −8 < −3.",
+      "contrast": {
+        "wrong": "−6 > −2 porque 6 es mayor que 2.",
+        "right": "−6 < −2, aunque ∣−6∣ = 6 > 2 = ∣−2∣.",
+        "why": "En una deuda, deber $6 te deja con menos dinero que deber $2; −6 queda más a la izquierda en la recta."
+      },
       "example": {
         "prompt": "Compara −5 y 2. Después compara sus distancias a cero.",
         "steps": [
@@ -17,7 +25,7 @@
               "2"
             ],
             "answer": 0,
-            "explanation": "−5 es menor que 2. Los números negativos quedan a la izquierda del cero."
+            "explanation": "Todos los negativos quedan a la izquierda del cero y los positivos a la derecha, así que −5 < 2. Que ∣−5∣ sea mayor no lo vuelve mayor en la recta."
           },
           {
             "prompt": "¿Cuál queda más lejos de cero?",
@@ -26,7 +34,7 @@
               "−5"
             ],
             "answer": 1,
-            "explanation": "∣−5∣ = 5 y ∣2∣ = 2. El punto que tiene mayor distancia es −5."
+            "explanation": "Calcula ambas distancias a cero: ∣−5∣ = 5 pasos y ∣2∣ = 2 pasos. Como 5 > 2, el punto −5 queda más lejos de cero."
           }
         ]
       },
@@ -39,8 +47,8 @@
           "4, 0, −6"
         ],
         "answer": 0,
-        "explanation": "Las distancias son 6, 0 y 4. Sus puntos en orden son 0, 4 y −6.",
-        "hint": "Compara ∣−6∣, ∣0∣ y ∣4∣.",
+        "explanation": "Calcula cada distancia a cero: ∣−6∣ = 6, ∣0∣ = 0 y ∣4∣ = 4. Al ordenar esas distancias de menor a mayor (0 < 4 < 6), la lista queda 0, 4, −6. La opción «−6, 0, 4» ordena por valor en la recta, no por distancia.",
+        "hint": "Anota primero los tres valores absolutos: ∣−6∣ = ___, ∣0∣ = ___ y ∣4∣ = ___, y ordénalos de menor a mayor.",
         "difficulty": "base"
       },
       "followUp": {
@@ -52,18 +60,26 @@
           "−8 es mayor que 3 y está más cerca de cero."
         ],
         "answer": 1,
-        "explanation": "−8 queda a la izquierda de 3 y por eso es menor. Su distancia a cero es 8, que supera la distancia de 3 a cero.",
-        "hint": "Compara primero las posiciones. Después calcula las dos distancias a cero.",
+        "explanation": "Como −8 es negativo y 3 es positivo, −8 queda a la izquierda y es menor que 3. Además, ∣−8∣ = 8 y ∣3∣ = 3; como 8 > 3, −8 está más lejos de cero.",
+        "hint": "Responde dos preguntas por separado: ¿cuál queda a la izquierda en la recta? y ¿cuál es mayor, ∣−8∣ o ∣3∣?",
         "difficulty": "base"
       }
     },
     {
       "id": "signos-y-jerarquia",
       "title": "Signo de una resta y signo de un producto",
+      "intuition": "Si alguien te perdona una deuda de $12, en realidad ganas $12: por eso restar un negativo equivale a sumar (9 − (−12) = 9 + 12). Y en una operación combinada, las multiplicaciones y divisiones agrupan valores antes de sumar o restar.",
       "points": [
-        "Restar equivale a sumar el opuesto. En un producto o división, los signos iguales dan positivo y los distintos dan negativo.",
-        "Resuelve paréntesis y potencias primero. Después multiplica y divide de izquierda a derecha. Al final suma y resta de izquierda a derecha."
+        "Resuelve primero paréntesis y potencias; después multiplicaciones y divisiones de izquierda a derecha.",
+        "En un producto o división, signos iguales dan positivo y signos distintos dan negativo.",
+        "Deja las sumas y restas para el final, recordando que restar un negativo es sumar su opuesto: a − (−b) = a + b."
       ],
+      "quickTest": "Encierra mentalmente cada multiplicación o división en un bloque antes de tocar las sumas y restas.",
+      "contrast": {
+        "wrong": "6 − (−3)(−2) = (6 + 3)(−2) = −18",
+        "right": "6 − (−3)(−2) = 6 − (6) = 0",
+        "why": "Primero va el producto (−3)(−2) = 6; si haces 6 − (−3) antes de multiplicar, rompes la jerarquía y cambias el resultado de 0 a −18."
+      },
       "example": {
         "prompt": "Calcula 6 − (−3)(−2).",
         "steps": [
@@ -74,7 +90,7 @@
               "6"
             ],
             "answer": 1,
-            "explanation": "Al multiplicar dos números negativos, el producto es positivo."
+            "explanation": "Multiplicas dos negativos: (−3)(−2) = 6 porque signos iguales dan positivo. El error común es dejar −6 por ver dos signos menos."
           },
           {
             "prompt": "¿Cuánto vale la expresión completa?",
@@ -83,7 +99,7 @@
               "12"
             ],
             "answer": 0,
-            "explanation": "El producto es 6. La resta que queda es 6 − 6 = 0."
+            "explanation": "Sustituye el producto 6 en la expresión original: 6 − 6 = 0. Si hubieras puesto −6 en el paso anterior, habrías llegado al distractor 6 − (−6) = 12."
           }
         ]
       },
@@ -96,8 +112,8 @@
           "21"
         ],
         "answer": 3,
-        "explanation": "Multiplica −4 × 3 = −12. Después, 9 − (−12) = 9 + 12 = 21.",
-        "hint": "Haz el producto antes de la resta.",
+        "explanation": "Primero resuelve el producto: (−4)(3) = −12. Luego sustituye en la resta: 9 − (−12) = 9 + 12 = 21. Si olvidas cambiar el doble signo y haces 9 − 12, caes en el distractor −3.",
+        "hint": "Calcula primero el bloque (−4)(3) = ___ y luego sustitúyelo dentro de 9 − (___).",
         "difficulty": "base"
       },
       "followUp": {
@@ -109,18 +125,26 @@
           "−2"
         ],
         "answer": 3,
-        "explanation": "La división de dos negativos da 6. El producto 2 × 4 da 8. Al restar resulta 6 − 8 = −2.",
-        "hint": "Calcula el cociente y el producto antes de hacer la resta.",
+        "explanation": "Resuelve primero la división y el producto por separado: −18 ÷ (−3) = 6 (signos iguales dan positivo) y 2 × 4 = 8. Al final resta: 6 − 8 = −2.",
+        "hint": "Divide la expresión en dos bloques: calcula [−18 ÷ (−3)] y [2 × 4], y al final resta el segundo al primero.",
         "difficulty": "base"
       }
     },
     {
       "id": "racional-o-irracional",
       "title": "Decimales periódicos y raíces",
+      "intuition": "Un número racional es cualquier número que puedes escribir como fracción exacta de enteros, como 1/3 = 0.333… o √121 = 11/1. Si un decimal repite un bloque para siempre, ese patrón permite armar su fracción; pero si una raíz no cae en un cuadrado perfecto, sus decimales siguen sin repetirse jamás y es irracional.",
       "points": [
-        "Un decimal que termina o repite un bloque fijo se puede escribir como fracción de enteros. Es racional.",
-        "La raíz de un cuadrado perfecto es un entero. La raíz de un entero positivo que no es cuadrado perfecto es irracional."
+        "Si un decimal termina (como 0.75) o repite un bloque fijo (como 0.4545…), es racional.",
+        "Para clasificar √n, revisa si n es un cuadrado perfecto (4, 9, 16, 25, …, 121, 144, 169).",
+        "Si n es cuadrado perfecto, √n es entero y racional; si no lo es, √n es irracional."
       ],
+      "quickTest": "No te dejes engañar por los puntos suspensivos: infinito con bloque repetido = racional; infinito sin patrón (como π o √50) = irracional.",
+      "contrast": {
+        "wrong": "0.333… es irracional porque tiene infinitas cifras decimales.",
+        "right": "0.333… = 3/9 = 1/3, así que es racional.",
+        "why": "Tener infinitas cifras no vuelve irracional a un número; basta con que un bloque se repita para poder escribirlo como fracción de enteros."
+      },
       "example": {
         "prompt": "Compara el decimal 0.454545… que repite 45, la raíz √121 y la raíz √114.",
         "steps": [
@@ -131,7 +155,7 @@
               "√114"
             ],
             "answer": 0,
-            "explanation": "121 = 11². El número 114 está entre 10² y 11² y no es un cuadrado perfecto."
+            "explanation": "Como 11² = 121, se cumple √121 = 11, que es entero. En cambio, 10² = 100 < 114 < 121 = 11², así que 114 no es cuadrado perfecto y √114 no es entero."
           },
           {
             "prompt": "¿Es racional el decimal que repite 45?",
@@ -140,7 +164,7 @@
               "Sí, porque repite un bloque fijo."
             ],
             "answer": 1,
-            "explanation": "El bloque 45 se repite y permite escribir el número como 45/99 = 5/11."
+            "explanation": "Sí es racional porque repite el bloque fijo 45: equivale a la fracción 45/99 = 5/11. Tener infinitas cifras solo es irracional cuando no hay ningún bloque que se repita."
           }
         ]
       },
@@ -153,8 +177,8 @@
           "√169"
         ],
         "answer": 2,
-        "explanation": "50 no es un cuadrado perfecto. En cambio, 100, 144 y 169 tienen raíces enteras.",
-        "hint": "Comprueba si cada radicando es un cuadrado perfecto.",
+        "explanation": "Revisa cada radicando: √100 = 10, √144 = 12 y √169 = 13 son enteros, así que son racionales. En cambio, 7² = 49 < 50 < 64 = 8², por lo que 50 no es cuadrado perfecto y √50 es irracional.",
+        "hint": "Busca qué entero al cuadrado da 100, 144, 50 y 169; el que quede atrapado entre dos cuadrados consecutivos es el irracional.",
         "difficulty": "base"
       },
       "followUp": {
@@ -166,8 +190,8 @@
           "El decimal es irracional y √35 es racional."
         ],
         "answer": 0,
-        "explanation": "El decimal periódico equivale a 17/99, por lo que es racional. Como 25 < 35 < 36, 35 no es un cuadrado perfecto y √35 es irracional.",
-        "hint": "Revisa si el decimal es periódico y si 35 es un cuadrado perfecto.",
+        "explanation": "El decimal 0.171717… repite el bloque 17, así que equivale a 17/99 y es racional. Para √35, nota que 5² = 25 < 35 < 36 = 6²; como 35 no es cuadrado perfecto, √35 es irracional.",
+        "hint": "Escribe mentalmente 0.171717… como 17/99 y encierra 35 entre dos cuadrados perfectos consecutivos (25 y 36).",
         "difficulty": "base"
       }
     }
@@ -176,10 +200,18 @@
     {
       "id": "denominador-comun",
       "title": "Igualar partes para sumar o comparar",
+      "intuition": "Imagina dos pizzas cortadas distinto: una en 5 rebanadas y otra en 3. No puedes sumar 3 rebanadas medianas con 2 rebanadas grandes sin cortarlas antes en rebanadas del mismo tamaño (quinceavos).",
       "points": [
-        "Para comparar fracciones, usa partes del mismo tamaño. Busca un denominador común. El mínimo común múltiplo da el menor denominador común posible.",
-        "Para sumar o restar, iguala los denominadores y opera con los numeradores. Para simplificar, divide arriba y abajo por el mismo factor."
+        "Busca el mínimo común múltiplo (mcm) de los denominadores para trabajar con partes del mismo tamaño.",
+        "Multiplica arriba y abajo de cada fracción por el mismo número para conservar su valor.",
+        "Con denominadores iguales, compara, suma o resta solo los numeradores y deja fijo el denominador."
       ],
+      "quickTest": "Nunca sumes ni restes denominadores entre sí; si ves 3/5 + 2/3 = 5/8, descártalo de inmediato.",
+      "contrast": {
+        "wrong": "3/5 + 2/3 = (3 + 2)/(5 + 3) = 5/8",
+        "right": "3/5 + 2/3 = (3 × 3)/(5 × 3) + (2 × 5)/(3 × 5) = 9/15 + 10/15 = 19/15",
+        "why": "Tanto 3/5 (0.6) como 2/3 (0.66…) pasan de la mitad, así que su suma debe pasar de 1; 5/8 = 0.625 ni siquiera llega a 1."
+      },
       "example": {
         "prompt": "Compara 3/5 y 2/3. Luego súmalas.",
         "steps": [
@@ -190,7 +222,7 @@
               "2/3"
             ],
             "answer": 1,
-            "explanation": "Con denominador 15, las fracciones son 10/15 y 9/15."
+            "explanation": "El mcm de 5 y 3 es 15. Convierte ambas: 3/5 × 3/3 = 9/15 y 2/3 × 5/5 = 10/15. Como 10/15 > 9/15, la fracción mayor es 2/3."
           },
           {
             "prompt": "¿Cuál es su suma?",
@@ -199,7 +231,7 @@
               "5/8"
             ],
             "answer": 0,
-            "explanation": "Suma 9 + 10. Conserva el denominador 15."
+            "explanation": "Con el mismo denominador 15, suma solo los numeradores: 9/15 + 10/15 = 19/15. La opción 5/8 cae en el error de sumar 3 + 2 arriba y 5 + 3 abajo."
           }
         ]
       },
@@ -212,8 +244,8 @@
           "5/18"
         ],
         "answer": 1,
-        "explanation": "Con denominador 18, resta 14/18 − 3/18 = 11/18.",
-        "hint": "Usa el mínimo común múltiplo de 9 y 6.",
+        "explanation": "El mcm de 9 y 6 es 18. Convierte ambas: 7/9 × 2/2 = 14/18 y 1/6 × 3/3 = 3/18. Resta los numeradores: 14/18 − 3/18 = 11/18. La opción 6/3 restó numeradores y denominadores directo, y 6/18 olvidó multiplicar los numeradores.",
+        "hint": "El mcm de 9 y 6 es 18: convierte 7/9 = ___/18 y 1/6 = ___/18 antes de restar.",
         "difficulty": "base"
       },
       "followUp": {
@@ -225,18 +257,26 @@
           "11/24"
         ],
         "answer": 2,
-        "explanation": "3/8 = 9/24 y 5/12 = 10/24. Las partes tienen el mismo tamaño. La suma es 19/24.",
-        "hint": "Usa 24 como denominador común. Convierte las dos fracciones antes de sumarlas.",
+        "explanation": "El mcm de 8 y 12 es 24. Convierte: 3/8 × 3/3 = 9/24 y 5/12 × 2/2 = 10/24. Suma los numeradores: 9/24 + 10/24 = 19/24. El distractor 8/20 suma denominadores y 8/24 olvidó ajustar los numeradores.",
+        "hint": "Con denominador 24, multiplica 3/8 por 3/3 y 5/12 por 2/2; luego suma los nuevos numeradores.",
         "difficulty": "base"
       }
     },
     {
       "id": "cantidad-y-cambio",
       "title": "Fracción de una cantidad o número de porciones",
+      "intuition": "Tomar una fracción «de» algo escala esa cantidad, por eso multiplicas (2/3 de 3/5 es 2/3 × 3/5). En cambio, preguntar «cuántas porciones caben» es repartir en trozos iguales, y repartir siempre es dividir.",
       "points": [
-        "Para hallar una fracción de una cantidad, multiplica. Para saber cuántas porciones caben, divide por el tamaño de una porción. Si divides entre una fracción, multiplica por su recíproco.",
-        "Para una razón constante puedes buscar el valor por unidad. Para un descuento, multiplica por la proporción que pagas. Si hay otro cambio porcentual, aplícalo al resultado anterior."
+        "Si buscas una parte de una cantidad («2/3 del agua»), multiplica las fracciones y simplifica.",
+        "Si buscas cuántas porciones de un tamaño fijo caben, divide el total entre el tamaño de la porción multiplicando por su recíproco.",
+        "En cambios porcentuales seguidos, aplica cada porcentaje al precio nuevo, nunca al original."
       ],
+      "quickTest": "«Fracción de una cantidad» pide multiplicar; «cuántas porciones caben» pide dividir.",
+      "contrast": {
+        "wrong": "Si algo cuesta $400, sube 10 % y luego baja 10 %, vuelve a $400.",
+        "right": "400 × 1.10 = 440, y luego 440 × 0.90 = 396.",
+        "why": "El descuento de 10 % se quita sobre $440 ($44 menos), no sobre $400 ($40 más); como quitas más de lo que sumaste, terminas en $396."
+      },
       "example": {
         "prompt": "Una jarra contiene 3/5 L de agua. Puedes usar 2/3 del agua o servir porciones de 1/5 L.",
         "steps": [
@@ -247,7 +287,7 @@
               "(3/5) ÷ (2/3)"
             ],
             "answer": 0,
-            "explanation": "Estás tomando una parte de la cantidad inicial. El producto es 2/5 L."
+            "explanation": "Tomas una parte de los 3/5 L disponibles, así que multiplicas: 3/5 × 2/3 = 6/15 = 2/5 L. Dividir mediría cuántas veces cabe 2/3 en 3/5."
           },
           {
             "prompt": "¿Qué operación da el número de porciones de 1/5 L que caben?",
@@ -256,7 +296,7 @@
               "(3/5) ÷ (1/5)"
             ],
             "answer": 1,
-            "explanation": "Estás agrupando el agua en porciones de un tamaño fijo. El cociente es 3 porciones."
+            "explanation": "Repartes 3/5 L en porciones de 1/5 L, así que divides: (3/5) ÷ (1/5) = (3/5) × (5/1) = 3 porciones."
           }
         ]
       },
@@ -269,8 +309,8 @@
           "$440"
         ],
         "answer": 0,
-        "explanation": "La subida da 400 × 1.10 = 440. El descuento usa ese nuevo precio: 440 × 0.90 = 396.",
-        "hint": "El segundo porcentaje se aplica al precio de $440.",
+        "explanation": "Primero aplica el aumento de 10 %: 400 × 1.10 = $440. Luego aplica el descuento de 10 % sobre $440: 440 × 0.90 = 440 − 44 = $396. El distractor $400 supone erróneamente que ambos cambios se cancelan.",
+        "hint": "Calcula primero el precio con el aumento: 400 + 40 = $440. Ahora réstale el 10 % de $440.",
         "difficulty": "base"
       },
       "followUp": {
@@ -282,18 +322,26 @@
           "25/12 kg"
         ],
         "answer": 1,
-        "explanation": "Se usa (2/5)(5/6) = 2/6 = 1/3 kg. Dividir serviría para contar cuántas porciones de un tamaño fijo caben.",
-        "hint": "El enunciado pide una parte de la cantidad disponible. Multiplica las dos fracciones.",
+        "explanation": "Buscas 2/5 de los 5/6 kg disponibles, así que multiplicas: (2/5) × (5/6) = 10/30 = 1/3 kg (el 5 arriba y abajo se cancela). El distractor 25/12 aparece si divides en vez de multiplicar.",
+        "hint": "Traduce «2/5 de 5/6» como la multiplicación (2/5) × (5/6) y simplifica el factor 5.",
         "difficulty": "base"
       }
     },
     {
       "id": "razon-y-proporcion",
       "title": "Precio unitario y precio de un lote",
+      "intuition": "Un paquete más barato en total puede salir más caro por pieza si trae muy pocas. Reducir todo al valor de 1 unidad (precio o medida unitaria) pone cualquier oferta en la misma báscula para comparar o escalar sin fallar.",
       "points": [
-        "El precio unitario indica cuánto cuesta una unidad. Divide el precio total entre el número de unidades para encontrarlo.",
-        "Si el precio unitario no cambia, multiplica ese precio por la cantidad que necesitas. Compara ofertas con el precio por unidad cuando los tamaños de paquete son distintos."
+        "Halla el valor por 1 unidad dividiendo el total entre el número de unidades.",
+        "Para comparar ofertas de distinto tamaño, elige la que tenga el menor precio unitario.",
+        "Para escalar a otra cantidad, multiplica el valor de 1 unidad por la nueva cantidad."
       ],
+      "quickTest": "Antes de comparar paquetes o escalar una receta, calcula siempre cuánto vale o cuánto lleva 1 sola unidad.",
+      "contrast": {
+        "wrong": "3 marcadores por $48 conviene más que 5 por $75 porque $48 < $75.",
+        "right": "48 ÷ 3 = $16 por marcador y 75 ÷ 5 = $15 por marcador, así que conviene el de 5.",
+        "why": "Comparar totales ignora cuántas piezas compras; en el paquete de 3 pagas $1 extra por cada marcador."
+      },
       "example": {
         "prompt": "En una tienda, 3 marcadores cuestan $48. Otra tienda vende 5 del mismo tipo por $75.",
         "steps": [
@@ -304,7 +352,7 @@
               "El de 3 marcadores."
             ],
             "answer": 1,
-            "explanation": "$48 es menor que $75, pero el paquete de $48 tiene menos marcadores."
+            "explanation": "Mirando solo lo que pagas en caja, $48 < $75, así que el paquete de 3 marcadores tiene el menor precio total (aunque trae menos piezas)."
           },
           {
             "prompt": "¿En qué paquete cuesta menos cada marcador?",
@@ -313,7 +361,7 @@
               "En el de 3 marcadores."
             ],
             "answer": 0,
-            "explanation": "El precio unitario es $75 ÷ 5 = $15 en el segundo paquete y $48 ÷ 3 = $16 en el primero."
+            "explanation": "Divide cada precio entre sus piezas: $48 ÷ 3 = $16 por marcador y $75 ÷ 5 = $15 por marcador. En el paquete de 5 cada marcador cuesta $1 menos."
           }
         ]
       },
@@ -326,8 +374,8 @@
           "1 350 mL"
         ],
         "answer": 3,
-        "explanation": "Cada porción usa 600 ÷ 4 = 150 mL. Para 9 porciones se necesitan 150 × 9 = 1 350 mL.",
-        "hint": "Halla primero cuánto caldo se usa por porción.",
+        "explanation": "Primero halla el caldo para 1 porción: 600 ÷ 4 = 150 mL. Luego multiplica por 9 porciones: 150 × 9 = 1 350 mL. El distractor 1 200 mL solo alcanza para 8 porciones (el doble de 4).",
+        "hint": "Calcula primero 600 mL ÷ 4 porciones = ___ mL por porción, y multiplica ese resultado por 9.",
         "difficulty": "base"
       },
       "followUp": {
@@ -339,8 +387,8 @@
           "Los dos cuestan $13 por barra."
         ],
         "answer": 2,
-        "explanation": "El paquete de 6 cuesta 78 ÷ 6 = $13 por barra. El de 8 cuesta 96 ÷ 8 = $12 por barra. El de 8 tiene el menor precio por unidad.",
-        "hint": "Divide el precio de cada paquete entre su cantidad de barras.",
+        "explanation": "Calcula el precio unitario de cada uno: 78 ÷ 6 = $13 por barra en el paquete de 6, y 96 ÷ 8 = $12 por barra en el de 8. Aunque el de 8 cuesta más en total, sale $1 más barato por barra.",
+        "hint": "Haz dos divisiones por separado: 78 ÷ 6 y 96 ÷ 8, y compara el costo de una barra.",
         "difficulty": "base"
       }
     }
@@ -349,10 +397,18 @@
     {
       "id": "base-y-signo",
       "title": "El signo dentro o fuera de la potencia",
+      "intuition": "Un exponente solo afecta a lo que toca inmediatamente a su izquierda. En (−3)², los paréntesis atrapan al signo menos dentro de la base y lo multiplican dos veces; en −3², el cuadrado solo toca al 3 y el signo menos espera afuera.",
       "points": [
-        "Para un entero positivo n, aⁿ es el producto de n factores iguales a a. Si el signo está dentro de los paréntesis, forma parte de la base. Si queda fuera, se aplica después de calcular la potencia.",
-        "Con base negativa, una potencia par da positivo y una impar da negativo. La raíz cuadrada √n siempre representa el valor no negativo."
+        "Si el signo menos está dentro de los paréntesis, se eleva junto con la base: (−3)² = (−3)(−3) = 9.",
+        "Si no hay paréntesis, calcula primero la potencia y aplica el signo menos al final: −3² = −(3²) = −9.",
+        "Una base negativa entre paréntesis con exponente par da positivo; el símbolo √n siempre representa la raíz no negativa."
       ],
+      "quickTest": "Pregunta clave: ¿el signo menos está adentro de los paréntesis? Si sí, se eleva; si no, espera afuera hasta el final.",
+      "contrast": {
+        "wrong": "−4² = (−4)(−4) = 16",
+        "right": "−4² = −(4 × 4) = −16",
+        "why": "Sin paréntesis el exponente solo aplica al 4; piensa en −4² como 0 − 4² = 0 − 16 = −16."
+      },
       "example": {
         "prompt": "Compara (−3)² y −3². Luego comprueba cuál se relaciona con √9.",
         "steps": [
@@ -363,7 +419,7 @@
               "−9"
             ],
             "answer": 0,
-            "explanation": "La base completa es −3. El producto (−3)(−3) es positivo."
+            "explanation": "Los paréntesis incluyen el signo menos en la base: (−3)² = (−3)(−3) = 9. En cambio, −3² sin paréntesis valdría −9."
           },
           {
             "prompt": "¿Cuál expresión tiene el mismo valor que √9?",
@@ -372,7 +428,7 @@
               "El resultado de (−3)² dividido entre 3."
             ],
             "answer": 1,
-            "explanation": "√9 = 3. El primer cociente es 9 ÷ 3 = 3 y el segundo es −9 ÷ 3 = −3."
+            "explanation": "El símbolo √9 siempre vale 3 (la raíz no negativa). Como (−3)² = 9, tenemos 9 ÷ 3 = 3; en cambio, −3² ÷ 3 = −9 ÷ 3 = −3."
           }
         ]
       },
@@ -385,8 +441,8 @@
           "−10"
         ],
         "answer": 2,
-        "explanation": "Ambas potencias valen 25. Su diferencia es 0.",
-        "hint": "Observa si el signo de la base afecta el resultado con exponente par.",
+        "explanation": "Evalúa cada potencia por separado: (−5)² = (−5)(−5) = 25 y 5² = 25. Luego resta: 25 − 25 = 0. El distractor −50 aparece si crees que (−5)² da −25.",
+        "hint": "Calcula (−5)² = ___ y 5² = ___ por separado, y después haz la resta entre ambos.",
         "difficulty": "base"
       },
       "followUp": {
@@ -398,19 +454,26 @@
           "0"
         ],
         "answer": 3,
-        "explanation": "(−4)² = (−4)(−4) = 16. En cambio, −4² = −(4²) = −16. Su suma es 0.",
-        "hint": "En el segundo término, el exponente se aplica al 4 antes de aplicar el signo negativo.",
+        "explanation": "En el primer término el signo está en la base: (−4)² = (−4)(−4) = 16. En el segundo, el exponente solo toca al 4: −4² = −(4²) = −16. Al sumarlos resulta 16 + (−16) = 0.",
+        "hint": "Fíjate en dónde cierra el paréntesis del segundo término: calcula (−4)² = 16 y aparte −(4²) = ___.",
         "difficulty": "base"
       }
     },
     {
       "id": "exponentes-y-raices",
       "title": "Combinar exponentes y extraer cuadrados",
+      "intuition": "Los exponentes cuentan cuántas veces multiplicas la base: 2³ · 2² junta 3 factores con 2 factores (5 en total), mientras que (2³)² repite un paquete de 3 factores dos veces (6 en total). Y una raíz cuadrada deshace un cuadrado perfecto (√49 = 7), no parte el número a la mitad.",
       "points": [
-        "Con la misma base, en un producto se suman exponentes y en un cociente se restan. En una potencia elevada a otra potencia se multiplican. Para a ≠ 0, a⁰ = 1.",
-        "Para estimar una raíz, localiza los cuadrados perfectos entre los que cae su radicando. Para simplificarla, saca el factor cuadrado perfecto.",
-        "En un crecimiento por factor fijo, usa como base el factor de crecimiento y como exponente el número de periodos."
+        "Con la misma base: al multiplicar suma exponentes (aᵐ · aⁿ = aᵐ⁺ⁿ) y al dividir réstalos (aᵐ ÷ aⁿ = aᵐ⁻ⁿ).",
+        "En potencia de una potencia, multiplica los exponentes: (aᵐ)ⁿ = aᵐⁿ.",
+        "Para simplificar √n, factoriza n con el cuadrado perfecto más grande que lo divida y saca su raíz afuera."
       ],
+      "quickTest": "Misma base multiplicándose → suma exponentes; potencia sobre potencia → multiplica exponentes.",
+      "contrast": {
+        "wrong": "(2³)² = 2^(3 + 2) = 2⁵ = 32",
+        "right": "(2³)² = 2³ · 2³ = 2^(3 × 2) = 2⁶ = 64",
+        "why": "Elevar al cuadrado significa multiplicar 2³ por sí mismo: 8 × 8 = 64, que es 2⁶, no 32."
+      },
       "example": {
         "prompt": "Simplifica (2³)² y 2³ · 2². Luego relaciona el resultado mayor con su raíz cuadrada.",
         "steps": [
@@ -421,7 +484,7 @@
               "(2³)²"
             ],
             "answer": 1,
-            "explanation": "En la potencia de una potencia obtienes 2⁶ = 64. En el producto obtienes 2⁵ = 32."
+            "explanation": "En (2³)² multiplicas exponentes: 2^(3 × 2) = 2⁶ = 64. En 2³ · 2² sumas exponentes: 2^(3 + 2) = 2⁵ = 32. Por eso (2³)² tiene mayor valor."
           },
           {
             "prompt": "¿Cuánto vale √64?",
@@ -430,7 +493,7 @@
               "32"
             ],
             "answer": 0,
-            "explanation": "8² = 64. La raíz cuadrada no divide el radicando entre dos."
+            "explanation": "Buscas el número positivo que multiplicado por sí mismo da 64: 8 × 8 = 64, así que √64 = 8. El distractor 32 divide 64 entre 2 en vez de sacar raíz."
           }
         ]
       },
@@ -443,8 +506,8 @@
           "3√49"
         ],
         "answer": 1,
-        "explanation": "El radicando es 49 × 3. Extrae √49 = 7 para obtener 7√3.",
-        "hint": "Busca un cuadrado perfecto que divida a 147.",
+        "explanation": "Descompón 147 buscando un cuadrado perfecto: 147 = 49 × 3. Extrae √49 = 7 afuera del radical: √(49 × 3) = √49 · √3 = 7√3. El distractor 49√3 olvidó sacar la raíz de 49.",
+        "hint": "Divide 147 entre 3 para ver qué cuadrado perfecto se esconde adentro: 147 = ___ × 3.",
         "difficulty": "base"
       },
       "followUp": {
@@ -456,18 +519,26 @@
           "5¹⁰"
         ],
         "answer": 1,
-        "explanation": "(5³)² = 5⁶. En el cociente de potencias de la misma base, 5⁶ ÷ 5⁴ = 5².",
-        "hint": "Primero multiplica los exponentes del numerador. Después resta el exponente del denominador.",
+        "explanation": "Primero resuelve la potencia de potencia multiplicando exponentes: (5³)² = 5^(3 × 2) = 5⁶. Luego divide bases iguales restando exponentes: 5⁶ ÷ 5⁴ = 5^(6 − 4) = 5². El distractor 5¹ sale si sumaste 3 + 2 = 5 en el primer paso.",
+        "hint": "Reescribe (5³)² como 5^(3 × 2) = 5⁶ y luego réstale el exponente 4 del divisor.",
         "difficulty": "base"
       }
     },
     {
       "id": "factor-o-aumento",
       "title": "Multiplicar por periodo o sumar por periodo",
+      "intuition": "Si doblas una hoja de papel cada vez, el grosor se multiplica por 2 en cada paso (2 × 2 × 2 = 2³) y crece rapidísimo. En cambio, si solo pones una hoja más encima cada vez, el grosor suma una cantidad fija y crece en línea recta.",
       "points": [
-        "Si una cantidad se multiplica por el mismo factor en cada periodo, eleva ese factor al número de periodos y multiplica por la cantidad inicial.",
-        "Si una cantidad aumenta siempre en la misma cantidad fija, multiplica el aumento por el número de periodos y suma la cantidad inicial."
+        "Si la cantidad se duplica, se triplica o se multiplica por un factor r cada periodo, usa potencia: inicial × rⁿ.",
+        "Si la cantidad agrega o aumenta un monto fijo k cada periodo, multiplica y suma: inicial + n × k.",
+        "Identifica bien la cantidad inicial y el número exacto de periodos n antes de calcular."
       ],
+      "quickTest": "¿Dice «se duplica» o «se triplica»? Usa exponente (rⁿ). ¿Dice «agrega» o «añade una cantidad fija»? Multiplica por los periodos (n × k).",
+      "contrast": {
+        "wrong": "Triplicar 7 durante 2 días da 7 × 3 × 2 = 42.",
+        "right": "Triplicar 7 durante 2 días da 7 × 3 × 3 = 7 × 3² = 63.",
+        "why": "Día 1: 7 × 3 = 21. Día 2: 21 × 3 = 63. El número de días va en el exponente, no multiplicando al 3."
+      },
       "example": {
         "prompt": "Dos grupos comienzan con 4 miembros. El grupo A duplica su tamaño cada semana. El grupo B agrega dos miembros cada semana.",
         "steps": [
@@ -478,7 +549,7 @@
               "4 + 2 × 3"
             ],
             "answer": 0,
-            "explanation": "A multiplica por 2 en cada semana. Tres multiplicaciones por 2 dan el factor 2³."
+            "explanation": "El grupo A multiplica por 2 cada semana durante 3 semanas: 4 × 2 × 2 × 2 = 4 × 2³. La opción 4 + 2 × 3 corresponde a sumar 2 cada semana."
           },
           {
             "prompt": "¿Cuántos miembros tiene B después de tres semanas?",
@@ -487,7 +558,7 @@
               "10"
             ],
             "answer": 1,
-            "explanation": "B agrega 2 tres veces: 4 + 3 × 2 = 10."
+            "explanation": "El grupo B suma 2 miembros cada semana durante 3 semanas: 4 + 3 × 2 = 4 + 6 = 10. El distractor 32 es el tamaño del grupo A (4 × 2³)."
           }
         ]
       },
@@ -500,8 +571,8 @@
           "13"
         ],
         "answer": 0,
-        "explanation": "El cultivo se triplica dos veces: 7 × 3² = 63.",
-        "hint": "Aplica el mismo factor cada día.",
+        "explanation": "Triplicar significa multiplicar por 3 cada día. En 2 días: 7 × 3² = 7 × 9 = 63 (día 1: 21; día 2: 63). El distractor 42 confunde 3² con 3 × 2.",
+        "hint": "Hazlo día por día: tras el día 1 hay 7 × 3 = 21; ahora triplica 21 para el día 2.",
         "difficulty": "base"
       },
       "followUp": {
@@ -513,8 +584,8 @@
           "80 L"
         ],
         "answer": 0,
-        "explanation": "A contiene 10 × 2³ = 80 L. B contiene 10 + 3 × 10 = 40 L. La diferencia es 40 L.",
-        "hint": "Calcula por separado el doble repetido y el aumento fijo.",
+        "explanation": "Calcula cada depósito tras 3 horas: A se duplica 3 veces y llega a 10 × 2³ = 10 × 8 = 80 L. B suma 10 L cada hora y llega a 10 + 3 × 10 = 10 + 30 = 40 L. La diferencia es 80 − 40 = 40 L.",
+        "hint": "Calcula por separado A = 10 × 2³ y B = 10 + 3 × 10, y al final resta A − B.",
         "difficulty": "base"
       }
     }
@@ -523,10 +594,18 @@
     {
       "id": "igualdad-o-limite",
       "title": "Modelar un total exacto o un límite",
+      "intuition": "Una ecuación es una balanza que exige caer en un valor exacto (=), mientras que una desigualdad fija un techo (≤) o un piso (≥). Cuando cuentas objetos completos (sillas, grupos, páginas), un resultado decimal como 4.5 te obliga a elegir el entero que sí respeta ese límite.",
       "points": [
-        "Define la incógnita y su unidad. «Exactamente» indica igualdad. «Al menos» indica ≥ y «como máximo» indica ≤.",
-        "Al despejar, distribuye, reúne términos semejantes y aplica la misma operación en ambos lados. Comprueba el resultado en el enunciado."
+        "Traduce las frases clave: «exactamente» → =, «al menos» o «como mínimo» → ≥, «como máximo» o «a lo sumo» → ≤.",
+        "Despeja la incógnita aplicando la misma operación en ambos lados.",
+        "Si la respuesta debe ser entera y sale decimal, prueba los dos enteros vecinos en el enunciado para decidir si subes o bajas."
       ],
+      "quickTest": "Ante un decimal como 5.17, «al menos» te obliga a subir a 6; «como máximo» te obliga a bajar a 5.",
+      "contrast": {
+        "wrong": "De 16 + 6f ≥ 47 sale f ≥ 5.17, así que redondeo al entero más cercano: 5 filas.",
+        "right": "16 + 6f ≥ 47 → 6f ≥ 31 → f ≥ 31/6 ≈ 5.17, así que se necesitan 6 filas.",
+        "why": "Prueba f = 5: 16 + 6(5) = 46 sillas, y 46 no alcanza la meta de 47. Con f = 6 hay 16 + 36 = 52 sillas, que sí cumple."
+      },
       "example": {
         "prompt": "Un centro de copiado cobra $12 fijos y $3 por página. Se quieren comparar dos planes con $33.",
         "steps": [
@@ -537,7 +616,7 @@
               "12 + 3p = 33"
             ],
             "answer": 1,
-            "explanation": "El pago exacto obliga a que los dos valores sean iguales. El resultado es p = 7."
+            "explanation": "Pagar exactamente $33 exige una igualdad: 12 + 3p = 33. Al despejar: 3p = 33 − 12 = 21, de donde p = 7 páginas."
           },
           {
             "prompt": "¿Qué expresión permite gastar menos de $33, pero también gastar exactamente $33?",
@@ -546,7 +625,7 @@
               "12 + 3p < 33"
             ],
             "answer": 0,
-            "explanation": "El límite es inclusivo. Sirven las cantidades enteras de páginas desde 0 hasta 7."
+            "explanation": "Como también se permite gastar exactamente $33, el límite es inclusivo y usa ≤: 12 + 3p ≤ 33. El símbolo < dejaría fuera el caso exacto de $33."
           }
         ]
       },
@@ -559,8 +638,8 @@
           "6"
         ],
         "answer": 3,
-        "explanation": "La condición es 16 + 6f ≥ 47. Cinco filas dan 46 sillas. Seis dan 52, que ya cubren la meta.",
-        "hint": "Prueba los enteros cerca de (47 − 16) ÷ 6.",
+        "explanation": "Plantea la meta «al menos 47»: 16 + 6f ≥ 47. Resta 16: 6f ≥ 31. Divide entre 6: f ≥ 31/6 ≈ 5.17. Con 5 filas hay 16 + 30 = 46 sillas (no alcanza); con 6 filas hay 16 + 36 = 52 sillas (sí cumple). El mínimo es 6.",
+        "hint": "Plantea 16 + 6f ≥ 47, resta 16 y comprueba si f = 5 logra llegar a 47 sillas.",
         "difficulty": "base"
       },
       "followUp": {
@@ -572,18 +651,26 @@
           "4"
         ],
         "answer": 3,
-        "explanation": "De 19 + 8g ≤ 55 se obtiene g ≤ 4.5. Cuatro grupos dan 51 personas. Cinco dan 59 y superan el cupo.",
-        "hint": "Modela el total con 19 + 8g. El total debe ser menor o igual que 55.",
+        "explanation": "El cupo máximo es 55: 19 + 8g ≤ 55. Resta 19: 8g ≤ 36. Divide entre 8: g ≤ 36/8 = 4.5. Como los grupos deben ser completos, 4 grupos dan 19 + 32 = 51 personas (caben) y 5 dan 19 + 40 = 59 (se pasan). El máximo es 4.",
+        "hint": "Resuelve 19 + 8g ≤ 55 hasta despejar g y elige el entero mayor que no rebase las 55 personas.",
         "difficulty": "base"
       }
     },
     {
       "id": "invertir-o-conservar",
       "title": "Conservar o invertir una desigualdad",
+      "intuition": "Piensa en 2 < 5. Si multiplicas ambos lados por −1, pasan a −2 y −5: en la recta numérica el orden se volteó y ahora −2 > −5. Por eso, cada vez que multiplicas o divides por un número negativo, el símbolo de la desigualdad debe invertirse.",
       "points": [
-        "Al sumar o restar la misma cantidad, conserva el sentido. Al multiplicar o dividir por un número positivo, también lo conservas.",
-        "Al multiplicar o dividir ambos lados por un número negativo, invierte la desigualdad. En la recta, usa un extremo cerrado si el límite se incluye."
+        "Sumar, restar, multiplicar o dividir por un número positivo conserva el símbolo tal como está.",
+        "Multiplicar o dividir ambos lados por un número negativo invierte el símbolo (> pasa a <, ≥ pasa a ≤).",
+        "En la recta, usa punto cerrado para ≤ o ≥ (incluye el extremo) y punto abierto para < o >."
       ],
+      "quickTest": "Mira el signo del último número por el que divides: si es negativo, voltea el símbolo antes de anotar la respuesta.",
+      "contrast": {
+        "wrong": "−2x > 6 → divido entre −2 → x > −3",
+        "right": "−2x > 6 → (−2x)/(−2) < 6/(−2) → x < −3",
+        "why": "Prueba x = 0 (que cumple x > −3) en la original: −2(0) = 0, pero 0 > 6 es falso. En cambio, x = −4 sí funciona: −2(−4) = 8 > 6."
+      },
       "example": {
         "prompt": "Resuelve −5x ≥ 20. Compara el resultado con el de 5x ≥ 20.",
         "steps": [
@@ -594,7 +681,7 @@
               "x ≥ −4"
             ],
             "answer": 0,
-            "explanation": "La división por −5 invierte el sentido. El 20 dividido entre −5 da −4."
+            "explanation": "Divide ambos lados entre −5: (−5x)/(−5) = x y 20/(−5) = −4. Como el divisor es negativo, ≥ se invierte a ≤ y queda x ≤ −4."
           },
           {
             "prompt": "¿Cómo se marca el extremo en la recta para x ≤ −4?",
@@ -603,7 +690,7 @@
               "Punto cerrado en −4, hacia la izquierda."
             ],
             "answer": 1,
-            "explanation": "El símbolo ≤ incluye −4. Los números menores están a su izquierda."
+            "explanation": "El símbolo ≤ incluye a −4 (punto cerrado) y abarca todos los números menores que −4, que están a su izquierda en la recta."
           }
         ]
       },
@@ -616,8 +703,8 @@
           "x < 3"
         ],
         "answer": 2,
-        "explanation": "Resta 10 y obtén −2x > 6. Divide entre −2 e invierte el signo: x < −3.",
-        "hint": "Resta 10 primero y fíjate en el signo del divisor.",
+        "explanation": "Resta 10 en ambos lados: −2x > 16 − 10, es decir, −2x > 6. Divide entre −2 e invierte el símbolo: x < 6/(−2), que da x < −3. El distractor x > −3 olvidó voltear el signo.",
+        "hint": "Resta 10 primero para llegar a −2x > 6; al dividir entre −2, recuerda invertir el símbolo >.",
         "difficulty": "base"
       },
       "followUp": {
@@ -629,8 +716,8 @@
           "t ≥ −3"
         ],
         "answer": 0,
-        "explanation": "Al restar 15, resulta −3t ≤ −9. Dividir por −3 invierte la desigualdad. Queda t ≥ 3.",
-        "hint": "Resta 15 en ambos lados. Revisa qué pasa con el símbolo al dividir por −3.",
+        "explanation": "Resta 15 en ambos lados: −3t ≤ 6 − 15, es decir, −3t ≤ −9. Divide entre −3 e invierte ≤ a ≥: t ≥ (−9)/(−3) = 3. El distractor t ≤ 3 olvidó voltear el símbolo.",
+        "hint": "Resta 15 para obtener −3t ≤ −9; luego divide entre −3 y voltea el símbolo ≤.",
         "difficulty": "base"
       }
     }
@@ -639,10 +726,18 @@
     {
       "id": "suma-y-producto",
       "title": "Combinar términos o distribuir factores",
+      "intuition": "Sumar polinomios es juntar cosas del mismo tipo (x + x = 2x, sin inventar x²). En cambio, multiplicar paréntesis es como calcular el área de un rectángulo partido en cuatro cuadros: cada término del primer paréntesis multiplica a cada término del segundo.",
       "points": [
-        "Al sumar o restar, combina solo términos con las mismas variables y exponentes. Al restar un paréntesis, cambia todos los signos del segundo polinomio.",
-        "Al multiplicar paréntesis, cada término de un paréntesis multiplica a todos los del otro. Después combina los términos semejantes."
+        "En sumas y restas, combina solo términos que tengan la misma variable con el mismo exponente.",
+        "Cuando haya un signo menos antes de un paréntesis, cambia el signo de todos los términos que están adentro.",
+        "Al multiplicar dos binomios, haz los 4 productos y al final combina los términos semejantes."
       ],
+      "quickTest": "En una resta de polinomios, imagina un «−1» frente al segundo paréntesis y multiplícalo por cada término antes de agrupar.",
+      "contrast": {
+        "wrong": "(t + 4)(t − 6) = t² − 24",
+        "right": "(t + 4)(t − 6) = t² − 6t + 4t − 24 = t² − 2t − 24",
+        "why": "Prueba t = 1: (1 + 4)(1 − 6) = (5)(−5) = −25. La versión incorrecta da 1² − 24 = −23, mientras que 1² − 2(1) − 24 = −25."
+      },
       "example": {
         "prompt": "Compara (x + 5) + (x − 2) con (x + 5)(x − 2).",
         "steps": [
@@ -653,7 +748,7 @@
               "x² + 3x − 10"
             ],
             "answer": 0,
-            "explanation": "Agrupa x + x y 5 − 2. La suma no crea un término de grado dos."
+            "explanation": "Como hay un signo + entre los paréntesis, solo reúne semejantes: (x + x) + (5 − 2) = 2x + 3. La suma nunca crea un término x²."
           },
           {
             "prompt": "¿Cuál es el resultado del producto?",
@@ -662,7 +757,7 @@
               "x² + 3x − 10"
             ],
             "answer": 1,
-            "explanation": "Los productos cruzados son −2x y 5x. Al sumarlos queda 3x."
+            "explanation": "Haz los 4 productos: x · x = x², x(−2) = −2x, 5 · x = 5x y 5(−2) = −10. Reúne los términos centrales: −2x + 5x = 3x, así que queda x² + 3x − 10."
           }
         ]
       },
@@ -675,8 +770,8 @@
           "5a² + 4a + 5"
         ],
         "answer": 0,
-        "explanation": "Cambia los signos del segundo paréntesis y reúne términos: 6a² + a − 2 − a² + 3a − 7.",
-        "hint": "Distribuye la resta a cada término del segundo polinomio.",
+        "explanation": "Distribuye el signo menos a todo el segundo paréntesis: −(a² − 3a + 7) = −a² + 3a − 7. Luego agrupa semejantes: (6a² − a²) + (a + 3a) + (−2 − 7) = 5a² + 4a − 9. El distractor 5a² − 2a + 5 solo cambió el signo del primer término.",
+        "hint": "Reescribe primero el segundo paréntesis con signos invertidos: 6a² + a − 2 − a² + 3a − 7, y agrupa por exponente.",
         "difficulty": "base"
       },
       "followUp": {
@@ -688,18 +783,26 @@
           "t² − 24"
         ],
         "answer": 2,
-        "explanation": "Los productos son t², −6t, 4t y −24. Los términos lineales suman −2t. El resultado es t² − 2t − 24.",
-        "hint": "Multiplica cada término del primer paréntesis por los dos términos del segundo.",
+        "explanation": "Distribuye los 4 productos: t(t) + t(−6) + 4(t) + 4(−6) = t² − 6t + 4t − 24. Reúne −6t + 4t = −2t para obtener t² − 2t − 24. El distractor t² − 24 olvidó los dos productos cruzados.",
+        "hint": "Anota los 4 productos: t², −6t, +4t y −24; después suma los dos términos con t.",
         "difficulty": "base"
       }
     },
     {
       "id": "dos-tipos-de-factor",
       "title": "Factor común y diferencia de cuadrados",
+      "intuition": "Factorizar es recorrer la multiplicación en reversa. En (t − 5)(t + 5), los términos cruzados +5t y −5t se cancelan y dejan solo la resta t² − 25, pero eso nunca sucede en una suma como t² + 25.",
       "points": [
-        "Busca un factor común a todos los términos antes de usar otro método. En a² − b², escribe los factores (a − b)(a + b). Esta identidad no se aplica a una suma de cuadrados.",
-        "Con un trinomio x² + bx + c, busca dos números que sumen b y multipliquen c. Comprueba al distribuir."
+        "Paso 1 siempre: saca el factor común más grande de todos los términos antes de usar otro método.",
+        "Si queda una resta de cuadrados a² − b², factorízala como (a − b)(a + b) (no aplica para una suma a² + b²).",
+        "Para un trinomio x² + bx + c, busca dos números que multiplicados den c y sumados den b."
       ],
+      "quickTest": "Verifica tu factorización en 3 segundos multiplicando los signos y los extremos de los paréntesis.",
+      "contrast": {
+        "wrong": "t² − 25 = (t − 5)²",
+        "right": "t² − 25 = (t − 5)(t + 5) porque t² + 5t − 5t − 25 = t² − 25",
+        "why": "Prueba t = 1: t² − 25 = 1 − 25 = −24, pero (1 − 5)² = (−4)² = 16. Expandir (t − 5)² genera un término extra −10t."
+      },
       "example": {
         "prompt": "Factoriza 2t² − 50. Compara los pasos con los que usarías para 2t² + 50.",
         "steps": [
@@ -710,7 +813,7 @@
               "2(t² − 25)"
             ],
             "answer": 1,
-            "explanation": "Divide ambos términos entre 2. El factor exterior multiplica a todo el paréntesis."
+            "explanation": "Divide ambos términos entre 2: 2t² ÷ 2 = t² y −50 ÷ 2 = −25, así que queda 2(t² − 25). En 2(t² − 50) faltó dividir el 50 entre 2."
           },
           {
             "prompt": "¿Cuál par completa la factorización de t² − 25?",
@@ -719,7 +822,7 @@
               "(t − 5)²"
             ],
             "answer": 0,
-            "explanation": "Los términos lineales de los factores conjugados se anulan. En el cuadrado de un binomio aparece el término −10t."
+            "explanation": "Como 25 = 5², la diferencia de cuadrados es (t − 5)(t + 5): al multiplicar, +5t y −5t se cancelan. En cambio, (t − 5)² = t² − 10t + 25."
           }
         ]
       },
@@ -732,8 +835,8 @@
           "(z + 7)(z − 4)"
         ],
         "answer": 3,
-        "explanation": "El 7 y el −4 suman 3 y su producto es −28.",
-        "hint": "El producto negativo pide dos números con signos distintos.",
+        "explanation": "Busca dos números que multipliquen −28 y sumen +3. El producto negativo exige signos distintos y la suma positiva exige que el mayor sea positivo: 7(−4) = −28 y 7 + (−4) = 3. Queda (z + 7)(z − 4).",
+        "hint": "Busca dos factores de −28 con signos distintos cuya suma sea +3: prueba con 7 y −4.",
         "difficulty": "base"
       },
       "followUp": {
@@ -745,8 +848,8 @@
           "5(m − 8)(m + 8)"
         ],
         "answer": 0,
-        "explanation": "5m² − 80 = 5(m² − 16). Como 16 = 4², el factor restante se descompone en (m − 4)(m + 4).",
-        "hint": "Extrae el factor común 5 y reconoce una diferencia de cuadrados.",
+        "explanation": "Primero extrae el factor común 5: 5m² − 80 = 5(m² − 16). Como 16 = 4², factoriza la diferencia de cuadrados m² − 16 = (m − 4)(m + 4). El resultado completo es 5(m − 4)(m + 4).",
+        "hint": "Divide ambos términos entre 5 para obtener 5(m² − ___), y luego factoriza esa diferencia de cuadrados.",
         "difficulty": "base"
       }
     }
@@ -755,10 +858,18 @@
     {
       "id": "factores-y-dominio",
       "title": "Cancelar factores y conservar el dominio",
+      "intuition": "Cancelar un factor arriba y abajo funciona porque 6/6 = 1, pero cuando ese factor vale cero tendrías 0/0, que es imposible en matemáticas. Por eso los valores que anulaban el denominador original siguen prohibidos incluso después de simplificar.",
       "points": [
-        "Identifica primero los valores que anulan los denominadores originales. Exclúyelos aunque la expresión simplificada ya no tenga denominador.",
-        "Solo cancela factores que multipliquen a todo el numerador y a todo el denominador. Busca una factorización antes de cancelar."
+        "Antes de cancelar nada, iguala el denominador original a cero y anota qué valores quedan excluidos.",
+        "Factoriza por completo numerador y denominador: solo puedes cancelar factores que multipliquen a todo arriba y abajo.",
+        "Escribe la expresión simplificada acompañada de todas las restricciones originales."
       ],
+      "quickTest": "Nunca taches un término que esté sumando o restando; si no está multiplicando a todo, primero factoriza.",
+      "contrast": {
+        "wrong": "(t + 7)/(t + 3) = 7/3 (tachando las t que están sumando)",
+        "right": "(t² + 7t)/(t² + 3t) = (t(t + 7))/(t(t + 3)) = (t + 7)/(t + 3), con t ≠ 0 y t ≠ −3",
+        "why": "Prueba t = 1: (1 + 7)/(1 + 3) = 8/4 = 2, que no es 7/3 ≈ 2.33. Solo puedes cancelar un factor que multiplica a todo."
+      },
       "example": {
         "prompt": "Simplifica (x² − 16)/(x + 4). Compárala con (x² + 16)/(x + 4).",
         "steps": [
@@ -769,7 +880,7 @@
               "x² − 16"
             ],
             "answer": 1,
-            "explanation": "La diferencia de cuadrados es (x − 4)(x + 4). La suma no tiene el factor x + 4."
+            "explanation": "La diferencia de cuadrados se factoriza como x² − 16 = (x − 4)(x + 4), así que sí tiene el factor x + 4. En cambio, la suma x² + 16 no se puede factorizar usando números reales."
           },
           {
             "prompt": "¿Cuál es la forma simplificada con su restricción?",
@@ -778,7 +889,7 @@
               "x − 4, para todo real"
             ],
             "answer": 0,
-            "explanation": "El denominador original x + 4 vale cero en −4. Cancelarlo no agrega ese valor al dominio."
+            "explanation": "Al cancelar queda ((x − 4)(x + 4))/(x + 4) = x − 4, pero en la fracción original x = −4 hacía cero el denominador (−4 + 4 = 0). Por eso se conserva x ≠ −4."
           }
         ]
       },
@@ -791,8 +902,8 @@
           "y − 5, con y ≠ 5"
         ],
         "answer": 1,
-        "explanation": "El numerador es (y − 5)(y + 5). Cancela y − 5 solo donde ese factor no sea cero.",
-        "hint": "Encuentra primero el valor que anula y − 5.",
+        "explanation": "Primero anota la restricción: y − 5 = 0 da y = 5, así que y ≠ 5. Factoriza arriba: ((y − 5)(y + 5))/(y − 5) = y + 5, con y ≠ 5. La opción «para todo real» olvida que en y = 5 la expresión original era 0/0.",
+        "hint": "Reescribe y² − 25 como (y − 5)(___) y anota qué valor de y hace cero el denominador original y − 5.",
         "difficulty": "base"
       },
       "followUp": {
@@ -804,18 +915,26 @@
           "(t + 7)/(t + 3), con t ≠ 0 y t ≠ −3"
         ],
         "answer": 3,
-        "explanation": "El denominador es t(t + 3), así que se excluyen 0 y −3. Cancela el factor t donde es distinto de cero. El cociente restante es (t + 7)/(t + 3).",
-        "hint": "Factoriza t en el numerador y en el denominador. Revisa dónde el denominador original vale cero.",
+        "explanation": "Factoriza t arriba y abajo: (t(t + 7))/(t(t + 3)). El denominador original t(t + 3) vale cero si t = 0 o t = −3, así que ambos se excluyen. Al cancelar el factor común t queda (t + 7)/(t + 3), con t ≠ 0 y t ≠ −3. La opción 7/3 canceló t ilegalmente.",
+        "hint": "Factoriza como (t(t + 7))/(t(t + 3)) y busca los dos valores que hacen cero a t(t + 3).",
         "difficulty": "base"
       }
     },
     {
       "id": "sumar-o-dividir",
       "title": "Denominador común o recíproco",
+      "intuition": "Las fracciones con variables siguen las mismas reglas que las numéricas: para sumar necesitas denominadores iguales (multiplicando por 3/3 o 4/4), y para dividir volteas la segunda fracción para convertirla en multiplicación.",
       "points": [
-        "Para sumar o restar, iguala los denominadores. Para multiplicar, multiplica los numeradores y los denominadores por separado. Para dividir, multiplica por el recíproco del divisor. Excluye los valores que hacen cero el divisor.",
-        "En una ecuación con fracciones puedes multiplicar ambos lados por el denominador común. Comprueba que la solución no anule un denominador original."
+        "Para sumar o restar, multiplica arriba y abajo por el factor faltante hasta igualar los denominadores; luego opera solo los numeradores.",
+        "Para dividir fracciones, deja igual la primera, cambia ÷ por × e invierte la segunda (su recíproco).",
+        "Al multiplicar en línea, cancela cualquier factor común que aparezca arriba y abajo."
       ],
+      "quickTest": "Suma o resta = igualar denominadores; división = invertir solo la segunda fracción y multiplicar.",
+      "contrast": {
+        "wrong": "1/t + 2/(3t) = (1 + 2)/(t + 3t) = 3/(4t)",
+        "right": "1/t + 2/(3t) = 1/t × 3/3 + 2/(3t) = 3/(3t) + 2/(3t) = 5/(3t)",
+        "why": "Prueba t = 1: 1/1 + 2/3 = 5/3. La fórmula incorrecta da 3/4, que ni siquiera llega a 1."
+      },
       "example": {
         "prompt": "Para t ≠ 0, compara 1/t + 2/(3t) y (1/t) ÷ [2/(3t)].",
         "steps": [
@@ -826,7 +945,7 @@
               "3/(4t)"
             ],
             "answer": 0,
-            "explanation": "Escribe 1/t como 3/(3t) y suma los numeradores."
+            "explanation": "Iguala el denominador a 3t multiplicando por 3/3: 1/t × 3/3 = 3/(3t). Luego suma los numeradores: 3/(3t) + 2/(3t) = 5/(3t)."
           },
           {
             "prompt": "¿Qué valor tiene el cociente?",
@@ -835,7 +954,7 @@
               "3/2"
             ],
             "answer": 1,
-            "explanation": "Usa el recíproco 3t/2 y simplifica: (1/t)(3t/2) = 3/2."
+            "explanation": "Usa el recíproco de 2/(3t), que es (3t)/2: (1/t) × (3t)/2 = (3t)/(2t) = 3/2 (como t ≠ 0, se cancela t). El distractor 2/(3t²) multiplicó sin voltear la segunda fracción."
           }
         ]
       },
@@ -848,8 +967,8 @@
           "3/w"
         ],
         "answer": 0,
-        "explanation": "Escribe 1/w como 4/(4w). Resta 1 del numerador 4 y conserva el denominador.",
-        "hint": "Usa 4w como denominador común.",
+        "explanation": "Iguala al denominador común 4w: 1/w × 4/4 = 4/(4w). Ahora resta solo los numeradores: 4/(4w) − 1/(4w) = 3/(4w). El distractor 1/(3w) restó denominadores en vez de igualarlos.",
+        "hint": "Multiplica 1/w por 4/4 para convertirlo en ___/(4w), y luego réstale 1/(4w).",
         "difficulty": "base"
       },
       "followUp": {
@@ -861,18 +980,26 @@
           "1/(6p²)"
         ],
         "answer": 2,
-        "explanation": "El recíproco de 9/p es p/9. El producto (3/(2p))(p/9) = 3/18 = 1/6.",
-        "hint": "Invierte solo la segunda fracción y cambia la división a multiplicación.",
+        "explanation": "Invierte 9/p a p/9 y multiplica: [3/(2p)] × (p/9) = (3p)/(18p). Como p ≠ 0, cancela p y simplifica 3/18 = 1/6. El distractor 27/(2p²) multiplicó sin tomar el recíproco.",
+        "hint": "Voltea solo 9/p a p/9 y multiplica en línea: (3 × p)/(2p × 9); después cancela p y simplifica.",
         "difficulty": "base"
       }
     },
     {
       "id": "raiz-valida-o-excluida",
       "title": "Solución que cumple el dominio",
+      "intuition": "Multiplicar ambos lados de una ecuación por (x − 2) limpia los denominadores, pero si al final sale x = 2, en realidad multiplicaste todo por cero y fabricaste una «solución fantasma». Por eso siempre debes revisar tu candidato contra el denominador original.",
       "points": [
-        "Para resolver una ecuación con fracciones, multiplica por un denominador común después de anotar las restricciones. Los valores excluidos se conservan durante todo el cálculo.",
-        "Comprueba cualquier candidato en el enunciado original. Si anula un denominador, no es una solución."
+        "Anota primero los valores que hacen cero algún denominador original: esos quedan prohibidos desde el inicio.",
+        "Multiplica ambos lados por el denominador común para quitar las fracciones y despeja la incógnita.",
+        "Compara tu candidato con los valores prohibidos; si coincide con alguno, descártalo."
       ],
+      "quickTest": "Nunca encierres la respuesta sin sustituirla mentalmente en el denominador original para confirmar que no da cero.",
+      "contrast": {
+        "wrong": "De x/(x − 2) = 2/(x − 2) multiplico por (x − 2), sale x = 2 y esa es la solución.",
+        "right": "Dominio: x ≠ 2. Al multiplicar por (x − 2) sale x = 2, pero está excluido → no hay solución.",
+        "why": "Si sustituyes x = 2 en la ecuación original obtienes 2/0 = 2/0, que no existe porque no se puede dividir entre cero."
+      },
       "example": {
         "prompt": "Estudia la ecuación x/(x − 2) = 2/(x − 2).",
         "steps": [
@@ -883,7 +1010,7 @@
               "x = 2"
             ],
             "answer": 1,
-            "explanation": "La ecuación que queda es x = 2."
+            "explanation": "Al multiplicar ambos lados por (x − 2), el denominador se cancela en los dos lados y queda el candidato x = 2."
           },
           {
             "prompt": "¿Puede aceptarse ese candidato?",
@@ -892,7 +1019,7 @@
               "Sí, porque cumple la ecuación sin denominadores."
             ],
             "answer": 0,
-            "explanation": "El valor 2 está fuera del dominio. La ecuación original no tiene solución."
+            "explanation": "Si sustituyes x = 2 en el denominador original x − 2 obtienes 2 − 2 = 0. Como era el único candidato, la ecuación original no tiene solución."
           }
         ]
       },
@@ -905,8 +1032,8 @@
           "y = 6"
         ],
         "answer": 3,
-        "explanation": "El dominio excluye 1. Multiplica por y − 1: y + 4 = 2y − 2. Obtienes y = 6, un valor permitido.",
-        "hint": "Revisa el denominador original antes de comprobar el resultado.",
+        "explanation": "Anota primero el dominio: y − 1 ≠ 0, es decir, y ≠ 1. Multiplica ambos lados por (y − 1): y + 4 = 2(y − 1). Distribuye el 2: y + 4 = 2y − 2. Resta y y suma 2: 6 = y. Como 6 ≠ 1, la solución y = 6 es válida.",
+        "hint": "Anota y ≠ 1, luego resuelve y + 4 = 2(y − 1) distribuyendo el 2 a ambos términos del paréntesis.",
         "difficulty": "base"
       },
       "followUp": {
@@ -918,8 +1045,8 @@
           "{0}"
         ],
         "answer": 1,
-        "explanation": "El denominador excluye u = 3. Al eliminarlo se obtiene 2u − 3 = u, cuyo único candidato es 3. Como está excluido, no hay solución.",
-        "hint": "Escribe primero el valor excluido. Luego multiplica los dos lados por el denominador.",
+        "explanation": "El denominador original u − 3 exige u ≠ 3. Al multiplicar ambos lados por (u − 3) queda 2u − 3 = u; restando u y sumando 3 resulta u = 3. Como 3 está excluido del dominio, no hay solución.",
+        "hint": "Anota primero u ≠ 3; luego despeja 2u − 3 = u y comprueba si ese valor está permitido.",
         "difficulty": "base"
       }
     }
@@ -928,10 +1055,18 @@
     {
       "id": "raiz-y-soluciones",
       "title": "Raíz cuadrada y soluciones de una ecuación",
+      "intuition": "Dos números opuestos al cuadrado dan el mismo positivo: tanto 6² = 36 como (−6)² = 36. Sin embargo, el símbolo √36 se definió para devolver solo el positivo (6), mientras que la ecuación x² = 36 acepta ambos (−6 y 6).",
       "points": [
-        "√k es la raíz cuadrada no negativa de k. Para x² = k con k > 0, tanto √k como −√k resuelven la ecuación. Con k = 0 hay una solución. Con k negativo no hay soluciones reales.",
-        "En un problema, conserva solo las raíces que cumplen las condiciones de la situación."
+        "Despeja primero hasta llegar a x² = k para ver cuántas soluciones reales hay.",
+        "Si k > 0 hay dos soluciones (√k y −√k); si k = 0 hay una (0); si k < 0 no hay ninguna solución real.",
+        "En problemas de medidas físicas (lado, distancia, tiempo), conserva solo la solución que tenga sentido positivo."
       ],
+      "quickTest": "Si al despejar te queda x² = negativo, detente: ningún número real al cuadrado da negativo.",
+      "contrast": {
+        "wrong": "x² = 36 tiene una sola solución: x = 6.",
+        "right": "x² = 36 → x = ±√36 → x = 6 o x = −6.",
+        "why": "Sustituye x = −6 en la ecuación: (−6)² = (−6)(−6) = 36, así que −6 también la cumple."
+      },
       "example": {
         "prompt": "Resuelve x² = 36. Después aplica la ecuación a un cuadrado cuya área es 36 cm².",
         "steps": [
@@ -942,7 +1077,7 @@
               "Solo 6"
             ],
             "answer": 0,
-            "explanation": "Las dos soluciones dan 36 al cuadrado. √36, en cambio, representa solo 6."
+            "explanation": "Tanto 6² = 36 como (−6)² = 36 resuelven la ecuación, así que hay dos soluciones reales: −6 y 6. (En cambio, √36 representa solo 6.)"
           },
           {
             "prompt": "¿Qué valor sirve como longitud del lado del cuadrado?",
@@ -951,7 +1086,7 @@
               "6 cm"
             ],
             "answer": 1,
-            "explanation": "La longitud de un lado debe ser positiva."
+            "explanation": "La longitud de un lado físico debe ser positiva, así que descartas −6 y conservas 6 cm."
           }
         ]
       },
@@ -964,8 +1099,8 @@
           "Tres"
         ],
         "answer": 2,
-        "explanation": "Divide entre 3 y obtienes x² = −4. El cuadrado de un número real nunca es negativo.",
-        "hint": "Aísla x² antes de decidir si hay raíces reales.",
+        "explanation": "Divide ambos lados entre 3 para aislar x²: x² = (−12)/3 = −4. Como el cuadrado de cualquier número real es siempre ≥ 0, no existe ninguna solución real.",
+        "hint": "Divide ambos lados entre 3 para llegar a x² = ___; luego pregúntate si un cuadrado puede ser negativo.",
         "difficulty": "base"
       },
       "followUp": {
@@ -977,19 +1112,26 @@
           "s = 11"
         ],
         "answer": 3,
-        "explanation": "La ecuación tiene raíces −11 y 11 porque ambas al cuadrado dan 121. La longitud del lado es 11 cm.",
-        "hint": "La ecuación tiene dos raíces. Una longitud de la baldosa debe ser positiva.",
+        "explanation": "La ecuación s² = 121 tiene dos raíces, s = −11 y s = 11, porque (−11)² = 121 y 11² = 121. Como s es la longitud de la baldosa, debe ser positiva: s = 11. El distractor 60.5 dividió 121 entre 2.",
+        "hint": "Busca el número positivo que multiplicado por sí mismo da 121 y descarta la solución negativa porque es una longitud.",
         "difficulty": "base"
       }
     },
     {
       "id": "factor-o-discriminante",
       "title": "Factorización y número de raíces",
+      "intuition": "Cuando un producto vale cero, como (x + 7)(x − 6) = 0, al menos uno de los factores debe valer cero, lo que invierte el signo al despejar (x = −7 o x = 6). Y si solo quieres saber cuántas raíces hay, el discriminante D = b² − 4ac (lo que va dentro de la raíz) te lo dice al instante.",
       "points": [
-        "Escribe la ecuación como ax² + bx + c = 0, con a ≠ 0. Si puedes factorizar, iguala cada factor a cero.",
-        "Calcula D = b² − 4ac. Con D positivo hay dos raíces reales distintas. Con D cero hay una raíz real distinta. Con D negativo no hay raíces reales.",
-        "Si D ≥ 0, puedes calcular las raíces con x = (−b ± √D)/(2a)."
+        "Ordena la ecuación como ax² + bx + c = 0 antes de leer a, b y c.",
+        "Si puedes factorizar, iguala cada factor a cero y despeja cuidando el cambio de signo.",
+        "Para contar raíces reales distintas, calcula D = b² − 4ac: D > 0 da dos, D = 0 da una y D < 0 da ninguna."
       ],
+      "quickTest": "Al pasar de (x + 7)(x − 6) = 0 a las raíces, los signos siempre se invierten: −7 y 6.",
+      "contrast": {
+        "wrong": "De (x + 7)(x − 6) = 0, las raíces son 7 y −6.",
+        "right": "x + 7 = 0 → x = −7, y x − 6 = 0 → x = 6.",
+        "why": "Sustituye x = 7 en (x + 7)(x − 6): da (14)(1) = 14 ≠ 0. En cambio, x = −7 da (0)(−13) = 0."
+      },
       "example": {
         "prompt": "Compara x² − 12x + 36 = 0 con x² − 12x + 40 = 0.",
         "steps": [
@@ -1000,7 +1142,7 @@
               "Una"
             ],
             "answer": 1,
-            "explanation": "Se factoriza como (x − 6)² = 0. El 6 es la única raíz."
+            "explanation": "Se factoriza como (x − 6)² = 0 (y su discriminante es D = (−12)² − 4(1)(36) = 144 − 144 = 0). Solo x = 6 la cumple, así que tiene una raíz real distinta."
           },
           {
             "prompt": "¿Cuántas raíces reales distintas tiene la segunda?",
@@ -1009,7 +1151,7 @@
               "Dos"
             ],
             "answer": 0,
-            "explanation": "D = 144 − 160 = −16. La raíz cuadrada de D no es real."
+            "explanation": "Con a = 1, b = −12 y c = 40, el discriminante es D = (−12)² − 4(1)(40) = 144 − 160 = −16. Como D < 0, √(−16) no es real y no hay ninguna raíz real."
           }
         ]
       },
@@ -1022,8 +1164,8 @@
           "{6, 7}"
         ],
         "answer": 1,
-        "explanation": "Los factores son (x + 7)(x − 6). Cada uno debe igualarse a cero para buscar sus raíces.",
-        "hint": "Busca dos números con producto −42 y suma 1.",
+        "explanation": "Factoriza buscando dos números con producto −42 y suma +1: son 7 y −6, así que (x + 7)(x − 6) = 0. Iguala cada factor a cero: x + 7 = 0 → x = −7, y x − 6 = 0 → x = 6. El distractor {−6, 7} olvidó cambiar los signos al despejar.",
+        "hint": "Factoriza como (x + 7)(x − 6) = 0 y luego despeja cada paréntesis igualado a cero.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1035,8 +1177,8 @@
           "Infinitas"
         ],
         "answer": 2,
-        "explanation": "El discriminante es (−12)² − 4 × 2 × 18 = 144 − 144 = 0. La ecuación tiene una sola raíz real distinta.",
-        "hint": "Calcula b² − 4ac con a = 2, b = −12 y c = 18.",
+        "explanation": "Con a = 2, b = −12 y c = 18, calcula el discriminante: D = (−12)² − 4(2)(18) = 144 − 144 = 0. Como D = 0, hay una sola raíz real distinta (en este caso x = 3, pues 2(x − 3)² = 0).",
+        "hint": "Sustituye a = 2, b = −12 y c = 18 en D = b² − 4ac y revisa si el resultado es positivo, cero o negativo.",
         "difficulty": "base"
       }
     }
@@ -1045,10 +1187,18 @@
     {
       "id": "punto-medio-y-distancia",
       "title": "Punto medio o distancia",
+      "intuition": "El punto medio es el promedio de las dos ubicaciones (mitad del camino en x y mitad en y), por eso sumas y divides entre 2. La distancia es la hipotenusa de un triángulo rectángulo: restas para medir el avance horizontal y vertical, y aplicas Pitágoras.",
       "points": [
-        "En (x, y), x es la coordenada horizontal e y es la vertical. Para hallar el punto medio, promedia cada coordenada por separado.",
-        "Para hallar una distancia, usa √((Δx)² + (Δy)²). Las diferencias Δx y Δy se obtienen restando las coordenadas correspondientes."
+        "Punto medio: promedia las x y promedia las y → ((x₁ + x₂)/2, (y₁ + y₂)/2).",
+        "Distancia: calcula los cambios Δx = x₂ − x₁ y Δy = y₂ − y₁, y aplica √((Δx)² + (Δy)²).",
+        "Revisa el formato pedido: el punto medio es un par (x, y) y la distancia es un solo número positivo."
       ],
+      "quickTest": "Punto medio = promedio (SUMAS y divides entre 2); distancia = Pitágoras (RESTAS, elevas al cuadrado y sacas raíz).",
+      "contrast": {
+        "wrong": "Distancia entre (1, 3) y (7, 11): 6 + 8 = 14.",
+        "right": "Δx = 7 − 1 = 6, Δy = 11 − 3 = 8 → d = √(6² + 8²) = √(36 + 64) = √100 = 10.",
+        "why": "Sumar 6 + 8 mide el recorrido en «L» por las esquinas; la distancia en línea recta (hipotenusa) siempre es menor que la suma de los dos catetos."
+      },
       "example": {
         "prompt": "Usa los puntos (1, 3) y (7, 11) para calcular dos medidas.",
         "steps": [
@@ -1059,7 +1209,7 @@
               "(4, 7)"
             ],
             "answer": 1,
-            "explanation": "Promedia las coordenadas: (1 + 7)/2 = 4 y (3 + 11)/2 = 7."
+            "explanation": "Promedia cada coordenada por separado: x = (1 + 7)/2 = 8/2 = 4 y y = (3 + 11)/2 = 14/2 = 7, así que es (4, 7). El distractor (6, 8) restó las coordenadas en vez de promediarlas."
           },
           {
             "prompt": "¿Cuál es la distancia entre los dos puntos?",
@@ -1068,7 +1218,7 @@
               "14"
             ],
             "answer": 0,
-            "explanation": "Las diferencias son 6 y 8. Aplica Pitágoras: √(36 + 64) = 10."
+            "explanation": "Calcula los cambios: Δx = 7 − 1 = 6 y Δy = 11 − 3 = 8. Aplica Pitágoras: √(6² + 8²) = √(36 + 64) = √100 = 10. El distractor 14 sumó 6 + 8 sin usar Pitágoras."
           }
         ]
       },
@@ -1081,8 +1231,8 @@
           "(−1, 2)"
         ],
         "answer": 3,
-        "explanation": "Promedia x para obtener (−5 + 3)/2 = −1. Promedia y para obtener (6 − 2)/2 = 2.",
-        "hint": "El resultado es un punto con una coordenada para cada promedio.",
+        "explanation": "Promedia las x: (−5 + 3)/2 = (−2)/2 = −1. Promedia las y: (6 + (−2))/2 = 4/2 = 2. El punto medio es (−1, 2). El distractor (−2, 4) sumó las coordenadas pero olvidó dividir entre 2.",
+        "hint": "Calcula los dos promedios por separado: (−5 + 3)/2 para x y (6 + (−2))/2 para y.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1094,18 +1244,26 @@
           "169 unidades"
         ],
         "answer": 1,
-        "explanation": "Las diferencias son 5 y −12. La distancia es √(5² + (−12)²) = √169 = 13.",
-        "hint": "Halla el cambio horizontal y el vertical. Eleva cada uno al cuadrado.",
+        "explanation": "Halla los cambios: Δx = 2 − (−3) = 5 y Δy = −8 − 4 = −12. Aplica Pitágoras: √(5² + (−12)²) = √(25 + 144) = √169 = 13. El distractor 169 olvidó sacar la raíz y 17 sumó 5 + 12.",
+        "hint": "Calcula Δx = 2 − (−3) = 5 y Δy = −8 − 4 = −12; luego elévalos al cuadrado, súmalos y saca la raíz.",
         "difficulty": "base"
       }
     },
     {
       "id": "pendiente-y-valor",
       "title": "Pendiente de una recta y valor de una función",
+      "intuition": "La pendiente m mide cuánto sube o baja una escalera por cada paso que avanzas a la derecha (cambio en y entre cambio en x). En cambio, f(a) es la altura exacta donde estás parado cuando x = a; no confundas la inclinación con la salida de un punto.",
       "points": [
-        "Una función asigna una sola salida a cada entrada. Para calcular f(a), sustituye x por a. Usa paréntesis si el valor es negativo o es una expresión.",
-        "En y = mx + b, m es el cambio vertical por unidad horizontal y (0, b) es el corte con el eje y. Una recta vertical no tiene pendiente definida y no representa y como función de x."
+        "Para calcular la pendiente entre (x₁, y₁) y (x₂, y₂), divide el cambio vertical entre el horizontal en el mismo orden: m = (y₂ − y₁)/(x₂ − x₁).",
+        "Para evaluar f(a), sustituye x por a usando paréntesis, especialmente si a es negativo.",
+        "Si un punto (a, b) pertenece a la gráfica de f, entonces directamente f(a) = b."
       ],
+      "quickTest": "En la pendiente siempre va y arriba y x abajo (lo que sube entre lo que avanza), restando ambos en el mismo orden.",
+      "contrast": {
+        "wrong": "Si g(x) = 4 − 2x, entonces g(−4) = 4 − 2 − 4 = −2.",
+        "right": "g(−4) = 4 − 2(−4) = 4 + 8 = 12.",
+        "why": "El 2 multiplica a x, no le resta; sin paréntesis pierdes la multiplicación y el signo (−2)(−4) = +8."
+      },
       "example": {
         "prompt": "Una recta pasa por (0, −1) y (2, 5). Llama f a la función que representa.",
         "steps": [
@@ -1116,7 +1274,7 @@
               "5"
             ],
             "answer": 0,
-            "explanation": "El cambio vertical es 5 − (−1) = 6 y el horizontal es 2. Su cociente es 3."
+            "explanation": "Resta en el mismo orden, de (0, −1) a (2, 5): cambio en y es 5 − (−1) = 6 y cambio en x es 2 − 0 = 2. La pendiente es 6/2 = 3."
           },
           {
             "prompt": "¿Cuánto vale f(2)?",
@@ -1125,7 +1283,7 @@
               "5"
             ],
             "answer": 1,
-            "explanation": "El punto (2, 5) da la salida 5 para la entrada 2. La pendiente mide un cambio, no una salida."
+            "explanation": "Como (2, 5) está en la recta, a la entrada 2 le corresponde la salida 5, así que f(2) = 5. El 3 es la pendiente (la inclinación), no la salida."
           }
         ]
       },
@@ -1138,8 +1296,8 @@
           "8"
         ],
         "answer": 2,
-        "explanation": "Sustituye −4: 4 − 2(−4) = 4 + 8 = 12.",
-        "hint": "Usa paréntesis al sustituir el valor negativo.",
+        "explanation": "Sustituye x = −4 entre paréntesis: g(−4) = 4 − 2(−4). Multiplica primero: (−2)(−4) = +8. Luego suma: 4 + 8 = 12. El distractor −4 aparece si haces 4 − 8 olvidando la regla de signos.",
+        "hint": "Escribe 4 − 2(−4), calcula primero (−2)(−4) = ___ y después súmalo a 4.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1151,18 +1309,26 @@
           "−1/2"
         ],
         "answer": 0,
-        "explanation": "Cuando x aumenta de −1 a 3, y cambia de 5 a −3. La pendiente es (−3 − 5)/(3 − (−1)) = −8/4 = −2.",
-        "hint": "Divide el cambio en y por el cambio en x. Conserva el mismo orden al restar.",
+        "explanation": "Resta en el mismo orden, de (−1, 5) a (3, −3): Δy = −3 − 5 = −8 y Δx = 3 − (−1) = 3 + 1 = 4. Divide: m = (−8)/4 = −2. El distractor −1/2 puso Δx arriba y Δy abajo.",
+        "hint": "Calcula arriba Δy = −3 − 5 y abajo Δx = 3 − (−1), y luego divide ambos números.",
         "difficulty": "base"
       }
     },
     {
       "id": "una-o-varias-salidas",
       "title": "Una salida por entrada",
+      "intuition": "Piensa en una función como una máquina expendedora bien calibrada: cada botón (x) debe entregar un solo producto (y). Dos botones distintos sí pueden dar el mismo refresco, pero un mismo botón jamás puede dar dos cosas distintas a la vez.",
       "points": [
-        "En una función, cada entrada tiene una sola salida. Dos entradas distintas sí pueden compartir la misma salida.",
-        "En un conjunto de pares (x, y), agrupa por x. En una gráfica, una recta vertical no debe cortar la gráfica en dos puntos distintos."
+        "En pares (x, y), revisa si alguna x se repite: si aparece con dos salidas y distintas, no es función.",
+        "En una gráfica, aplica la prueba de la recta vertical: si alguna línea vertical la corta en dos o más puntos, no es función.",
+        "En una ecuación, despeja y: si tiene y² (da +√ y −√) o es x = constante (recta vertical), no es función de x."
       ],
+      "quickTest": "Para saber si es función, vigila las x repetidas; las y repetidas sí están permitidas.",
+      "contrast": {
+        "wrong": "A = {(1, 4), (2, 4)} no es función porque se repite el 4.",
+        "right": "A = {(1, 4), (2, 4)} sí es función: x = 1 solo da 4 y x = 2 solo da 4.",
+        "why": "Lo prohibido es que una misma entrada x dé dos salidas distintas (como (1, 4) y (1, 5)); que dos entradas compartan salida es totalmente válido."
+      },
       "example": {
         "prompt": "Compara A = {(1, 4), (2, 4), (3, 5)} con B = {(1, 4), (1, 5), (2, 6)}.",
         "steps": [
@@ -1173,7 +1339,7 @@
               "Sí. Cada valor de x tiene una sola salida."
             ],
             "answer": 1,
-            "explanation": "Una salida repetida está permitida si las entradas son distintas."
+            "explanation": "Las entradas de A son 1, 2 y 3, todas distintas, y cada una tiene una única salida. Que 1 y 2 compartan la salida 4 está permitido, así que A sí es función."
           },
           {
             "prompt": "¿Puede B representar una función de x?",
@@ -1182,7 +1348,7 @@
               "Sí. Cada valor de y es distinto."
             ],
             "answer": 0,
-            "explanation": "La entrada x = 1 tiene las salidas 4 y 5. Eso contradice la regla de una salida por entrada."
+            "explanation": "En B la entrada x = 1 aparece dos veces con salidas distintas: (1, 4) y (1, 5). Como una misma entrada produce dos resultados diferentes, B no es función."
           }
         ]
       },
@@ -1195,8 +1361,8 @@
           "y² = x + 1"
         ],
         "answer": 1,
-        "explanation": "La recta horizontal asigna y = 8 a cada x. La vertical y las dos parábolas escritas de lado tienen valores de x con más de una salida.",
-        "hint": "Imagina una recta vertical moviéndose por cada gráfica.",
+        "explanation": "En y = 8, cada x recibe una sola salida (8), formando una recta horizontal que sí es función. En cambio, x = 8 es una recta vertical (infinitas y para x = 8), y tanto x = y² como y² = x + 1 dan dos salidas (+√ y −√) para un mismo x.",
+        "hint": "Sustituye x = 8 en cada opción: en la única que es función obtendrás exactamente un valor de y.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1208,8 +1374,8 @@
           "0"
         ],
         "answer": 0,
-        "explanation": "La entrada 5 ya tiene salida 7, por lo que k debe valer 7. Sí se permite que las entradas −2 y 0 compartan la salida 3.",
-        "hint": "Encuentra la entrada que aparece dos veces y comprueba que le corresponde una sola salida.",
+        "explanation": "La entrada x = 5 aparece en (5, 7) y en (5, k). Para que x = 5 tenga una sola salida, k debe valer 7. Que −2 y 0 compartan la salida 3 no rompe la regla.",
+        "hint": "Ubica la entrada x que aparece dos veces en la lista y haz que sus dos salidas sean iguales.",
         "difficulty": "base"
       }
     }
@@ -1218,10 +1384,18 @@
     {
       "id": "un-par-o-interseccion",
       "title": "Solución de una ecuación o del sistema",
+      "intuition": "Una sola ecuación con dos letras deja una variable libre, así que describe toda una línea de parejas posibles. Al agregar una segunda ecuación pones otra condición al mismo tiempo, y la solución del sistema es el único punto donde ambas líneas se cruzan.",
       "points": [
-        "Una sola ecuación lineal puede admitir varios pares. Despeja una variable para calcular su valor al elegir la otra.",
-        "Un par resuelve un sistema solo si cumple ambas ecuaciones. Puedes sustituir una expresión despejada o sumar ecuaciones para eliminar una variable."
+        "Elige el camino más limpio: si una variable ya está despejada o es fácil de despejar, sustitúyela en la otra ecuación; si tienen coeficientes opuestos, suma las ecuaciones para eliminar una letra.",
+        "Cuando halles la primera variable, sustitúyela en cualquiera de las ecuaciones originales para calcular la segunda.",
+        "Comprueba tu par (x, y) en las dos ecuaciones antes de marcar tu respuesta."
       ],
+      "quickTest": "Si el par funciona en la primera ecuación pero falla en la segunda, descártalo de inmediato: en un sistema mandan las dos.",
+      "contrast": {
+        "wrong": "Probar (6, 3) en x + y = 9, ver que da 9 y marcarlo como solución del sistema x + y = 9, x − y = 1.",
+        "right": "Probar en ambas: 6 + 3 = 9 (cumple), pero 6 − 3 = 3 ≠ 1 (falla); con (5, 4): 5 + 4 = 9 y 5 − 4 = 1.",
+        "why": "Muchos pares suman 9 (como 6 y 3, o 7 y 2), pero solo (5, 4) también tiene diferencia 1."
+      },
       "example": {
         "prompt": "Compara los pares de x + y = 9 con los del sistema que también incluye x − y = 1.",
         "steps": [
@@ -1232,7 +1406,7 @@
               "No, porque 6 − 3 ≠ 1."
             ],
             "answer": 0,
-            "explanation": "Para la primera ecuación solo se verifica la suma."
+            "explanation": "Sustituye x = 6 y y = 3 en la primera ecuación: 6 + 3 = 9, así que sí la cumple. La otra opción mezcla la segunda ecuación, pero aquí solo preguntan por la primera."
           },
           {
             "prompt": "¿Qué par resuelve el sistema completo?",
@@ -1241,7 +1415,7 @@
               "(5, 4)"
             ],
             "answer": 1,
-            "explanation": "Sumar las dos ecuaciones da 2x = 10. Entonces x = 5 y y = 4. El otro par solo cumple la primera."
+            "explanation": "Suma las dos ecuaciones: (x + y) + (x − y) = 9 + 1 → 2x = 10 → x = 10/2 = 5. Luego sustituye x = 5 en x + y = 9: 5 + y = 9 → y = 9 − 5 = 4. El par (6, 3) solo cumple la suma, no la resta (6 − 3 = 3 ≠ 1)."
           }
         ]
       },
@@ -1254,8 +1428,8 @@
           "(9, 9)"
         ],
         "answer": 0,
-        "explanation": "Las condiciones son f + n = 18 y f − n = 4. Al sumarlas se obtiene 2f = 22. Así, f = 11 y n = 7.",
-        "hint": "La cantidad que prefiere fútbol debe ser mayor.",
+        "explanation": "Traduce las condiciones: f + n = 18 y f − n = 4. Al sumarlas se cancela n: 2f = 18 + 4 = 22 → f = 22/2 = 11. Luego n = 18 − 11 = 7, así que el par (f, n) es (11, 7). Cuidado con (7, 11): invierte el orden y pone más en natación que en fútbol; (12, 6) da diferencia 6, no 4.",
+        "hint": "Escribe las dos pistas como ecuaciones: f + n = 18 y f − n = 4, y luego súmalas para eliminar n.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1267,18 +1441,26 @@
           "(5, 3)"
         ],
         "answer": 2,
-        "explanation": "Con x = 3 y y = 5, se obtiene 3 + 2(5) = 13 y 3(3) − 5 = 4. Los pares (5, 4) y (2, 2) solo cumplen una ecuación cada uno.",
-        "hint": "Sustituye los dos valores del par en ambas ecuaciones.",
+        "explanation": "Sustituye x = 3 y y = 5 en ambas ecuaciones: en la primera, 3 + 2(5) = 3 + 10 = 13; en la segunda, 3(3) − 5 = 9 − 5 = 4. Las dos se cumplen. En cambio, (5, 4) cumple 5 + 2(4) = 13 pero falla 3(5) − 4 = 11 ≠ 4, y (2, 2) solo cumple la segunda (3(2) − 2 = 4).",
+        "hint": "Despeja y de la segunda ecuación (y = 3x − 4) y sustitúyela en la primera, o prueba las opciones en ambas ecuaciones.",
         "difficulty": "base"
       }
     },
     {
       "id": "paralelas-o-coincidentes",
       "title": "Rectas que cruzan, paralelas o coincidentes",
+      "intuition": "Piensa en dos rectas dibujadas en el plano: si tienen distinta inclinación, tarde o temprano chocan en un solo punto. Si tienen la misma inclinación, o avanzan como vías de tren sin tocarse jamás, o están dibujadas una encima de la otra compartiendo todos sus puntos.",
       "points": [
-        "Las rectas que se cruzan tienen un punto común. Las rectas paralelas distintas no tienen ninguno. Las rectas coincidentes comparten todos sus puntos.",
-        "Si al eliminar una variable obtienes una igualdad imposible, no hay solución. Si las dos ecuaciones de rectas son equivalentes, hay infinitas soluciones."
+        "Lleva ambas ecuaciones a la forma y = mx + b (o simplifica sus coeficientes) para comparar su pendiente m y su corte b.",
+        "Pendientes distintas significan una única solución; misma pendiente y distinto corte significan rectas paralelas sin solución.",
+        "Misma pendiente y mismo corte (ecuaciones equivalentes) significan la misma recta e infinitas soluciones."
       ],
+      "quickTest": "Antes de resolver nada, divide una ecuación por un factor común si puedes: si queda idéntica a la otra hay infinitas soluciones; si solo cambia el término independiente, no hay ninguna.",
+      "contrast": {
+        "wrong": "Ver que y = 3x + 1 y y = 3x − 2 tienen la misma pendiente 3 y concluir que tienen infinitas soluciones.",
+        "right": "Igualar: 3x + 1 = 3x − 2 → 1 = −2 (imposible), así que son paralelas y tienen 0 soluciones.",
+        "why": "Para cualquier x, 3x + 1 siempre queda 3 unidades arriba de 3x − 2; nunca pueden valer lo mismo."
+      },
       "example": {
         "prompt": "Usa como primera ecuación y = 3x + 1. Compara qué pasa si la segunda es y = 3x − 2 o 2y = 6x + 2.",
         "steps": [
@@ -1289,7 +1471,7 @@
               "Ninguna"
             ],
             "answer": 1,
-            "explanation": "Las pendientes son iguales y los cortes con el eje y son distintos. Las rectas son paralelas."
+            "explanation": "Al comparar y = 3x + 1 con y = 3x − 2, ambas tienen pendiente m = 3, pero sus cortes con el eje y son 1 y −2. Si igualas 3x + 1 = 3x − 2 obtienes 1 = −2, lo cual es imposible: las rectas son paralelas y no tienen ninguna solución."
           },
           {
             "prompt": "¿Cuántas soluciones hay con 2y = 6x + 2 como segunda ecuación?",
@@ -1298,7 +1480,7 @@
               "Una"
             ],
             "answer": 0,
-            "explanation": "Al dividir entre 2 obtienes la primera ecuación. Las dos rectas coinciden por completo."
+            "explanation": "Divide toda la ecuación 2y = 6x + 2 entre 2: (2y)/2 = (6x + 2)/2 → y = 3x + 1. Queda exactamente igual que la primera ecuación, así que son la misma recta y comparten infinitas soluciones."
           }
         ]
       },
@@ -1311,8 +1493,8 @@
           "Una"
         ],
         "answer": 3,
-        "explanation": "Las pendientes son diferentes. Ambas rectas pasan por (0, 3), su único punto común.",
-        "hint": "Compara las pendientes y los cortes con el eje y.",
+        "explanation": "En y = 2x + 3 la pendiente es 2; en y = −x + 3 la pendiente es −1. Como las pendientes son distintas, las rectas se cruzan en un único punto. Al igualar 2x + 3 = −x + 3 → 3x = 0 → x = 0 y y = 3, su único punto común es (0, 3). Dos rectas distintas nunca se cruzan en dos puntos.",
+        "hint": "Fíjate primero en los números que multiplican a x en ambas ecuaciones: ¿son iguales o distintos?",
         "difficulty": "base"
       },
       "followUp": {
@@ -1324,8 +1506,8 @@
           "Son coincidentes y tienen infinitos puntos comunes."
         ],
         "answer": 3,
-        "explanation": "La primera ecuación se reduce a 2x − y = 3, igual que la segunda. Como describen la misma recta, comparten todos sus puntos.",
-        "hint": "Divide la primera ecuación entre 2 y compárala con la segunda.",
+        "explanation": "Divide toda la primera ecuación 4x − 2y = 6 entre 2: (4x)/2 − (2y)/2 = 6/2 → 2x − y = 3. Es idéntica a la segunda ecuación, así que representan la misma recta y son coincidentes con infinitos puntos comunes. No son paralelas distintas porque el término independiente también coincidió.",
+        "hint": "Todos los coeficientes de 4x − 2y = 6 son pares; divídelos entre 2 y compárala con 2x − y = 3.",
         "difficulty": "base"
       }
     }
@@ -1334,10 +1516,18 @@
     {
       "id": "igualdad-o-suplemento",
       "title": "Ángulos iguales y suplementarios",
+      "intuition": "Cuando una recta diagonal corta dos calles paralelas, el cruce de arriba y el de abajo son copias exactas: solo existen dos tamaños de ángulo en toda la figura, uno agudo y uno obtuso. Cualquier par del mismo tipo mide igual, y uno de cada tipo completa una línea recta de 180°.",
       "points": [
-        "Los ángulos opuestos por el vértice son iguales. Dos ángulos adyacentes sobre una línea recta suman 180°. Una vuelta completa mide 360° y un ángulo recto mide 90°.",
-        "Si una secante corta paralelas, los correspondientes y los alternos son iguales. Los interiores del mismo lado de la secante suman 180°."
+        "En un cruce simple, los opuestos por el vértice miden igual y los vecinos sobre la misma recta suman 180°.",
+        "Con paralelas cortadas por una secante, los correspondientes y los alternos (internos o externos) tienen la misma medida.",
+        "Los ángulos interiores del mismo lado de la secante son suplementarios: resta el dato conocido de 180°."
       ],
+      "quickTest": "En paralelas con secante, mira si los dos ángulos se ven ambos abiertos (obtusos) o ambos cerrados (agudos): si coinciden, son iguales; si uno es agudo y otro obtuso, suman 180°.",
+      "contrast": {
+        "wrong": "Pensar que el ángulo interior del mismo lado de la secante mide igual que 58°.",
+        "right": "Interior del mismo lado = 180° − 58° = 122°.",
+        "why": "Uno es agudo (58°) y el otro es obtuso (122°); juntos completan 180°, no son una copia idéntica."
+      },
       "example": {
         "prompt": "Una secante corta dos rectas paralelas. Uno de los ángulos interiores mide 116°.",
         "steps": [
@@ -1348,7 +1538,7 @@
               "116°"
             ],
             "answer": 1,
-            "explanation": "Los alternos internos están entre las paralelas, en lados opuestos de la secante. Tienen la misma medida."
+            "explanation": "Los alternos internos quedan entre las paralelas y en lados contrarios de la secante, y siempre tienen la misma medida. Como el ángulo dado mide 116°, su alterno interno también mide 116° (64° sería su suplemento)."
           },
           {
             "prompt": "¿Cuánto mide el interior del mismo lado de la secante en el otro cruce?",
@@ -1357,7 +1547,7 @@
               "116°"
             ],
             "answer": 0,
-            "explanation": "Es suplementario de 116°. Resta 116° de 180° para obtener 64°."
+            "explanation": "Los dos ángulos interiores del mismo lado de la secante son suplementarios, así que suman 180°. Entonces el otro ángulo mide 180° − 116° = 64°."
           }
         ]
       },
@@ -1370,8 +1560,8 @@
           "321°"
         ],
         "answer": 1,
-        "explanation": "Los dos ángulos forman un ángulo llano: 180° − 39° = 141°.",
-        "hint": "Usa la suma de un ángulo llano.",
+        "explanation": "Dos ángulos adyacentes sobre una línea recta forman un ángulo llano de 180°. Restamos: 180° − 39° = 141°. Ojo con los distractores: 51° sale de restar a 90° (complementario), 321° de restar a 360°, y 39° sería el opuesto por el vértice.",
+        "hint": "Una línea recta completa mide 180°; réstale 39° para hallar el ángulo vecino.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1383,18 +1573,26 @@
           "148°"
         ],
         "answer": 1,
-        "explanation": "Los ángulos suman 180°. El ángulo que falta mide 180° − 58° = 122°.",
-        "hint": "Los dos ángulos interiores del mismo lado forman una pareja suplementaria.",
+        "explanation": "Los ángulos interiores del mismo lado de la secante entre paralelas suman 180°. Calculamos 180° − 58° = 122°. El valor 58° correspondería al alterno interno o correspondiente, y 32° viene de restar a 90° en vez de 180°.",
+        "hint": "Los dos ángulos interiores del mismo lado no son iguales: juntos suman 180°.",
         "difficulty": "base"
       }
     },
     {
       "id": "interior-y-exterior",
       "title": "Ángulo interior o exterior de un triángulo",
+      "intuition": "Si recortas las tres esquinas de cualquier triángulo de papel y las juntas por la punta, siempre forman una línea recta de 180°. Por eso, al prolongar un lado, el ángulo exterior de esa esquina tiene que valer exactamente lo mismo que los otros dos interiores juntos.",
       "points": [
-        "Los tres ángulos interiores suman 180°. Un ángulo exterior equivale a la suma de los dos interiores no adyacentes.",
-        "Por sus ángulos, un triángulo es acutángulo si todos son agudos, rectángulo si tiene un ángulo recto y obtusángulo si tiene uno obtuso. Por sus lados es equilátero, isósceles o escaleno."
+        "Para hallar el tercer ángulo interior, suma los dos conocidos y réstalo de 180°.",
+        "Para hallar un ángulo exterior, suma directamente los dos ángulos interiores que no están pegados a él (o haz 180° menos su interior vecino).",
+        "Clasifica por el ángulo más grande: si todos son menores a 90° es acutángulo; si uno mide 90° es rectángulo; si uno supera 90° es obtusángulo."
       ],
+      "quickTest": "Antes de terminar, verifica que los tres ángulos interiores sumen exactamente 180° y que el exterior sea mayor que cada interior lejano por separado.",
+      "contrast": {
+        "wrong": "En un triángulo con ángulos de 42° y 67°, calcular 180° − (42° + 67°) = 71° y responder 71° como ángulo exterior.",
+        "right": "Ángulo exterior = 42° + 67° = 109° (o bien 180° − 71° = 109°).",
+        "why": "71° es el tercer ángulo interior; el exterior está afuera del triángulo y completa los 180° con 71°: 71° + 109° = 180°."
+      },
       "example": {
         "prompt": "Dos ángulos interiores de un triángulo miden 34° y 62°. Busca el interior del tercer vértice y el exterior junto a él.",
         "steps": [
@@ -1405,7 +1603,7 @@
               "96°"
             ],
             "answer": 0,
-            "explanation": "Resta 34° y 62° de 180°. El interior faltante mide 84°."
+            "explanation": "Primero suma los dos ángulos dados: 34° + 62° = 96°. Ahora réstalos de 180° para obtener el tercer ángulo interior: 180° − 96° = 84°."
           },
           {
             "prompt": "¿Cuánto mide el ángulo exterior junto al ángulo de 84°?",
@@ -1414,7 +1612,7 @@
               "96°"
             ],
             "answer": 1,
-            "explanation": "El exterior es 34° + 62° = 96°. También se obtiene con 180° − 84°."
+            "explanation": "El ángulo exterior junto a 84° completa una línea recta con él: 180° − 84° = 96°. También sale directo sumando los dos interiores no adyacentes: 34° + 62° = 96°."
           }
         ]
       },
@@ -1427,8 +1625,8 @@
           "Equilátero"
         ],
         "answer": 0,
-        "explanation": "Los dos ángulos conocidos suman 90°. El ángulo z mide 90°, así que el triángulo es rectángulo.",
-        "hint": "Resta la suma de los ángulos conocidos de 180°.",
+        "explanation": "Sumamos los dos ángulos conocidos: 28° + 62° = 90°. Luego hallamos el tercero: z = 180° − 90° = 90°. Como tiene un ángulo recto de 90°, el triángulo es rectángulo (no te quedes solo viendo que 28° y 62° son agudos).",
+        "hint": "Suma 28° + 62° y réstalo de 180° para descubrir cuánto mide z.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1440,8 +1638,8 @@
           "109°"
         ],
         "answer": 3,
-        "explanation": "El exterior mide 42° + 67° = 109°. El tercer ángulo interior mide 71°, y la suma de 71° y 109° es 180°.",
-        "hint": "Suma los dos ángulos interiores que no son adyacentes al exterior.",
+        "explanation": "El ángulo exterior es igual a la suma de los dos interiores no adyacentes: 42° + 67° = 109°. Si lo haces en dos pasos, el tercer interior mide 180° − 109° = 71° y su exterior es 180° − 71° = 109°. Cuidado: 71° es el ángulo interior, no el exterior.",
+        "hint": "El ángulo exterior que te piden vale lo mismo que la suma de los otros dos ángulos interiores: 42° y 67°.",
         "difficulty": "base"
       }
     }
@@ -1450,10 +1648,18 @@
     {
       "id": "forma-y-tamano",
       "title": "Semejanza y congruencia",
+      "intuition": "Dos triángulos semejantes son como una foto y su versión con zoom: los ángulos no se deforman y todos los lados se estiran o encogen con el mismo factor. Si además el factor de zoom es 1, tienen exactamente el mismo tamaño y son congruentes.",
       "points": [
-        "Los triángulos semejantes tienen la misma forma. Sus ángulos correspondientes son iguales y sus lados correspondientes guardan una razón constante. Dos pares de ángulos iguales bastan para probar semejanza.",
-        "Los congruentes tienen la misma forma y tamaño. Tres pares de lados iguales bastan para probar congruencia. También bastan dos lados y el ángulo comprendido."
+        "Empareja los vértices y lados en el mismo orden en que aparecen escritos (en △MNO ∼ △JKL, MN va con JK y NO va con KL).",
+        "Calcula la razón de escala dividiendo un lado de la figura destino entre su lado correspondiente en la figura origen.",
+        "Multiplica el lado conocido por esa razón para hallar el faltante; si los tres lados son iguales (razón 1), los triángulos son congruentes."
       ],
+      "quickTest": "Si el segundo triángulo tiene lados más grandes que el primero, tu resultado también debe ser mayor que el lado correspondiente; si te salió menor, invertiste la fracción.",
+      "contrast": {
+        "wrong": "En △MNO ∼ △JKL con MN = 9, JK = 15 y NO = 12, sumar la diferencia (15 − 9 = 6) y hacer KL = 12 + 6 = 18.",
+        "right": "Factor de escala = 15/9 = 5/3 → KL = 12 × (5/3) = 60/3 = 20 cm.",
+        "why": "La semejanza multiplica todos los lados por la misma razón, no les suma la misma cantidad; 18/12 = 3/2 ≠ 5/3."
+      },
       "example": {
         "prompt": "Compara un triángulo de lados 5, 5 y 6 cm con otro de lados 10, 10 y 12 cm. Después considera qué cambia si los dos tienen lados 5, 5 y 6 cm.",
         "steps": [
@@ -1464,7 +1670,7 @@
               "Es congruente porque los dos son isósceles."
             ],
             "answer": 0,
-            "explanation": "Cada lado del segundo mide el doble de su correspondiente. Las medidas no son iguales."
+            "explanation": "Compara cada lado del segundo con el primero: 10/5 = 2, 10/5 = 2 y 12/6 = 2. Como todos se multiplicaron por 2, tienen la misma forma pero distinto tamaño, así que son semejantes y no congruentes."
           },
           {
             "prompt": "¿Qué relación adicional garantiza tener los tres pares de lados iguales?",
@@ -1473,7 +1679,7 @@
               "Congruencia."
             ],
             "answer": 1,
-            "explanation": "Los tres pares iguales garantizan el mismo tamaño y la misma forma."
+            "explanation": "Si los tres pares de lados tienen exactamente las mismas medidas (5, 5 y 6 cm en ambos), la razón es 1: comparten forma y tamaño, lo que garantiza congruencia (criterio LLL)."
           }
         ]
       },
@@ -1486,8 +1692,8 @@
           "16 cm"
         ],
         "answer": 2,
-        "explanation": "La razón del segundo al primero es 15/9 = 5/3. Multiplica el lado correspondiente NO por 5/3: 12 × 5/3 = 20.",
-        "hint": "Empareja los lados según el orden de los vértices.",
+        "explanation": "Por el orden de los vértices en △MNO ∼ △JKL, MN corresponde a JK y NO corresponde a KL. La razón del segundo al primero es JK/MN = 15/9 = 5/3. Multiplicamos: KL = 12 × (5/3) = 60/3 = 20 cm. Cuidado con 18 cm (sale de sumar 6 en vez de multiplicar) y 7.2 cm (sale de multiplicar por la razón invertida 9/15).",
+        "hint": "Divide JK entre MN (15/9) para hallar el factor de escala y multiplícalo por NO = 12.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1499,18 +1705,26 @@
           "No son semejantes porque sus lados correspondientes tienen medidas distintas."
         ],
         "answer": 1,
-        "explanation": "Los cocientes 9/6, 12/8 y 15/10 valen 3/2. La razón constante prueba semejanza. Sus lados tienen distinta longitud y por eso no son congruentes.",
-        "hint": "Divide cada lado del segundo triángulo entre el lado correspondiente del primero.",
+        "explanation": "Dividimos cada lado del segundo triángulo entre su correspondiente del primero: 9/6 = 3/2, 12/8 = 3/2 y 15/10 = 3/2. Como las tres razones son iguales a 3/2, los triángulos son semejantes con esa razón. No son congruentes porque sus longitudes no coinciden.",
+        "hint": "Empareja de menor a mayor (6 con 9, 8 con 12, 10 con 15) y simplifica cada división.",
         "difficulty": "base"
       }
     },
     {
       "id": "sumar-o-restar-cuadrados",
       "title": "Pitágoras para una hipotenusa o un cateto",
+      "intuition": "Si construyes un cuadrado sobre cada lado de un triángulo rectángulo, el área del cuadrado grande (sobre la hipotenusa) siempre equivale a la suma de las áreas de los dos cuadrados chicos. Por eso la hipotenusa siempre es el lado más largo y se halla sumando cuadrados, mientras que un cateto se halla restando.",
       "points": [
-        "En un triángulo rectángulo, a² + b² = c². La hipotenusa c está frente al ángulo recto. Suma los cuadrados de los catetos si buscas la hipotenusa. Resta si buscas un cateto.",
-        "Para un triángulo 45°–45°–90°, los catetos son iguales y la hipotenusa mide √2 veces un cateto. Para uno 30°–60°–90°, la razón de lados es 1 : √3 : 2, del menor al mayor."
+        "Localiza primero el ángulo de 90°: el lado que está justo enfrente es la hipotenusa c, y los otros dos son los catetos a y b.",
+        "Si buscas la hipotenusa, suma cuadrados y saca raíz: c = √(a² + b²); si buscas un cateto, resta al cuadrado mayor: a = √(c² − b²).",
+        "Recuerda los atajos rápidos: en un triángulo 45°–45°–90° la hipotenusa vale cateto × √2, y en uno 30°–60°–90° los lados siguen la razón 1 : √3 : 2."
       ],
+      "quickTest": "Revisa el tamaño final: la hipotenusa debe ser estrictamente mayor que cada cateto, pero menor que la suma de ambos.",
+      "contrast": {
+        "wrong": "Con hipotenusa 25 y cateto 7, sumar 25² + 7² = 625 + 49 = 674 y responder √674.",
+        "right": "Falta un cateto, así que restamos: b = √(25² − 7²) = √(625 − 49) = √576 = 24.",
+        "why": "√674 es casi 26, más grande que la hipotenusa de 25, y ningún cateto puede superar a la hipotenusa."
+      },
       "example": {
         "prompt": "Compara un triángulo de catetos 7 y 24 cm con otro que tiene un cateto de 7 cm y una hipotenusa de 25 cm.",
         "steps": [
@@ -1521,7 +1735,7 @@
               "25 cm"
             ],
             "answer": 1,
-            "explanation": "Suma 7² + 24² = 625 y toma la raíz cuadrada."
+            "explanation": "Buscas la hipotenusa, así que sumas los cuadrados de los catetos: c² = 7² + 24² = 49 + 576 = 625. Al sacar raíz cuadrada obtienes c = √625 = 25 cm. (31 cm sale de sumar 7 + 24 sin elevar al cuadrado)."
           },
           {
             "prompt": "¿Cuánto mide el cateto que falta en el segundo?",
@@ -1530,7 +1744,7 @@
               "√674 cm"
             ],
             "answer": 0,
-            "explanation": "Aquí restas 7² de 25² y tomas la raíz: √576 = 24."
+            "explanation": "Ahora ya tienes la hipotenusa (25 cm) y falta un cateto, así que restas: b² = 25² − 7² = 625 − 49 = 576 → b = √576 = 24 cm. Si sumaras los cuadrados obtendrías √674, que sería mayor que la hipotenusa."
           }
         ]
       },
@@ -1543,8 +1757,8 @@
           "12 cm"
         ],
         "answer": 1,
-        "explanation": "Si ambos catetos miden a, se cumple 2a² = 144. Entonces a = √72 = 6√2 cm.",
-        "hint": "Usa que los catetos son iguales.",
+        "explanation": "Como es rectángulo isósceles, los dos catetos miden lo mismo (a). Por Pitágoras: a² + a² = 12² → 2a² = 144 → a² = 144/2 = 72 → a = √72 = √(36 × 2) = 6√2 cm. Cuidado con 12√2 cm: eso sería multiplicar por √2 en lugar de dividir entre √2, dando un cateto mayor que la hipotenusa.",
+        "hint": "Llama a a cada cateto igual y plantea a² + a² = 12², o divide la hipotenusa 12 entre √2.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1556,8 +1770,8 @@
           "√3281 cm"
         ],
         "answer": 2,
-        "explanation": "El cuadrado del lado corto es 41² − 40² = 1681 − 1600 = 81. Su longitud es √81 = 9 cm.",
-        "hint": "La diagonal es la hipotenusa. Para hallar un cateto, resta los cuadrados.",
+        "explanation": "La diagonal del rectángulo es la hipotenusa (41 cm) y el lado largo es un cateto (40 cm). Restamos cuadrados: a² = 41² − 40² = 1681 − 1600 = 81 → a = √81 = 9 cm. No olvides sacar la raíz al final (81 cm es a², no a) y no sumes los cuadrados (√3281 superaría la diagonal).",
+        "hint": "La diagonal forma la hipotenusa de un triángulo rectángulo; resta 40² a 41² y saca la raíz cuadrada.",
         "difficulty": "base"
       }
     }
@@ -1566,10 +1780,18 @@
     {
       "id": "borde-y-superficie",
       "title": "Perímetro y área de una figura",
+      "intuition": "El perímetro es como la cerca que rodea un terreno y se mide en unidades simples (cm, m); el área es el pasto que cubre el interior y se mide en cuadritos (cm², m²). Si partes un rectángulo por su diagonal obtienes dos triángulos idénticos, por eso el área del triángulo es justo la mitad: (b × h)/2.",
       "points": [
-        "El perímetro mide el borde en unidades de longitud. En figuras compuestas cuenta solo los lados del contorno. El área mide la superficie en unidades cuadradas.",
-        "Para el área de un rectángulo o paralelogramo, multiplica la base por la altura perpendicular. Para un triángulo, divide ese producto entre 2. Para un trapecio usa (B + b)h/2."
+        "Identifica qué te piden: para perímetro suma solo los tramos del borde exterior; para área cuenta la superficie interior en unidades cuadradas.",
+        "Usa las fórmulas con altura perpendicular: rectángulo o paralelogramo b × h, triángulo (b × h)/2 y trapecio ((B + b)h)/2.",
+        "En figuras con recortes o partes faltantes, calcula la figura completa y resta el pedazo que se quita."
       ],
+      "quickTest": "Mira las unidades de las opciones: cm o m siempre hablan de borde (perímetro), mientras que cm² o m² hablan de superficie (área).",
+      "contrast": {
+        "wrong": "Calcular el área de un triángulo de base 8 cm y altura 5 cm como 8 × 5 = 40 cm².",
+        "right": "Área del triángulo = (8 × 5)/2 = 40/2 = 20 cm².",
+        "why": "40 cm² es el área del rectángulo completo de 8 × 5; el triángulo ocupa exactamente la mitad."
+      },
       "example": {
         "prompt": "Una placa rectangular mide 8 cm por 5 cm. Se la corta a lo largo de una diagonal para obtener dos triángulos.",
         "steps": [
@@ -1580,7 +1802,7 @@
               "26 cm"
             ],
             "answer": 1,
-            "explanation": "Suma los cuatro lados: 8 + 5 + 8 + 5 = 26 cm."
+            "explanation": "El contorno es el perímetro de la placa rectangular: suma los cuatro lados, 8 + 5 + 8 + 5 = 26 cm (o 2(8 + 5) = 26 cm). El valor 40 corresponde al área (8 × 5), no al borde."
           },
           {
             "prompt": "¿Cuál es el área de uno de los triángulos?",
@@ -1589,7 +1811,7 @@
               "40 cm²"
             ],
             "answer": 0,
-            "explanation": "Cada triángulo ocupa la mitad del rectángulo: 8 × 5 ÷ 2 = 20 cm²."
+            "explanation": "La placa completa tiene área 8 × 5 = 40 cm². Al cortarla por la diagonal se forman dos triángulos iguales, así que cada uno mide (8 × 5)/2 = 40/2 = 20 cm²."
           }
         ]
       },
@@ -1602,8 +1824,8 @@
           "56 cm²"
         ],
         "answer": 3,
-        "explanation": "Resta el área del cuadrado al área del rectángulo: 9 × 8 − 4² = 56 cm².",
-        "hint": "Calcula por separado las dos áreas.",
+        "explanation": "Primero calcula el área de la lámina completa: 9 × 8 = 72 cm². Luego el área del cuadrado recortado: 4² = 4 × 4 = 16 cm². Al restar queda 72 − 16 = 56 cm². Cuidado con 68 cm²: eso resta 4 en vez de 4² = 16.",
+        "hint": "Calcula el área del rectángulo (9 × 8) y réstale el área del cuadrado (4 × 4).",
         "difficulty": "base"
       },
       "followUp": {
@@ -1615,18 +1837,26 @@
           "42 m"
         ],
         "answer": 0,
-        "explanation": "El perímetro es 2(11 + 4) = 30 m. Se dejan 2 m libres, así que se necesitan 28 m de cerca.",
-        "hint": "Calcula el perímetro del rectángulo y después resta el ancho de la entrada.",
+        "explanation": "El perímetro total del jardín es 2(11 + 4) = 2 × 15 = 30 m. Como se deja libre una entrada de 2 m, restamos: 30 − 2 = 28 m. Ojo con 42 m: eso mezcla el área (11 × 4 = 44) menos 2, en vez del perímetro.",
+        "hint": "Suma los cuatro lados del jardín (11 + 4 + 11 + 4) y al resultado réstale los 2 m de la entrada.",
         "difficulty": "base"
       }
     },
     {
       "id": "arco-y-sector",
       "title": "Longitud del arco y área del sector",
+      "intuition": "Un sector circular es una rebanada de pizza y su arco es la orilla de esa rebanada. Como el círculo completo gira 360°, un ángulo central θ toma exactamente la fracción θ/360 tanto del borde completo (2πr) como de la superficie completa (πr²).",
       "points": [
-        "La circunferencia mide 2πr o πd. El área del círculo es πr². El diámetro d es el doble del radio r.",
-        "Para un ángulo central θ, la fracción del círculo es θ/360. Multiplica por la circunferencia para hallar la longitud del arco. Multiplica por el área para hallar la superficie del sector."
+        "Si el problema te da el diámetro d, divídelo entre 2 de inmediato para obtener el radio r = d/2.",
+        "Simplifica la fracción del giro θ/360 (por ejemplo, 90/360 = 1/4, 60/360 = 1/6, 45/360 = 1/8).",
+        "Multiplica esa fracción por 2πr (o πd) si buscas el arco, o por πr² si buscas el área del sector."
       ],
+      "quickTest": "Verifica dos cosas antes de elegir: ¿usaste el radio r en πr² (y no el diámetro)? ¿Tu unidad coincide (cm para arco, cm² para sector)?",
+      "contrast": {
+        "wrong": "En un círculo de diámetro 12 m y sector de 60°, usar d = 12 en πr²: (60/360) × π(12²) = (1/6) × 144π = 24π m².",
+        "right": "Primero r = 12/2 = 6 m → área = (60/360) × π(6²) = (1/6) × 36π = 6π m².",
+        "why": "Usar el diámetro en vez del radio duplica el radio y cuadruplica el área (24π es cuatro veces 6π)."
+      },
       "example": {
         "prompt": "Considera un círculo de radio 10 cm y un ángulo central de 90°.",
         "steps": [
@@ -1637,7 +1867,7 @@
               "25π cm"
             ],
             "answer": 0,
-            "explanation": "El arco mide un cuarto de la circunferencia: 20π ÷ 4 = 5π cm."
+            "explanation": "Con r = 10 cm, la circunferencia completa mide 2π(10) = 20π cm. El ángulo de 90° es 90/360 = 1/4 del círculo, así que el arco mide (1/4)(20π) = 5π cm. (25π corresponde al área del sector, no al arco)."
           },
           {
             "prompt": "¿Cuánto mide el área del sector?",
@@ -1646,7 +1876,7 @@
               "25π cm²"
             ],
             "answer": 1,
-            "explanation": "El área del sector es un cuarto de 100π cm²: 25π cm²."
+            "explanation": "El área total del círculo es πr² = π(10²) = 100π cm². Multiplicamos por la fracción del sector: (90/360)(100π) = (1/4)(100π) = 25π cm²."
           }
         ]
       },
@@ -1659,8 +1889,8 @@
           "36π m²"
         ],
         "answer": 2,
-        "explanation": "El radio es 6 m y el círculo mide 36π m². El sector es un sexto del círculo, así que mide 6π m².",
-        "hint": "Usa πr² y después multiplica por 60/360.",
+        "explanation": "Como el diámetro es 12 m, el radio es r = 12/2 = 6 m. El área del círculo completo es πr² = π(6²) = 36π m². La fracción del sector es 60/360 = 1/6, así que su área es (1/6)(36π) = 6π m². Cuidado con 24π m² (usa 12 en vez de 6) y 2π m² (calcula la longitud del arco, no el área).",
+        "hint": "Divide el diámetro 12 entre 2 para hallar el radio, calcula πr² y divídelo entre 6 (porque 60/360 = 1/6).",
         "difficulty": "base"
       },
       "followUp": {
@@ -1672,8 +1902,8 @@
           "24π cm"
         ],
         "answer": 1,
-        "explanation": "La circunferencia mide 24π cm. Como 45/360 = 1/8, el arco mide 24π/8 = 3π cm.",
-        "hint": "El arco ocupa 45/360 de la circunferencia. Halla la circunferencia con πd.",
+        "explanation": "Con diámetro d = 24 cm, la circunferencia completa mide πd = 24π cm. La fracción del ángulo es 45/360 = 1/8. Multiplicamos: (1/8)(24π) = 24π/8 = 3π cm. El distractor 6π cm corresponde a 90° (1/4), no a 45°.",
+        "hint": "La circunferencia completa es 24π cm; simplifica 45/360 para saber qué parte de 24π te toca.",
         "difficulty": "base"
       }
     }
@@ -1682,10 +1912,18 @@
     {
       "id": "bases-y-vertice",
       "title": "Prismas, cilindros, pirámides y conos",
+      "intuition": "Imagina cómo se construye cada sólido: si deslizas una figura plana hacia arriba manteniendo la misma forma de principio a fin, obtienes dos bases idénticas (prisma si es polígono, cilindro si es círculo). Si en cambio jalas todos los bordes hacia un solo punto en la cima, terminas con una sola base y un vértice (pirámide o cono).",
       "points": [
-        "Un prisma tiene dos bases poligonales paralelas y congruentes. Un cilindro circular tiene dos bases circulares congruentes.",
-        "Una pirámide tiene una base poligonal y caras triangulares que se unen en un vértice. Un cono circular tiene una base circular y un vértice. Una esfera no tiene caras planas."
+        "Cuenta cuántas bases paralelas tiene el sólido: dos bases iguales indican prisma o cilindro; una sola base que remata en punta indica pirámide o cono.",
+        "Mira la forma de la base: si es un polígono (triángulo, cuadrado, pentágono) es prisma o pirámide; si es circular, es cilindro o cono.",
+        "Si no tiene ninguna cara plana ni vértices y toda su superficie es curva, es una esfera."
       ],
+      "quickTest": "Haz dos preguntas rápidas: ¿dos bases o una punta? ¿base con lados rectos o base redonda? Eso clasifica el sólido al instante.",
+      "contrast": {
+        "wrong": "Llamar prisma pentagonal a un sólido con una base pentagonal y cinco caras triangulares que se juntan en un vértice.",
+        "right": "1 base poligonal + caras triangulares en un vértice = pirámide pentagonal.",
+        "why": "Un prisma pentagonal tendría dos pentágonos paralelos y cinco caras rectangulares, nunca una sola punta."
+      },
       "example": {
         "prompt": "Compara dos sólidos. El primero tiene dos bases cuadradas paralelas y congruentes. El segundo tiene una base cuadrada y cuatro caras triangulares que se unen en un vértice.",
         "steps": [
@@ -1696,7 +1934,7 @@
               "Pirámide de base cuadrada."
             ],
             "answer": 0,
-            "explanation": "Las dos bases congruentes y paralelas identifican un prisma."
+            "explanation": "El primer sólido tiene dos bases cuadradas paralelas y congruentes. Tener dos bases poligonales iguales define a un prisma (en este caso, prisma de base cuadrada), no a una pirámide."
           },
           {
             "prompt": "¿Cuál es el segundo sólido?",
@@ -1705,7 +1943,7 @@
               "Pirámide de base cuadrada."
             ],
             "answer": 1,
-            "explanation": "La base es un polígono. Las caras triangulares se juntan en un vértice."
+            "explanation": "El segundo sólido tiene una sola base cuadrada (un polígono) y cuatro caras triangulares que convergen en un vértice. Eso corresponde a una pirámide de base cuadrada; el cono tendría base circular."
           }
         ]
       },
@@ -1718,8 +1956,8 @@
           "Esfera."
         ],
         "answer": 0,
-        "explanation": "El cilindro tiene dos bases circulares. El cono tiene una y la esfera ninguna.",
-        "hint": "Cuenta las bases e identifica su forma.",
+        "explanation": "Un cilindro circular tiene exactamente dos bases circulares congruentes y paralelas unidas por una superficie lateral curva. El cono solo tiene una base circular, el prisma triangular tiene bases triangulares y la esfera no tiene bases planas.",
+        "hint": "Descarta primero los sólidos que no tienen bases redondas y luego elige el que tiene dos bases, no una.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1731,18 +1969,26 @@
           "Cilindro circular"
         ],
         "answer": 0,
-        "explanation": "Una base poligonal y caras triangulares que se unen en un vértice forman una pirámide. La base de cinco lados la hace pentagonal.",
-        "hint": "Cuenta las bases y observa la forma de la base.",
+        "explanation": "Al tener una sola base poligonal y caras triangulares que se reúnen en un vértice, el sólido es una pirámide. Como esa base tiene cinco lados (pentágono), se llama pirámide pentagonal. Un prisma pentagonal tendría dos bases pentagonales.",
+        "hint": "Fíjate en dos pistas: termina en un solo vértice (pirámide) y su base es un pentágono.",
         "difficulty": "base"
       }
     },
     {
       "id": "base-por-altura",
       "title": "Volumen con la misma base y altura",
+      "intuition": "Piensa en apilar monedas o tarjetas idénticas una sobre otra: el espacio total que ocupan es el área de una capa (B) multiplicada por cuánta altura (h) apilaste. Si el sólido se va cerrando hasta un solo vértice (pirámide o cono), exactamente tres de esos recipientes llenan un prisma o cilindro con la misma base y altura, por eso se divide entre 3.",
       "points": [
-        "Con área de base B y altura perpendicular h, el prisma o cilindro tiene volumen Bh. La pirámide o el cono tiene volumen Bh/3. La esfera usa 4πr³/3.",
-        "Usa la misma unidad para las longitudes antes de calcular el volumen. Por ejemplo, 1 m³ = 1 000 000 cm³."
+        "Calcula primero el área de la base B (por ejemplo, πr² si es círculo) asegurándote de que todas las medidas estén en la misma unidad.",
+        "Multiplica B × h para un prisma o un cilindro; para una pirámide o un cono, divide ese producto entre 3: (Bh)/3.",
+        "Para una esfera de radio r, usa la fórmula (4πr³)/3 y expresa siempre el resultado en unidades cúbicas (cm³, m³)."
       ],
+      "quickTest": "Si el sólido termina en punta (cono o pirámide), pregúntate de inmediato: ¿ya dividí entre 3?",
+      "contrast": {
+        "wrong": "Calcular el volumen de un cono de radio 6 cm y altura 5 cm como V = π(6²)(5) = 180π cm³.",
+        "right": "V = (πr²h)/3 = (π × 36 × 5)/3 = 180π/3 = 60π cm³.",
+        "why": "180π cm³ es el volumen del cilindro completo; el cono ocupa exactamente un tercio de ese espacio."
+      },
       "example": {
         "prompt": "Un prisma y una pirámide tienen bases con área de 20 cm² y alturas perpendiculares de 9 cm.",
         "steps": [
@@ -1753,7 +1999,7 @@
               "180 cm³"
             ],
             "answer": 1,
-            "explanation": "El prisma tiene volumen Bh = 20 × 9 = 180 cm³."
+            "explanation": "Para un prisma el volumen es área de la base por altura: V = B × h = 20 × 9 = 180 cm³. El valor 60 cm³ corresponde a la pirámide, no al prisma."
           },
           {
             "prompt": "¿Cuál es el volumen de la pirámide?",
@@ -1762,7 +2008,7 @@
               "180 cm³"
             ],
             "answer": 0,
-            "explanation": "La pirámide tiene un tercio de ese volumen: 20 × 9 ÷ 3 = 60 cm³."
+            "explanation": "La pirámide tiene la misma base y altura que el prisma, así que ocupa exactamente un tercio de su volumen: V = (20 × 9)/3 = 180/3 = 60 cm³."
           }
         ]
       },
@@ -1775,8 +2021,8 @@
           "60π cm³"
         ],
         "answer": 3,
-        "explanation": "Su base tiene área de 36π cm². Multiplica por 5 cm y divide entre 3.",
-        "hint": "Usa un tercio del volumen de un cilindro de igual base y altura.",
+        "explanation": "Primero halla el área de la base circular: B = πr² = π(6²) = 36π cm². Como es un cono, divide entre 3: V = (36π × 5)/3 = 180π/3 = 60π cm³. Cuidado con 180π cm³ (olvida dividir entre 3) y con 30π cm³ (usa 6 en vez de 6² = 36).",
+        "hint": "Calcula primero el área del círculo de la base (π × 6²), multiplícala por 5 y divide el resultado entre 3.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1788,8 +2034,8 @@
           "84 cm³"
         ],
         "answer": 3,
-        "explanation": "El volumen del prisma es 18 × 7 = 126 cm³. El de la pirámide es 126 ÷ 3 = 42 cm³. La diferencia es 84 cm³.",
-        "hint": "Calcula Bh para el prisma y Bh/3 para la pirámide antes de restar.",
+        "explanation": "El volumen del prisma es B × h = 18 × 7 = 126 cm³. El de la pirámide es un tercio: 126/3 = 42 cm³. La diferencia es 126 − 42 = 84 cm³. (Nota: 42 cm³ es el volumen de la pirámide, no cuánto más ocupa el prisma).",
+        "hint": "Saca el volumen del prisma (18 × 7), divídelo entre 3 para tener el de la pirámide y resta ambos resultados.",
         "difficulty": "base"
       }
     }
@@ -1798,10 +2044,18 @@
     {
       "id": "media-mediana-y-moda",
       "title": "Promedio, centro y frecuencia",
+      "intuition": "La media reparte todo en partes iguales, así que un solo dato gigante la jala hacia arriba; la mediana simplemente se para a la mitad de la fila ordenada y no se inmuta por valores extremos. La moda, en cambio, solo cuenta qué valor se repite más veces.",
       "points": [
-        "La media reparte el total por igual. La mediana es el dato central de la lista ordenada. Si hay dos datos centrales, usa su promedio.",
-        "La moda es el dato más frecuente. Puede haber más de una moda si varios datos comparten la frecuencia mayor. Si ningún dato se repite, se suele decir que no hay moda."
+        "Media: suma todos los datos y divide el total entre cuántos datos son.",
+        "Mediana: ordena primero la lista de menor a mayor y toma el dato de en medio; si hay una cantidad par de datos, promedia los dos centrales.",
+        "Moda: identifica el valor que aparece más veces (puede haber más de una moda o ninguna si todos salen igual)."
       ],
+      "quickTest": "Antes de señalar la mediana, verifica con la vista que la lista ya esté ordenada de menor a mayor: el examen casi siempre la da revuelta.",
+      "contrast": {
+        "wrong": "Tomar la lista 20, 4, 6, 10 tal como viene y promediar los dos de en medio: (4 + 6)/2 = 5.",
+        "right": "Ordenar primero → 4, 6, 10, 20 → promediar los dos centrales: (6 + 10)/2 = 16/2 = 8.",
+        "why": "Sin ordenar, el 20 se queda al inicio y desplaza el centro real; en 4, 6, 10, 20 los valores centrales son 6 y 10."
+      },
       "example": {
         "prompt": "Compara las medidas de los datos 2, 3, 3, 6 y 16.",
         "steps": [
@@ -1812,7 +2066,7 @@
               "6"
             ],
             "answer": 1,
-            "explanation": "La suma es 30. Al dividir entre los cinco datos, la media es 6."
+            "explanation": "Suma los cinco datos: 2 + 3 + 3 + 6 + 16 = 30. Divide entre la cantidad de datos (5): media = 30/5 = 6. Fíjate cómo el 16 jaló el promedio hasta 6, aunque la mediana y la moda sean 3."
           },
           {
             "prompt": "¿Qué valor es la moda?",
@@ -1821,7 +2075,7 @@
               "6"
             ],
             "answer": 0,
-            "explanation": "El 3 aparece dos veces. El 6 solo aparece una vez."
+            "explanation": "Cuenta cuántas veces sale cada número en 2, 3, 3, 6, 16: el 3 aparece dos veces y todos los demás aparecen solo una vez, así que la moda es 3."
           }
         ]
       },
@@ -1834,8 +2088,8 @@
           "6"
         ],
         "answer": 1,
-        "explanation": "Al ordenar obtienes 4, 6, 10 y 20. Promedia los datos centrales: (6 + 10)/2 = 8.",
-        "hint": "En una lista de cuatro datos, busca el segundo y el tercero después de ordenar.",
+        "explanation": "Primero ordena los datos de menor a mayor: 4, 6, 10, 20. Como son cuatro datos (cantidad par), promedia los dos centrales: (6 + 10)/2 = 16/2 = 8. Ojo: 10 es la media ((4 + 6 + 10 + 20)/4 = 10), no la mediana.",
+        "hint": "Reescribe 20, 4, 6 y 10 de menor a mayor y luego saca el promedio de los dos números que queden al centro.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1847,18 +2101,26 @@
           "16, 14 y 12"
         ],
         "answer": 2,
-        "explanation": "La suma de las edades es 75 y 75 ÷ 5 = 15. El dato central es 14. El valor 12 aparece más veces que los demás.",
-        "hint": "La media usa la suma. La mediana usa la posición central. La moda usa la frecuencia.",
+        "explanation": "La lista 12, 12, 14, 17, 20 ya está ordenada. Media: (12 + 12 + 14 + 17 + 20)/5 = 75/5 = 15. Mediana: el tercer dato de cinco es 14. Moda: el único valor repetido es 12. En ese orden, la respuesta es 15, 14 y 12 (cuida el orden pedido para no elegir 15, 12 y 14).",
+        "hint": "Como las edades ya están ordenadas, saca primero la mediana (el dato 3) y la moda (el repetido), y luego verifica el promedio.",
         "difficulty": "base"
       }
     },
     {
       "id": "frecuencia-y-proporcion",
       "title": "Frecuencia y parte del total",
+      "intuition": "En tablas y gráficas, cada fila o símbolo suele representar a varias personas a la vez, no solo a una. Si promedias los valores sin pesar cuántas veces ocurre cada uno, tratas igual a un grupo grande que a uno pequeño y distorsionas el resultado.",
       "points": [
-        "Lee las unidades, la escala y la clave de cada gráfica. Una barra indica una cantidad y cada símbolo de un pictograma puede valer varias unidades. El sector de un círculo muestra una proporción del total.",
-        "En una tabla de frecuencias, para hallar la media multiplica cada dato por su frecuencia antes de sumar. Divide por el total de observaciones."
+        "Lee primero la clave, las unidades y la escala (cuánto vale cada barra, cada símbolo del pictograma o el total de la encuesta).",
+        "Para la media en una tabla de frecuencias, multiplica cada dato por su frecuencia, suma esos productos y divide entre el total de observaciones.",
+        "En una gráfica circular, convierte el ángulo del sector a fracción del total con θ/360 y multiplícalo por el total de encuestados."
       ],
+      "quickTest": "Comprueba que tu denominador sea el total real de personas u observaciones, y no simplemente el número de filas o categorías.",
+      "contrast": {
+        "wrong": "Si 2 personas hicieron 1 figura y 6 personas hicieron 5 figuras, promediar (1 + 5)/2 = 3.",
+        "right": "Total de figuras = 2(1) + 6(5) = 2 + 30 = 32; total de personas = 2 + 6 = 8 → media = 32/8 = 4.",
+        "why": "Hacer (1 + 5)/2 supone que hubo la misma cantidad de personas en cada grupo, pero el grupo de 5 figuras es tres veces más grande."
+      },
       "example": {
         "prompt": "En el registro de un taller, 2 personas construyeron 1 figura y 6 personas construyeron 5 figuras.",
         "steps": [
@@ -1869,7 +2131,7 @@
               "3"
             ],
             "answer": 0,
-            "explanation": "En total se hicieron 2 × 1 + 6 × 5 = 32 figuras. Al dividir entre 8 personas, la media es 4."
+            "explanation": "Multiplica cada cantidad por su frecuencia: 2 × 1 = 2 figuras y 6 × 5 = 30 figuras, para un total de 2 + 30 = 32 figuras. Entre 2 + 6 = 8 personas, la media es 32/8 = 4. El 3 sale de promediar 1 y 5 sin tomar en cuenta las frecuencias."
           },
           {
             "prompt": "¿Qué fracción de las personas construyó 5 figuras?",
@@ -1878,7 +2140,7 @@
               "3/4"
             ],
             "answer": 1,
-            "explanation": "Seis de ocho personas hicieron 5 figuras. Simplifica 6/8 a 3/4."
+            "explanation": "El total de personas es 2 + 6 = 8, y de ellas 6 construyeron 5 figuras. La fracción es 6/8, que al dividir arriba y abajo entre 2 se simplifica a 3/4. Cuidado con 5/8: pone el número de figuras en vez del número de personas."
           }
         ]
       },
@@ -1891,8 +2153,8 @@
           "10"
         ],
         "answer": 0,
-        "explanation": "Tres símbolos completos representan 3 × 4 = 12 personas. Medio símbolo suma 2: el total es 14.",
-        "hint": "Lee cuánto vale cada clase de símbolo.",
+        "explanation": "Multiplica los 3 símbolos completos por su valor: 3 × 4 = 12 personas. Luego suma el medio símbolo que vale 2 personas: 12 + 2 = 14 personas. El distractor 12 olvida sumar el medio símbolo.",
+        "hint": "Multiplica 3 × 4 por los símbolos completos y suma 2 por el medio símbolo.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1904,8 +2166,8 @@
           "60"
         ],
         "answer": 0,
-        "explanation": "El sector ocupa 135/360 = 3/8 del círculo. Tres octavos de 96 son 36.",
-        "hint": "El círculo completo mide 360°. Multiplica el total por 135/360.",
+        "explanation": "El sector de 135° representa la fracción 135/360 del círculo. Simplificando (dividiendo entre 45): 135/360 = 3/8. Ahora calcula 3/8 de 96: (3 × 96)/8 = 3 × 12 = 36 personas. El distractor 24 sería 1/4 (90°), y 48 sería la mitad (180°).",
+        "hint": "Simplifica 135/360 (piensa cuántos bloques de 45° caben en 135° y en 360°) y multiplica esa fracción por 96.",
         "difficulty": "base"
       }
     }
@@ -1914,10 +2176,18 @@
     {
       "id": "complemento-y-union",
       "title": "Excluir resultados o unir dos condiciones",
+      "intuition": "Cuando un problema pregunta por «no pasa A», suele ser más rápido contar los pocos casos que sí pasan y restarlos del total que listar todo lo demás. Y cuando pregunta por «A o B», si juntas las dos listas sin cuidado, los elementos que cumplen ambas condiciones aparecen repetidos y se contarían doble.",
       "points": [
-        "El espacio muestral incluye todos los resultados posibles. Si son igualmente probables, divide los favorables entre el total. Si no lo son, suma las probabilidades de los resultados favorables.",
-        "El complemento incluye los resultados que no cumplen la condición. Para «A o B», cuenta los que cumplen una condición, la otra o ambas. Cuenta una sola vez los que cumplen ambas."
+        "Para la probabilidad clásica (resultados igual de probables), calcula (casos favorables)/(casos totales) y simplifica la fracción.",
+        "Para el complemento («no A»), resta los casos de A al total o calcula 1 − P(A).",
+        "Para la unión («A o B»), junta las dos listas y cuenta una sola vez los resultados que aparecen en ambas."
       ],
+      "quickTest": "Si sumaste dos listas para «A o B», pregúntate: ¿algún número cumple las dos condiciones a la vez? Si sí, réstalo una vez.",
+      "contrast": {
+        "wrong": "Del 1 al 10, contar múltiplos de 2 (5 números) más múltiplos de 5 (2 números) = 7 casos → 7/10.",
+        "right": "Lista sin repetir: {2, 4, 5, 6, 8, 10} = 6 casos (o 5 + 2 − 1 = 6) → 6/10 = 3/5.",
+        "why": "El 10 es múltiplo de 2 y de 5 al mismo tiempo; con 7/10 lo estás contando dos veces como si hubiera dos tarjetas con el 10."
+      },
       "example": {
         "prompt": "Usa un dado justo de seis caras. Sea A «sale un número par» y B «sale un número mayor que 3».",
         "steps": [
@@ -1928,7 +2198,7 @@
               "1, 2 y 3."
             ],
             "answer": 0,
-            "explanation": "El complemento contiene todos los impares, porque A agrupa los pares."
+            "explanation": "El dado tiene seis resultados: 1, 2, 3, 4, 5 y 6. Como A son los pares (2, 4 y 6), su complemento incluye exactamente los que no son pares: 1, 3 y 5."
           },
           {
             "prompt": "¿Cuáles cumplen A o B?",
@@ -1937,7 +2207,7 @@
               "2, 4, 5 y 6."
             ],
             "answer": 1,
-            "explanation": "Los pares son 2, 4 y 6. Los mayores que 3 son 4, 5 y 6. La unión incluye el 2 y el 5, además de los que cumplen ambas."
+            "explanation": "A (pares) = {2, 4, 6} y B (mayores que 3) = {4, 5, 6}. La unión «A o B» reúne todos los que cumplen al menos una condición sin repetir el 4 ni el 6: 2, 4, 5 y 6. La otra opción (4 y 6) corresponde a «A y B», no a «A o B»."
           }
         ]
       },
@@ -1950,8 +2220,8 @@
           "14/15"
         ],
         "answer": 2,
-        "explanation": "Los múltiplos de 4 son 4, 8 y 12. Los otros 12 enteros cumplen, así que la probabilidad es 12/15 = 4/5.",
-        "hint": "Resta los múltiplos de 4 del total.",
+        "explanation": "Del 1 al 15 hay 15 enteros en total. Los múltiplos de 4 en ese rango son 4, 8 y 12 (3 números). Entonces los que no son múltiplos de 4 son 15 − 3 = 12. La probabilidad es 12/15, y al dividir arriba y abajo entre 3 queda 4/5. (1/5 es la probabilidad de que sí sea múltiplo de 4).",
+        "hint": "Cuenta primero los pocos múltiplos de 4 que hay entre 1 y 15, y réstalos de 15.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1963,18 +2233,26 @@
           "1/10"
         ],
         "answer": 2,
-        "explanation": "Los resultados favorables son 2, 4, 5, 6, 8 y 10. El 10 se cuenta una sola vez. La probabilidad es 6/10 = 3/5.",
-        "hint": "Haz las dos listas de múltiplos. Cuenta solo una vez los números que aparecen en ambas.",
+        "explanation": "Entre 1 y 10, los múltiplos de 2 son 2, 4, 6, 8, 10 y los múltiplos de 5 son 5 y 10. Al unirlos sin repetir el 10 quedan 6 resultados favorables: 2, 4, 5, 6, 8 y 10. La probabilidad es 6/10 = 3/5. El distractor 7/10 cae en la trampa de contar el 10 dos veces.",
+        "hint": "Escribe los múltiplos de 2 y los de 5 del 1 al 10, pero tacha el 10 repetido antes de contar.",
         "difficulty": "base"
       }
     },
     {
       "id": "con-y-sin-reemplazo",
       "title": "Extracciones con o sin reemplazo",
+      "intuition": "Para que ocurran dos eventos seguidos («primero esto y luego aquello»), la segunda elección solo importa en la fracción de casos donde ya ocurrió la primera, por eso las probabilidades se multiplican. La clave está en el estado de la bolsa: si devuelves la ficha todo sigue intacto, pero si la dejas fuera hay una ficha menos en el total y una menos de ese color.",
       "points": [
-        "Organiza experimentos de varios pasos con una tabla o un árbol. Para una ruta concreta, multiplica la probabilidad del primer paso por la del segundo después de ese resultado.",
-        "Con reemplazo, la bolsa vuelve a su estado original. Sin reemplazo, reduce el total y también la cantidad del color extraído."
+        "Identifica si hay reemplazo (se devuelve el objeto) o no (se queda fuera) antes de escribir la segunda fracción.",
+        "Con reemplazo, la segunda probabilidad usa el mismo numerador y el mismo denominador; sin reemplazo, resta 1 al total y, si repites color, también resta 1 a ese color.",
+        "Multiplica la probabilidad del primer paso por la del segundo paso para obtener la probabilidad de que pasen ambos, y simplifica."
       ],
+      "quickTest": "Si el problema dice «sin reemplazo» y tus dos fracciones tienen el mismo denominador, detente: olvidaste restar la ficha que ya sacaste.",
+      "contrast": {
+        "wrong": "Con 5 naranjas y 3 grises sin reemplazo, hacer (3/8) × (3/8) = 9/64 (o sumar 3/8 + 2/7).",
+        "right": "1.ª gris: 3/8; quedan 2 grises de 7 → (3/8) × (2/7) = 6/56 = 3/28.",
+        "why": "Al sacar una gris y no devolverla, ya no quedan 3 grises ni 8 fichas en total, así que 9/64 sobreestima la probabilidad."
+      },
       "example": {
         "prompt": "Una bolsa tiene 3 fichas rojas y 2 verdes. La primera ficha extraída es roja. Compara qué pasa al dejarla fuera o devolverla.",
         "steps": [
@@ -1985,7 +2263,7 @@
               "1/2"
             ],
             "answer": 1,
-            "explanation": "Quedan 2 fichas rojas entre 4 fichas en total."
+            "explanation": "Al inicio había 3 rojas y 2 verdes (5 en total). Si sacas una roja y la dejas fuera, ahora quedan 3 − 1 = 2 rojas de un total de 5 − 1 = 4 fichas. La probabilidad es 2/4 = 1/2."
           },
           {
             "prompt": "¿Qué probabilidad tiene sacar otra roja si devuelves la primera?",
@@ -1994,7 +2272,7 @@
               "1/2"
             ],
             "answer": 0,
-            "explanation": "La bolsa vuelve a tener 3 fichas rojas entre 5 fichas."
+            "explanation": "Como devolviste la primera ficha a la bolsa, vuelven a estar las 3 rojas y las 5 fichas totales del inicio. Por eso la probabilidad sigue siendo 3/5."
           }
         ]
       },
@@ -2007,8 +2285,8 @@
           "3/14"
         ],
         "answer": 1,
-        "explanation": "La primera tiene probabilidad 3/8. Después quedan 2 fichas grises entre 7. El producto es 6/56 = 3/28.",
-        "hint": "Cambia el total y el número de fichas grises antes de la segunda extracción.",
+        "explanation": "En total hay 5 + 3 = 8 fichas. La probabilidad de que la primera sea gris es 3/8. Sin reemplazo, quedan 2 grises y 7 fichas en total, así que la segunda tiene probabilidad 2/7. Multiplicamos: (3/8) × (2/7) = 6/56 = 3/28. El distractor 9/64 calcula el caso con reemplazo.",
+        "hint": "La primera gris tiene probabilidad 3/8; para la segunda, resta 1 a las grises y 1 al total antes de multiplicar.",
         "difficulty": "base"
       },
       "followUp": {
@@ -2020,8 +2298,8 @@
           "3/10"
         ],
         "answer": 1,
-        "explanation": "Cada extracción tiene probabilidad 2/5 de dar verde. Con reemplazo, multiplicas (2/5)(2/5) = 4/25.",
-        "hint": "Al devolver la primera ficha, la composición de la bolsa vuelve a ser la misma.",
+        "explanation": "En la bolsa hay 2 + 3 = 5 fichas, así que sacar verde tiene probabilidad 2/5. Como devuelves la ficha y mezclas (con reemplazo), la segunda extracción también tiene probabilidad 2/5. Multiplicamos: (2/5) × (2/5) = 4/25. Cuidado con 1/10: eso calcula el caso sin reemplazo ((2/5) × (1/4) = 2/20 = 1/10).",
+        "hint": "Como la primera ficha regresa a la bolsa, ambas extracciones tienen probabilidad 2/5; multiplícalas.",
         "difficulty": "base"
       }
     }
