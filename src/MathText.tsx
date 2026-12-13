@@ -48,7 +48,7 @@ function matchBalancedBackward(text: string, closeIndex: number): number {
   return -1;
 }
 
-const simpleMathToken = /^(?:−)?(?:\d+(?:[.,]\d+)?(?:[a-zA-Zπ](?:[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ]+|\^\d+)?)?|[a-zA-Zπ](?:[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉]+|\^\d+)?|\d+[a-zA-Zπ]+)$/;
+const simpleMathToken = /^(?:−)?(?:\d+(?:[.,]\d+)?(?:[a-zA-Zπθ](?:[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ]+|\^\d+)?)?|[a-zA-Zπθ](?:[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉]+|\^\d+)?|\d+[a-zA-Zπθ]+)$/;
 
 function isFractionSide(text: string, isParen: boolean, mathMode: boolean): boolean {
   const trimmed = text.trim();
@@ -60,8 +60,8 @@ function isFractionSide(text: string, isParen: boolean, mathMode: boolean): bool
   // Never turn English/Spanish words like yes/no or was/were into stacked fractions.
   if (/^[a-zA-ZáéíóúÁÉÍÓÚñÑ]{3,}$/.test(trimmed)) return false;
   // Require at least one digit, math symbol, or single algebraic variable in math mode.
-  if (/\d|[π²³⁴⁵⁶⁷⁸⁹⁰¹√^]/.test(trimmed)) return simpleMathToken.test(trimmed);
-  if (mathMode && /^[a-zA-Z]{1,2}$/.test(trimmed)) return true;
+  if (/\d|[πθ²³⁴⁵⁶⁷⁸⁹⁰¹√^]/.test(trimmed)) return simpleMathToken.test(trimmed);
+  if (mathMode && /^[a-zA-Zθ]{1,2}$/.test(trimmed)) return true;
   return false;
 }
 
@@ -92,8 +92,9 @@ function findNextFraction(text: string, from: number, mathMode: boolean): Fracti
       numParen = true;
     } else {
       let cursor = slash - 1;
-      while (cursor >= from && /[0-9a-zA-Zπ.,⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉^]/.test(text[cursor])) cursor--;
+      while (cursor >= from && /[0-9a-zA-Zπθ.,⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉^]/.test(text[cursor])) cursor--;
       numStart = cursor + 1;
+      while (numStart < slash && /[.,]/.test(text[numStart])) numStart++;
       numText = text.slice(numStart, slash);
     }
     if (!isFractionSide(numText, numParen, mathMode)) continue;
@@ -110,7 +111,8 @@ function findNextFraction(text: string, from: number, mathMode: boolean): Fracti
       denParen = true;
     } else {
       let cursor = slash + 1;
-      while (cursor < text.length && /[0-9a-zA-Zπ.,⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉^]/.test(text[cursor])) cursor++;
+      while (cursor < text.length && /[0-9a-zA-Zπθ.,⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉^]/.test(text[cursor])) cursor++;
+      while (cursor > slash + 1 && /[.,]/.test(text[cursor - 1])) cursor--;
       denEnd = cursor;
       denText = text.slice(slash + 1, denEnd);
     }
@@ -140,7 +142,8 @@ function findNextRadical(text: string, from: number): RadicalMatch | null {
     }
   }
   let cursor = index + 1;
-  while (cursor < text.length && /[0-9a-zA-Zπ.,⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉^]/.test(text[cursor])) cursor++;
+  while (cursor < text.length && /[0-9a-zA-Zπθ.,⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉^]/.test(text[cursor])) cursor++;
+  while (cursor > index + 1 && /[.,]/.test(text[cursor - 1])) cursor--;
   if (cursor > index + 1) {
     return { start: index, end: cursor, body: text.slice(index + 1, cursor) };
   }

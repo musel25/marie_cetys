@@ -19,7 +19,13 @@ test("each exam area has enough original questions for a timed section and order
     assert.ok(guided.length >= 2, lesson.id);
     for (const section of guided) {
       assert.match(section.id, /^[a-z-]+$/);
-      assert.ok(section.title.trim() && section.points.length && section.points.every(point => point.trim()), lesson.id);
+      assert.ok(section.title.trim() && section.points.length >= 2 && section.points.every(point => point.trim()), lesson.id);
+      assert.ok(section.intuition?.trim(), `${lesson.id}:${section.id}:intuition`);
+      assert.ok(section.quickTest?.trim(), `${lesson.id}:${section.id}:quickTest`);
+      assert.ok(
+        section.contrast?.wrong?.trim() && section.contrast?.right?.trim() && section.contrast?.why?.trim(),
+        `${lesson.id}:${section.id}:contrast`,
+      );
       assert.ok(section.example.prompt.trim() && section.example.steps.length >= 2, section.id);
       for (const step of section.example.steps) {
         assert.ok(step.prompt.trim() && step.explanation.trim(), section.id);

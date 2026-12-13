@@ -19,10 +19,19 @@ export interface InteractiveExample {
   steps: Pick<Exercise, "prompt" | "options" | "answer" | "explanation">[];
 }
 
+export interface SectionContrast {
+  wrong: string;
+  right: string;
+  why: string;
+}
+
 export interface GuidedSection {
   id: string;
   title: string;
+  intuition: string;
   points: string[];
+  quickTest: string;
+  contrast: SectionContrast;
   example: InteractiveExample;
   exercise: Exercise;
   followUp: Exercise;

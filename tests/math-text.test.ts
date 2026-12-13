@@ -61,3 +61,17 @@ test("MathText preserves prices, Spanish/English slash pairs, blanks, times, and
   assert.ok(enWords.includes("was/were"));
   assert.ok(enWords.includes("____"));
 });
+
+test("MathText keeps trailing punctuation outside fractions and radicals and stacks θ/360", () => {
+  const fracPunct = render("Queda 2/3, luego 4/5.", true);
+  assert.ok(fracPunct.includes('<span class="math-den">3</span></span>,'));
+  assert.ok(fracPunct.includes('<span class="math-den">5</span></span>.'));
+
+  const radPunct = render("Calcula √9. Luego √2, sin redondear.", true);
+  assert.ok(radPunct.includes('<span class="math-rad-body">9</span><span class="sr-only">)</span></span>.'));
+  assert.ok(radPunct.includes('<span class="math-rad-body">2</span><span class="sr-only">)</span></span>,'));
+
+  const theta = render("La fracción es θ/360.", true);
+  assert.ok(theta.includes('<span class="math-num">θ</span>'));
+  assert.ok(theta.includes('<span class="math-den">360</span></span>.'));
+});

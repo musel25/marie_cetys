@@ -137,16 +137,35 @@ progress::-webkit-progress-value { background: var(--forest); }
 .back-link { font-size: .88rem; font-weight: 700; }
 .workbook-grid, .timed-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr); align-items: start; gap: 1rem; }
 .workbook-flow, .lesson-rail, .practice-stack { display: grid; align-content: start; gap: 1rem; min-inline-size: 0; }
-.lesson-rule { margin-block-start: 1.1rem; }
-.lesson-rule + .lesson-rule { padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
-.lesson-rule h3 { margin: 0; font-size: 1rem; }
+.lesson-rule { margin-block-start: 1.25rem; }
+.lesson-rule + .lesson-rule { padding-block-start: 1.25rem; border-block-start: 1px solid var(--line); }
+.lesson-rule h3 { margin: 0; font-family: Georgia, serif; font-size: 1.15rem; font-weight: 600; color: var(--forest); letter-spacing: -.015em; }
 .lesson-rule h4 { margin: 0; font-size: .9rem; }
+.rule-intuition { margin-block: .55rem .8rem; max-inline-size: 64ch; color: var(--ink); line-height: 1.62; }
 .lesson-guided-practice { margin-block-start: 1rem; }
 .lesson-guided-practice .exercise { padding: .5rem 0 0; }
 .guided-follow-up { margin-block-start: 1rem; }
-.lesson-rule .lesson-steps { margin-block-start: .45rem; }
-.lesson-steps { margin-block: .9rem; padding-inline-start: 1.55rem; }
-.lesson-steps li { padding-inline-start: .4rem; margin-block-end: .5rem; line-height: 1.6; }
+.lesson-rule .lesson-steps { margin-block: .65rem .85rem; }
+.lesson-steps { list-style: none; counter-reset: lesson-step; margin-block: .9rem; padding-inline-start: 0; display: grid; gap: .55rem; }
+.lesson-steps li { counter-increment: lesson-step; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); align-items: start; gap: .6rem; line-height: 1.58; min-inline-size: 0; overflow-wrap: anywhere; }
+.lesson-steps li::before { content: counter(lesson-step); display: grid; place-items: center; inline-size: 1.55rem; block-size: 1.55rem; margin-block-start: .1rem; border-radius: .38rem; background: #e8eee4; color: var(--forest); font-size: .8rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.rule-quick-test { margin-block: .8rem .95rem; padding: .2rem 0 .2rem .8rem; border-inline-start: 3px solid var(--forest); max-inline-size: 64ch; font-size: .94rem; line-height: 1.58; overflow-wrap: anywhere; }
+.rule-quick-test strong { color: var(--forest); }
+.rule-contrast { margin-block: .85rem 1rem; padding: .85rem .95rem; border: 1px solid #e6d7be; border-radius: .75rem; background: #fdf9f2; display: grid; gap: .65rem; min-inline-size: 0; }
+.rule-contrast-title { font-size: .85rem; font-weight: 750; color: #753b23; letter-spacing: .01em; }
+.rule-contrast-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; min-inline-size: 0; }
+.contrast-item { padding: .6rem .75rem; border-radius: .55rem; border-inline-start: 3px solid; min-inline-size: 0; overflow-wrap: anywhere; }
+.contrast-item strong { display: block; font-size: .78rem; font-weight: 750; margin-block-end: .2rem; }
+.contrast-item p { font-size: .92rem; line-height: 1.52; }
+.contrast-wrong { background: #fff0e9; border-color: #a55544; }
+.contrast-wrong strong { color: #8c3d2d; }
+.contrast-right { background: #e7f2e2; border-color: #4f8355; }
+.contrast-right strong { color: #2b5b33; }
+.rule-contrast-why { font-size: .91rem; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+.rule-contrast-why strong { color: var(--forest); }
+@media (max-width: 36rem) {
+  .rule-contrast-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .worked-example { margin-block: .8rem 0; padding: 1rem; border-radius: .7rem; background: #eef3e7; }
 .worked-example .example-steps { padding: .5rem 0 0; }
 .example-steps > p { margin: 0; font-size: .9rem; }
