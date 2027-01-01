@@ -1194,3 +1194,9 @@ test("the latest practice decides the message of a rule after the page opens aga
   await expect(page.getByText("Ya puedes con esta regla.")).toBeVisible();
   await expect(guided.getByText("Primer intento", { exact: true })).toBeVisible();
 });
+
+test("an unknown step opens the place where the student left off", async ({ page }) => {
+  await page.goto("/#/clase/mat-areas/paso-no-existe");
+  await expect(page.getByText("Paso 1 de 3", { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "1. Practica con ayuda", exact: true })).toBeVisible();
+});

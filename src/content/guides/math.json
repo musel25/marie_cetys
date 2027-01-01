@@ -1871,7 +1871,7 @@
         "Simplifica la fracción del giro θ/360. Por ejemplo, 72/360 = 1/5 y 30/360 = 1/12.",
         "Multiplica esa fracción por 2πr si buscas el arco, o por πr² si buscas el área del sector."
       ],
-      "quickTest": "¿Usaste el radio, y no el diámetro, en πr²? ¿Tu resultado es la fracción correcta del círculo completo? El arco va en cm y el área del sector en cm².",
+      "quickTest": "¿Usaste el radio, y no el diámetro, en πr²? ¿Tu resultado es la fracción correcta del círculo completo? El arco lleva unidades de longitud, como cm o m. El área lleva unidades cuadradas, como cm² o m².",
       "contrast": {
         "wrong": "En un círculo de diámetro 10 m y sector de 72°, usar d = 10 en πr²: (72/360) × π(10²) = (1/5) × 100π = 20π m².",
         "right": "Primero r = 10/2 = 5 m → área = (72/360) × π(5²) = (1/5) × 25π = 5π m².",

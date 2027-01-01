@@ -220,7 +220,7 @@ export default function MiniExam({ lesson, results, attempts, showResult = false
             <p>Tu respuesta: <span lang={questionLanguage}><MathText text={item.options[result.answers[index]]} math={lesson.area === "mat"} /></span></p>
             <p><strong>Respuesta correcta</strong> · <span lang={questionLanguage}><MathText text={item.options[item.answer]} math={lesson.area === "mat"} /></span></p>
             <p><MathText text={item.explanation} math={lesson.area === "mat"} /></p>
-            {sectionOf(item.id) && <p>La regla está en <a href={sectionHref(lesson.id, sectionOf(item.id)!.id)}>{sectionOf(item.id)!.title}</a>.</p>}
+            {sectionOf(item.id) && <p>La regla está en <a href={sectionHref(lesson.id, sectionOf(item.id)!.id)}>{sectionOf(item.id)!.title}</a>.{result.answers[index] !== item.answer && <> <a href={reinforceHref(lesson.id, sectionOf(item.id)!.id)}>Resolver un ejercicio nuevo</a></>}</p>}
           </div>
         </details>)}
       </section>

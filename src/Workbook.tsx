@@ -158,7 +158,7 @@ function Practice({ lesson, section, state, mode, openId, reinforce = false, onA
     </section>}
     {ready && <div className={`practice-outcome ${good ? "good" : ""}`} role="status">
       <p>{good ? <><strong>Ya puedes con esta regla.</strong> {reinforce ? "Corregiste el error del miniexamen." : "Sigue al próximo paso o sube la dificultad."}</>
-        : <><strong>Todavía no.</strong> Lee la explicación y resuelve otra antes de seguir.</>}</p>
+        : <><strong>Todavía no.</strong> {!extra && independent?.correct ? "Fallaste o usaste ayuda en el último ejercicio de esta regla." : "Lee la explicación."} Resuelve otra antes de seguir.</>}</p>
       <button type="button" className={`button ${good ? "secondary" : "primary"}`} onClick={more}>{good ? "Practicar más" : "Resolver otra"}</button>
     </div>}
   </>;
@@ -184,8 +184,10 @@ export default function Workbook({ lesson, target, state, classRunning, onStartC
   const guidedTarget = questionId && sections.find(item => [item.question.id, item.followUpQuestion.id].includes(questionId));
   const bankQuestion = questionId && !guidedTarget
     ? questions(lesson).find(item => item.id === questionId) ?? resolveQuestion(questionId) : undefined;
-  const stepName = bankQuestion ? "pregunta" : guidedTarget ? guidedTarget.id
+  const requestedStep = bankQuestion ? "pregunta" : guidedTarget ? guidedTarget.id
     : decoded?.startsWith("refuerzo-") ? decoded.slice(9) : decoded?.startsWith("paso-") ? decoded.slice(5) : decoded === "examen" || decoded === "todo" ? decoded : resume;
+  // An old or mistyped link opens the step where the student left off.
+  const stepName = ["pregunta", "examen", "todo"].includes(requestedStep) || sections.some(item => item.id === requestedStep) ? requestedStep : resume;
   const index = sections.findIndex(item => item.id === stepName);
   const section = sections[index];
   const bankSection = bankQuestion && sections.find(item => item.id === ruleOfQuestionId(bankQuestion.id));
