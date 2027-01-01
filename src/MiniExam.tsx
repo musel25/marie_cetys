@@ -43,21 +43,27 @@ const bandText = {
   low: ["Por reforzar", "Vuelve a las reglas que fallaste antes de seguir con otra lección."],
 } as const;
 
-export default function MiniExam({ lesson, results, attempts, classRunning, completed, onFinish, onComplete }: {
-  lesson: Lesson; results: MiniResult[]; attempts: Attempt[]; classRunning: boolean; completed: boolean;
+export default function MiniExam({ lesson, results, attempts, showResult = false, classRunning, completed, onFinish, onComplete }: {
+  lesson: Lesson; results: MiniResult[]; attempts: Attempt[]; showResult?: boolean; classRunning: boolean; completed: boolean;
   onFinish: (result: MiniResult) => Promise<boolean>; onComplete: (record: ClassRecord) => Promise<boolean>;
 }) {
   const formCount = miniFormCount(lesson.id);
   const questionLanguage = lesson.area === "en" ? "en" : undefined;
   const key = "marie-cetys:mini:" + lesson.id;
-  const [run, setRun] = useState(() => loadRun(key, lesson, formCount));
+  const history = miniHistory(results, lesson.id);
+  const [run, setRun] = useState(() => {
+    const saved = loadRun(key, lesson, formCount);
+    const latest = history[0];
+    // The link back from the practice opens the latest result, also in a new tab. A test in progress stays open.
+    if (!showResult || !latest || (saved && !history.some(entry => entry.id === saved.id))) return saved;
+    return { id: latest.id, started: 0, form: latest.form, current: 0, answers: latest.answers, saved: true };
+  });
   const [now, setNow] = useState(Date.now);
   const [discard, setDiscard] = useState(false);
   const saving = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const restartButton = useRef<HTMLButtonElement>(null);
   const discardButton = useRef<HTMLButtonElement>(null);
-  const history = miniHistory(results, lesson.id);
   const result = history.find(entry => entry.id === run?.id);
   const active = run !== null && !run.saved && !result;
   const items = run ? miniQuestions(lesson.id, run.form, run.answers.length) : [];
@@ -133,7 +139,7 @@ export default function MiniExam({ lesson, results, attempts, classRunning, comp
   const misses = result ? miniMisses(lesson, result) : new Map<string, number>();
   const missedSections = sections.filter(section => misses.has(section.id)).sort((a, b) => misses.get(b.id)! - misses.get(a.id)!);
   // A rule leaves this list when the student answers a new exercise without help.
-  const open = result === history[0] ? rulesToReinforce(lesson, { attempts, miniResults: results }) : [];
+  const open = result ? rulesToReinforce(lesson, { attempts, miniResults: results }, result) : [];
   const band = result && miniBand(result.correct, result.answers.length);
   const best = history.reduce((top, entry) => Math.max(top, entry.correct / entry.answers.length), 0);
   const target = targetSecondsForSkill(lesson.id);

@@ -372,7 +372,8 @@ export default function Review({ due, studied, backlog, today, state, classId, c
     const planned = run.retryFlags.filter(flag => !flag).length;
     const last = run.index === items.length - 1;
     const answeredNow = canonicalSelection !== null;
-    const retryNote = !isRetry
+    // A full round has no place for a variation, so the note depends on the round and not only on the answer.
+    const retryNote = !isRetry && items.some((item, position) => position > run.index && run.retryFlags[position] && item.skill === question.skill)
       ? "Al final de la ronda practicarás una variación de este tema."
       : undefined;
 

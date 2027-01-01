@@ -1,8 +1,8 @@
-import { curriculum, lessonById } from "./index";
+import { curriculum, lessonById, miniQuestionCount, previousMiniQuestionCount } from "./index";
 import { guidedSections } from "./guides";
 import { miniFormCount, miniItemRule, miniQuestions } from "./mini";
 import { parseGeneratedQuestionId, resolveGeneratedQuestion } from "./generators";
-import { bankRule } from "./rules";
+import { bankRule, templateRule } from "./rules";
 import { lessonVariations } from "./variations";
 import type { Lesson, Question } from "../types";
 
@@ -39,9 +39,9 @@ function buildStaticIndex() {
 
     const forms = miniFormCount(lesson.id);
     for (let form = 0; form < forms; form++) {
-      const items = miniQuestions(lesson.id, form);
-      items.forEach((item, index) => {
-        register(item, `Miniexamen · Pregunta ${index + 1}`, true);
+      // Results from before the tests had ten questions also need the rule of each question.
+      miniQuestions(lesson.id, form, previousMiniQuestionCount).forEach((item, index) => {
+        if (index < miniQuestionCount) register(item, `Miniexamen · Pregunta ${index + 1}`, true);
         // The last questions of a form come from the exercise bank.
         const bankIndex = lesson.exercises.findIndex(exercise => exercise.prompt === item.prompt);
         const rule = miniItemRule(lesson.id, form, index) ?? (bankIndex < 0 ? undefined : bankRule(lesson.id, bankIndex));
@@ -86,12 +86,14 @@ export function questionLabel(id: string): string {
 
 const ruleById = new Map<string, string>();
 
-/** The guided section that explains a question. Generated questions have no section. */
+/** The guided section that explains a question. */
 export function ruleOfQuestionId(id: string): string | undefined {
   const varMatch = /:var:([a-z-]+):\d+$/.exec(id);
   if (varMatch) return varMatch[1];
   const guidedMatch = /:guiado-([a-z-]+?)(?:-practica)?$/.exec(id);
   if (guidedMatch) return guidedMatch[1];
+  const generated = parseGeneratedQuestionId(id);
+  if (generated) return templateRule(generated.skill, generated.templateId);
   buildStaticIndex();
   return ruleById.get(id);
 }

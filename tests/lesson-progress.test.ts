@@ -100,3 +100,31 @@ test("a rule missed in the mini-exam stays open until a correct answer without h
   assert.equal(rulesToReinforce(lesson, { attempts: [helped], miniResults: [result] }).length, 1);
   assert.deepEqual(rulesToReinforce(lesson, { attempts: [helped, answer(section.followUpQuestion.id, true)], miniResults: [result] }), []);
 });
+
+test("a class that already contains the mini-exam does not count its minutes again", () => {
+  const end = Date.parse("2026-11-23T20:40:00Z");
+  const result: MiniResult = { id: "m3", at: end, day: "2026-11-23", skill: lesson.id, form: 0, seconds: 600, answers: Array(10).fill(0), correct: 9 };
+  const timed = { id: "timed", at: end, day: "2026-11-23", skill: lesson.id, minutes: 40, complete: false, intervals: [{ start: end - 40 * 60_000, end }] };
+  const minutes = (classes: typeof timed[]) => {
+    const state = { ...blankState("2026-11-23"), miniResults: [result], classes: [...classes, completionRecord(result)] };
+    assert.doesNotThrow(() => parseBackup(JSON.stringify(state)));
+    const data = summary(state, "2026-11-23", "2026-11-23");
+    assert.equal(data.complete, 1);
+    return data.classMinutes + Math.round(data.seconds / 60);
+  };
+  assert.equal(minutes([timed]), 40);
+  assert.equal(minutes([]), 10);
+  // The class covers only the first four minutes of the mini-exam.
+  const partEnd = end - 6 * 60_000;
+  assert.equal(minutes([{ ...timed, at: partEnd, minutes: 34, intervals: [{ start: end - 40 * 60_000, end: partEnd }] }]), 40);
+});
+
+test("the corrections of an older mini-exam result come from practice after that result", () => {
+  const items = miniQuestions(lesson.id, 0);
+  const wrong = items.map(item => (item.answer + 1) % 4);
+  const old: MiniResult = { id: "old", at: (clock += 1000), day: "2026-11-23", skill: lesson.id, form: 0, seconds: 300, answers: wrong, correct: 0 };
+  const perfect: MiniResult = { ...old, id: "new", at: (clock += 1000), form: 1, answers: miniQuestions(lesson.id, 1).map(item => item.answer), correct: 10 };
+  const state = { attempts: [], miniResults: [old, perfect] };
+  assert.equal(rulesToReinforce(lesson, state).length, 0);
+  assert.equal(rulesToReinforce(lesson, state, old).length, 3);
+});

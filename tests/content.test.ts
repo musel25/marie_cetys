@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { areaOrder, areas, byArea, curriculum, expectedMiniFormCount, lessonById, miniQuestionCount } from "../src/content";
 import { ruleOfQuestionId } from "../src/content/bank";
 import { guidedSections } from "../src/content/guides";
+import { generatedQuestionId, generatorTemplates } from "../src/content/generators";
 import { currentMiniForms, miniFormCount, miniQuestions } from "../src/content/mini";
 import { questions } from "../src/study";
 
@@ -94,6 +95,17 @@ test("every mini-exam has ten distinct questions with alternatives to the guided
         extensions.add(promptSet);
       }
     }
+  }
+});
+
+test("earlier 15-question results and generated questions also point to a section", () => {
+  for (const lesson of curriculum) {
+    const sections = new Set(guidedSections(lesson).map(section => section.id));
+    const ids = [
+      ...Array.from({ length: miniFormCount(lesson.id) }, (_, form) => miniQuestions(lesson.id, form, 15)).flat().map(item => item.id),
+      ...generatorTemplates(lesson.id).map(template => generatedQuestionId(lesson.id, template.id, 1000)),
+    ];
+    for (const id of ids) assert.ok(sections.has(ruleOfQuestionId(id) ?? ""), `${id} -> ${ruleOfQuestionId(id)}`);
   }
 });
 

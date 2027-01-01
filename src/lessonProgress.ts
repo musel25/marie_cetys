@@ -66,12 +66,12 @@ export function miniMisses(lesson: Lesson, result: MiniResult): Map<string, numb
   return misses;
 }
 
-/** Rules missed in the latest mini-exam that have no correct answer without help since then. Most errors first. */
-export function rulesToReinforce(lesson: Lesson, { attempts, miniResults }: Pick<StudyState, "attempts" | "miniResults">): { rule: string; errors: number }[] {
-  const latest = miniHistory(miniResults, lesson.id)[0];
-  if (!latest) return [];
-  const since = sectionStatuses(lesson, attempts.filter(attempt => attempt.at > latest.at));
-  return [...miniMisses(lesson, latest)].filter(([rule]) => since.get(rule) !== "mastered")
+/** Rules missed in a mini-exam (the latest one) that have no correct answer without help since then. Most errors first. */
+export function rulesToReinforce(lesson: Lesson, { attempts, miniResults }: Pick<StudyState, "attempts" | "miniResults">,
+  result = miniHistory(miniResults, lesson.id)[0]): { rule: string; errors: number }[] {
+  if (!result) return [];
+  const since = sectionStatuses(lesson, attempts.filter(attempt => attempt.at > result.at));
+  return [...miniMisses(lesson, result)].filter(([rule]) => since.get(rule) !== "mastered")
     .map(([rule, errors]) => ({ rule, errors })).sort((a, b) => b.errors - a.errors);
 }
 

@@ -164,7 +164,7 @@ export function classPlan(lessons: Lesson[], state: StudyState, today = studyDay
   const start = today > settings.start ? today : settings.start;
   const completed = new Set(state.classes.filter(record => record.complete).map(record => record.skill));
   const remaining = lessons.filter(lesson => !completed.has(lesson.id)).map(lesson => {
-    const done = state.classes.filter(record => record.skill === lesson.id).reduce((sum, record) => sum + record.minutes, 0);
+    const done = classMinutes(state.classes.filter(record => record.skill === lesson.id), state.classes);
     return { id: lesson.id, left: Math.max(10, 60 - done) };
   });
   const required = remaining.reduce((sum, lesson) => sum + lesson.left, 0);
@@ -175,7 +175,7 @@ export function classPlan(lessons: Lesson[], state: StudyState, today = studyDay
     if (minutes) dates.push({ day, minutes, adjusted: settings.minutesByDate[day] !== undefined });
   }
   const loggedToday = dates[0]?.day === today
-    ? state.classes.filter(record => record.day === today).reduce((total, record) => total + record.minutes, 0)
+    ? classMinutes(state.classes.filter(record => record.day === today), state.classes)
     : 0;
   const regularDays = dates.filter(date => !date.adjusted).length;
   const regularLogged = dates[0]?.adjusted ? 0 : loggedToday;
@@ -958,6 +958,20 @@ function secondsOutsideClasses(event: Pick<MiniResult, "at" | "day" | "skill" | 
   return event.seconds - coveredMs / 1000;
 }
 
+/**
+ * Minutes of class. A lesson closed from its mini-exam (id "mini:…") only adds the time that no other class covers,
+ * because a timed class can already include that mini-exam.
+ */
+export function classMinutes(records: ClassRecord[], all: ClassRecord[] = records): number {
+  const timed = all.filter(record => !record.id.startsWith("mini:"));
+  return records.reduce((sum, record) => {
+    if (!record.id.startsWith("mini:") || !record.intervals) return sum + record.minutes;
+    const seconds = record.intervals.reduce((total, interval) => total + interval.end - interval.start, 0) / 1000;
+    const outside = secondsOutsideClasses({ ...record, seconds }, timed, true);
+    return sum + (outside === seconds ? record.minutes : Math.round(outside / 60));
+  }, 0);
+}
+
 export function summary(state: StudyState, first: string, last: string) {
   const items = state.attempts.filter(event => event.day >= first && event.day <= last);
   const attempts = items.filter(event => event.selection !== -1);
@@ -972,7 +986,7 @@ export function summary(state: StudyState, first: string, last: string) {
     miniResults,
     correct: attempts.filter(event => event.correct).length,
     seconds: questionSeconds + miniSeconds,
-    classMinutes: classes.reduce((sum, event) => sum + event.minutes, 0),
+    classMinutes: classMinutes(classes, state.classes),
     complete: new Set(classes.filter(event => event.complete).map(event => event.skill)).size,
     activeDays: new Set([...items, ...miniResults, ...classes].map(event => event.day)).size,
   };

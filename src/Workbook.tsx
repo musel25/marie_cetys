@@ -308,7 +308,7 @@ export default function Workbook({ lesson, target, state, classRunning, onStartC
           {bankSection && <p>La regla está en <a href={sectionHref(lesson.id, bankSection.id)}>{bankSection.title}</a>.</p>}
         </section>}
         {reinforce && <div className="step-controls">
-          <a className="button quiet" href={miniHref(lesson.id)}><Icon name="back" size={17}/> Volver al miniexamen</a>
+          <a className="button quiet" href={miniHref(lesson.id) + (lastMini ? "/resultado" : "")}><Icon name="back" size={17}/> Volver al miniexamen</a>
           {nextMissed && <a className={`button ${missed.some(entry => entry.rule === stepName) ? "secondary" : "primary"}`} href={reinforceHref(lesson.id, nextMissed.id)}>
             <span>Siguiente error: {nextMissed.title}</span> <Icon name="next" size={17}/></a>}
         </div>}

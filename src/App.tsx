@@ -242,7 +242,7 @@ function StudyApp() {
         onFlag={toggleFlag} announce={announce} onPin={pinned => { update(before => ({ ...before, pinned }), pinned ? "Clase fijada en el inicio." : "Clase quitada del inicio."); }}/>
     </Suspense>
     : page === "mini" && lesson ? <Suspense fallback={<p>Cargando miniexamen…</p>}>
-      <MiniExam key={lesson.id} lesson={lesson} results={state.miniResults} attempts={state.attempts} onFinish={addMini} onComplete={recordClass}
+      <MiniExam key={lesson.id} lesson={lesson} showResult={target === "resultado"} results={state.miniResults} attempts={state.attempts} onFinish={addMini} onComplete={recordClass}
         classRunning={!!classTimer} completed={state.classes.some(record => record.complete && record.skill === lesson.id)} />
     </Suspense>
     : page === "repaso" ? <Suspense fallback={<p>Cargando el repaso…</p>}>

@@ -845,7 +845,7 @@ for (const lesson of ["mat-areas", "en-verb-forms", "es-comprension"]) {
     await expect(page.getByRole("note", { name: "Ojo con esta trampa" })).toHaveCount(1);
     await expect(page.locator(".worked-example")).toHaveCount(1);
     await page.getByRole("link", { name: "Leer toda la explicación", exact: true }).click();
-    expect(await page.getByRole("note", { name: "Ojo con esta trampa" }).count()).toBeGreaterThanOrEqual(2);
+    await expect.poll(() => page.getByRole("note", { name: "Ojo con esta trampa" }).count()).toBeGreaterThanOrEqual(2);
     await expect(page.locator(".worked-example")).toHaveCount(0);
     await page.getByRole("link", { name: "Practicar esta regla" }).last().click();
     await expect(page.getByRole("region", { name: "1. Practica con ayuda", exact: true })).toBeVisible();
@@ -1161,6 +1161,10 @@ test("corrects a mini-exam error with a new exercise and remembers it on another
   await page.getByRole("link", { name: "Volver al miniexamen" }).click();
   await expect(rules).toContainText("Corregida");
   await expect(page.getByRole("link", { name: "Practicar lo que fallé" })).toHaveCount(0);
+  // The link also opens the result when this tab did not take the test.
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload();
+  await expect(rules).toContainText("Corregida");
 });
 
 test("the latest practice decides the message of a rule after the page opens again", async ({ page }) => {
