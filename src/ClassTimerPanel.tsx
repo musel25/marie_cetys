@@ -2,15 +2,18 @@ import { useEffect, useState } from "react";
 import { elapsedClassMs, type ClassTimer } from "./classTimer";
 import { elapsedTime, Icon } from "./ui";
 
-export default function ClassTimerPanel({ timer, lessonTitle, lessonLink, onToggle, onSave }: {
+export default function ClassTimerPanel({ timer, lessonTitle, lessonLink, lessonDone, onToggle, onSave }: {
   timer: ClassTimer;
   lessonTitle: string;
   lessonLink?: string;
+  /** The mini-exam of this lesson was delivered today. */
+  lessonDone: boolean;
   onToggle: (at: number) => void;
   onSave: (complete: boolean, minutes?: number) => Promise<void>;
 }) {
   const [now, setNow] = useState(Date.now);
-  const [complete, setComplete] = useState(true);
+  const [choice, setChoice] = useState<boolean>();
+  const complete = choice ?? lessonDone;
   const [minutes, setMinutes] = useState("");
   const [saving, setSaving] = useState(false);
   const running = timer.startedAt !== null;
@@ -52,16 +55,16 @@ export default function ClassTimerPanel({ timer, lessonTitle, lessonLink, onTogg
       <fieldset className="log-class" disabled={saving}>
         <div className="row">
           <button className="button secondary" type="button" onClick={toggle}>{running ? "Pausar" : "Reanudar"}</button>
-          <button className="button primary" disabled={elapsed === 0}>Guardar clase</button>
+          <button className={`button ${lessonDone ? "primary" : "secondary"}`} disabled={elapsed === 0}>Guardar clase</button>
           {lessonLink && <a className="button quiet" href={lessonLink}>Ir a la lección</a>}
-          <label className="check-label"><input type="checkbox" checked={complete} onChange={event => setComplete(event.target.checked)} /> Terminé esta clase</label>
-        </div>
+          <label className="check-label"><input type="checkbox" checked={complete} onChange={event => setChoice(event.target.checked)} /> Terminé esta clase</label>
         <details className="class-time-details">
           <summary>Ajustar minutos</summary>
           <label>Minutos <input type="number" min="1" max="180" value={minutes}
             placeholder={String(Math.max(1, Math.round(elapsed / 60_000)))} onChange={event => setMinutes(event.target.value)}
             onInvalid={event => { const adjustment = event.currentTarget.closest("details"); if (adjustment) adjustment.open = true; }} /></label>
         </details>
+        </div>
       </fieldset>
     </form>
   </section>;

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import type { Area } from "./types";
 import { areas } from "./content";
 
@@ -14,6 +14,9 @@ const iconPaths = {
   sparkle: "M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z",
   user: "M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2",
   flag: "M5 22V3m0 1c6-5 8 4 14 0v10c-6 4-8-5-14 0",
+  next: "M5 12h14 M13 6l6 6-6 6",
+  back: "M19 12H5 M11 6l-6 6 6 6",
+  more: "M6 12a1 1 0 1 0-2 0 1 1 0 0 0 2 0Z M13 12a1 1 0 1 0-2 0 1 1 0 0 0 2 0Z M20 12a1 1 0 1 0-2 0 1 1 0 0 0 2 0Z",
   link: "m9 15 6-6 M8 16l-1 1a3.54 3.54 0 0 1-5-5l5-5a3.54 3.54 0 0 1 5 0m0 10a3.54 3.54 0 0 0 5 0l5-5a3.54 3.54 0 0 0-5-5l-1 1",
 };
 export type IconName = keyof typeof iconPaths;
@@ -30,6 +33,7 @@ export function PageHeading({ title, description }: { title: string; description
 }
 
 export function lessonHref(id: string) { return "#/clase/" + id; }
+export function sectionHref(lesson: string, section: string) { return lessonHref(lesson) + "/paso-" + section; }
 export function miniHref(id: string) { return "#/mini/" + id; }
 export function questionHref(id: string) {
   const split = id.indexOf(":");
@@ -47,4 +51,13 @@ export function elapsedTime(seconds: number) {
   const minutes = Math.floor(seconds / 60);
   const remainder = seconds % 60;
   return minutes ? `${minutes} min${remainder ? ` ${remainder} s` : ""}` : `${remainder} s`;
+}
+
+/** Hides the phone navigation while a question is open. */
+export function useFocusMode(active: boolean) {
+  useEffect(() => {
+    if (!active) return;
+    document.documentElement.dataset.focus = "";
+    return () => { delete document.documentElement.dataset.focus; };
+  }, [active]);
 }

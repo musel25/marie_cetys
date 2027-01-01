@@ -17,6 +17,9 @@ function shiftPeriod(day: string, period: Period, delta: number) {
   return value.toISOString().slice(0, 10);
 }
 
+const shortDay = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", timeZone: "UTC" });
+function weekLabel(from: string, to: string) { return `${Number(from.slice(-2))} al ${shortDay.format(new Date(to + "T12:00:00Z"))}`; }
+
 export default function Progress({ state, today, onFlag }: { state: StudyState; today: string; onFlag: (id: string) => void }) {
   const [period, setPeriod] = useState<Period>("week");
   const [selected, setSelected] = useState(today);
@@ -68,9 +71,9 @@ export default function Progress({ state, today, onFlag }: { state: StudyState; 
         <button key={key} aria-pressed={period === key} onClick={() => { setPeriod(key as Period); setSelected(today); }}>{label}</button>,
       )}</div>
       <div className="row range-controls">
-        <button className="button secondary" onClick={() => setSelected(shiftPeriod(first, period, -1))}>Anterior</button>
+        <button className="button secondary" aria-label="Periodo anterior" onClick={() => setSelected(shiftPeriod(first, period, -1))}><Icon name="back" size={18}/></button>
         <span>{dateLabel(first)}{first !== last ? ` a ${dateLabel(last)}` : ""}</span>
-        <button className="button secondary" disabled={first >= periodStart(today, period)} onClick={() => setSelected(shiftPeriod(first, period, 1))}>Siguiente</button>
+        <button className="button secondary" disabled={first >= periodStart(today, period)} onClick={() => setSelected(shiftPeriod(first, period, 1))} aria-label="Periodo siguiente"><Icon name="next" size={18}/></button>
       </div>
     </div>
     <div className="metric-grid">
@@ -81,12 +84,12 @@ export default function Progress({ state, today, onFlag }: { state: StudyState; 
     </div>
     <div className="progress-grid">
       {bars.length > 0 && <section className="panel">
-        <h2>Tiempo por {period === "week" ? "día" : "bloque semanal"}</h2>
+        <h2>Tiempo por {period === "week" ? "día" : "semana"}</h2>
         <div className="bar-chart">
           {bars.map(bar => <div className="bar-row" key={bar.from}>
-            <span>{dateLabel(bar.from)}{period === "month" ? `–${bar.to.slice(-2)}` : ""}</span>
-            <meter aria-label={dateLabel(bar.from)} value={bar.minutes} max={Math.max(60, ...bars.map(entry => entry.minutes))} />
-            <strong>{bar.minutes} min</strong>
+            <span>{period === "month" ? weekLabel(bar.from, bar.to) : dateLabel(bar.from)}</span>
+            <meter aria-label={period === "month" ? weekLabel(bar.from, bar.to) : dateLabel(bar.from)} value={bar.minutes} max={Math.max(60, ...bars.map(entry => entry.minutes))} />
+            <strong>{duration(bar.minutes)}</strong>
           </div>)}
         </div>
       </section>}
@@ -98,7 +101,7 @@ export default function Progress({ state, today, onFlag }: { state: StudyState; 
             const matchingMinis = minis.filter(item => lessonById.get(item.skill)?.area === area);
             const count = matching.length + matchingMinis.reduce((sum, item) => sum + item.answers.length, 0);
             const right = matching.filter(attempt => attempt.correct).length + matchingMinis.reduce((sum, item) => sum + item.correct, 0);
-            return <div key={area}><span>{areas[area].title}</span><strong>{right} de {count}</strong></div>;
+            return <div key={area}><span>{areas[area].title}</span>{count ? <strong>{right} de {count} correctas</strong> : <span className="muted">Sin práctica</span>}</div>;
           })}
         </div>
       </section>
@@ -110,7 +113,7 @@ export default function Progress({ state, today, onFlag }: { state: StudyState; 
               errors > 0 ? `${errors} ${errors === 1 ? "error" : "errores"}` : "",
               slow ? `Lento · ${slow.avgSeconds} s (meta ${slow.targetSeconds} s)` : "",
             ].filter(Boolean).join(" · ");
-            return <li key={skill}><a href={lessonHref(skill)}>{lessonById.get(skill)?.title ?? skill}</a> <span className="muted">{notes}</span></li>;
+            return <li key={skill}><div><a href={lessonHref(skill)}>{lessonById.get(skill)?.title ?? skill}</a><p>{notes}</p></div></li>;
           })}</ul>}
       </section>
       <section className="panel">

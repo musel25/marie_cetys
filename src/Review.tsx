@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { curriculum, lessonById } from "./content";
-import { allLessonQuestions, hashString, resolveQuestion, shuffleOptionOrder } from "./content/bank";
+import { allLessonQuestions, hashString, resolveQuestion, ruleOfQuestionId, shuffleOptionOrder } from "./content/bank";
+import { guidedSections } from "./content/guides";
 import { hasGenerator } from "./content/generators";
 import {
   paceStatus, retryQuestionFor, reviewLimit, reviewQuestions, studyDay,
@@ -8,7 +9,7 @@ import {
 } from "./study";
 import { FirstAnswerQuestion, QuestionVisual, questionText, useQuestionTime } from "./QuestionCard";
 import { MathText } from "./MathText";
-import { AreaTag, elapsedTime, Icon, lessonHref, miniHref, PageHeading } from "./ui";
+import { AreaTag, elapsedTime, Icon, lessonHref, miniHref, PageHeading, sectionHref, useFocusMode } from "./ui";
 import type { Attempt, Lesson, Question, StudyState } from "./types";
 
 type ReviewRun = {
@@ -117,14 +118,20 @@ function displayQuestion(item: Question, order: number[]): Question {
   };
 }
 
-function formatPaceNote(seconds: number, targetSeconds: number) {
+/** Praises the pace only when the answer is correct. A quick wrong answer is not a success. */
+function formatPaceNote(seconds: number, targetSeconds: number, correct: boolean) {
   if (seconds <= 0) return undefined;
+  const label = `Tiempo: ${elapsedTime(seconds)}`;
   const pace = paceStatus(seconds, targetSeconds);
-  const label = elapsedTime(seconds);
-  if (pace === "on_pace") return `Tiempo: ${label} · A tiempo (meta: ${targetSeconds} s)`;
-  if (pace === "slow") return `Tiempo: ${label} · Lento (meta: ${targetSeconds} s)`;
-  if (pace === "very_slow") return `Tiempo: ${label} · Muy lento (meta: ${targetSeconds} s)`;
-  return undefined;
+  if (pace === "on_pace") return correct ? `${label} · A tiempo (meta: ${targetSeconds} s)` : label;
+  return `${label} · ${pace === "slow" ? "Lento" : "Muy lento"} (meta: ${targetSeconds} s)`;
+}
+
+/** A link to the part of the lesson that explains this question. */
+function RuleLink({ question, lesson }: { question: Question; lesson: Lesson }) {
+  const section = guidedSections(lesson).find(item => item.id === ruleOfQuestionId(question.id));
+  return section ? <p>La regla está en <a href={sectionHref(lesson.id, section.id)}>{section.title}</a>.</p>
+    : <p><a href={lessonHref(lesson.id)}>Abrir la lección</a></p>;
 }
 
 function Topics({ backlog, results }: { backlog: ReviewBacklog; results: StudyState["miniResults"] }) {
@@ -174,6 +181,7 @@ export default function Review({ due, studied, backlog, today, state, classId, c
   const lesson = question && lessonById.get(question.skill);
   const classHref = classLesson && lessonHref(classLesson.id);
   const unanswered = run?.answers.filter(answer => answer === null).length ?? 0;
+  useFocusMode(!!run && !run.finished);
   const takeElapsed = useQuestionTime(prompt, question?.id, !!run && !run.finished &&
     run.answers[run.index] === null && !classRunning);
 
@@ -310,8 +318,11 @@ export default function Review({ due, studied, backlog, today, state, classId, c
           {classHref ? <>
             <a className="button primary" href={classHref}>Continuar a la clase</a>
             {backlog.totalPending > 0 && <button className="button secondary" onClick={start}>{nextRoundLabel}</button>}
-          </> : <button className="button primary" onClick={start}>{nextRoundLabel}</button>}
-          <a className="button secondary" href="#/progreso">Ver progreso</a>
+          </> : backlog.totalPending > 0 ? <button className="button primary" onClick={start}>{nextRoundLabel}</button> : <>
+            <a className="button primary" href="#/">Seguir con el plan de hoy</a>
+            <button className="button secondary" onClick={start}>{nextRoundLabel}</button>
+          </>}
+          <a className="button quiet" href="#/progreso">Ver progreso</a>
           {!classHref && <button className="button quiet" onClick={() => { update(null); focusHeading(); }}>Ver temas</button>}
         </div>
       </section>
@@ -338,7 +349,7 @@ export default function Review({ due, studied, backlog, today, state, classId, c
               {answer !== null && <p>Tu respuesta: <span lang={lang}><MathText text={item.options[answer]} math={topic.area === "mat"} /></span></p>}
               <p><strong>Respuesta correcta</strong> · <span lang={lang}><MathText text={item.options[item.answer]} math={topic.area === "mat"} /></span></p>
               <p><MathText text={item.explanation} math={topic.area === "mat"} /></p>
-              <a href={lessonHref(topic.id)}>Abrir lección</a>
+              <RuleLink question={item} lesson={topic} />
             </div>
           </details>;
         })}
@@ -355,8 +366,12 @@ export default function Review({ due, studied, backlog, today, state, classId, c
     const displayedSelection = canonicalSelection === null ? null : order.indexOf(canonicalSelection);
     const answeredSeconds = run.elapsedMs[run.index] > 0 ? Math.max(1, Math.round(run.elapsedMs[run.index] / 1000)) : 0;
     const targetSeconds = targetSecondsForSkill(question.skill);
-    const paceNote = canonicalSelection !== null ? formatPaceNote(answeredSeconds, targetSeconds) : undefined;
-    const retryNote = !run.retryFlags[run.index]
+    const paceNote = canonicalSelection !== null ? formatPaceNote(answeredSeconds, targetSeconds, canonicalSelection === question.answer) : undefined;
+    const isRetry = run.retryFlags[run.index];
+    const planned = run.retryFlags.filter(flag => !flag).length;
+    const last = run.index === items.length - 1;
+    const answeredNow = canonicalSelection !== null;
+    const retryNote = !isRetry
       ? "Al final de la ronda practicarás una variación de este tema."
       : undefined;
 
@@ -364,11 +379,12 @@ export default function Review({ due, studied, backlog, today, state, classId, c
       <PageHeading title={title} />
       <section className="worksheet review-work">
         <div className="section-title">
-          <h2 ref={heading} tabIndex={-1}>Pregunta {run.index + 1} de {items.length}</h2>
-          <span>{items.length - unanswered} de {items.length} respondidas · Meta {targetSeconds} s</span>
+          <h2 ref={heading} tabIndex={-1}>{isRetry ? `Refuerzo ${run.index - planned + 1} de ${items.length - planned}` : `Pregunta ${run.index + 1} de ${planned}`}</h2>
+          <span>Meta {targetSeconds} s</span>
         </div>
+        <progress value={items.length - unanswered} max={items.length} aria-label="Preguntas respondidas" />
         <div className="section-title">
-          <span>{lesson.title}{run.retryFlags[run.index] ? " · Variación de refuerzo" : ""}</span>
+          <span>{lesson.title}{isRetry && " · Variación de una que fallaste"}</span>
           <AreaTag area={lesson.area} />
         </div>
         <FirstAnswerQuestion question={shown} selection={displayedSelection} lang={lang} math={lesson.area === "mat"} disabled={saving}
@@ -376,17 +392,16 @@ export default function Review({ due, studied, backlog, today, state, classId, c
           onSelect={selection => edit(run.index, selection)} />
         <div className="row question-actions">
           <button className="button secondary" disabled={saving || run.index === 0} onClick={() => edit(run.index - 1)}>Anterior</button>
-          {run.index < items.length - 1 && <button className="button primary" disabled={saving} onClick={() => edit(run.index + 1)}>Siguiente</button>}
+          {!last && <button className={`button ${answeredNow ? "primary" : "secondary"}`} disabled={saving} onClick={() => edit(run.index + 1)}>{answeredNow ? "Siguiente" : "Saltar"}</button>}
+          {last && !confirm && <button className="button primary" disabled={saving || unanswered === items.length} onClick={() => void finish()}>Entregar repaso</button>}
         </div>
         <button type="button" className="flag-button" aria-pressed={flagged} onClick={() => onFlag(question.id)}>
           <Icon name="flag" size={15} />{flagged ? "Duda guardada" : "Guardar duda"}
         </button>
-        {confirm && <p role="status">{unanswered} {unanswered === 1 ? "pregunta sin responder." : "preguntas sin responder."}</p>}
+        {confirm && <p role="status">{unanswered} {unanswered === 1 ? "pregunta sin responder." : "preguntas sin responder."}{unanswered > 0 && " Las verás otro día."}</p>}
         <div className="row review-actions">
-          <button className={`button ${run.index === items.length - 1 || confirm ? "primary" : "secondary"}`}
-            disabled={saving || unanswered === items.length} onClick={() => void finish()}>
-            {confirm ? "Entregar de todos modos" : "Entregar repaso"}
-          </button>
+          {confirm && <button className="button primary" disabled={saving} onClick={() => void finish()}>Entregar de todos modos</button>}
+          {!last && !confirm && unanswered < items.length && <button className="button quiet" disabled={saving} onClick={() => void finish()}>Terminar ahora</button>}
           {confirm && <button className="button quiet" disabled={saving} onClick={() => setConfirm(false)}>Seguir respondiendo</button>}
           {classHref && <a className="button quiet" href={classHref}>Pasar a la clase</a>}
         </div>
@@ -419,7 +434,7 @@ export default function Review({ due, studied, backlog, today, state, classId, c
       {nextRoundSize === 0 && !classHref && <p>Practica un tema para poder repasarlo aquí.</p>}
       <div className="row">
         {classHref ? <a className="button primary" href={classHref}>Continuar a la clase</a>
-          : nextRoundSize > 0 ? <button className="button primary" onClick={start}>Empezar repaso</button>
+          : nextRoundSize > 0 ? <button className="button primary" onClick={start}>{backlog.totalPending > 0 ? "Empezar repaso" : "Hacer ronda extra"}</button>
           : <a className="button secondary" href="#/temario">Ver temario</a>}
       </div>
     </section>

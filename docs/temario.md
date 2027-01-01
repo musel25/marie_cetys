@@ -11,7 +11,7 @@ El plan base alterna cognoscitiva, matemáticas, español e inglés. Mantiene el
 | Matemáticas | 15 | 155 | 35 | 35 |
 | Inglés | 8 | 80 | 40 | 30 |
 
-Cada bloque de la lección tiene un ejemplo resuelto y dos ejercicios guiados. Después de la explicación, cada lección ofrece un miniexamen de 10 preguntas. El sitio registra tiempo y aciertos por intento.
+Cada regla de la lección tiene una explicación, un ejemplo empezado, un ejercicio con ayuda y otro sin ayuda. Los archivos de `src/content/rules/` enlazan cada pregunta con la regla que la explica. Después de la explicación, cada lección ofrece un miniexamen de 10 preguntas. El sitio registra tiempo y aciertos por intento.
 
 El banco de la tabla aporta preguntas para los miniexámenes, el repaso y el simulacro. Los miniexámenes de Cognoscitiva y de Ortografía alternan tres versiones. Usa la prueba oficial completa para ensayar los cuatro bloques de corrido.
 
