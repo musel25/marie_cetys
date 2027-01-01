@@ -33,7 +33,7 @@ The first deployment generates a 64-character key at `~/.config/marie-cetys/sync
 
 The systemd service listens on IPv4 loopback at port 8417. Nginx forwards `/api/progress` and `/api/progress/session` on `piensa.musel.dev`. The service checks the hostname and API paths. Nginx returns `404` for API requests under `/piensa/api/` on the alternate host. The service writes private progress data to `/var/lib/marie-cetys-sync/progress.json`. The service keeps the progress and activation key across releases. The service stores a password chosen in the app as a salted scrypt hash in the same private state directory.
 
-Open **Iniciar sesión** on the canonical host and sign in as `marie`. Use the activation key as the initial password. Under **Mi sesión → Cambiar contraseña**, choose a password of at least 12 characters. The activation key remains available for recovery. A password change signs out other devices. Sign in again after a sync service restart.
+Open **Iniciar sesión** on the canonical host and sign in as `marie`. Use the activation key as the initial password. Under **Mi sesión → Cambiar contraseña**, choose a password of at least 12 characters. The activation key remains available for recovery. A password change signs out other devices. Sessions stay active after a sync service restart.
 
 To bring progress from the alternate URL, sign in on `piensa.musel.dev` in the browser that has the old data. Select **Importar de math.musel.dev**. Allow the popup if the browser blocks it. In the popup, select **Enviar a piensa.musel.dev**. Progress from a normal backup merges with existing progress while connected.
 
