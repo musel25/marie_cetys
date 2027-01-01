@@ -34,6 +34,9 @@ export function PageHeading({ title, description }: { title: string; description
 
 export function lessonHref(id: string) { return "#/clase/" + id; }
 export function sectionHref(lesson: string, section: string) { return lessonHref(lesson) + "/paso-" + section; }
+/** A new exercise for a rule missed in the mini-exam. */
+export function reinforceHref(lesson: string, section: string) { return lessonHref(lesson) + "/refuerzo-" + section; }
+export function errorCount(count: number) { return `${count} ${count === 1 ? "error" : "errores"}`; }
 export function miniHref(id: string) { return "#/mini/" + id; }
 export function questionHref(id: string) {
   const split = id.indexOf(":");

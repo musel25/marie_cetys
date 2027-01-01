@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { curriculum, lessonById } from "../src/content";
 import { ruleOfQuestionId } from "../src/content/bank";
+import { currentMiniForms, miniQuestions } from "../src/content/mini";
 import { guidedSections } from "../src/content/guides";
 import { diagramKeys } from "../src/Diagrams";
-import { completionRecord, lessonStatus, miniBand, nextLessonStep, sectionQuestion, sectionStatuses } from "../src/lessonProgress";
+import { completionRecord, lessonStatus, miniBand, nextLessonStep, rulesToReinforce, sectionQuestion, sectionStatuses } from "../src/lessonProgress";
 import { blankState, parseBackup, summary } from "../src/study";
 import type { Attempt, MiniResult } from "../src/types";
 
@@ -22,7 +23,7 @@ test("a section is mastered only by a correct answer without help", () => {
   assert.equal(sectionStatuses(lesson, [guided, answer(first.followUpQuestion.id, true, { help: true })]).get(first.id), "reinforce");
   const miss = answer(first.followUpQuestion.id, false);
   assert.equal(sectionStatuses(lesson, [guided, miss]).get(first.id), "reinforce");
-  const variation = sectionQuestion(lesson, first.id, [guided, miss])!;
+  const variation = sectionQuestion(lesson, first.id, { attempts: [guided, miss], miniResults: [] })!;
   assert.equal(sectionStatuses(lesson, [guided, miss, answer(variation.id, true)]).get(first.id), "mastered");
 });
 
@@ -34,18 +35,34 @@ test("the lesson opens at the first unfinished section and then at the mini-exam
   assert.equal(nextLessonStep(lesson, done), "examen");
 });
 
-test("extra practice stays on the rule, avoids mini-exam questions and repeats the oldest one last", () => {
-  for (const item of curriculum) for (const section of guidedSections(item)) {
-    const question = sectionQuestion(item, section.id, [], section.followUpQuestion.id);
-    assert.ok(question, `${item.id}:${section.id}`);
-    assert.equal(ruleOfQuestionId(question.id), section.id);
-    assert.doesNotMatch(question.id, /:mini:/);
-    assert.notEqual(question.id, section.question.id);
+test("extra practice stays on the rule and never shows a question of the next mini-exam", () => {
+  for (const item of curriculum) {
+    const forms = currentMiniForms(item.id);
+    for (const last of [undefined, ...forms]) {
+      const miniResults: MiniResult[] = last === undefined ? [] : [{ id: "m", at: 1, day: "2026-11-23", skill: item.id, form: last, seconds: 300, answers: Array(10).fill(0), correct: 1 }];
+      const next = last === undefined ? forms[0] : forms[(forms.indexOf(last) + 1) % forms.length];
+      const exam = new Set(miniQuestions(item.id, next).map(question => question.prompt));
+      for (const section of guidedSections(item)) {
+        const attempts: Attempt[] = [{ ...answer(section.followUpQuestion.id, false), skill: item.id }];
+        for (let round = 0; round < 2; round++) {
+          const question = sectionQuestion(item, section.id, { attempts, miniResults }, attempts.at(-1)!.item);
+          const place = `${item.id}:${section.id} after form ${last}, round ${round}`;
+          assert.ok(question, place);
+          assert.equal(ruleOfQuestionId(question.id), section.id, place);
+          assert.ok(!exam.has(question.prompt), place);
+          assert.ok(![section.question.id, ...attempts.map(attempt => attempt.item)].includes(question.id), `${place} repeats`);
+          attempts.push({ ...answer(question.id, true), skill: item.id });
+        }
+      }
+    }
   }
+});
+
+test("extra practice shows the oldest question again when all are answered", () => {
   const attempts: Attempt[] = [];
   const seen: string[] = [];
   for (let index = 0; index < 4; index++) {
-    const question = sectionQuestion(lesson, first.id, attempts, seen.at(-1))!;
+    const question = sectionQuestion(lesson, first.id, { attempts, miniResults: [] }, seen.at(-1))!;
     seen.push(question.id);
     attempts.push(answer(question.id, true));
   }
@@ -69,4 +86,17 @@ test("every diagram belongs to a section that exists", () => {
     const [id, section] = key.split("/");
     assert.ok(guidedSections(lessonById.get(id)!).some(item => item.id === section), key);
   }
+});
+
+test("a rule missed in the mini-exam stays open until a correct answer without help", () => {
+  const items = miniQuestions(lesson.id, 0);
+  const missedRule = ruleOfQuestionId(items[0].id)!;
+  const before = answer(first.followUpQuestion.id, true);
+  const result: MiniResult = { id: "m2", at: (clock += 1000), day: "2026-11-23", skill: lesson.id, form: 0, seconds: 300,
+    answers: items.map((item, index) => index === 0 ? (item.answer + 1) % 4 : item.answer), correct: 9 };
+  assert.deepEqual(rulesToReinforce(lesson, { attempts: [before], miniResults: [result] }), [{ rule: missedRule, errors: 1 }]);
+  const section = guidedSections(lesson).find(item => item.id === missedRule)!;
+  const helped = answer(section.followUpQuestion.id, true, { help: true });
+  assert.equal(rulesToReinforce(lesson, { attempts: [helped], miniResults: [result] }).length, 1);
+  assert.deepEqual(rulesToReinforce(lesson, { attempts: [helped, answer(section.followUpQuestion.id, true)], miniResults: [result] }), []);
 });

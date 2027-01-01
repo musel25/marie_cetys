@@ -152,12 +152,15 @@ export function QuestionCard({ question, mode, area, flagged, previous, secondTr
   secondTry?: boolean;
   /** Replaces the hint. Opening it counts as help. */
   help?: ReactNode;
-  onDone?: (correct: boolean) => void;
+  /** ready: correct at the first try and without help. correct: the last answer was right. */
+  onDone?: (ready: boolean, correct: boolean) => void;
   onFlag: () => void; onAttempt: (attempt: Attempt) => void;
 }) {
   const [answeredBefore] = useState(previous?.selection !== undefined);
-  const [selection, setSelection] = useState<number | null>(previous?.selection ?? null);
-  const [firstMiss, setFirstMiss] = useState<number>();
+  // Only the first answer is saved, so a saved miss with a second try shows as the first attempt.
+  const savedMiss = secondTry && previous && !previous.correct ? previous.selection : undefined;
+  const [selection, setSelection] = useState<number | null>(savedMiss === undefined ? previous?.selection ?? null : null);
+  const [firstMiss, setFirstMiss] = useState<number | undefined>(savedMiss);
   const [hinted, setHinted] = useState(false);
   const [guessed, setGuessed] = useState(false);
   const [submitted, setSubmitted] = useState(answeredBefore);
@@ -172,7 +175,11 @@ export function QuestionCard({ question, mode, area, flagged, previous, secondTr
   const canRetry = answeredBefore || (!secondTry && !help);
   useEffect(() => {
     if (focusOnFeedback.current) {
-      feedback.current?.focus();
+      // After a first miss the next action is another answer, so the keyboard goes back to the options.
+      const option = submitted ? null : feedback.current?.closest("form")?.querySelector<HTMLInputElement>("input[type=radio]:enabled");
+      if (option) option.focus({ preventScroll: true });
+      else feedback.current?.focus();
+      feedback.current?.scrollIntoView({ block: "nearest" });
       focusOnFeedback.current = false;
     }
   }, [submitted, firstMiss]);
@@ -199,7 +206,7 @@ export function QuestionCard({ question, mode, area, flagged, previous, secondTr
     }
     answered.current = true;
     setSubmitted(true);
-    onDone?.(correct && firstMiss === undefined && !hinted && !guessed);
+    onDone?.(correct && firstMiss === undefined && !hinted && !guessed, correct);
   }
 
   function retry() {
@@ -222,7 +229,7 @@ export function QuestionCard({ question, mode, area, flagged, previous, secondTr
     </fieldset>
     <div className="feedback-region" aria-live="polite">
       {submitted && <div tabIndex={-1} ref={feedback} className={`feedback ${correct ? "correct" : "wrong"}`}>
-        <strong>{correct ? firstMiss === undefined ? "Correcto" : "Correcto en el segundo intento" : `Respuesta correcta: ${String.fromCharCode(65 + question.answer)}`}</strong>
+        <strong>{selection === null ? `La respuesta correcta es ${String.fromCharCode(65 + question.answer)}` : correct ? firstMiss === undefined ? "Correcto" : "Correcto en el segundo intento" : `Respuesta correcta: ${String.fromCharCode(65 + question.answer)}`}</strong>
         <p><MathText text={question.explanation} math={math} /></p>
       </div>}
       {!submitted && firstMiss !== undefined && <div tabIndex={-1} ref={feedback} className="feedback wrong">

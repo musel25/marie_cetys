@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { acceptsMiniQuestionCount, miniQuestionCount } from "./content";
-import { miniFormCount, miniQuestions } from "./content/mini";
+import { currentMiniForms, miniFormCount, miniQuestions } from "./content/mini";
 import { miniHistory, nextMiniForm, studyDay, targetSecondsForSkill } from "./study";
 import { ruleOfQuestionId } from "./content/bank";
 import { guidedSections } from "./content/guides";
-import { completionRecord, miniBand } from "./lessonProgress";
-import type { ClassRecord, Lesson, MiniResult } from "./types";
-import { AreaTag, elapsedTime, Icon, lessonHref, sectionHref, useFocusMode } from "./ui";
+import { completionRecord, miniBand, miniMisses, rulesToReinforce } from "./lessonProgress";
+import type { Attempt, ClassRecord, Lesson, MiniResult } from "./types";
+import { AreaTag, elapsedTime, errorCount, Icon, lessonHref, reinforceHref, sectionHref, useFocusMode } from "./ui";
 import { FirstAnswerQuestion, QuestionVisual, questionText } from "./QuestionCard";
 import { MathText } from "./MathText";
 
@@ -43,8 +43,8 @@ const bandText = {
   low: ["Por reforzar", "Vuelve a las reglas que fallaste antes de seguir con otra lección."],
 } as const;
 
-export default function MiniExam({ lesson, results, classRunning, completed, onFinish, onComplete }: {
-  lesson: Lesson; results: MiniResult[]; classRunning: boolean; completed: boolean;
+export default function MiniExam({ lesson, results, attempts, classRunning, completed, onFinish, onComplete }: {
+  lesson: Lesson; results: MiniResult[]; attempts: Attempt[]; classRunning: boolean; completed: boolean;
   onFinish: (result: MiniResult) => Promise<boolean>; onComplete: (record: ClassRecord) => Promise<boolean>;
 }) {
   const formCount = miniFormCount(lesson.id);
@@ -95,7 +95,7 @@ export default function MiniExam({ lesson, results, classRunning, completed, onF
   function start() {
     const at = Date.now();
     setNow(at);
-    update({ id: crypto.randomUUID(), started: at, form: nextMiniForm(results, lesson.id, formCount),
+    update({ id: crypto.randomUUID(), started: at, form: nextMiniForm(results, lesson.id, currentMiniForms(lesson.id)),
       current: 0, answers: Array(miniQuestionCount).fill(null) });
     focusHeading();
   }
@@ -130,11 +130,10 @@ export default function MiniExam({ lesson, results, classRunning, completed, onF
   const sections = guidedSections(lesson);
   const sectionOf = (id: string) => sections.find(section => section.id === ruleOfQuestionId(id));
   const resultItems = result ? miniQuestions(lesson.id, result.form, result.answers.length) : [];
-  const misses = new Map<string, number>();
-  if (result) resultItems.forEach((item, index) => {
-    const section = sectionOf(item.id);
-    if (section && result.answers[index] !== item.answer) misses.set(section.id, (misses.get(section.id) ?? 0) + 1);
-  });
+  const misses = result ? miniMisses(lesson, result) : new Map<string, number>();
+  const missedSections = sections.filter(section => misses.has(section.id)).sort((a, b) => misses.get(b.id)! - misses.get(a.id)!);
+  // A rule leaves this list when the student answers a new exercise without help.
+  const open = result === history[0] ? rulesToReinforce(lesson, { attempts, miniResults: results }) : [];
   const band = result && miniBand(result.correct, result.answers.length);
   const best = history.reduce((top, entry) => Math.max(top, entry.correct / entry.answers.length), 0);
   const target = targetSecondsForSkill(lesson.id);
@@ -162,7 +161,8 @@ export default function MiniExam({ lesson, results, classRunning, completed, onF
         <span className="timer" role="timer" aria-label="Tiempo transcurrido"><Icon name="clock" size={17}/><time dateTime={`PT${spent}S`}>{elapsedTime(spent)}</time></span>
       </div>
       <progress value={run.answers.filter(answer => answer !== null).length} max={run.answers.length} aria-label="Preguntas respondidas" />
-      <FirstAnswerQuestion question={question} selection={run.answers[run.current]} lang={questionLanguage} math={lesson.area === "mat"} onSelect={answerQuestion} />
+      <FirstAnswerQuestion question={question} selection={run.answers[run.current]} lang={questionLanguage} math={lesson.area === "mat"} onSelect={answerQuestion}
+        explanation={question.explanation} retryNote={sectionOf(question.id) && `Regla: ${sectionOf(question.id)!.title}. Podrás practicarla al terminar.`} />
       <div className="row question-actions">
         <button className="button secondary" disabled={run.current === 0} onClick={() => changeQuestion(run.current - 1)}>Anterior</button>
         {run.current < run.answers.length - 1 && <button className="button primary" disabled={run.answers[run.current] === null} onClick={() => changeQuestion(run.current + 1)}>Siguiente</button>}
@@ -184,9 +184,9 @@ export default function MiniExam({ lesson, results, classRunning, completed, onF
         </div>
         {misses.size > 0 && <div className="mini-rules">
           <h3>Reglas que te conviene practicar</h3>
-          <ul className="plain-list">{sections.filter(section => misses.has(section.id)).sort((a, b) => misses.get(b.id)! - misses.get(a.id)!).map(section => <li key={section.id}>
-            <a href={sectionHref(lesson.id, section.id)}>{section.title}</a>
-            <span className="muted">{misses.get(section.id)} {misses.get(section.id) === 1 ? "error" : "errores"}</span>
+          <ul className="plain-list">{missedSections.map(section => <li key={section.id}>
+            <a href={reinforceHref(lesson.id, section.id)}>{section.title}</a>
+            <span className="muted">{open.some(entry => entry.rule === section.id) ? errorCount(misses.get(section.id)!) : "Corregida"}</span>
           </li>)}</ul>
         </div>}
         <dl className="result-facts">
@@ -197,9 +197,9 @@ export default function MiniExam({ lesson, results, classRunning, completed, onF
         {previous && <p className="mini-previous"><strong>{differenceText(result.seconds - previous.seconds)}</strong>. La anterior: {previous.correct} de {previous.answers.length} en {elapsedTime(previous.seconds)}.</p>}
         {classRunning && <p>Para cerrar la clase, pulsa <strong>Guardar clase</strong> arriba.</p>}
         <div className="row">
-          {misses.size > 0 && band !== "high" && <a className="button primary" href={sectionHref(lesson.id, sections.find(section => misses.has(section.id))!.id)}>Practicar lo que fallé</a>}
-          {!classRunning && !completed && <button className={`button ${band === "high" || misses.size === 0 ? "primary" : "secondary"}`} onClick={() => void onComplete(completionRecord(result))}>Marcar la lección como terminada</button>}
-          {completed && <a className={`button ${band === "high" || misses.size === 0 ? "primary" : "secondary"}`} href="#/">Ir a Hoy</a>}
+          {open.length > 0 && <a className={`button ${band === "high" ? "secondary" : "primary"}`} href={reinforceHref(lesson.id, open[0].rule)}>Practicar lo que fallé</a>}
+          {!classRunning && !completed && <button className={`button ${band === "high" || open.length === 0 ? "primary" : "secondary"}`} onClick={() => void onComplete(completionRecord(result))}>Marcar la lección como terminada</button>}
+          {completed && <a className={`button ${band === "high" || open.length === 0 ? "primary" : "secondary"}`} href="#/">Ir a Hoy</a>}
           <button className="button quiet" onClick={reset}>Hacer otro miniexamen</button>
           <a className="button quiet" href="#/progreso">Ver progreso</a>
         </div>

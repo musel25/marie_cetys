@@ -1,8 +1,8 @@
 import { curriculum, lessonById } from "./index";
 import { guidedSections } from "./guides";
-import { miniFormCount, miniQuestions } from "./mini";
+import { miniFormCount, miniItemRule, miniQuestions } from "./mini";
 import { parseGeneratedQuestionId, resolveGeneratedQuestion } from "./generators";
-import { bankRule, miniRule } from "./rules";
+import { bankRule } from "./rules";
 import { lessonVariations } from "./variations";
 import type { Lesson, Question } from "../types";
 
@@ -44,7 +44,7 @@ function buildStaticIndex() {
         register(item, `Miniexamen · Pregunta ${index + 1}`, true);
         // The last questions of a form come from the exercise bank.
         const bankIndex = lesson.exercises.findIndex(exercise => exercise.prompt === item.prompt);
-        const rule = miniRule(lesson.id, form, index) ?? (bankIndex < 0 ? undefined : bankRule(lesson.id, bankIndex));
+        const rule = miniItemRule(lesson.id, form, index) ?? (bankIndex < 0 ? undefined : bankRule(lesson.id, bankIndex));
         if (rule) ruleById.set(item.id, rule);
       });
     }

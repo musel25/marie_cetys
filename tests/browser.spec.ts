@@ -1,4 +1,4 @@
-import { expect, test, type Page, type Route } from "@playwright/test";
+import { expect, test, type Locator, type Page, type Route } from "@playwright/test";
 
 async function openMore(page: Page) {
   await page.locator(".nav-more > summary").tap();
@@ -11,6 +11,19 @@ async function answerGuided(page: Page, name: string) {
   await guided.getByRole("radio", { name, exact: true }).check();
   await guided.getByRole("button", { name: "Comprobar", exact: true }).click();
   return guided;
+}
+
+type Item = { prompt: string; answer: number };
+
+/** Reads the questions of a lesson from the development server, so the test knows the correct answers. */
+async function lessonQuestions(page: Page, id: string): Promise<{ exam: Item[]; all: Item[] }> {
+  return page.evaluate(async lessonId => {
+    const load = (path: string) => import(/* @vite-ignore */ path);
+    const [{ lessonById }, { allLessonQuestions }, { miniQuestions }] = await Promise.all(
+      ["/src/content/index.ts", "/src/content/bank.ts", "/src/content/mini.ts"].map(load));
+    const pick = (items: Item[]) => items.map(({ prompt, answer }) => ({ prompt, answer }));
+    return { exam: pick(miniQuestions(lessonId, 0)), all: pick(allLessonQuestions(lessonById.get(lessonId))) };
+  }, id);
 }
 
 function miniAnswerOptions(page: Page) {
@@ -648,7 +661,8 @@ test("keeps the first mini-exam answer after feedback and navigation", async ({ 
   for (let index = 0; index < 4; index++) await page.keyboard.press("Tab");
   await expect(wrongAnswer).toBeFocused();
   await page.keyboard.press("Space");
-  await expect(feedback).toHaveText(`Incorrecto Respuesta correcta: ${correctText}`, { useInnerText: true });
+  await expect(feedback).toContainText(`Respuesta correcta: ${correctText}`);
+  await expect(feedback).toContainText("Podrás practicarla al terminar.");
   const chosenAnswer = page.getByRole("button", { name: wrongText + " Tu respuesta", exact: true });
   const markedAnswer = page.getByRole("button", { name: correctText + " Correcta", exact: true });
   await expect(markedAnswer).toBeDisabled();
@@ -660,7 +674,7 @@ test("keeps the first mini-exam answer after feedback and navigation", async ({ 
   await page.getByRole("button", { name: "Anterior", exact: true }).click();
   await expect(chosenAnswer).toBeVisible();
   await expect(markedAnswer).toBeDisabled();
-  await expect(feedback).toHaveText(`Incorrecto Respuesta correcta: ${correctText}`, { useInnerText: true });
+  await expect(feedback).toContainText(`Respuesta correcta: ${correctText}`);
 });
 
 for (const skill of ["mat-enteros", "en-sentence-order"]) {
@@ -770,7 +784,7 @@ test("finishes an example that is not saved as practice", async ({ page }) => {
   const answer = example.locator("button.answer").filter({ hasNotText: "Hiato" }).first();
   await answer.focus();
   await answer.press("Enter");
-  await expect(example.getByText(/^Elegiste /)).toBeVisible();
+  await expect(example.getByText(/^Tu respuesta: /)).toBeVisible();
   await expect(example.getByRole("listitem").last()).toBeFocused();
   await expect(example.locator("button.answer")).toHaveCount(0);
   await page.getByRole("link", { name: "Progreso", exact: true }).click();
@@ -1085,7 +1099,7 @@ test("finishes a lesson without the timer and shows the day as done", async ({ p
   }
   await page.getByRole("button", { name: "Entregar miniexamen" }).click();
   await page.getByRole("link", { name: /antes|centro|pistas/i }).first().click();
-  await expect(page).toHaveURL(/#\/clase\/hc-orden\/paso-/);
+  await expect(page).toHaveURL(/#\/clase\/hc-orden\/refuerzo-/);
   await page.goBack();
   await page.getByRole("button", { name: "Marcar la lección como terminada" }).click();
   await page.getByRole("link", { name: "Ir a Hoy", exact: true }).click();
@@ -1113,4 +1127,66 @@ test("hides the phone navigation while a question is open", async ({ page }) => 
   await expect(navigation).toBeHidden();
   await page.getByRole("link", { name: "Volver a la lección" }).click();
   await expect(navigation).toBeVisible();
+});
+
+test("corrects a mini-exam error with a new exercise and remembers it on another visit", async ({ page }) => {
+  await page.goto("/#/mini/hc-orden");
+  const { exam: items, all } = await lessonQuestions(page, "hc-orden");
+  await page.getByRole("button", { name: "Empezar miniexamen" }).click();
+  for (const [index, item] of items.entries()) {
+    await page.locator("button.answer").nth(index === 0 ? (item.answer + 1) % 4 : item.answer).click();
+    await page.getByRole("button", { name: index < items.length - 1 ? "Siguiente" : "Entregar miniexamen", exact: true }).click();
+  }
+  const rules = page.getByRole("heading", { name: "Reglas que te conviene practicar" }).locator("..");
+  await expect(rules).toContainText("1 error");
+  await page.getByRole("link", { name: "Practicar lo que fallé" }).click();
+
+  await expect(page.getByText("En el último miniexamen tuviste 1 error en esta regla.")).toBeVisible();
+  const practice = page.getByRole("region", { name: "Ejercicio de refuerzo" });
+  const prompt = await practice.locator("legend").innerText();
+  expect(items.map(item => item.prompt)).not.toContain(prompt);
+  const question = all.find(item => item.prompt === prompt)!;
+  await practice.getByRole("radio").nth((question.answer + 1) % 4).check();
+  await practice.getByRole("button", { name: "Comprobar" }).click();
+  await expect(page.getByText("Todavía no.", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Resolver otra" }).click();
+
+  const another = page.locator(".practice-block");
+  await expect(another.locator("legend")).not.toHaveText(prompt);
+  const nextPrompt = await another.locator("legend").innerText();
+  const next = all.find(item => item.prompt === nextPrompt)!;
+  await another.getByRole("radio").nth(next.answer).check();
+  await another.getByRole("button", { name: "Comprobar" }).click();
+  await expect(page.getByText("Corregiste el error del miniexamen.")).toBeVisible();
+  await page.getByRole("link", { name: "Volver al miniexamen" }).click();
+  await expect(rules).toContainText("Corregida");
+  await expect(page.getByRole("link", { name: "Practicar lo que fallé" })).toHaveCount(0);
+});
+
+test("the latest practice decides the message of a rule after the page opens again", async ({ page }) => {
+  await page.goto("/#/clase/mat-enteros/paso-recta-y-distancia");
+  const { all } = await lessonQuestions(page, "mat-enteros");
+  const answerOf = async (area: Locator) => {
+    const prompt = await area.locator("legend .sr-only, legend").first().evaluate(element => element.textContent);
+    return all.find(item => item.prompt === prompt)!.answer;
+  };
+  const guided = page.getByRole("region", { name: "1. Practica con ayuda", exact: true });
+  const guidedAnswer = await answerOf(guided);
+  await guided.getByRole("radio").nth((guidedAnswer + 1) % 4).check();
+  await guided.getByRole("button", { name: "Comprobar" }).click();
+  // The keyboard goes back to an answer that is still open.
+  await expect(guided.locator("input[type=radio]:enabled").first()).toBeFocused();
+  await guided.getByRole("radio").nth(guidedAnswer).check();
+  await guided.getByRole("button", { name: "Comprobar" }).click();
+  const alone = page.getByRole("region", { name: "2. Ahora sin ayuda", exact: true });
+  await alone.getByRole("radio").nth((await answerOf(alone) + 1) % 4).check();
+  await alone.getByRole("button", { name: "Comprobar" }).click();
+  await page.getByRole("button", { name: "Resolver otra" }).click();
+  const extra = page.locator(".practice-block").nth(2);
+  await extra.getByRole("radio").nth(await answerOf(extra)).check();
+  await extra.getByRole("button", { name: "Comprobar" }).click();
+  await expect(page.getByText("Ya puedes con esta regla.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Ya puedes con esta regla.")).toBeVisible();
+  await expect(guided.getByText("Primer intento", { exact: true })).toBeVisible();
 });

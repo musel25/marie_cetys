@@ -307,6 +307,7 @@ export default function Review({ due, studied, backlog, today, state, classId, c
           <strong>{correct} de {items.length} correctas</strong>
           {timedAnswered > 0 && <> · <span>{onPace} a tiempo</span></>}
           {unanswered > 0 && <> · <span>{unanswered} sin responder</span></>}
+          {run.retryFlags.some(Boolean) && <> · <span>incluye {run.retryFlags.filter(Boolean).length} de refuerzo</span></>}
         </p>
         <p className="muted">
           {backlog.totalPending > 0
@@ -390,6 +391,7 @@ export default function Review({ due, studied, backlog, today, state, classId, c
         <FirstAnswerQuestion question={shown} selection={displayedSelection} lang={lang} math={lesson.area === "mat"} disabled={saving}
           promptRef={prompt} explanation={question.explanation} paceNote={paceNote} retryNote={retryNote}
           onSelect={selection => edit(run.index, selection)} />
+        {answeredNow && canonicalSelection !== question.answer && <div className="review-rule"><RuleLink question={question} lesson={lesson} /></div>}
         <div className="row question-actions">
           <button className="button secondary" disabled={saving || run.index === 0} onClick={() => edit(run.index - 1)}>Anterior</button>
           {!last && <button className={`button ${answeredNow ? "primary" : "secondary"}`} disabled={saving} onClick={() => edit(run.index + 1)}>{answeredNow ? "Siguiente" : "Saltar"}</button>}

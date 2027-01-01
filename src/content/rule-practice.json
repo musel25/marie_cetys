@@ -1,0 +1,326 @@
+{
+  "hc-orden": [
+    {
+      "rule": "extremos",
+      "prompt": "S está entre V y W. V va antes de W. T va inmediatamente después de W. ¿Qué orden cumple todas las pistas?",
+      "options": [
+        "V, S, W, T",
+        "W, S, V, T",
+        "V, W, S, T",
+        "S, V, W, T"
+      ],
+      "answer": 0,
+      "explanation": "V va antes de W y S queda entre las dos: V, S, W. T va justo después de W: V, S, W, T.",
+      "hint": "Coloca primero V y W. Después busca un lugar entre las dos para S.",
+      "difficulty": "exam"
+    }
+  ],
+  "hc-matrices": [
+    {
+      "rule": "filas-columnas",
+      "prompt": "Las filas mantienen un paso constante y las columnas mantienen otro. ¿Qué número falta?\n\n12 | 16 | 20\n17 | 21 | 25\n22 | ___ | 30",
+      "options": [
+        "26",
+        "27",
+        "25",
+        "24"
+      ],
+      "answer": 0,
+      "explanation": "En cada fila se suma 4: 22 + 4 = 26. En cada columna se suma 5: 21 + 5 = 26. Las dos direcciones dan 26.",
+      "hint": "Halla el paso de la primera fila y el paso de la primera columna.",
+      "difficulty": "exam"
+    }
+  ],
+  "hc-condicional": [
+    {
+      "rule": "requisito",
+      "prompt": "Para entrar al laboratorio es obligatorio llevar bata y nadie entra sin ella. Iván entró al laboratorio. Rosa lleva bata, pero no sabemos si entró. ¿Qué conclusión es segura?",
+      "options": [
+        "Iván llevaba bata.",
+        "Rosa entró al laboratorio.",
+        "Iván y Rosa entraron juntos.",
+        "Rosa no puede entrar al laboratorio."
+      ],
+      "answer": 0,
+      "explanation": "La bata es un requisito. Como Iván entró, cumplió ese requisito. Que Rosa lleve bata no prueba que haya entrado.",
+      "hint": "Si alguien entró, ¿qué requisito cumplió con seguridad?",
+      "difficulty": "exam"
+    }
+  ],
+  "mat-enteros": [
+    {
+      "rule": "racional-o-irracional",
+      "prompt": "¿Cuál de estos números se puede escribir como fracción de enteros?",
+      "options": [
+        "√49",
+        "√48",
+        "√50",
+        "0.101001000…"
+      ],
+      "answer": 0,
+      "explanation": "49 es un cuadrado perfecto, así que √49 = 7. Ni 48 ni 50 son cuadrados perfectos. El decimal 0.101001000… no repite un bloque fijo.",
+      "hint": "Busca una raíz cuadrada exacta.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "racional-o-irracional",
+      "prompt": "¿Cuál afirmación es correcta?",
+      "options": [
+        "√64 es racional porque 64 es un cuadrado perfecto.",
+        "√20 es racional porque 20 es un número entero.",
+        "0.333… es irracional porque no termina.",
+        "0.25 es irracional porque tiene decimales."
+      ],
+      "answer": 0,
+      "explanation": "√64 = 8, un entero. 20 no es un cuadrado perfecto, así que √20 es irracional. Los otros dos son racionales: 0.333… = 1/3 y 0.25 = 1/4.",
+      "hint": "Un número racional se puede escribir como fracción de enteros.",
+      "difficulty": "exam"
+    }
+  ],
+  "mat-fracciones": [
+    {
+      "rule": "razon-y-proporcion",
+      "prompt": "Una impresora hace 45 páginas en 3 minutos. Si mantiene el mismo ritmo, ¿cuántas páginas hace en 8 minutos?",
+      "options": [
+        "120",
+        "135",
+        "50",
+        "360"
+      ],
+      "answer": 0,
+      "explanation": "En 1 minuto hace 45 ÷ 3 = 15 páginas. En 8 minutos hace 15 × 8 = 120. Cuidado con 360: multiplica 45 por 8 sin hallar antes el valor de 1 minuto.",
+      "hint": "Halla primero cuántas páginas hace en 1 minuto.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "razon-y-proporcion",
+      "prompt": "¿Qué oferta de arroz tiene el menor precio por kilogramo?",
+      "options": [
+        "3 kg por $81",
+        "2 kg por $58",
+        "5 kg por $140",
+        "4 kg por $120"
+      ],
+      "answer": 0,
+      "explanation": "Divide el precio entre los kilogramos: 81 ÷ 3 = 27, 58 ÷ 2 = 29, 140 ÷ 5 = 28 y 120 ÷ 4 = 30. El menor es $27 por kilogramo.",
+      "hint": "Calcula el precio de 1 kg en cada oferta.",
+      "difficulty": "exam"
+    }
+  ],
+  "mat-potencias": [
+    {
+      "rule": "base-y-signo",
+      "prompt": "¿Cuánto vale −3² + (−2)³?",
+      "options": [
+        "−17",
+        "−1",
+        "1",
+        "17"
+      ],
+      "answer": 0,
+      "explanation": "En −3² el exponente solo afecta al 3: −(3²) = −9. En (−2)³ también se eleva el signo: −8. La suma es −9 + (−8) = −17.",
+      "hint": "Revisa qué número toca cada exponente.",
+      "difficulty": "exam"
+    },
+    {
+      "rule": "factor-o-aumento",
+      "prompt": "Un video tiene 50 vistas y cada día ese número se duplica. ¿Cuántas vistas tiene después de 4 días?",
+      "options": [
+        "800",
+        "400",
+        "250",
+        "1 600"
+      ],
+      "answer": 0,
+      "explanation": "Duplicar 4 veces es multiplicar por 2⁴ = 16. Entonces 50 × 16 = 800. Cuidado con 250: suma 50 cada día en vez de duplicar.",
+      "hint": "Multiplica por 2 una vez por cada día.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "factor-o-aumento",
+      "prompt": "Ana empieza con $200 y agrega $50 cada semana. ¿Qué expresión da su ahorro en pesos después de n semanas?",
+      "options": [
+        "200 + 50n",
+        "200 × 50ⁿ",
+        "50 + 200n",
+        "250n"
+      ],
+      "answer": 0,
+      "explanation": "La cantidad crece en un monto fijo, así que se suma 50 por cada semana: 200 + 50n. Una potencia se usa cuando la cantidad se multiplica cada periodo.",
+      "hint": "¿Cada semana se suma un monto fijo o se multiplica?",
+      "difficulty": "exam"
+    }
+  ],
+  "mat-fracciones-algebraicas": [
+    {
+      "rule": "raiz-valida-o-excluida",
+      "prompt": "¿Cuál es la solución de (x + 1)/(x + 2) = 4/(x + 2)?",
+      "options": [
+        "x = 3",
+        "x = −2",
+        "No hay solución.",
+        "x = 5"
+      ],
+      "answer": 0,
+      "explanation": "El denominador excluye x = −2. Al multiplicar por x + 2 queda x + 1 = 4, así que x = 3. Está permitido: 4/5 = 4/5.",
+      "hint": "Anota el valor excluido y después iguala los numeradores.",
+      "difficulty": "exam"
+    }
+  ],
+  "mat-cuadraticas": [
+    {
+      "rule": "raiz-y-soluciones",
+      "prompt": "¿Cuál es el conjunto solución real de 2x² − 50 = 0?",
+      "options": [
+        "{−5, 5}",
+        "{5}",
+        "{−25, 25}",
+        "{25}"
+      ],
+      "answer": 0,
+      "explanation": "Despeja: 2x² = 50, así que x² = 25. Hay dos números cuyo cuadrado es 25: −5 y 5.",
+      "hint": "Deja x² solo antes de sacar la raíz.",
+      "difficulty": "exam"
+    }
+  ],
+  "mat-funciones": [
+    {
+      "rule": "punto-medio-y-distancia",
+      "prompt": "¿Cuál es la distancia entre (−1, −2) y (2, 2)?",
+      "options": [
+        "5 unidades",
+        "7 unidades",
+        "25 unidades",
+        "3 unidades"
+      ],
+      "answer": 0,
+      "explanation": "Los cambios son 2 − (−1) = 3 y 2 − (−2) = 4. La distancia es √(3² + 4²) = √25 = 5.",
+      "hint": "Calcula los dos cambios y usa Pitágoras.",
+      "difficulty": "base"
+    },
+    {
+      "rule": "punto-medio-y-distancia",
+      "prompt": "El punto medio de un segmento es (2, 1) y un extremo es (−2, 4). ¿Cuál es el otro extremo?",
+      "options": [
+        "(6, −2)",
+        "(0, 2.5)",
+        "(4, −3)",
+        "(−6, 7)"
+      ],
+      "answer": 0,
+      "explanation": "De −2 a 2 se avanza 4, así que el otro extremo tiene x = 2 + 4 = 6. De 4 a 1 se baja 3, así que y = 1 − 3 = −2. Comprueba: (−2 + 6)/2 = 2 y (4 − 2)/2 = 1.",
+      "hint": "Repite desde el punto medio el mismo cambio que hay entre el extremo y el punto medio.",
+      "difficulty": "challenge"
+    },
+    {
+      "rule": "una-o-varias-salidas",
+      "prompt": "¿Qué ecuación no representa y como función de x?",
+      "options": [
+        "x = y² + 1",
+        "y = x² + 1",
+        "y = 3x − 2",
+        "y = 5"
+      ],
+      "answer": 0,
+      "explanation": "En x = y² + 1, la entrada x = 2 permite y = 1 y y = −1. Una entrada con dos salidas no es función. En las demás, cada x da un solo valor de y.",
+      "hint": "Busca una x que permita dos valores de y.",
+      "difficulty": "exam"
+    }
+  ],
+  "mat-sistemas": [
+    {
+      "rule": "paralelas-o-coincidentes",
+      "prompt": "¿Qué relación tienen las rectas 3x + y = 5 y 6x + 2y = 4?",
+      "options": [
+        "Son paralelas distintas y no tienen puntos comunes.",
+        "Son coincidentes y tienen infinitos puntos comunes.",
+        "Se cruzan en un solo punto.",
+        "Tienen exactamente dos puntos comunes."
+      ],
+      "answer": 0,
+      "explanation": "Divide la segunda ecuación entre 2: 3x + y = 2. Las dos tienen pendiente −3, pero sus cortes son 5 y 2. Son paralelas distintas.",
+      "hint": "Divide la segunda ecuación entre 2 y compárala con la primera.",
+      "difficulty": "exam"
+    }
+  ],
+  "mat-solidos": [
+    {
+      "rule": "bases-y-vertice",
+      "prompt": "¿Qué sólido tiene dos bases hexagonales iguales y paralelas y seis caras rectangulares?",
+      "options": [
+        "Prisma hexagonal",
+        "Pirámide hexagonal",
+        "Cilindro circular",
+        "Prisma triangular"
+      ],
+      "answer": 0,
+      "explanation": "Dos bases iguales y paralelas con forma de polígono indican un prisma. Como las bases son hexágonos, es un prisma hexagonal. Una pirámide tiene una sola base.",
+      "hint": "Cuenta las bases y mira su forma.",
+      "difficulty": "base"
+    }
+  ],
+  "es-oracion": [
+    {
+      "rule": "modificador",
+      "prompt": "«El guardia saludó al visitante con el paraguas». ¿Qué versión aclara que el visitante llevaba el paraguas?",
+      "options": [
+        "El guardia saludó al visitante que llevaba el paraguas.",
+        "Con el paraguas en la mano, el guardia saludó al visitante.",
+        "El guardia usó el paraguas para saludar al visitante.",
+        "El guardia, que llevaba el paraguas, saludó al visitante."
+      ],
+      "answer": 0,
+      "explanation": "«Que llevaba el paraguas» queda junto a «visitante» y solo describe a esa persona. En las otras versiones, el guardia tiene el paraguas.",
+      "hint": "Busca la versión que pone la descripción junto a «visitante».",
+      "difficulty": "exam"
+    }
+  ],
+  "es-comprension": [
+    {
+      "rule": "tema-detalle",
+      "prompt": "La banda del barrio no tenía un salón fijo para ensayar. En marzo, los vecinos prepararon una bodega vacía y donaron sillas. Ahora la banda ensaya ahí tres veces por semana y da un taller para niños.\n\n¿Cuál es la idea principal?",
+      "options": [
+        "Con ayuda de los vecinos, la banda consiguió un lugar para ensayar y enseñar.",
+        "Los vecinos donaron sillas a la banda.",
+        "La música es la mejor actividad para los niños.",
+        "La banda dejó de ensayar en marzo."
+      ],
+      "answer": 0,
+      "explanation": "La idea principal reúne todo el párrafo: el problema del salón, la ayuda de los vecinos y lo que la banda hace ahora. Las sillas son solo un detalle.",
+      "hint": "Elige la opción que cubre todas las oraciones.",
+      "difficulty": "exam"
+    }
+  ],
+  "es-literatura": [
+    {
+      "rule": "estructura-narracion",
+      "prompt": "Tomás vivía junto al faro con su tía. Una noche, la lámpara se apagó mientras un barco se acercaba a las rocas. Tomás encendió una fogata en la playa. El barco cambió de rumbo y llegó a salvo.\n\n¿Qué parte corresponde al inicio?",
+      "options": [
+        "Tomás vivía junto al faro con su tía.",
+        "La lámpara del faro se apagó.",
+        "Tomás encendió una fogata.",
+        "El barco llegó a salvo."
+      ],
+      "answer": 0,
+      "explanation": "El inicio presenta al personaje y el lugar antes del problema. La lámpara apagada es el conflicto, la fogata es el desarrollo y la llegada a salvo es el desenlace.",
+      "hint": "Busca la oración que presenta al personaje antes de que exista el problema.",
+      "difficulty": "base"
+    }
+  ],
+  "es-coherencia": [
+    {
+      "rule": "relevancia",
+      "prompt": "En un párrafo que explica por qué dormir bien ayuda a estudiar, ¿qué oración queda fuera?",
+      "options": [
+        "Mi cama nueva es de madera oscura.",
+        "Al dormir, el cerebro fija lo que aprendiste.",
+        "Con pocas horas de sueño cuesta más poner atención.",
+        "Quien descansa comete menos errores al leer."
+      ],
+      "answer": 0,
+      "explanation": "Tres oraciones explican cómo el sueño ayuda a estudiar. El material de la cama no apoya esa idea, aunque la cama se relacione con dormir.",
+      "hint": "Pregunta a cada oración si explica la relación entre dormir y estudiar.",
+      "difficulty": "exam"
+    }
+  ]
+}

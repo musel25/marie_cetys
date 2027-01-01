@@ -2272,7 +2272,7 @@
         "Sin reemplazo, resta 1 al total y 1 al color que sacaste. Los demás colores no cambian.",
         "Multiplica la probabilidad del primer paso por la del segundo para obtener la probabilidad de que pasen ambos, y simplifica."
       ],
-      "quickTest": "Compara los denominadores de tus dos fracciones. Sin reemplazo, el segundo debe ser uno menos que el primero. Con reemplazo, deben ser iguales.",
+      "quickTest": "Antes de simplificar, compara los denominadores de tus dos fracciones. Sin reemplazo, el segundo debe ser uno menos que el primero. Con reemplazo, deben ser iguales.",
       "contrast": {
         "wrong": "Con 7 fichas azules y 2 rojas, sin reemplazo, calcular la probabilidad de dos rojas como (2/9) × (2/9) = 4/81.",
         "right": "1.ª roja: 2/9; queda 1 roja entre 8 fichas → (2/9) × (1/8) = 2/72 = 1/36.",

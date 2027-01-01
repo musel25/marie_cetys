@@ -799,9 +799,12 @@ export function miniHistory(results: MiniResult[], skill: string) {
   return results.filter(result => result.skill === skill).sort((a, b) => compareEventTime(b, a));
 }
 
-export function nextMiniForm(results: MiniResult[], skill: string, count: number) {
+export function nextMiniForm(results: MiniResult[], skill: string, forms: number[]) {
   const latest = miniHistory(results, skill)[0];
-  return latest ? (latest.form + 1) % count : 0;
+  if (!latest) return forms[0];
+  // A form that has a revision now is not in the list. Its number is its place in the order.
+  const place = forms.indexOf(latest.form);
+  return forms[((place < 0 ? latest.form : place) + 1) % forms.length];
 }
 
 interface ReviewEvent {

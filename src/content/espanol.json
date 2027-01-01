@@ -242,7 +242,7 @@
       }
     ],
     "legacyMiniQuestionCount": 10,
-    "miniFormCount": 3
+    "miniFormCount": 5
   },
   {
     "id": "es-formacion-palabras",
@@ -383,7 +383,8 @@
         "hint": "Separa la palabra en re- y hacer.",
         "difficulty": "exam"
       }
-    ]
+    ],
+    "miniFormCount": 2
   },
   {
     "id": "es-verbos",
@@ -802,7 +803,8 @@
         "hint": "Relaciona el número de visitas con la decisión de modificar el horario.",
         "difficulty": "exam"
       }
-    ]
+    ],
+    "miniFormCount": 2
   },
   {
     "id": "es-literatura",

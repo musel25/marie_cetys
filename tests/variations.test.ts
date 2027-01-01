@@ -27,13 +27,15 @@ test("every non-generator lesson has curated method-grouped variations without d
   }
 
   const variationIds = new Set<string>();
-  for (const skill of nonGenerated) {
+  for (const skill of curriculum.map(lesson => lesson.id).filter(id => lessonVariations(id).length > 0)) {
     const lesson = lessonById.get(skill)!;
     const validRules = new Set(guidedSections(lesson).map(section => section.id));
     const variations = lessonVariations(skill);
-    assert.ok(variations.length >= 6, skill);
-    const difficulties = new Set(variations.map(item => item.difficulty));
-    assert.ok(difficulties.has("base") && difficulties.has("exam") && difficulties.has("challenge"), skill);
+    if (nonGenerated.includes(skill)) {
+      assert.ok(variations.length >= 6, skill);
+      const difficulties = new Set(variations.map(item => item.difficulty));
+      assert.ok(difficulties.has("base") && difficulties.has("exam") && difficulties.has("challenge"), skill);
+    }
 
     for (const item of variations) {
       assert.ok(item.id.length <= 100, item.id);

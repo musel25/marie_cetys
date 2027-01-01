@@ -1,10 +1,10 @@
 import { Fragment, useEffect, useId, useRef, useState } from "react";
-import { AreaTag, Icon, lessonHref, miniHref, sectionHref } from "./ui";
+import { AreaTag, errorCount, Icon, lessonHref, miniHref, reinforceHref, sectionHref } from "./ui";
 import { lessonById, miniQuestionCount } from "./content";
 import { resolveQuestion, ruleOfQuestionId } from "./content/bank";
 import { guidedSections } from "./content/guides";
 import { RuleDiagram } from "./Diagrams";
-import { nextLessonStep, sectionQuestion, sectionStatuses, type SectionStatus } from "./lessonProgress";
+import { miniBand, nextLessonStep, rulesToReinforce, sectionQuestion, sectionStatuses, type SectionStatus } from "./lessonProgress";
 import { OrderDiagram, QuestionCard, QuestionVisual, questionText } from "./QuestionCard";
 import { MathText } from "./MathText";
 import { miniHistory, questions, studyDay } from "./study";
@@ -47,10 +47,10 @@ function WorkedExample({ example, area }: { example: InteractiveExample; area: L
         const done = example.steps[index];
         return <li key={done.prompt} ref={index === current - 1 ? feedback : undefined} tabIndex={-1}>
           <p><strong><span className="muted">{index === 0 ? "Primer paso, ya resuelto" : "Tu paso"}</span><br/><MathText text={done.prompt} math={math} /></strong></p>
-          <p className="example-answer"><Icon name="check" size={16}/><span>
-            {selection !== done.answer && <span className="sr-only">Respuesta correcta: </span>}
+          {selection !== done.answer && <p className="example-miss">Tu respuesta: <span lang={language}><MathText text={done.options[selection]} math={math} /></span></p>}
+          <p className="example-answer">{selection === done.answer && <Icon name="check" size={16}/>}<span>
+            {selection !== done.answer && "Respuesta correcta: "}
             <span lang={language}><MathText text={done.options[done.answer]} math={math} /></span></span></p>
-          {selection !== done.answer && <p>Elegiste <span lang={language}><MathText text={done.options[selection]} math={math} /></span>.</p>}
           <p><MathText text={done.explanation} math={math} /></p>
         </li>;
       })}
@@ -95,9 +95,12 @@ function Explanation({ lesson, section }: { lesson: Lesson; section: Section }) 
   </>;
 }
 
-/** Guided exercise, then one exercise without help, then as many variations as the student wants. */
-function Practice({ lesson, section, state, mode, openId, onAttempt, onFlag }: {
-  lesson: Lesson; section: Section; state: StudyState; mode: "live" | "practice"; openId?: string;
+/**
+ * Guided exercise, then one exercise without help, then as many variations as the student wants.
+ * After a missed mini-exam question (reinforce) it starts with a new exercise.
+ */
+function Practice({ lesson, section, state, mode, openId, reinforce = false, onAttempt, onFlag }: {
+  lesson: Lesson; section: Section; state: StudyState; mode: "live" | "practice"; openId?: string; reinforce?: boolean;
   onAttempt: (attempt: Attempt) => void; onFlag: (id: string) => void;
 }) {
   const math = lesson.area === "mat";
@@ -105,17 +108,23 @@ function Practice({ lesson, section, state, mode, openId, onAttempt, onFlag }: {
     attempt.selection !== undefined && attempt.selection >= 0);
   const latest = new Map([...attempts].sort((a, b) => a.at - b.at).map(attempt => [attempt.item, attempt]));
   const [guidedDone, setGuidedDone] = useState(latest.has(section.question.id) || latest.has(section.followUpQuestion.id));
-  const [extra, setExtra] = useState<{ question: Question; round: number }>();
-  const [extraResult, setExtraResult] = useState<boolean>();
+  const [extra, setExtra] = useState<{ question: Question; round: number } | undefined>(() => {
+    const question = reinforce ? sectionQuestion(lesson, section.id, state) : undefined;
+    return question && { question, round: 1 };
+  });
+  const [extraDone, setExtraDone] = useState(false);
   const independent = latest.get(section.followUpQuestion.id);
+  const [guidedMissed, setGuidedMissed] = useState(false);
   const showIndependent = guidedDone || openId === section.followUpQuestion.id;
-  const result = extra ? extraResult : independent && independent.correct && !independent.help;
+  // The latest answer without help decides, also when it was one more exercise on another day.
+  const ready = extra ? extraDone : independent !== undefined;
+  const good = sectionStatuses(lesson, state.attempts).get(section.id) === "mastered";
 
   function more() {
-    const question = sectionQuestion(lesson, section.id, state.attempts, extra?.question.id ?? section.followUpQuestion.id);
+    const question = sectionQuestion(lesson, section.id, state, extra?.question.id ?? section.followUpQuestion.id);
     if (!question) return;
     setExtra({ question, round: (extra?.round ?? 0) + 1 });
-    setExtraResult(undefined);
+    setExtraDone(false);
     requestAnimationFrame(() => document.getElementById("practica-extra")?.scrollIntoView({ block: "start" }));
   }
 
@@ -126,23 +135,31 @@ function Practice({ lesson, section, state, mode, openId, onAttempt, onFlag }: {
   const rule = <RulePoints section={section} math={math} />;
 
   return <>
-    <section className="practice-block" aria-labelledby="practica-guiada" id={section.question.id === openId ? "pregunta-marcada" : undefined} tabIndex={-1}>
+    {!reinforce && <><section className="practice-block" aria-labelledby="practica-guiada" id={section.question.id === openId ? "pregunta-marcada" : undefined} tabIndex={-1}>
       <h3 id="practica-guiada">1. Practica con ayuda</h3>
-      {card(section.question, { previous: latest.get(section.question.id), secondTry: true, onDone: () => setGuidedDone(true) })}
+      {card(section.question, { previous: latest.get(section.question.id), secondTry: true, onDone: (_ready, correct) => { setGuidedDone(true); setGuidedMissed(!correct); } })}
     </section>
+    {guidedMissed && !independent && <div className="practice-outcome" role="status">
+      <p><strong>Vuelve a la regla antes de seguir.</strong> Busca en la explicación el paso que cambió tu respuesta.</p>
+      <button type="button" className="button primary" onClick={() => {
+        const title = document.getElementById("paso-titulo");
+        title?.focus({ preventScroll: true });
+        title?.scrollIntoView();
+      }}>Leer la regla otra vez</button>
+    </div>}
     {showIndependent ? <section className="practice-block" aria-labelledby="practica-sola"
       id={section.followUpQuestion.id === openId ? "pregunta-marcada" : undefined} tabIndex={-1}>
       <h3 id="practica-sola">2. Ahora sin ayuda</h3>
       {card(section.followUpQuestion, { previous: independent, help: rule })}
-    </section> : <p className="practice-locked">2. Ahora sin ayuda <span className="muted">Se abre cuando respondas el primer ejercicio.</span></p>}
+    </section> : <p className="practice-locked">2. Ahora sin ayuda <span className="muted">Se abre cuando respondas el primer ejercicio.</span></p>}</>}
     {extra && <section className="practice-block" aria-labelledby="practica-extra">
-      <h3 id="practica-extra">{extra.question.difficulty === "base" ? "Otra parecida" : extra.question.difficulty === "exam" ? "Nivel examen" : "Reto"}</h3>
-      <Fragment key={extra.round}>{card(extra.question, { help: rule, onDone: setExtraResult })}</Fragment>
+      <h3 id="practica-extra">{reinforce && extra.round === 1 ? "Ejercicio de refuerzo" : extra.question.difficulty === "base" ? "Otra parecida" : extra.question.difficulty === "exam" ? "Nivel examen" : "Reto"}</h3>
+      <Fragment key={extra.round}>{card(extra.question, { help: rule, onDone: () => setExtraDone(true) })}</Fragment>
     </section>}
-    {showIndependent && result !== undefined && <div className={`practice-outcome ${result ? "good" : ""}`} role="status">
-      <p>{result ? <><strong>Ya puedes con esta regla.</strong> Sigue al próximo paso o sube la dificultad.</>
+    {ready && <div className={`practice-outcome ${good ? "good" : ""}`} role="status">
+      <p>{good ? <><strong>Ya puedes con esta regla.</strong> {reinforce ? "Corregiste el error del miniexamen." : "Sigue al próximo paso o sube la dificultad."}</>
         : <><strong>Todavía no.</strong> Lee la explicación y resuelve otra antes de seguir.</>}</p>
-      <button type="button" className={`button ${result ? "secondary" : "primary"}`} onClick={more}>{result ? "Practicar más" : "Resolver otra"}</button>
+      <button type="button" className={`button ${good ? "secondary" : "primary"}`} onClick={more}>{good ? "Practicar más" : "Resolver otra"}</button>
     </div>}
   </>;
 }
@@ -163,17 +180,22 @@ export default function Workbook({ lesson, target, state, classRunning, onStartC
   const mode = classRunning ? "live" : "practice";
 
   const decoded = target ? decodeURIComponent(target) : undefined;
-  const questionId = decoded && !/^(?:paso-|examen$|todo$)/.test(decoded) ? `${lesson.id}:${decoded}` : undefined;
+  const questionId = decoded && !/^(?:paso-|refuerzo-|examen$|todo$)/.test(decoded) ? `${lesson.id}:${decoded}` : undefined;
   const guidedTarget = questionId && sections.find(item => [item.question.id, item.followUpQuestion.id].includes(questionId));
   const bankQuestion = questionId && !guidedTarget
     ? questions(lesson).find(item => item.id === questionId) ?? resolveQuestion(questionId) : undefined;
   const stepName = bankQuestion ? "pregunta" : guidedTarget ? guidedTarget.id
-    : decoded?.startsWith("paso-") ? decoded.slice(5) : decoded === "examen" || decoded === "todo" ? decoded : resume;
+    : decoded?.startsWith("refuerzo-") ? decoded.slice(9) : decoded?.startsWith("paso-") ? decoded.slice(5) : decoded === "examen" || decoded === "todo" ? decoded : resume;
   const index = sections.findIndex(item => item.id === stepName);
   const section = sections[index];
   const bankSection = bankQuestion && sections.find(item => item.id === ruleOfQuestionId(bankQuestion.id));
   const lastMini = miniHistory(state.miniResults, lesson.id)[0];
-  const pending = sections.filter(item => statuses.get(item.id) !== "mastered");
+  const reinforce = decoded?.startsWith("refuerzo-") ?? false;
+  const missed = rulesToReinforce(lesson, state);
+  // Errors before the correction on this page, so the number stays while the student practices.
+  const [errorsAtStart] = useState(() => missed.find(item => item.rule === stepName)?.errors ?? 0);
+  const nextMissed = sections.find(item => item.id === missed.find(entry => entry.rule !== stepName)?.rule);
+  const pending = sections.filter(item => statuses.get(item.id) !== "mastered" && !missed.some(entry => entry.rule === item.id));
 
   useEffect(() => {
     if (!decoded) return;
@@ -210,7 +232,7 @@ export default function Workbook({ lesson, target, state, classRunning, onStartC
   const prerequisites = lesson.prerequisiteIds.flatMap(id => lessonById.get(id) ?? []);
   const steps = [
     ...sections.map(item => ({ id: item.id, title: item.title, href: sectionHref(lesson.id, item.id), status: statuses.get(item.id) as SectionStatus })),
-    { id: "examen", title: "Miniexamen", href: lessonHref(lesson.id) + "/examen", status: (lastMini ? "mastered" : "new") as SectionStatus },
+    { id: "examen", title: "Miniexamen", href: lessonHref(lesson.id) + "/examen", status: (!lastMini ? "new" : miniBand(lastMini.correct, lastMini.answers.length) === "low" ? "reinforce" : "mastered") as SectionStatus },
   ];
   const nextStep = index >= 0 ? steps[index + 1] : undefined;
   const previousStep = stepName === "examen" ? steps[steps.length - 2] : index > 0 ? steps[index - 1] : undefined;
@@ -234,6 +256,7 @@ export default function Workbook({ lesson, target, state, classRunning, onStartC
           return <li key={step.id}><a href={step.href} aria-current={current ? "step" : undefined} data-status={step.status}>
             <span className="step-mark" aria-hidden="true">{step.status === "mastered" ? <Icon name="check" size={16}/>
               : step.status === "reinforce" ? <Icon name="repeat" size={15}/> : position + 1}</span>
+            {step.status !== "new" && step.status !== "started" && <span className="step-number" aria-hidden="true">{position + 1}</span>}
             <span className="step-text"><strong>{step.title}</strong><small>{label}</small></span>
           </a></li>;
         })}</ol>
@@ -241,7 +264,14 @@ export default function Workbook({ lesson, target, state, classRunning, onStartC
           {stepName === "todo" ? "Volver a los pasos" : "Leer toda la explicación"}</a>
       </nav>
       <div className="workbook-flow">
-        {section && <article className="worksheet" aria-labelledby="paso-titulo">
+        {section && reinforce && <article className="worksheet" aria-labelledby="paso-titulo">
+          <p className="step-count">Refuerzo del miniexamen</p>
+          <h2 id="paso-titulo" ref={stepHeading} tabIndex={-1}>{section.title}</h2>
+          <p className="reinforce-intro">{errorsAtStart > 0 && <>En el último miniexamen tuviste {errorCount(errorsAtStart)} en esta regla. </>}
+            Resuelve un ejercicio nuevo sin ayuda. Si lo necesitas, <a href={sectionHref(lesson.id, section.id)}>lee la explicación completa</a>.</p>
+          <Practice lesson={lesson} section={section} state={state} mode={mode} reinforce onAttempt={onAttempt} onFlag={onFlag} />
+        </article>}
+        {section && !reinforce && <article className="worksheet" aria-labelledby="paso-titulo">
           <p className="step-count">Paso {index + 1} de {steps.length}</p>
           <h2 id="paso-titulo" ref={stepHeading} tabIndex={-1}>{section.title}</h2>
           <Explanation lesson={lesson} section={section} />
@@ -261,9 +291,11 @@ export default function Workbook({ lesson, target, state, classRunning, onStartC
           <h2 id="paso-titulo" ref={stepHeading} tabIndex={-1}>Miniexamen</h2>
           <p>{miniQuestionCount} preguntas que mezclan todas las reglas. Se guardan tu tiempo y tus aciertos.</p>
           {lastMini && <p className="muted">La última vez tuviste {lastMini.correct} de {lastMini.answers.length}.</p>}
-          {pending.length > 0 && <div className="mini-pending">
+          {pending.length + missed.length > 0 && <div className="mini-pending">
             <p><strong>Te conviene practicar antes:</strong></p>
-            <ul className="plain-list">{pending.map(item => <li key={item.id}><a href={sectionHref(lesson.id, item.id)}>{item.title}</a>
+            <ul className="plain-list">{missed.map(({ rule, errors }) => <li key={rule}><a href={reinforceHref(lesson.id, rule)}>{sections.find(item => item.id === rule)?.title}</a>
+              <span className="muted">{errorCount(errors)} en el último miniexamen</span></li>)}
+              {pending.map(item => <li key={item.id}><a href={sectionHref(lesson.id, item.id)}>{item.title}</a>
               <span className="muted">{statusLabels[statuses.get(item.id)!]}</span></li>)}</ul>
           </div>}
           <a className="button primary" href={miniHref(lesson.id)}>Hacer miniexamen</a>
@@ -275,7 +307,12 @@ export default function Workbook({ lesson, target, state, classRunning, onStartC
             flagged={state.flagged.includes(bankQuestion.id)} onFlag={() => onFlag(bankQuestion.id)} onAttempt={onAttempt} />
           {bankSection && <p>La regla está en <a href={sectionHref(lesson.id, bankSection.id)}>{bankSection.title}</a>.</p>}
         </section>}
-        {(previousStep || nextStep) && <div className="step-controls">
+        {reinforce && <div className="step-controls">
+          <a className="button quiet" href={miniHref(lesson.id)}><Icon name="back" size={17}/> Volver al miniexamen</a>
+          {nextMissed && <a className={`button ${missed.some(entry => entry.rule === stepName) ? "secondary" : "primary"}`} href={reinforceHref(lesson.id, nextMissed.id)}>
+            <span>Siguiente error: {nextMissed.title}</span> <Icon name="next" size={17}/></a>}
+        </div>}
+        {!reinforce && (previousStep || nextStep) && <div className="step-controls">
           {previousStep ? <a className="button quiet" href={previousStep.href}><Icon name="back" size={17}/> Anterior</a> : <span/>}
           {nextStep && <a className={`button ${section && statuses.get(section.id) === "mastered" ? "primary" : "secondary"}`} href={nextStep.href}>
             <span>Siguiente: {nextStep.title}</span> <Icon name="next" size={17}/></a>}

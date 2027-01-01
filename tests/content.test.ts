@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { areaOrder, areas, byArea, curriculum, expectedMiniFormCount, lessonById, miniQuestionCount } from "../src/content";
 import { ruleOfQuestionId } from "../src/content/bank";
 import { guidedSections } from "../src/content/guides";
-import { miniFormCount, miniQuestions } from "../src/content/mini";
+import { currentMiniForms, miniFormCount, miniQuestions } from "../src/content/mini";
 import { questions } from "../src/study";
 
 test("each exam area has enough original questions for a timed section and ordered skill prerequisites", () => {
@@ -63,9 +63,10 @@ test("every mini-exam has ten distinct questions with alternatives to the guided
     const originalCount = lesson.id === "es-ortografia" ? 10 : 5;
     const formCount = miniFormCount(lesson.id);
     assert.equal(formCount, expectedMiniFormCount(lesson), lesson.id);
-    assert.equal(formCount, lesson.area === "hc" || lesson.id === "es-ortografia" ? 3 : 1, lesson.id);
+    const originalForms = lesson.area === "hc" || lesson.id === "es-ortografia" ? 3 : 1;
+    assert.equal(currentMiniForms(lesson.id).length, originalForms, lesson.id);
     const extensions = new Set<string>();
-    for (let form = 0; form < formCount; form++) {
+    for (let form = 0; form < originalForms; form++) {
       const items = miniQuestions(lesson.id, form);
       assert.equal(items.length, miniQuestionCount, lesson.id);
       assert.equal(items.length, 10, lesson.id);
@@ -92,6 +93,26 @@ test("every mini-exam has ten distinct questions with alternatives to the guided
         assert.ok(!extensions.has(promptSet), lesson.id);
         extensions.add(promptSet);
       }
+    }
+  }
+});
+
+test("every new mini-exam asks about every rule, and a revision changes one question of its old form", () => {
+  for (const lesson of curriculum) {
+    const forms = currentMiniForms(lesson.id);
+    const known = new Set(Array.from({ length: forms.length }, (_, form) => miniQuestions(lesson.id, form)).flat().map(item => item.prompt));
+    for (const [place, form] of forms.entries()) {
+      const items = miniQuestions(lesson.id, form);
+      assert.equal(new Set(items.map(item => item.prompt)).size, miniQuestionCount, lesson.id);
+      const rules = new Set(items.map(item => ruleOfQuestionId(item.id)));
+      for (const section of guidedSections(lesson)) assert.ok(rules.has(section.id), `${lesson.id} form ${form} omits ${section.id}`);
+      if (form === place) continue;
+      const old = miniQuestions(lesson.id, place);
+      const changed = items.filter((item, index) => item.prompt !== old[index].prompt);
+      assert.equal(changed.length, 1, lesson.id);
+      assert.ok(!known.has(changed[0].prompt), changed[0].id);
+      assert.equal(new Set(changed[0].options).size, 4, changed[0].id);
+      assert.equal(items[0].id, `${lesson.id}:mini:${form}:0`);
     }
   }
 });

@@ -412,15 +412,16 @@ function Syllables() {
 
 function Timeline() {
   const id = useId();
-  return <Figure height={190} width={350} label="Línea del tiempo. Una rutina se repite. Una acción terminada es un punto en el pasado. Una acción en curso ocupa un tramo alrededor de ahora."
-    caption="Rutina: se repite. Terminada: un punto antes de ahora. En curso: todavía pasa ahora.">
+  return <Figure height={244} width={350} label="Línea del tiempo. Una rutina se repite. Una acción terminada es un punto en el pasado. Una acción en curso ocupa un tramo alrededor de ahora. Una acción futura es un punto después de ahora."
+    caption="Rutina: se repite. Terminada: un punto antes de ahora. En curso: todavía pasa ahora. Futura: un punto después de ahora.">
     <defs><ArrowHead id={id} /></defs>
-    <line className="fig-grid" x1={230} x2={230} y1={20} y2={178} /><text className="fig-small fig-bold" x={230} y={14}>ahora</text>
-    {["She walks to school.", "She walked yesterday.", "She is walking now."].map((text, row) => <g key={text} transform={`translate(0 ${56 + row * 54})`}>
+    <line className="fig-grid" x1={230} x2={230} y1={20} y2={232} /><text className="fig-small fig-bold" x={230} y={14}>ahora</text>
+    {["She walks to school.", "She walked yesterday.", "She is walking now.", "She will walk tomorrow."].map((text, row) => <g key={text} transform={`translate(0 ${56 + row * 54})`}>
       <text className="fig-small fig-start" x={8} y={-14} lang="en">{text}</text>
       <line className="fig-axis" x1={8} x2={338} y1={6} y2={6} markerEnd={`url(#${id})`} />
       {row === 0 && [50, 95, 140, 185, 230, 275, 320].map(x => <circle key={x} className="fig-dot" cx={x} cy={6} r={5} />)}
       {row === 1 && <circle className="fig-dot" cx={150} cy={6} r={7} />}
+      {row === 3 && <circle className="fig-dot" cx={300} cy={6} r={7} />}
       {row === 2 && <rect className="fig-dot" x={195} y={0} width={70} height={12} rx={6} />}
     </g>)}
   </Figure>;

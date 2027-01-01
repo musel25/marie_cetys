@@ -307,7 +307,7 @@ test("backups reject malformed mini-test results", () => {
   for (const invalid of [
     null, {},
     [{ ...miniResult, skill: "es-texto" }],
-    [{ ...miniResult, skill: "es-ortografia", form: 3, answers: Array(10).fill(0) }],
+    [{ ...miniResult, skill: "es-ortografia", form: 5, answers: Array(10).fill(0) }],
     [{ ...miniResult, skill: "es-ortografia", form: 1 }],
     [{ ...miniResult, skill: "es-ortografia", answers: Array(9).fill(0) }],
     [{ ...miniResult, skill: "es-ortografia", answers: Array(10).fill(0), correct: 11 }],
@@ -440,11 +440,16 @@ test("mini-test history sorts by time and breaks ties by ID within the same skil
 test("mini-tests rotate forms for each skill and return to the first form after the last one", () => {
   const nextDay = { ...miniResult, id: "mini-b", at: 345, day: "2026-11-24", form: 1 };
   const sameDay = { ...miniResult, id: "mini-c", at: 346, day: "2026-11-24", form: 2 };
-  assert.equal(nextMiniForm([], "hc-orden", 3), 0);
-  assert.equal(nextMiniForm([miniResult], "hc-secuencias", 3), 0);
-  assert.equal(nextMiniForm([miniResult], "hc-orden", 3), 1);
-  assert.equal(nextMiniForm([nextDay, miniResult], "hc-orden", 3), 2);
-  assert.equal(nextMiniForm([sameDay, miniResult, nextDay], "hc-orden", 3), 0);
+  assert.equal(nextMiniForm([], "hc-orden", [0, 1, 2]), 0);
+  assert.equal(nextMiniForm([miniResult], "hc-secuencias", [0, 1, 2]), 0);
+  assert.equal(nextMiniForm([miniResult], "hc-orden", [0, 1, 2]), 1);
+  assert.equal(nextMiniForm([nextDay, miniResult], "hc-orden", [0, 1, 2]), 2);
+  assert.equal(nextMiniForm([sameDay, miniResult, nextDay], "hc-orden", [0, 1, 2]), 0);
+  // Forms 3 and 4 replace forms 0 and 2. A result of an old form continues with the one after it.
+  assert.equal(nextMiniForm([], "hc-orden", [3, 1, 4]), 3);
+  assert.equal(nextMiniForm([miniResult], "hc-orden", [3, 1, 4]), 1);
+  assert.equal(nextMiniForm([{ ...miniResult, form: 2 }], "hc-orden", [3, 1, 4]), 3);
+  assert.equal(nextMiniForm([{ ...miniResult, form: 3 }], "hc-orden", [3, 1, 4]), 1);
 });
 
 test("a mini-test rating takes priority over practice on the same day", () => {

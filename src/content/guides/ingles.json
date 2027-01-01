@@ -133,7 +133,7 @@
     },
     {
       "id": "instrucciones-peticiones",
-      "title": "Instrucción y petición cortés",
+      "title": "Instrucción, petición cortés y descripción",
       "intuition": "«Lift the lid» te indica qué hacer. «Could you lift the lid?» pide lo mismo con cortesía. En «The lid seems heavy», en cambio, «heavy» describe la tapa. Antes de elegir una forma, identifica para qué sirve la oración.",
       "points": [
         "Para dar una instrucción en imperativo, empieza con el verbo base. En «Press the button» se sobreentiende «you».",
@@ -170,16 +170,16 @@
         ]
       },
       "exercise": {
-        "prompt": "Which sentence describes the subject with an adjective after the verb?",
+        "prompt": "Which sentence is a polite request to open the gate?",
         "options": [
-          "The wet jackets hung by the door.",
-          "The jackets dried quickly.",
-          "The jackets seemed damp.",
-          "We carried the damp jackets inside."
+          "Open the gate.",
+          "Could you opening the gate?",
+          "Would you mind opening the gate?",
+          "The gate seems open."
         ],
         "answer": 2,
-        "explanation": "En «The jackets seemed damp», el adjetivo damp (húmedas) aparece después del verbo de enlace seemed y describe al sujeto the jackets. En las otras opciones, wet y damp van antes del sustantivo, y quickly es un adverbio que describe cómo se secaron.",
-        "hint": "Identifica el sujeto y el verbo. ¿Qué palabra describe una cualidad del sujeto después del verbo?",
+        "explanation": "«Would you mind» pide algo con cortesía y va seguido de un verbo con -ing: opening. «Open the gate» es una instrucción directa. Después de «Could you» va el verbo base: «Could you open the gate?». «The gate seems open» solo describe la puerta.",
+        "hint": "Descarta la orden directa y la descripción. Después revisa la forma del verbo.",
         "difficulty": "exam"
       },
       "followUp": {

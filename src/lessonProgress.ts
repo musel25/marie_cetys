@@ -1,5 +1,7 @@
 import { allLessonQuestions, ruleOfQuestionId } from "./content/bank";
 import { guidedSections } from "./content/guides";
+import { currentMiniForms, miniQuestions } from "./content/mini";
+import { miniHistory, nextMiniForm } from "./study";
 import type { Attempt, ClassRecord, Lesson, MiniResult, Question, StudyState } from "./types";
 
 /**
@@ -34,17 +36,43 @@ export function nextLessonStep(lesson: Lesson, attempts: Attempt[]): string {
 const difficultyOrder = { base: 0, exam: 1, challenge: 2 };
 
 /** More practice for one rule: new questions first, easier ones first, then the ones answered longest ago. */
-export function sectionQuestion(lesson: Lesson, section: string, attempts: Attempt[], exclude?: string): Question | undefined {
+export function sectionQuestion(lesson: Lesson, section: string, { attempts, miniResults }: Pick<StudyState, "attempts" | "miniResults">, exclude?: string): Question | undefined {
   const lastAnswer = new Map<string, number>();
   for (const attempt of attempts) if (attempt.skill === lesson.id && answered(attempt)) {
     lastAnswer.set(attempt.item, Math.max(attempt.at, lastAnswer.get(attempt.item) ?? 0));
   }
-  // Mini-exam questions stay out: answering them here would spoil the test.
+  // The questions of the next mini-exam stay out: answering them here would spoil the test.
+  // Some of them come from the exercise bank, so the text decides and not the id.
+  const seenInExam = new Map<string, number>();
+  for (const result of miniHistory(miniResults, lesson.id).reverse()) {
+    for (const question of miniQuestions(lesson.id, result.form, result.answers.length)) seenInExam.set(question.prompt, result.at);
+  }
+  const lastSeen = (question: Question) => Math.max(lastAnswer.get(question.id) ?? 0, seenInExam.get(question.prompt) ?? 0);
+  const reserved = new Set(miniQuestions(lesson.id, nextMiniForm(miniResults, lesson.id, currentMiniForms(lesson.id))).map(question => question.prompt));
   return allLessonQuestions(lesson)
-    .filter(question => question.id !== exclude && !question.id.includes(":mini:") && !isGuided(question.id) &&
+    .filter(question => question.id !== exclude && !question.id.includes(":mini:") && !reserved.has(question.prompt) && !isGuided(question.id) &&
       ruleOfQuestionId(question.id) === section)
-    .sort((a, b) => (lastAnswer.get(a.id) ?? 0) - (lastAnswer.get(b.id) ?? 0) ||
+    .sort((a, b) => lastSeen(a) - lastSeen(b) ||
       difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty])[0];
+}
+
+/** Errors per rule in one mini-exam. */
+export function miniMisses(lesson: Lesson, result: MiniResult): Map<string, number> {
+  const misses = new Map<string, number>();
+  miniQuestions(lesson.id, result.form, result.answers.length).forEach((question, index) => {
+    const rule = ruleOfQuestionId(question.id);
+    if (rule && result.answers[index] !== question.answer) misses.set(rule, (misses.get(rule) ?? 0) + 1);
+  });
+  return misses;
+}
+
+/** Rules missed in the latest mini-exam that have no correct answer without help since then. Most errors first. */
+export function rulesToReinforce(lesson: Lesson, { attempts, miniResults }: Pick<StudyState, "attempts" | "miniResults">): { rule: string; errors: number }[] {
+  const latest = miniHistory(miniResults, lesson.id)[0];
+  if (!latest) return [];
+  const since = sectionStatuses(lesson, attempts.filter(attempt => attempt.at > latest.at));
+  return [...miniMisses(lesson, latest)].filter(([rule]) => since.get(rule) !== "mastered")
+    .map(([rule, errors]) => ({ rule, errors })).sort((a, b) => b.errors - a.errors);
 }
 
 export type LessonStatus = "new" | "started" | "reinforce" | "practiced" | "complete";
