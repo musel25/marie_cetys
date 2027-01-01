@@ -68,7 +68,7 @@ function Home({ state, today, backlog, hasStudied, onStartClass }: {
           <div className="panel-icon"><Icon name="repeat"/></div>
           <h2>{backlog.totalPending > 0 ? "Repaso pendiente" : "Repaso opcional"}</h2>
           <p>{backlog.totalPending > 0
-            ? `${backlog.totalPending} ${backlog.totalPending === 1 ? "pregunta pendiente" : "preguntas pendientes"}${backlog.carriedOver > 0 ? ` · ${backlog.carriedOver} de días anteriores` : ""}`
+            ? `${backlog.totalPending} ${backlog.totalPending === 1 ? "pregunta" : "preguntas"} para hoy`
             : hasStudied ? "Estás al día. Puedes practicar más variaciones de los temas que ya estudiaste." : "Practica un tema para poder repasarlo aquí."}</p>
           <a className="button secondary" href="#/repaso">{backlog.totalPending > 0 ? "Empezar repaso" : "Ver repaso"}</a>
         </section>

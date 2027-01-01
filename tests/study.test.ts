@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { answerRating, blankState, classPlan, miniHistory, nextMiniForm, nextQuestion, paceStatus, paceSummary, parseBackup, periodStart, retryQuestionFor, reviewBacklog, reviewCards, reviewQuestions, studyMinutes, summary, targetSecondsForArea, targetSecondsForSkill } from "../src/study";
+import { addDays, answerRating, blankState, classPlan, miniHistory, nextMiniForm, nextQuestion, paceStatus, paceSummary, parseBackup, periodStart, retryQuestionFor, reviewBacklog, reviewCards, reviewQuestions, studyMinutes, summary, targetSecondsForArea, targetSecondsForSkill, weakItemsFromHistory } from "../src/study";
 import { lessonById } from "../src/content";
+import { miniQuestions } from "../src/content/mini";
 import { parseGeneratedQuestionId } from "../src/content/generators";
 import { resolveQuestion, shuffleOptionOrder } from "../src/content/bank";
 import type { Attempt, Lesson, MiniResult } from "../src/types";
@@ -91,7 +92,7 @@ test("review focuses on due topics first and alternates studied topics when caug
   assert.deepEqual(reviewQuestions([], []), []);
 });
 
-test("review packs complete due-topic quotas into 15-question rounds and carries the rest over", () => {
+test("review packs complete topics into the daily round and leaves the rest for another day", () => {
   const topics = Array.from({ length: 10 }, (_, index) => {
     const base = lesson(`hc-t-${index}`);
     return { ...base, exercises: Array.from({ length: 6 }, (_, i) => ({ ...base.exercises[i % 2], prompt: `q-${index}-${i}` })) };
@@ -100,16 +101,14 @@ test("review packs complete due-topic quotas into 15-question rounds and carries
     id: `a-${index}`, at: index + 1, day: "2026-11-20", skill: topic.id, item: `${topic.id}:0`,
     correct: false, help: false, seconds: 20, mode: "practice",
   }));
-  // On 2026-11-25, all 10 topics are overdue (due 2026-11-21 < 2026-11-25), needing 4 each = 40 carried-over questions.
+  // All 10 topics are overdue and need 2 questions each. Seven topics fit in one day.
   const backlog = reviewBacklog(topics, { attempts, miniResults: [], flagged: [] }, "2026-11-25");
-  assert.equal(backlog.totalPending, 40);
-  assert.equal(backlog.carriedOver, 40);
-  assert.equal(backlog.dueToday, 0);
-  assert.equal(backlog.roundsLeft, 3);
+  assert.equal(backlog.totalPending, 14);
+  assert.equal(backlog.waiting, 6);
 
   const round1 = reviewQuestions(topics, attempts, backlog.dueTopics, [], { today: "2026-11-25" });
-  assert.equal(round1.length, 15);
-  assert.equal(new Set(round1.map(question => question.id)).size, 15);
+  assert.equal(round1.length, 14);
+  assert.equal(new Set(round1.map(question => question.id)).size, 14);
   const perTopic = new Map<string, number>();
   for (const q of round1) perTopic.set(q.skill, (perTopic.get(q.skill) ?? 0) + 1);
   // Every topic included in round 1 gets at least 2 questions so it can clear cleanly.
@@ -133,7 +132,7 @@ test("review gives extra questions for topics with errors and topics that exceed
   assert.ok(count("hc-slow") > count("hc-fast"));
 });
 
-test("exam-pace fluency grades slow correct answers as Hard or Again based on section target time", () => {
+test("exam-pace fluency grades slow correct answers as Hard based on section target time", () => {
   assert.equal(targetSecondsForArea("hc"), 50);
   assert.equal(targetSecondsForArea("mat"), 60);
   assert.equal(targetSecondsForArea("es"), 49);
@@ -145,13 +144,13 @@ test("exam-pace fluency grades slow correct answers as Hard or Again based on se
   assert.equal(paceStatus(91, 60), "very_slow");
   assert.equal(paceStatus(0, 60), "unknown");
 
-  // Correct on pace -> Good; slow -> Hard; very slow -> Again; wrong -> Again.
+  // Correct on pace -> Good; slow -> Hard; very slow -> Hard; wrong -> Again.
   const fastCard = reviewCards([{ id: "a", at: 1, day: "2026-11-23", skill: "mat-ecuaciones", item: "mat-ecuaciones:0", correct: true, help: false, seconds: 50, mode: "practice" }]);
   const slowCard = reviewCards([{ id: "b", at: 1, day: "2026-11-23", skill: "mat-ecuaciones", item: "mat-ecuaciones:0", correct: true, help: false, seconds: 75, mode: "practice" }]);
   const verySlowCard = reviewCards([{ id: "c", at: 1, day: "2026-11-23", skill: "mat-ecuaciones", item: "mat-ecuaciones:0", correct: true, help: false, seconds: 95, mode: "practice" }]);
   assert.equal(fastCard.get("mat-ecuaciones")?.due, "2026-11-26");
   assert.equal(slowCard.get("mat-ecuaciones")?.due, "2026-11-25");
-  assert.equal(verySlowCard.get("mat-ecuaciones")?.due, "2026-11-24");
+  assert.equal(verySlowCard.get("mat-ecuaciones")?.due, slowCard.get("mat-ecuaciones")?.due);
   assert.notEqual(answerRating(true, false, 45, 45), answerRating(true, false, 70, 45));
 });
 
@@ -172,7 +171,7 @@ test("missed generator-backed topics receive fresh parametric variations and ret
   const mathLesson = lessonById.get("mat-ecuaciones")!;
   const miss: Attempt = { id: "m1", at: 1, day: "2026-11-23", skill: "mat-ecuaciones", item: "mat-ecuaciones:0", correct: false, help: false, seconds: 40, mode: "practice" };
   const batch = reviewQuestions([mathLesson], [miss], [mathLesson], [], { today: "2026-11-24", seed: 123 });
-  assert.equal(batch.length, 4);
+  assert.equal(batch.length, 2);
   assert.ok(batch.some(question => parseGeneratedQuestionId(question.id) !== null));
   for (const item of batch) {
     assert.deepEqual(resolveQuestion(item.id), item);
@@ -482,4 +481,103 @@ test("a mixed review schedules each topic from all its answers in the round", ()
   const cards = reviewCards(parseBackup(JSON.stringify(backup)).attempts);
   assert.equal(cards.get("hc-orden")?.due, "2026-11-24");
   assert.equal(cards.get("mat-enteros")?.due, "2026-11-26");
+});
+
+function manyTopics(count: number, exercises = 10) {
+  return Array.from({ length: count }, (_, index) => {
+    const base = lesson(`hc-cap-${index}`);
+    return { ...base, exercises: Array.from({ length: exercises }, (_, i) => ({ ...base.exercises[0], prompt: `cap-${index}-${i}` })) };
+  });
+}
+function reviewAnswer(skill: string, item: string, day: string, at: number, correct = true, seconds = 20): Attempt {
+  return { id: `r-${at}-${item}`, at, day, skill, item, correct, help: false, seconds, mode: "review", reviewId: `run-${day}`, selection: correct ? 1 : 0 };
+}
+
+test("a large backlog asks for at most fifteen review questions per day", () => {
+  const topics = manyTopics(20);
+  const attempts: Attempt[] = topics.map((topic, index) => ({
+    id: `a-${index}`, at: index + 1, day: "2026-11-20", skill: topic.id, item: `${topic.id}:0`,
+    correct: false, help: false, seconds: 20, mode: "practice",
+  }));
+  const today = "2026-11-25";
+  const before = reviewBacklog(topics, { attempts, miniResults: [], flagged: [] }, today);
+  assert.equal(before.totalPending, 14);
+  assert.equal(before.waiting, 26);
+  assert.deepEqual([...before.todayQuotas.values()], Array(7).fill(2));
+
+  const first = reviewQuestions(topics, attempts, [], [], { today });
+  assert.equal(first.length, 14);
+  const partial = first.slice(0, 6).map((question, index) => reviewAnswer(question.skill, question.id, today, 100 + index));
+  const afterSix = reviewBacklog(topics, { attempts: [...attempts, ...partial], miniResults: [], flagged: [] }, today);
+  assert.equal(afterSix.totalPending, 8);
+  assert.equal(afterSix.answeredToday, 6);
+  assert.equal(reviewQuestions(topics, [...attempts, ...partial], [], [], { today }).length, 8);
+
+  const all = first.map((question, index) => reviewAnswer(question.skill, question.id, today, 100 + index));
+  const finished = reviewBacklog(topics, { attempts: [...attempts, ...all], miniResults: [], flagged: [] }, today);
+  assert.equal(finished.totalPending, 0);
+  assert.ok(finished.waiting > 0);
+  // An extra round stays available and uses the waiting topics.
+  assert.equal(reviewQuestions(topics, [...attempts, ...all], [], [], { today }).length, 14);
+});
+
+test("a correct variation clears the older mistake it replaced", () => {
+  const [topic] = manyTopics(1);
+  const missed: Attempt = { id: "m", at: 1, day: "2026-11-20", skill: topic.id, item: `${topic.id}:0`, correct: false, help: false, seconds: 20, mode: "practice" };
+  const weak = (attempts: Attempt[], day: string) => weakItemsFromHistory([topic], attempts, [], [], day).map(item => item.id);
+  assert.deepEqual(weak([missed], "2026-11-21"), [`${topic.id}:0`]);
+  assert.deepEqual(weak([missed, reviewAnswer(topic.id, `${topic.id}:5`, "2026-11-21", 50)], "2026-11-22"), []);
+  // One correct variation clears one mistake, not all of them.
+  const second = { ...missed, id: "m2", at: 2, item: `${topic.id}:1` };
+  assert.deepEqual(weak([missed, second, reviewAnswer(topic.id, `${topic.id}:5`, "2026-11-21", 50)], "2026-11-22"), [`${topic.id}:1`]);
+  // A very slow or wrong variation does not clear it. A same-day variation does not either.
+  assert.ok(weak([missed, reviewAnswer(topic.id, `${topic.id}:5`, "2026-11-21", 50, true, 200)], "2026-11-22").includes(`${topic.id}:0`));
+  assert.ok(weak([missed, reviewAnswer(topic.id, `${topic.id}:5`, "2026-11-21", 50, false)], "2026-11-22").includes(`${topic.id}:0`));
+  assert.deepEqual(weak([missed, reviewAnswer(topic.id, `${topic.id}:5`, "2026-11-20", 50)], "2026-11-22"), [`${topic.id}:0`]);
+});
+
+test("a slow mini-exam does not turn its correct answers into mistakes", () => {
+  const topic = lessonById.get("hc-orden")!;
+  const items = miniQuestions("hc-orden", 0);
+  const answers = items.map((item, index) => index === 0 ? (item.answer + 1) % 4 : item.answer);
+  const slow: MiniResult = { id: "slow", at: 1, day: "2026-11-20", skill: "hc-orden", form: 0, seconds: 900, answers, correct: 9 };
+  assert.deepEqual(weakItemsFromHistory([topic], [], [slow], [], "2026-11-22").map(item => item.id), [items[0].id]);
+});
+
+test("a saved doubt rests for a week after a correct answer", () => {
+  const [topic] = manyTopics(1);
+  const id = `${topic.id}:3`;
+  const weak = (attempts: Attempt[], day: string) => weakItemsFromHistory([topic], attempts, [], [id], day).map(item => item.id);
+  assert.deepEqual(weak([], "2026-11-21"), [id]);
+  const answered = [reviewAnswer(topic.id, id, "2026-11-21", 50)];
+  assert.deepEqual(weak(answered, "2026-11-22"), []);
+  assert.deepEqual(weak(answered, "2026-11-28"), [id]);
+});
+
+test("one wrong answer in a short review round does not reset the whole topic", () => {
+  const miss: Attempt = { id: "m1", at: 1, day: "2026-11-20", skill: "hc-orden", item: "hc-orden:0", correct: false, help: false, seconds: 30, mode: "practice" };
+  const round = (right: number, wrong: number) => [miss,
+    ...Array.from({ length: right + wrong }, (_, i) => reviewAnswer("hc-orden", `hc-orden:${i + 1}`, "2026-11-21", 100 + i, i < right))];
+  assert.equal(reviewCards(round(1, 2)).get("hc-orden")?.due, "2026-11-22");
+  assert.ok(reviewCards(round(2, 1)).get("hc-orden")!.due > "2026-11-22");
+});
+
+test("a student who finishes the daily review catches up with the backlog", () => {
+  const topics = manyTopics(20, 40);
+  const attempts: Attempt[] = topics.flatMap((topic, index) => [0, 1, 2].map(item => ({
+    id: `a-${index}-${item}`, at: index * 3 + item + 1, day: "2026-11-20", skill: topic.id, item: `${topic.id}:${item}`,
+    correct: false, help: false, seconds: 20, mode: "practice" as const,
+  })));
+  let day = "2026-11-21";
+  let clock = 1000;
+  const waiting: number[] = [];
+  for (let count = 0; count < 21; count++) {
+    const questions = reviewQuestions(topics, attempts, [], [], { today: day });
+    const backlog = reviewBacklog(topics, { attempts, miniResults: [], flagged: [] }, day);
+    waiting.push(backlog.totalPending + backlog.waiting);
+    assert.ok(backlog.totalPending <= 15);
+    if (backlog.totalPending) for (const question of questions) attempts.push(reviewAnswer(question.skill, question.id, day, clock++));
+    day = addDays(day, 1);
+  }
+  assert.ok(waiting.slice(-3).every(count => count <= 15), waiting.join(", "));
 });
