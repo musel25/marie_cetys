@@ -1,24 +1,25 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { areas, areaOrder, byArea, curriculum, lessonById, miniQuestionCount, resourceLinks } from "./content";
+import { areas, areaOrder, byArea, curriculum, lessonById, resourceLinks } from "./content";
 import ClassTimerPanel from "./ClassTimerPanel";
 import { classTimerRecord, pauseClassTimer, readClassTimer, resumeClassTimer, startClassTimer, writeClassTimer, type ClassTimer } from "./classTimer";
 import { Exam } from "./Exam";
-import { addDays, classPlan, dateLabel, loadState, periodStart, reviewBacklog, reviewCards, saveState, studyDay, studyMinutes, summary, type ReviewBacklog } from "./study";
+import { classPlan, loadState, reviewBacklog, reviewCards, saveState, studyDay } from "./study";
 import type { Area, Attempt, ClassRecord, MiniResult, StudyState } from "./types";
-import { AreaTag, duration, Icon, lessonHref, PageHeading, type IconName } from "./ui";
-import { OrderDiagram } from "./QuestionCard";
+import Home from "./Home";
+import { lessonStatus, type LessonStatus } from "./lessonProgress";
+import { duration, Icon, lessonHref, PageHeading, type IconName } from "./ui";
 import { mergeImportedProgress, mergePlanSettings, mergeProgress, sameProgress, type ProgressBaseline } from "./progressSync";
 import { isPreviousProgressPage, PreviousProgressPage, primaryOrigin, requestPreviousProgress } from "./previousProgress";
 import SyncPanel from "./SyncPanel";
 import { useProgressSync } from "./useProgressSync";
 
-const navigation: { id: string; label: string; icon: IconName }[] = [
-  { id: "", label: "Clase de hoy", icon: "home" },
+const navigation: { id: string; label: string; icon: IconName; secondary?: boolean }[] = [
+  { id: "", label: "Hoy", icon: "home" },
   { id: "temario", label: "Temario", icon: "map" },
   { id: "repaso", label: "Repaso", icon: "repeat" },
-  { id: "simulacro", label: "Simulacro", icon: "clock" },
   { id: "progreso", label: "Progreso", icon: "graph" },
-  { id: "plan", label: "Plan", icon: "calendar" },
+  { id: "simulacro", label: "Simulacro", icon: "clock", secondary: true },
+  { id: "plan", label: "Plan", icon: "calendar", secondary: true },
 ];
 const Review = lazy(() => import("./Review"));
 const MiniExam = lazy(() => import("./MiniExam"));
@@ -27,97 +28,33 @@ const Progress = lazy(() => import("./Progress"));
 const Planner = lazy(() => import("./Planner"));
 function readRoute() { return location.hash.replace(/^#\/?/, "").split("/").slice(0, 3); }
 
-function Home({ state, today, backlog, hasStudied, onStartClass }: {
-  state: StudyState; today: string; backlog: ReviewBacklog; hasStudied: boolean; onStartClass?: (skill: string) => void;
-}) {
-  const plan = classPlan(curriculum, state, today);
-  const slot = plan.slots[0];
-  const lesson = lessonById.get(state.pinned) ?? (slot ? lessonById.get(slot.lessons[0]) : undefined);
-  const completed = new Set(state.classes.filter(record => record.complete).map(record => record.skill));
-  const first = periodStart(today, "week");
-  const week = summary(state, first, addDays(first, 6));
-  const weeklyGoal = Array.from({ length: 7 }, (_, index) => addDays(first, index)).filter(day =>
-    day >= state.settings.start && (!state.settings.exam || day < state.settings.exam),
-  ).reduce((total, day) => total + studyMinutes(day, state.settings), 0);
-  const usedMinutes = Math.round(week.seconds / 60) + week.classMinutes;
-  return <>
-    <div className="home-top"><PageHeading title="Clase de hoy" /><time dateTime={today}><Icon name="calendar" size={17}/>{dateLabel(today, "long")}</time></div>
-    <div className="home-grid">
-      <section className="hero">
-        {lesson ? <>
-          <div className="hero-copy">
-            <AreaTag area={lesson.area} />
-            <h2>{lesson.title}</h2>
-            <p>{lesson.objective}</p>
-            <div className="row">
-              {onStartClass && <button className="button hero-button" onClick={() => onStartClass(lesson.id)}>Iniciar clase</button>}
-              <a className={`button ${onStartClass ? "secondary" : "hero-button"}`} href={lessonHref(lesson.id)}>Abrir la clase</a>
-            </div>
-          </div>
-          {lesson.id === "hc-orden" ? <OrderDiagram preview /> : <div className="hero-symbol"><Icon name="book" size={90}/></div>}
-        </> : <div className="hero-copy"><h2>{completed.size >= curriculum.length ? "Temario completado" : "Estudia a tu ritmo"}</h2><p>Abre cualquier lección o ajusta tus fechas.</p><a className="button hero-button" href="#/temario">Ver temario</a></div>}
-        {lesson && <div className="hero-footer">
-          <span><Icon name="book" size={17}/> Práctica guiada</span>
-          <span><Icon name="check" size={17}/> Miniexamen de {miniQuestionCount} preguntas</span>
-          <span><Icon name="clock" size={17}/> {duration(state.pinned ? studyMinutes(today, state.settings) || state.settings.minutes : slot?.minutes ?? state.settings.minutes)}</span>
-          {slot && slot.day > today && !state.pinned && <span>Próxima · {dateLabel(slot.day)}</span>}
-        </div>}
-      </section>
-      <aside className="home-rail">
-        <section className="panel review-preview">
-          <div className="panel-icon"><Icon name="repeat"/></div>
-          <h2>{backlog.totalPending > 0 ? "Repaso pendiente" : "Repaso opcional"}</h2>
-          <p>{backlog.totalPending > 0
-            ? `${backlog.totalPending} ${backlog.totalPending === 1 ? "pregunta pendiente" : "preguntas pendientes"}${backlog.carriedOver > 0 ? ` · ${backlog.carriedOver} de días anteriores` : ""}`
-            : hasStudied ? "Estás al día. Puedes practicar más variaciones de los temas que ya estudiaste." : "Practica un tema para poder repasarlo aquí."}</p>
-          <a className="button secondary" href="#/repaso">{backlog.totalPending > 0 ? "Empezar repaso" : "Ver repaso"}</a>
-        </section>
-        <section className="panel week-summary">
-          <h2>Esta semana</h2>
-          <strong>{duration(usedMinutes, week.seconds > 0)}</strong>
-          {weeklyGoal > 0 ? <>
-            <span> de {duration(weeklyGoal)}</span>
-            <progress aria-label="Tiempo de estudio esta semana" value={Math.min(usedMinutes, weeklyGoal)} max={weeklyGoal} />
-          </> : <span> de estudio</span>}
-          <a href="#/progreso">Ver progreso</a>
-        </section>
-      </aside>
-    </div>
-    <section className="home-curriculum">
-      <div className="section-title"><h2>Tu temario</h2><a className="text-link" href="#/temario">Ver todos los temas</a></div>
-      <div className="area-grid">{areaOrder.map(area => {
-        const total = byArea[area].length;
-        const done = byArea[area].filter(item => completed.has(item.id)).length;
-        return <a className={`area-card area-${area}`} href={`#/temario/${area}`} key={area}>
-          <span className="area-mark" aria-hidden="true">{area === "hc" ? "◇" : area === "mat" ? "÷" : area === "es" ? "ñ" : "Aa"}</span>
-          <h3>{areas[area].title}</h3>{area === "hc" && <p className="area-description">Lógica, patrones y relaciones</p>}<span>{done} de {total} clases completas</span>
-          <progress value={done} max={total || 1} aria-label={`Clases completas de ${areas[area].title}`} />
-        </a>;
-      })}</div>
-    </section>
-  </>;
-}
+const lessonLabels: Record<LessonStatus, string> = {
+  new: "", started: "En curso", reinforce: "Por reforzar", practiced: "Practicada", complete: "",
+};
 
-function Curriculum({ filter, state }: { filter: Area | undefined; state: StudyState }) {
+function Curriculum({ filter, state, todaySkill }: { filter: Area | undefined; state: StudyState; todaySkill?: string }) {
   const selected = filter ? [filter] : areaOrder;
-  const completed = new Set(state.classes.filter(record => record.complete).map(record => record.skill));
   return <>
-    <PageHeading title="Temario" description="Abre cualquier lección. Sigue el orden de cada área si estás aprendiendo el tema." />
+    <PageHeading title="Temario" description="Abre cualquier lección. Si estás aprendiendo un tema, sigue el orden de su área." />
     <nav aria-label="Áreas del temario" className="filter-list">
       <a className="filter-chip" href="#/temario" aria-current={!filter ? "page" : undefined}>Todas</a>
       {areaOrder.map(area => <a key={area} className="filter-chip" href={`#/temario/${area}`} aria-current={filter === area ? "page" : undefined}>{areas[area].short}</a>)}
     </nav>
-    <div className="curriculum-grid">{selected.map(area =>
-      <section className="panel curriculum-panel" key={area}><AreaTag area={area}/><h2>{areas[area].title}</h2><p>{areas[area].message}</p>
-        <ol className="topic-list">{byArea[area].map((lesson, index) => (
-          <li key={lesson.id}><a href={lessonHref(lesson.id)}>
-            <span className={`topic-index ${completed.has(lesson.id) ? "done" : ""}`}>{completed.has(lesson.id) ? <Icon name="check" size={16}/> : index + 1}</span>
-            <span><strong>{lesson.title}</strong><span>{lesson.objective}</span></span>
-            <span className="topic-count">{miniQuestionCount} en el miniexamen</span>
-          </a></li>
-        ))}</ol>
-      </section>,
-    )}</div>
+    <div className={`curriculum-grid ${filter ? "single" : ""}`}>{selected.map(area => {
+      const lessons = byArea[area].map(lesson => ({ lesson, status: lessonStatus(lesson, state), complete: state.classes.some(record => record.complete && record.skill === lesson.id) }));
+      return <section className={`panel curriculum-panel area-${area}`} key={area}>
+        <div className="section-title"><h2>{areas[area].title}</h2><span>{lessons.filter(item => item.complete).length} de {lessons.length}</span></div>
+        <ol className="topic-list" role="list">{lessons.map(({ lesson, status, complete }, index) => {
+          const isToday = lesson.id === todaySkill;
+          return <li key={lesson.id}><a href={lessonHref(lesson.id)} data-today={isToday || undefined}>
+            <span className={`topic-index ${complete ? "done" : ""}`} aria-hidden="true">{complete ? <Icon name="check" size={16}/> : index + 1}</span>
+            <span><strong>{lesson.title}</strong><span className="topic-objective">{lesson.objective}</span></span>
+            {complete && <span className="sr-only">Terminada</span>}
+            {(isToday || lessonLabels[status]) && <span className="topic-status" data-status={isToday ? "today" : status}>{isToday ? "Hoy" : lessonLabels[status]}</span>}
+          </a></li>;
+        })}</ol>
+      </section>;
+    })}</div>
     <section className="panel source-panel"><h2>Material de apoyo</h2>
       <ul className="plain-list">{resourceLinks.map(resource => <li key={resource.url}><div><a href={resource.url} target="_blank" rel="noreferrer">{resource.title}</a><p>{resource.description}</p></div></li>)}</ul>
     </section>
@@ -145,6 +82,7 @@ function StudyApp() {
   });
   const savingClass = useRef(false);
   const main = useRef<HTMLElement>(null);
+  const moreMenu = useRef<HTMLDetailsElement>(null);
   const [page = "", id, target] = route;
   const cards = useMemo(() => reviewCards(state.attempts, state.miniResults), [state.attempts, state.miniResults]);
   const studied = useMemo(() => {
@@ -153,6 +91,20 @@ function StudyApp() {
   }, [cards, state.classes]);
   const backlog = useMemo(() => reviewBacklog(studied, state, today), [studied, state, today]);
   const due = backlog.dueTopics;
+
+  useEffect(() => {
+    function closeMenu(event: Event) {
+      const menu = moreMenu.current;
+      if (!menu?.open) return;
+      if (event instanceof KeyboardEvent ? event.key === "Escape" : !menu.contains(event.target as Node)) menu.open = false;
+    }
+    document.addEventListener("pointerdown", closeMenu);
+    document.addEventListener("keydown", closeMenu);
+    return () => {
+      document.removeEventListener("pointerdown", closeMenu);
+      document.removeEventListener("keydown", closeMenu);
+    };
+  }, []);
 
   useEffect(() => {
     function navigate() {
@@ -280,16 +232,18 @@ function StudyApp() {
   const classRunning = !!classTimer && classTimer.startedAt !== null;
   const reviewLesson = page === "repaso" && id === "clase" ? timedLesson : undefined;
   const active = page === "clase" || page === "mini" ? "temario" : page;
-  const content = page === "" ? <Home state={state} today={today} backlog={backlog} hasStudied={studied.length > 0}
-    onStartClass={classTimer ? undefined : startClass} />
-    : page === "temario" ? <Curriculum state={state} filter={areaOrder.find(area => area === id)}/>
+  const content = page === "" ? <Home state={state} today={today} backlog={backlog} timedSkill={timedLesson?.id}
+    onStartClass={startClass} onComplete={recordClass} />
+    : page === "temario" ? <Curriculum state={state} filter={areaOrder.find(area => area === id)}
+      todaySkill={timedLesson?.id ?? (state.pinned || classPlan(curriculum, state, today).slots.find(slot => slot.day === today)?.lessons[0])}/>
     : page === "clase" && lesson ? <Suspense fallback={<p>Cargando la lección…</p>}>
       <Workbook key={lesson.id + (target ?? "")} lesson={lesson} target={target} state={state} onAttempt={item => addAttempts([item])} onClass={recordClass}
         classRunning={classRunning} onStartClass={classTimer ? undefined : () => startClass(lesson.id)}
         onFlag={toggleFlag} announce={announce} onPin={pinned => { update(before => ({ ...before, pinned }), pinned ? "Clase fijada en el inicio." : "Clase quitada del inicio."); }}/>
     </Suspense>
     : page === "mini" && lesson ? <Suspense fallback={<p>Cargando miniexamen…</p>}>
-      <MiniExam key={lesson.id} lesson={lesson} results={state.miniResults} onFinish={addMini} />
+      <MiniExam key={lesson.id} lesson={lesson} showResult={target === "resultado"} results={state.miniResults} attempts={state.attempts} onFinish={addMini} onComplete={recordClass}
+        classRunning={!!classTimer} completed={state.classes.some(record => record.complete && record.skill === lesson.id)} />
     </Suspense>
     : page === "repaso" ? <Suspense fallback={<p>Cargando el repaso…</p>}>
       <Review key={reviewLesson ? classTimer?.id : "repaso"} due={due} studied={studied} backlog={backlog} today={today} state={state}
@@ -311,30 +265,40 @@ function StudyApp() {
         onImport={importBackup} mergeBackup={connected}
         sync={syncPanel} />
     </Suspense>
-    : <><PageHeading title="No encontramos esa página" /><a href="#/">Volver a Clase de hoy</a></>;
+    : <><PageHeading title="No encontramos esa página" /><a href="#/">Volver a Hoy</a></>;
+
+  const account = { id: "sesion", label: "Mi sesión", icon: "user" as IconName };
+  function navLink(item: { id: string; label: string; icon: IconName }, className?: string) {
+    return <a href={`#/${item.id}`} className={className} aria-current={active === item.id ? "page" : undefined} key={item.id}>
+      <Icon name={item.icon} size={20}/><span>{item.label}</span>
+      {item.id === "repaso" && backlog.totalPending > 0 && <span className="nav-count" aria-label={`${backlog.totalPending} preguntas para hoy`}>{backlog.totalPending}</span>}
+    </a>;
+  }
 
   return <div className="app-shell">
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Ir al contenido</a>
     <header className="sidebar">
-      <a className="brand" href="#/" aria-label="Marie PIENSE II, inicio"><span className="brand-mark"><Icon name="book" size={22}/></span><span><strong>Marie</strong><small>PIENSE II</small></span></a>
+      <a className="brand" href="#/" aria-label="Marie PIENSE II, inicio"><span className="brand-mark"><Icon name="book" size={22}/></span><span><strong>Marie</strong>{" "}<small>PIENSE II</small></span></a>
       <nav aria-label="Navegación principal">
-        {navigation.map(item => <a href={`#/${item.id}`} aria-current={active === item.id ? "page" : undefined} key={item.id}>
-          <Icon name={item.icon} size={20}/><span>{item.label}</span>{item.id === "repaso" && backlog.totalPending > 0 && <span className="nav-count">{backlog.totalPending}</span>}
-        </a>)}
-        {connected && <a href="#/sesion" aria-current={page === "sesion" ? "page" : undefined}>
-          <Icon name="user" size={20}/><span>Mi sesión</span>
-        </a>}
+        {navigation.map(item => navLink(item, item.secondary ? "nav-secondary" : undefined))}
+        {connected && navLink(account, "nav-secondary")}
+        <details className="nav-more" key={route.join("/")} ref={moreMenu}>
+          <summary data-active={[...navigation.filter(item => item.secondary), account].some(item => item.id === active) || undefined}><Icon name="more" size={20}/><span>Más</span></summary>
+          <div>{navigation.filter(item => item.secondary).map(item => navLink(item))}{connected && navLink(account)}</div>
+        </details>
       </nav>
       <div className="sidebar-note"><Icon name="calendar" size={17}/><span>{state.settings.weekdays.length} días por semana<br/><strong>{duration(state.settings.minutes)} por sesión</strong></span></div>
     </header>
     <main id="main-content" ref={main} tabIndex={-1} className="main-content">
-      {page !== "sesion" && (sync.status === "disconnected" || (sync.status === "unavailable" && page !== "plan")) &&
+      {["", "progreso"].includes(page) && ["disconnected", "unavailable"].includes(sync.status) &&
         <aside className="panel sign-in-prompt" aria-label="Acceso al progreso">
-          <p>{syncAvailable ? "Inicia sesión para ver tu avance y seguir estudiando desde cualquier dispositivo."
+          <p>{sync.expired ? <><strong>Tu sesión terminó.</strong> Tu progreso sigue guardado en este dispositivo. Inicia sesión para guardarlo también en tu cuenta.</>
+            : syncAvailable ? "Inicia sesión para guardar tu avance y verlo en cualquier dispositivo."
             : "Tu progreso se guarda en este navegador. Inicia sesión en piensa.musel.dev para sincronizar."}</p>
           <a className="button primary" href={signInHref}>Iniciar sesión</a>
         </aside>}
-      {classTimer && timedLesson && <ClassTimerPanel key={classTimer.id} timer={classTimer} lessonTitle={timedLesson.title}
+      {classTimer && timedLesson && <ClassTimerPanel key={classTimer.id} timer={classTimer}
+        lessonDone={state.miniResults.some(result => result.skill === classTimer.skill && result.day === today)} lessonTitle={timedLesson.title}
         lessonLink={reviewLesson || (page === "clase" && lesson?.id === timedLesson.id) ? undefined : lessonHref(timedLesson.id)}
         onToggle={at => updateClassTimer(classRunning ? pauseClassTimer(classTimer, at) : resumeClassTimer(classTimer, at))}
         onSave={saveTimedClass} />}

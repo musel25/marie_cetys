@@ -1,6 +1,7 @@
 import hcVariations from "./variations-hc.json";
 import esVariations from "./variations-es.json";
 import enVariations from "./variations-en.json";
+import rulePractice from "./rule-practice.json";
 import type { Exercise, Question } from "../types";
 
 export interface VariationDraft extends Exercise {
@@ -37,7 +38,11 @@ function rotateOrder(id: string, length: number) {
 
 const builtBySkill = new Map<string, VariationQuestion[]>();
 
-for (const [skill, drafts] of Object.entries(rawVariations)) {
+/** More practice for rules with few questions. These go last, so the ids of the other variations stay the same. */
+const extraPractice = rulePractice as Record<string, VariationDraft[] | undefined>;
+
+for (const skill of new Set([...Object.keys(rawVariations), ...Object.keys(extraPractice)])) {
+  const drafts = [...(rawVariations[skill] ?? []), ...(extraPractice[skill] ?? [])];
   const ruleCounters = new Map<string, number>();
   const built = drafts.map(draft => {
     const count = ruleCounters.get(draft.rule) ?? 0;
@@ -56,7 +61,7 @@ for (const [skill, drafts] of Object.entries(rawVariations)) {
 }
 
 export function variationSkills(): string[] {
-  return [...builtBySkill.keys()];
+  return Object.keys(rawVariations);
 }
 
 export function lessonVariations(skill: string): VariationQuestion[] {

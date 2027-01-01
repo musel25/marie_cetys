@@ -1,6 +1,6 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from "ts-fsrs";
 import { acceptsMiniQuestionCount, areas, expectedMiniFormCount, lessonById } from "./content";
-import { allLessonQuestions, hashString, ruleOfQuestionId } from "./content/bank";
+import { allLessonQuestions, hashString, resolveQuestion, ruleOfQuestionId } from "./content/bank";
 import { generateVariant, hasGenerator } from "./content/generators";
 import { miniQuestions } from "./content/mini";
 import type { Area, Attempt, ClassRecord, Difficulty, Lesson, MiniResult, Period, Question, Settings, StudyState } from "./types";
@@ -164,7 +164,7 @@ export function classPlan(lessons: Lesson[], state: StudyState, today = studyDay
   const start = today > settings.start ? today : settings.start;
   const completed = new Set(state.classes.filter(record => record.complete).map(record => record.skill));
   const remaining = lessons.filter(lesson => !completed.has(lesson.id)).map(lesson => {
-    const done = state.classes.filter(record => record.skill === lesson.id).reduce((sum, record) => sum + record.minutes, 0);
+    const done = classMinutes(state.classes.filter(record => record.skill === lesson.id), state.classes);
     return { id: lesson.id, left: Math.max(10, 60 - done) };
   });
   const required = remaining.reduce((sum, lesson) => sum + lesson.left, 0);
@@ -175,7 +175,7 @@ export function classPlan(lessons: Lesson[], state: StudyState, today = studyDay
     if (minutes) dates.push({ day, minutes, adjusted: settings.minutesByDate[day] !== undefined });
   }
   const loggedToday = dates[0]?.day === today
-    ? state.classes.filter(record => record.day === today).reduce((total, record) => total + record.minutes, 0)
+    ? classMinutes(state.classes.filter(record => record.day === today), state.classes)
     : 0;
   const regularDays = dates.filter(date => !date.adjusted).length;
   const regularLogged = dates[0]?.adjusted ? 0 : loggedToday;
@@ -238,8 +238,8 @@ export function paceStatus(seconds: number, targetSeconds: number): PaceGrade {
 export function answerRating(correct: boolean, help: boolean, seconds: number, targetSeconds: number): Grade {
   if (!correct) return Rating.Again;
   const pace = paceStatus(seconds, targetSeconds);
-  if (pace === "very_slow") return Rating.Again;
-  if (help || pace === "slow") return Rating.Hard;
+  // Careful, correct work is never graded as a failure. It only comes back sooner.
+  if (help || pace === "slow" || pace === "very_slow") return Rating.Hard;
   return Rating.Good;
 }
 
@@ -255,7 +255,11 @@ export function nextQuestion(lesson: Lesson, attempts: Attempt[], excluded = new
   })[0];
 }
 
+/** Review questions per day. A round never goes over it, and retries count. */
 export const reviewLimit = 15;
+/** A topic needs two answers on the same day to get a new date. */
+const questionsPerTopic = 2;
+const doubtRestDays = 7;
 const recentWindow = 12;
 
 export interface TopicWeakness {
@@ -281,14 +285,16 @@ export interface WeakItem {
 }
 
 export interface ReviewBacklog {
+  /** Questions still asked today. Never more than what is left of the daily limit. */
   totalPending: number;
-  carriedOver: number;
-  dueToday: number;
+  /** Questions that wait for another day because today is full. */
+  waiting: number;
+  answeredToday: number;
   overdueTopics: Lesson[];
   dueTopics: Lesson[];
   topicQuotas: Map<string, number>;
+  todayQuotas: Map<string, number>;
   weakItems: WeakItem[];
-  roundsLeft: number;
 }
 
 export interface ReviewSelectionOptions {
@@ -296,7 +302,6 @@ export interface ReviewSelectionOptions {
   flagged?: string[];
   seed?: number;
   limit?: number;
-  explicitDueOnly?: boolean;
 }
 
 type RecentOutcome = { at: number; correct: boolean; seconds: number };
@@ -380,12 +385,12 @@ export function weakItemsFromHistory(
   const studiedById = new Map(studied.map(topic => [topic.id, topic]));
   const status = new Map<string, {
     id: string; skill: string; lastAt: number; lastDay: string;
-    needsWork: boolean; reason: "missed" | "slow"; difficulty: Difficulty;
+    needsWork: boolean; reason: "missed" | "slow"; difficulty: Difficulty; answeredWell: boolean;
   }>();
 
   type ItemEvent = {
     id: string; skill: string; at: number; day: string;
-    correct: boolean; help: boolean; seconds: number; difficulty: Difficulty;
+    correct: boolean; help: boolean; seconds: number; difficulty: Difficulty; review: boolean;
   };
   const events: ItemEvent[] = [];
 
@@ -402,6 +407,7 @@ export function weakItemsFromHistory(
       help: attempt.help,
       seconds: attempt.mode !== "exam" ? attempt.seconds : 0,
       difficulty: difficultyOfItem(lesson, attempt.item),
+      review: attempt.mode === "review",
     });
   }
 
@@ -409,7 +415,6 @@ export function weakItemsFromHistory(
     const lesson = studiedById.get(result.skill);
     if (!lesson || !result.answers.length) continue;
     const items = miniQuestions(result.skill, result.form, result.answers.length);
-    const perQuestion = Math.round(result.seconds / result.answers.length);
     items.forEach((question, index) => {
       const answer = result.answers[index];
       if (answer === undefined) return;
@@ -420,8 +425,10 @@ export function weakItemsFromHistory(
         day: result.day,
         correct: answer === question.answer,
         help: false,
-        seconds: perQuestion,
+        // Only the total time is known, so it says nothing about a single question.
+        seconds: 0,
         difficulty: question.difficulty,
+        review: false,
       });
     });
   }
@@ -432,6 +439,16 @@ export function weakItemsFromHistory(
     const pace = paceStatus(event.seconds, target);
     const missed = !event.correct;
     const slow = event.help || pace === "slow" || pace === "very_slow";
+    if (event.review && !missed && !event.help && pace !== "very_slow" && !status.get(event.id)?.needsWork) {
+      // The review shows a variation in place of the missed question, so a good answer settles one old mistake.
+      const rule = ruleOfQuestionId(event.id);
+      const settled = [...status.values()]
+        .filter(entry => entry.needsWork && entry.skill === event.skill && entry.lastDay < event.day)
+        .sort((a, b) =>
+          Number(ruleOfQuestionId(b.id) === rule) * Number(!!rule) - Number(ruleOfQuestionId(a.id) === rule) * Number(!!rule) ||
+          Number(b.reason === "missed") - Number(a.reason === "missed") || a.lastAt - b.lastAt)[0];
+      if (settled) status.set(settled.id, { ...settled, needsWork: false });
+    }
     status.set(event.id, {
       id: event.id,
       skill: event.skill,
@@ -440,6 +457,7 @@ export function weakItemsFromHistory(
       needsWork: missed || slow,
       reason: missed ? "missed" : "slow",
       difficulty: event.difficulty,
+      answeredWell: !missed && !event.help,
     });
   }
 
@@ -450,6 +468,8 @@ export function weakItemsFromHistory(
     const lesson = studiedById.get(skill);
     if (!lesson) continue;
     seen.add(flaggedId);
+    const last = status.get(flaggedId);
+    if (last?.answeredWell && addDays(last.lastDay, doubtRestDays) > today) continue;
     weak.push({
       id: flaggedId,
       skill,
@@ -514,10 +534,14 @@ export function reviewBacklog(
       }
     }
   }
-  dueTopics.sort((a, b) =>
-    (cards.get(a.id)?.due ?? today).localeCompare(cards.get(b.id)?.due ?? today) ||
-    (weaknesses.get(b.id)?.priority ?? 0) - (weaknesses.get(a.id)?.priority ?? 0),
-  );
+  // Alternate the weakest topics with the ones that have waited longest, so both move every day.
+  const priority = (topic: Lesson) => weaknesses.get(topic.id)?.priority ?? 0;
+  const dueDay = (topic: Lesson) => cards.get(topic.id)?.due ?? today;
+  const oldest = [...dueTopics].sort((a, b) => dueDay(a).localeCompare(dueDay(b)) || priority(b) - priority(a));
+  const weakest = [...dueTopics].sort((a, b) => priority(b) - priority(a) || dueDay(a).localeCompare(dueDay(b)));
+  const started = dueTopics.filter(topic => answeredToday.has(topic.id));
+  const ordered = new Set([...started, ...oldest.flatMap((topic, index) => [weakest[index], topic])]);
+  dueTopics.splice(0, dueTopics.length, ...ordered);
 
   const overdueTopics = dueTopics.filter(topic => {
     const due = cards.get(topic.id)?.due;
@@ -525,56 +549,54 @@ export function reviewBacklog(
   });
 
   const topicQuotas = new Map<string, number>();
-  let carriedOver = 0;
-  let dueToday = 0;
-
   for (const topic of dueTopics) {
-    const cardDue = cards.get(topic.id)?.due ?? today;
-    const overdue = cardDue < today;
-    const stats = weaknesses.get(topic.id);
-    const struggling = Boolean(stats && (stats.recentErrorRate >= 0.3 || stats.paceRatio > 1.2));
-    const needsReinforcement = Boolean(stats && (stats.recentErrors > 0 || stats.slow));
-    const targetQuota = overdue || struggling ? 4 : needsReinforcement ? 3 : 2;
     const done = answeredToday.get(topic.id) ?? 0;
-    const remaining = Math.max(done < 2 ? 2 - done : 0, targetQuota - done);
+    const remaining = questionsPerTopic - done;
     if (remaining > 0) {
       topicQuotas.set(topic.id, remaining);
-      if (overdue) carriedOver += remaining;
-      else dueToday += remaining;
     }
   }
 
-  const extraWeakBySkill = new Map<string, { carried: number; today: number }>();
+  const extraWeakBySkill = new Map<string, number>();
   for (const item of weakItems) {
-    if (topicQuotas.has(item.skill)) continue;
-    const entry = extraWeakBySkill.get(item.skill) ?? { carried: 0, today: 0 };
-    if (entry.carried + entry.today >= 2) continue;
-    if (item.dueDay < today) entry.carried++;
-    else entry.today++;
-    extraWeakBySkill.set(item.skill, entry);
+    const count = extraWeakBySkill.get(item.skill) ?? 0;
+    if (!topicQuotas.has(item.skill) && count < 2) extraWeakBySkill.set(item.skill, count + 1);
   }
-  for (const [skill, counts] of extraWeakBySkill) {
-    const total = counts.carried + counts.today;
-    const done = answeredToday.get(skill) ?? 0;
-    const remaining = Math.max(0, total - done);
-    if (remaining <= 0) continue;
-    topicQuotas.set(skill, remaining);
-    const carried = Math.min(remaining, counts.carried);
-    carriedOver += carried;
-    dueToday += remaining - carried;
+  for (const [skill, count] of extraWeakBySkill) {
+    const remaining = count - (answeredToday.get(skill) ?? 0);
+    if (remaining > 0) topicQuotas.set(skill, remaining);
   }
 
-  const totalPending = carriedOver + dueToday;
+  const answered = [...answeredToday.values()].reduce((sum, count) => sum + count, 0);
+  const left = reviewLimit - answered;
+  // A single leftover place cannot settle a topic, so the day is done.
+  const todayQuotas = packRound(topicQuotas, left < questionsPerTopic ? 0 : left);
+  const sum = (quotas: Map<string, number>) => [...quotas.values()].reduce((total, count) => total + count, 0);
+  const totalPending = sum(todayQuotas);
   return {
     totalPending,
-    carriedOver,
-    dueToday,
+    waiting: sum(topicQuotas) - totalPending,
+    answeredToday: answered,
     overdueTopics,
     dueTopics,
     topicQuotas,
+    todayQuotas,
     weakItems,
-    roundsLeft: totalPending > 0 ? Math.ceil(totalPending / reviewLimit) : 0,
   };
+}
+
+/** Takes complete topics in order until the round is full. */
+function packRound(quotas: Map<string, number>, limit: number) {
+  const round = new Map<string, number>();
+  let room = limit;
+  for (const [skill, quota] of quotas) {
+    // One answer does not settle a topic. Leave that place free for a retry or a single old mistake.
+    if (room <= 0 || (room === 1 && quota > 1 && round.size > 0)) continue;
+    const take = Math.min(quota, room);
+    round.set(skill, take);
+    room -= take;
+  }
+  return round;
 }
 
 function pickTopicQuestion(
@@ -621,7 +643,7 @@ function pickTopicQuestion(
   if (nextWeakIndex >= 0) {
     const [weak] = weakQueue.splice(nextWeakIndex, 1);
     if (weak.reason === "flagged") {
-      const exact = poolById.get(weak.id);
+      const exact = poolById.get(weak.id) ?? resolveQuestion(weak.id);
       if (exact && !excludedIds.has(exact.id)) return exact;
     }
     if (hasGenerator(topic.id)) {
@@ -672,7 +694,6 @@ export function reviewQuestions(
   options: ReviewSelectionOptions = {},
 ): Question[] {
   if (!studied.length) return [];
-  const limit = options.limit ?? reviewLimit;
   const today = options.today ?? studyDay();
   const flagged = options.flagged ?? [];
   const seed = options.seed ?? (attempts.length * 97 + miniResults.length * 31 + hashString(today));
@@ -680,6 +701,7 @@ export function reviewQuestions(
   const byRecency = (a: Lesson, b: Lesson) => (weaknesses.get(a.id)?.lastReview ?? -1) - (weaknesses.get(b.id)?.lastReview ?? -1);
   const weakQueue = weakItemsFromHistory(studied, attempts, miniResults, flagged, today);
   const backlog = reviewBacklog(studied, { attempts, miniResults, flagged }, today, due.length ? due : undefined);
+  const limit = options.limit ?? (backlog.totalPending || reviewLimit);
 
   const batch: Question[] = [];
   const selectedIds = new Set<string>();
@@ -700,25 +722,10 @@ export function reviewQuestions(
   // Backlog mode: pack complete topic quotas into this round, interleaved across those topics.
   if (backlog.topicQuotas.size > 0) {
     const studiedById = new Map(studied.map(topic => [topic.id, topic]));
-    const orderedIds = [
-      ...backlog.dueTopics.map(topic => topic.id),
-      ...[...backlog.topicQuotas.keys()].filter(id => !backlog.dueTopics.some(topic => topic.id === id)),
-    ].filter((id, index, list) => backlog.topicQuotas.has(id) && list.indexOf(id) === index);
-
-    const activePlan: { topic: Lesson; left: number }[] = [];
-    let planned = 0;
-    for (const id of orderedIds) {
+    const activePlan = [...packRound(backlog.topicQuotas, limit)].flatMap(([id, left]) => {
       const topic = studiedById.get(id);
-      const quota = backlog.topicQuotas.get(id) ?? 0;
-      if (!topic || quota <= 0) continue;
-      const room = limit - planned;
-      if (room <= 0) break;
-      // Avoid leaving a due topic with only 1 question when other topics already filled the round.
-      if (room === 1 && quota >= 2 && activePlan.length > 0) continue;
-      const take = Math.min(quota, room);
-      activePlan.push({ topic, left: take });
-      planned += take;
-    }
+      return topic ? [{ topic, left }] : [];
+    });
 
     while (batch.length < limit) {
       let added = false;
@@ -792,9 +799,12 @@ export function miniHistory(results: MiniResult[], skill: string) {
   return results.filter(result => result.skill === skill).sort((a, b) => compareEventTime(b, a));
 }
 
-export function nextMiniForm(results: MiniResult[], skill: string, count: number) {
+export function nextMiniForm(results: MiniResult[], skill: string, forms: number[]) {
   const latest = miniHistory(results, skill)[0];
-  return latest ? (latest.form + 1) % count : 0;
+  if (!latest) return forms[0];
+  // A form that has a revision now is not in the list. Its number is its place in the order.
+  const place = forms.indexOf(latest.form);
+  return forms[((place < 0 ? latest.form : place) + 1) % forms.length];
 }
 
 interface ReviewEvent {
@@ -806,14 +816,11 @@ interface ReviewEvent {
 }
 
 function scoreRating(correct: number, total: number, avgSeconds = 0, targetSeconds = 0): Grade {
-  if (correct / total < 0.8) return Rating.Again;
-  if (correct < total) return Rating.Hard;
-  if (avgSeconds > 0 && targetSeconds > 0) {
-    const pace = paceStatus(avgSeconds, targetSeconds);
-    if (pace === "very_slow") return Rating.Again;
-    if (pace === "slow") return Rating.Hard;
-  }
-  return Rating.Good;
+  // In a short round, one miss is a large percentage. The missed question returns on its own.
+  const passing = total < 5 ? 0.6 : 0.8;
+  if (correct / total < passing) return Rating.Again;
+  const pace = paceStatus(avgSeconds, targetSeconds);
+  return correct < total || pace === "slow" || pace === "very_slow" ? Rating.Hard : Rating.Good;
 }
 
 export function reviewCards(attempts: Attempt[], miniResults: MiniResult[] = []) {
@@ -951,6 +958,20 @@ function secondsOutsideClasses(event: Pick<MiniResult, "at" | "day" | "skill" | 
   return event.seconds - coveredMs / 1000;
 }
 
+/**
+ * Minutes of class. A lesson closed from its mini-exam (id "mini:…") only adds the time that no other class covers,
+ * because a timed class can already include that mini-exam.
+ */
+export function classMinutes(records: ClassRecord[], all: ClassRecord[] = records): number {
+  const timed = all.filter(record => !record.id.startsWith("mini:"));
+  return records.reduce((sum, record) => {
+    if (!record.id.startsWith("mini:") || !record.intervals) return sum + record.minutes;
+    const seconds = record.intervals.reduce((total, interval) => total + interval.end - interval.start, 0) / 1000;
+    const outside = secondsOutsideClasses({ ...record, seconds }, timed, true);
+    return sum + (outside === seconds ? record.minutes : Math.round(outside / 60));
+  }, 0);
+}
+
 export function summary(state: StudyState, first: string, last: string) {
   const items = state.attempts.filter(event => event.day >= first && event.day <= last);
   const attempts = items.filter(event => event.selection !== -1);
@@ -965,7 +986,7 @@ export function summary(state: StudyState, first: string, last: string) {
     miniResults,
     correct: attempts.filter(event => event.correct).length,
     seconds: questionSeconds + miniSeconds,
-    classMinutes: classes.reduce((sum, event) => sum + event.minutes, 0),
+    classMinutes: classMinutes(classes, state.classes),
     complete: new Set(classes.filter(event => event.complete).map(event => event.skill)).size,
     activeDays: new Set([...items, ...miniResults, ...classes].map(event => event.day)).size,
   };

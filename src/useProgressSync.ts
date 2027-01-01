@@ -9,6 +9,7 @@ import type { StudyState } from "./types";
 export type SyncStatus = "unavailable" | "checking" | "disconnected" | "syncing" | "synced" | "offline";
 const baselineKey = "marie-cetys:sync-baseline";
 const activeKey = "marie-cetys:sync-active";
+const signedOutKey = "marie-cetys:sync-signed-out";
 
 function readLocal(key: string) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -39,6 +40,8 @@ export function useProgressSync({ available, change, snapshot, apply }: {
   const [lastSynced, setLastSynced] = useState<number | null>(null);
   const enabled = useRef(available && readLocal(activeKey) === "1");
   const baseline = useRef<ProgressBaseline | undefined>(undefined);
+  // This browser synchronized before, and nobody signed out: the session ended on its own.
+  const [expired, setExpired] = useState(() => available && !enabled.current && readLocal(baselineKey) !== null && readLocal(signedOutKey) === null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
 
   const enqueue = useCallback((operation: () => Promise<void>) => {
@@ -49,7 +52,10 @@ export function useProgressSync({ available, change, snapshot, apply }: {
     return run;
   }, []);
 
-  const disconnectLocally = useCallback(() => {
+  const disconnectLocally = useCallback((signedOut = false) => {
+    const lost = enabled.current && !signedOut;
+    setExpired(current => !signedOut && (current || lost));
+    if (signedOut) writeLocal(signedOutKey, "1");
     enabled.current = false;
     writeLocal(activeKey, null);
     setStatus("disconnected");
@@ -68,6 +74,8 @@ export function useProgressSync({ available, change, snapshot, apply }: {
 
         enabled.current = true;
         writeLocal(activeKey, "1");
+        writeLocal(signedOutKey, null);
+        setExpired(false);
         const local = snapshot();
         const candidate = remote.state
           ? mergeProgress(local, remote.state, readBaseline() ?? baseline.current)
@@ -108,7 +116,7 @@ export function useProgressSync({ available, change, snapshot, apply }: {
 
   const disconnect = useCallback(() => enqueue(async () => {
     await endProgressSession();
-    disconnectLocally();
+    disconnectLocally(true);
   }), [disconnectLocally, enqueue]);
 
   useEffect(() => {
@@ -137,5 +145,5 @@ export function useProgressSync({ available, change, snapshot, apply }: {
     return () => window.clearTimeout(timer);
   }, [available, change, syncNow]);
 
-  return { status, lastSynced, connected: enabled.current, connect, changePassword, disconnect, syncNow };
+  return { status, lastSynced, expired, connected: enabled.current, connect, changePassword, disconnect, syncNow };
 }

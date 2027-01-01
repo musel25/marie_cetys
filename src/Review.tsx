@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { curriculum, lessonById } from "./content";
-import { allLessonQuestions, hashString, resolveQuestion, shuffleOptionOrder } from "./content/bank";
+import { allLessonQuestions, hashString, resolveQuestion, ruleOfQuestionId, shuffleOptionOrder } from "./content/bank";
+import { guidedSections } from "./content/guides";
 import { hasGenerator } from "./content/generators";
 import {
   paceStatus, retryQuestionFor, reviewLimit, reviewQuestions, studyDay,
@@ -8,7 +9,7 @@ import {
 } from "./study";
 import { FirstAnswerQuestion, QuestionVisual, questionText, useQuestionTime } from "./QuestionCard";
 import { MathText } from "./MathText";
-import { AreaTag, elapsedTime, Icon, lessonHref, miniHref, PageHeading } from "./ui";
+import { AreaTag, elapsedTime, Icon, lessonHref, miniHref, PageHeading, sectionHref, useFocusMode } from "./ui";
 import type { Attempt, Lesson, Question, StudyState } from "./types";
 
 type ReviewRun = {
@@ -19,6 +20,8 @@ type ReviewRun = {
   elapsedMs: number[];
   optionOrders: number[][];
   retryFlags: boolean[];
+  /** The most questions this round can have, retries included. */
+  limit: number;
   classId?: string;
   finished?: boolean;
 };
@@ -83,6 +86,7 @@ function loadRun(key: string, classId: string | undefined): ReviewRun | null {
       elapsedMs: run.elapsedMs,
       optionOrders,
       retryFlags,
+      limit: Number.isInteger(run.limit) && run.limit! > 0 && run.limit! <= reviewLimit ? run.limit! : reviewLimit,
       classId,
       finished: run.finished,
     };
@@ -90,12 +94,13 @@ function loadRun(key: string, classId: string | undefined): ReviewRun | null {
   return null;
 }
 
-function createRun(items: Question[], classId: string | undefined): ReviewRun | null {
+function createRun(items: Question[], classId: string | undefined, limit: number): ReviewRun | null {
   if (!items.length) return null;
   const id = crypto.randomUUID();
   return {
     id,
     index: 0,
+    limit: Math.max(items.length, Math.min(limit, reviewLimit)),
     classId,
     questionIds: items.map(item => item.id),
     answers: items.map(() => null),
@@ -113,36 +118,36 @@ function displayQuestion(item: Question, order: number[]): Question {
   };
 }
 
-function formatPaceNote(seconds: number, targetSeconds: number) {
+/** Praises the pace only when the answer is correct. A quick wrong answer is not a success. */
+function formatPaceNote(seconds: number, targetSeconds: number, correct: boolean) {
   if (seconds <= 0) return undefined;
+  const label = `Tiempo: ${elapsedTime(seconds)}`;
   const pace = paceStatus(seconds, targetSeconds);
-  const label = elapsedTime(seconds);
-  if (pace === "on_pace") return `Tiempo: ${label} · A tiempo (meta: ${targetSeconds} s)`;
-  if (pace === "slow") return `Tiempo: ${label} · Lento (meta: ${targetSeconds} s)`;
-  if (pace === "very_slow") return `Tiempo: ${label} · Muy lento (meta: ${targetSeconds} s)`;
-  return undefined;
+  if (pace === "on_pace") return correct ? `${label} · A tiempo (meta: ${targetSeconds} s)` : label;
+  return `${label} · ${pace === "slow" ? "Lento" : "Muy lento"} (meta: ${targetSeconds} s)`;
 }
 
-function Topics({ due, backlog, results }: {
-  due: Lesson[]; backlog: ReviewBacklog; results: StudyState["miniResults"];
-}) {
+/** A link to the part of the lesson that explains this question. */
+function RuleLink({ question, lesson }: { question: Question; lesson: Lesson }) {
+  const section = guidedSections(lesson).find(item => item.id === ruleOfQuestionId(question.id));
+  return section ? <p>La regla está en <a href={sectionHref(lesson.id, section.id)}>{section.title}</a>.</p>
+    : <p><a href={lessonHref(lesson.id)}>Abrir la lección</a></p>;
+}
+
+function Topics({ backlog, results }: { backlog: ReviewBacklog; results: StudyState["miniResults"] }) {
   const minis = new Map([...results].sort((a, b) => a.at - b.at).map(entry => [entry.skill, entry]));
-  const available = curriculum.filter(item => minis.has(item.id) && !due.includes(item));
-  const overdueIds = new Set(backlog.overdueTopics.map(topic => topic.id));
+  const todayTopics = [...backlog.todayQuotas].flatMap(([id, quota]) => {
+    const topic = lessonById.get(id);
+    return topic ? [{ topic, quota }] : [];
+  });
+  const available = curriculum.filter(item => minis.has(item.id) && !backlog.todayQuotas.has(item.id));
   return <>
-    {due.length > 0 && <section className="panel due-topics">
-      <h2>Temas pendientes</h2>
-      <ul className="plain-list">{due.map(item => {
-        const quota = backlog.topicQuotas.get(item.id) ?? 0;
-        const overdue = overdueIds.has(item.id);
-        return <li key={item.id}>
-          <div>
-            <a href={lessonHref(item.id)}>{item.title}</a>
-            {quota > 0 && <p>{quota} {quota === 1 ? "pregunta pendiente" : "preguntas pendientes"}{overdue ? " · de días anteriores" : ""}</p>}
-          </div>
-          <a href={miniHref(item.id)} aria-label={`Miniexamen de ${item.title}`}>Miniexamen</a>
-        </li>;
-      })}</ul>
+    {todayTopics.length > 0 && <section className="panel due-topics">
+      <h2>Temas de hoy</h2>
+      <ul className="plain-list">{todayTopics.map(({ topic, quota }) => <li key={topic.id}>
+        <a href={lessonHref(topic.id)}>{topic.title}</a>
+        <span>{quota} {quota === 1 ? "pregunta" : "preguntas"}</span>
+      </li>)}</ul>
     </section>}
     {available.length > 0 && <section className="panel due-topics">
       <h2>Miniexámenes para repetir</h2>
@@ -164,6 +169,7 @@ export default function Review({ due, studied, backlog, today, state, classId, c
       today, flagged: state.flagged, seed: Date.now() % 900_000 + state.attempts.length * 37,
     }),
     classId,
+    backlog.totalPending > 0 ? reviewLimit - backlog.answeredToday : reviewLimit,
   );
   const [run, setRun] = useState(() => loadRun(key, classId) ?? (classId ? selectRound() : null));
   const [confirm, setConfirm] = useState(false);
@@ -175,6 +181,7 @@ export default function Review({ due, studied, backlog, today, state, classId, c
   const lesson = question && lessonById.get(question.skill);
   const classHref = classLesson && lessonHref(classLesson.id);
   const unanswered = run?.answers.filter(answer => answer === null).length ?? 0;
+  useFocusMode(!!run && !run.finished);
   const takeElapsed = useQuestionTime(prompt, question?.id, !!run && !run.finished &&
     run.answers[run.index] === null && !classRunning);
 
@@ -211,21 +218,24 @@ export default function Review({ due, studied, backlog, today, state, classId, c
     let nextAnswers = answers;
     let nextElapsed = elapsedMs;
 
-    // Queue a fresh variation at the end of the round when the first answer is wrong.
-    if (canonicalSelection !== undefined && currentItem && canonicalSelection !== currentItem.answer &&
-        !run.retryFlags[run.index] && run.questionIds.length < reviewLimit * 2) {
-      const excludedIds = new Set(run.questionIds);
-      const excludedPrompts = new Set(items.map(item => item.prompt));
-      const retry = retryQuestionFor(
-        currentItem, excludedIds, excludedPrompts,
-        hashString(run.id) + run.questionIds.length * 101,
-      );
-      const retryIndex = run.questionIds.length;
-      questionIds = [...run.questionIds, retry.id];
-      nextAnswers = [...answers, null];
-      nextElapsed = [...elapsedMs, 0];
-      optionOrders = [...run.optionOrders, shuffleOptionOrder(`${run.id}:retry:${retryIndex}:${retry.id}`, retry.options.length)];
-      retryFlags = [...run.retryFlags, true];
+    // A wrong answer adds a fresh variation at the end. When the round is full, the variation takes the place of the
+    // last planned question, which waits for another day.
+    if (canonicalSelection !== undefined && currentItem && canonicalSelection !== currentItem.answer && !run.retryFlags[run.index]) {
+      const full = run.questionIds.length >= run.limit;
+      const replaced = full ? run.questionIds.findLastIndex((_, position) =>
+        position > run.index && !run.retryFlags[position] && run.answers[position] === null && run.elapsedMs[position] === 0) : -1;
+      if (!full || replaced >= 0) {
+        const keep = (_: unknown, position: number) => position !== replaced;
+        const retry = retryQuestionFor(
+          currentItem, new Set(run.questionIds), new Set(items.map(item => item.prompt)),
+          hashString(run.id) + (run.index + 1) * 101,
+        );
+        questionIds = [...run.questionIds.filter(keep), retry.id];
+        nextAnswers = [...answers.filter(keep), null];
+        nextElapsed = [...elapsedMs.filter(keep), 0];
+        optionOrders = [...run.optionOrders.filter(keep), shuffleOptionOrder(`${run.id}:retry:${run.index}:${retry.id}`, retry.options.length)];
+        retryFlags = [...run.retryFlags.filter(keep), true];
+      }
     }
 
     setConfirm(false);
@@ -287,9 +297,7 @@ export default function Review({ due, studied, backlog, today, state, classId, c
       return secs > 0 && secs <= targetSecondsForSkill(item.skill);
     }).length;
     const timedAnswered = items.filter((_, index) => run.answers[index] !== null && run.elapsedMs[index] > 0).length;
-    const nextRoundLabel = backlog.totalPending > 0
-      ? `Otra ronda (${backlog.totalPending} ${backlog.totalPending === 1 ? "pendiente" : "pendientes"})`
-      : "Otra ronda";
+    const nextRoundLabel = backlog.totalPending > 0 ? `Continuar repaso (${backlog.totalPending})` : "Ronda extra";
 
     return <>
       <PageHeading title={title} />
@@ -299,18 +307,23 @@ export default function Review({ due, studied, backlog, today, state, classId, c
           <strong>{correct} de {items.length} correctas</strong>
           {timedAnswered > 0 && <> · <span>{onPace} a tiempo</span></>}
           {unanswered > 0 && <> · <span>{unanswered} sin responder</span></>}
+          {run.retryFlags.some(Boolean) && <> · <span>incluye {run.retryFlags.filter(Boolean).length} de refuerzo</span></>}
         </p>
         <p className="muted">
           {backlog.totalPending > 0
-            ? `Te quedan ${backlog.totalPending} ${backlog.totalPending === 1 ? "pregunta pendiente" : "preguntas pendientes"}${backlog.carriedOver > 0 ? ` (${backlog.carriedOver} de días anteriores)` : ""}.`
-            : "Completaste tus pendientes de hoy."}
+            ? `Te quedan ${backlog.totalPending} ${backlog.totalPending === 1 ? "pregunta" : "preguntas"} del repaso de hoy.`
+            : "Terminaste el repaso de hoy."}
+          {backlog.totalPending === 0 && backlog.waiting > 0 && " Lo demás queda repartido en los próximos días."}
         </p>
         <div className="row">
           {classHref ? <>
             <a className="button primary" href={classHref}>Continuar a la clase</a>
             {backlog.totalPending > 0 && <button className="button secondary" onClick={start}>{nextRoundLabel}</button>}
-          </> : <button className="button primary" onClick={start}>{nextRoundLabel}</button>}
-          <a className="button secondary" href="#/progreso">Ver progreso</a>
+          </> : backlog.totalPending > 0 ? <button className="button primary" onClick={start}>{nextRoundLabel}</button> : <>
+            <a className="button primary" href="#/">Seguir con el plan de hoy</a>
+            <button className="button secondary" onClick={start}>{nextRoundLabel}</button>
+          </>}
+          <a className="button quiet" href="#/progreso">Ver progreso</a>
           {!classHref && <button className="button quiet" onClick={() => { update(null); focusHeading(); }}>Ver temas</button>}
         </div>
       </section>
@@ -337,7 +350,7 @@ export default function Review({ due, studied, backlog, today, state, classId, c
               {answer !== null && <p>Tu respuesta: <span lang={lang}><MathText text={item.options[answer]} math={topic.area === "mat"} /></span></p>}
               <p><strong>Respuesta correcta</strong> · <span lang={lang}><MathText text={item.options[item.answer]} math={topic.area === "mat"} /></span></p>
               <p><MathText text={item.explanation} math={topic.area === "mat"} /></p>
-              <a href={lessonHref(topic.id)}>Abrir lección</a>
+              <RuleLink question={item} lesson={topic} />
             </div>
           </details>;
         })}
@@ -354,8 +367,13 @@ export default function Review({ due, studied, backlog, today, state, classId, c
     const displayedSelection = canonicalSelection === null ? null : order.indexOf(canonicalSelection);
     const answeredSeconds = run.elapsedMs[run.index] > 0 ? Math.max(1, Math.round(run.elapsedMs[run.index] / 1000)) : 0;
     const targetSeconds = targetSecondsForSkill(question.skill);
-    const paceNote = canonicalSelection !== null ? formatPaceNote(answeredSeconds, targetSeconds) : undefined;
-    const retryNote = !run.retryFlags[run.index]
+    const paceNote = canonicalSelection !== null ? formatPaceNote(answeredSeconds, targetSeconds, canonicalSelection === question.answer) : undefined;
+    const isRetry = run.retryFlags[run.index];
+    const planned = run.retryFlags.filter(flag => !flag).length;
+    const last = run.index === items.length - 1;
+    const answeredNow = canonicalSelection !== null;
+    // A full round has no place for a variation, so the note depends on the round and not only on the answer.
+    const retryNote = !isRetry && items.some((item, position) => position > run.index && run.retryFlags[position] && item.skill === question.skill)
       ? "Al final de la ronda practicarás una variación de este tema."
       : undefined;
 
@@ -363,29 +381,30 @@ export default function Review({ due, studied, backlog, today, state, classId, c
       <PageHeading title={title} />
       <section className="worksheet review-work">
         <div className="section-title">
-          <h2 ref={heading} tabIndex={-1}>Pregunta {run.index + 1} de {items.length}</h2>
-          <span>{items.length - unanswered} de {items.length} respondidas · Meta {targetSeconds} s</span>
+          <h2 ref={heading} tabIndex={-1}>{isRetry ? `Refuerzo ${run.index - planned + 1} de ${items.length - planned}` : `Pregunta ${run.index + 1} de ${planned}`}</h2>
+          <span>Meta {targetSeconds} s</span>
         </div>
+        <progress value={items.length - unanswered} max={items.length} aria-label="Preguntas respondidas" />
         <div className="section-title">
-          <span>{lesson.title}{run.retryFlags[run.index] ? " · Variación de refuerzo" : ""}</span>
+          <span>{lesson.title}{isRetry && " · Variación de una que fallaste"}</span>
           <AreaTag area={lesson.area} />
         </div>
         <FirstAnswerQuestion question={shown} selection={displayedSelection} lang={lang} math={lesson.area === "mat"} disabled={saving}
           promptRef={prompt} explanation={question.explanation} paceNote={paceNote} retryNote={retryNote}
           onSelect={selection => edit(run.index, selection)} />
+        {answeredNow && canonicalSelection !== question.answer && <div className="review-rule"><RuleLink question={question} lesson={lesson} /></div>}
         <div className="row question-actions">
           <button className="button secondary" disabled={saving || run.index === 0} onClick={() => edit(run.index - 1)}>Anterior</button>
-          {run.index < items.length - 1 && <button className="button primary" disabled={saving} onClick={() => edit(run.index + 1)}>Siguiente</button>}
+          {!last && <button className={`button ${answeredNow ? "primary" : "secondary"}`} disabled={saving} onClick={() => edit(run.index + 1)}>{answeredNow ? "Siguiente" : "Saltar"}</button>}
+          {last && !confirm && <button className="button primary" disabled={saving || unanswered === items.length} onClick={() => void finish()}>Entregar repaso</button>}
         </div>
         <button type="button" className="flag-button" aria-pressed={flagged} onClick={() => onFlag(question.id)}>
           <Icon name="flag" size={15} />{flagged ? "Duda guardada" : "Guardar duda"}
         </button>
-        {confirm && <p role="status">{unanswered} {unanswered === 1 ? "pregunta sin responder." : "preguntas sin responder."}</p>}
+        {confirm && <p role="status">{unanswered} {unanswered === 1 ? "pregunta sin responder." : "preguntas sin responder."}{unanswered > 0 && " Las verás otro día."}</p>}
         <div className="row review-actions">
-          <button className={`button ${run.index === items.length - 1 || confirm ? "primary" : "secondary"}`}
-            disabled={saving || unanswered === items.length} onClick={() => void finish()}>
-            {confirm ? "Entregar de todos modos" : "Entregar repaso"}
-          </button>
+          {confirm && <button className="button primary" disabled={saving} onClick={() => void finish()}>Entregar de todos modos</button>}
+          {!last && !confirm && unanswered < items.length && <button className="button quiet" disabled={saving} onClick={() => void finish()}>Terminar ahora</button>}
           {confirm && <button className="button quiet" disabled={saving} onClick={() => setConfirm(false)}>Seguir respondiendo</button>}
           {classHref && <a className="button quiet" href={classHref}>Pasar a la clase</a>}
         </div>
@@ -399,30 +418,29 @@ export default function Review({ due, studied, backlog, today, state, classId, c
       ? Math.min(reviewLimit, studied.reduce((total, topic) =>
         total + (hasGenerator(topic.id) ? reviewLimit : allLessonQuestions(topic).length), 0))
       : 0;
+  const topicsToday = backlog.todayQuotas.size;
   return <>
     <PageHeading title={title} />
     <section className="panel review-state">
       <h2 ref={heading} tabIndex={-1}>
         {backlog.totalPending > 0
-          ? `${backlog.totalPending} ${backlog.totalPending === 1 ? "pregunta pendiente" : "preguntas pendientes"}`
-          : nextRoundSize > 0 ? "Estás al día" : "Aún no tienes temas para repasar"}
+          ? `${backlog.totalPending} ${backlog.totalPending === 1 ? "pregunta" : "preguntas"} para hoy`
+          : backlog.answeredToday > 0 ? "Terminaste el repaso de hoy" : nextRoundSize > 0 ? "Estás al día" : "Aún no tienes temas para repasar"}
       </h2>
       {backlog.totalPending > 0 && <p>
-        {backlog.carriedOver > 0
-          ? `Incluye ${backlog.carriedOver} ${backlog.carriedOver === 1 ? "pregunta" : "preguntas"} acumuladas de días anteriores (${due.length} ${due.length === 1 ? "tema pendiente" : "temas pendientes"}). `
-          : `${due.length} ${due.length === 1 ? "tema pendiente" : "temas pendientes"} para hoy. `}
-        Esta ronda incluye {nextRoundSize} {nextRoundSize === 1 ? "pregunta" : "preguntas"} enfocadas en errores, ritmo de examen y variaciones nuevas.
+        {topicsToday === 1 ? "Un tema" : `${topicsToday} temas`}. El repaso tiene {reviewLimit} preguntas al día como máximo.
+        {backlog.waiting > 0 && " Lo demás queda repartido en los próximos días."}
       </p>}
       {backlog.totalPending === 0 && nextRoundSize > 0 && <p>
-        Puedes hacer una ronda extra de {nextRoundSize} preguntas con variaciones de tus temas ya vistos. Solo cuenta tu primera respuesta y se mide tu ritmo de examen.
+        {backlog.waiting > 0 && "Lo demás queda repartido en los próximos días. "}Si quieres, haz una ronda extra de {nextRoundSize} preguntas con variaciones de tus temas ya vistos. Solo cuenta tu primera respuesta y se mide tu ritmo de examen.
       </p>}
       {nextRoundSize === 0 && !classHref && <p>Practica un tema para poder repasarlo aquí.</p>}
       <div className="row">
         {classHref ? <a className="button primary" href={classHref}>Continuar a la clase</a>
-          : nextRoundSize > 0 ? <button className="button primary" onClick={start}>Empezar repaso</button>
+          : nextRoundSize > 0 ? <button className="button primary" onClick={start}>{backlog.totalPending > 0 ? "Empezar repaso" : "Hacer ronda extra"}</button>
           : <a className="button secondary" href="#/temario">Ver temario</a>}
       </div>
     </section>
-    {!classHref && <Topics due={due} backlog={backlog} results={state.miniResults} />}
+    {!classHref && <Topics backlog={backlog} results={state.miniResults} />}
   </>;
 }

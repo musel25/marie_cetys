@@ -1,0 +1,72 @@
+{
+  "es-ortografia": [
+    {
+      "form": 0,
+      "position": 5,
+      "rule": "porques",
+      "prompt": "¿Qué oración usa bien «por qué», «porque», «porqué» o «por que»?",
+      "options": [
+        "No entiendo el por qué de su silencio.",
+        "No entiendo porqué guarda silencio.",
+        "No entiendo el porqué de su silencio.",
+        "No entiendo por que guarda silencio."
+      ],
+      "answer": 2,
+      "explanation": "Después del artículo «el» va el sustantivo «porqué», que significa «motivo». En la pregunta indirecta se escribe «por qué»: «No entiendo por qué guarda silencio».",
+      "hint": "¿Cuál de las formas se puede cambiar por «motivo»?",
+      "difficulty": "exam"
+    },
+    {
+      "form": 2,
+      "position": 4,
+      "rule": "silaba-tonica",
+      "prompt": "¿En qué serie están bien escritas las tres palabras?",
+      "options": [
+        "arbol, sofá, brújula",
+        "árbol, sofá, brújula",
+        "árbol, sofa, brújula",
+        "árbol, sofá, brujula"
+      ],
+      "answer": 1,
+      "explanation": "«Árbol» es grave y termina en l: lleva tilde. «Sofá» es aguda y termina en vocal: lleva tilde. «Brújula» es esdrújula y siempre lleva tilde.",
+      "hint": "Clasifica cada palabra como aguda, grave o esdrújula.",
+      "difficulty": "exam"
+    }
+  ],
+  "es-formacion-palabras": [
+    {
+      "form": 0,
+      "position": 9,
+      "rule": "sino-si-no",
+      "prompt": "Completa las dos oraciones. «La reunión no es hoy, ____ mañana. ____ puedes ir, avísame».",
+      "options": [
+        "si no / Sino",
+        "sino / Sino",
+        "si no / Si no",
+        "sino / Si no"
+      ],
+      "answer": 3,
+      "explanation": "«Sino» corrige una negación: no es hoy, sino mañana. «Si no» plantea una condición: si no puedes ir, avísame.",
+      "hint": "Decide si cada espacio corrige una negación o plantea una condición.",
+      "difficulty": "exam"
+    }
+  ],
+  "es-comprension": [
+    {
+      "form": 0,
+      "position": 9,
+      "rule": "comparar-textos",
+      "prompt": "Texto A. «El taller de cerámica dura dos horas y se da los martes. El precio incluye el material».\n\nTexto B. «El taller de pintura dura dos horas y se da los jueves. Cada persona lleva su material».\n\n¿Qué comparación es correcta?",
+      "options": [
+        "El taller de pintura dura más que el de cerámica.",
+        "Duran lo mismo, pero solo el de cerámica incluye el material.",
+        "Los dos talleres se dan el mismo día.",
+        "En los dos talleres cada persona lleva su material."
+      ],
+      "answer": 1,
+      "explanation": "Los dos textos dicen que el taller dura dos horas. La diferencia está en el material: el de cerámica lo incluye y el de pintura no. También cambia el día.",
+      "hint": "Compara por separado la duración, el día y el material.",
+      "difficulty": "exam"
+    }
+  ]
+}

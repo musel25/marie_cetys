@@ -8,6 +8,11 @@ import type { Settings, StudyState } from "./types";
 
 const weekdays = [[1, "Lun"], [2, "Mar"], [3, "Mié"], [4, "Jue"], [5, "Vie"], [6, "Sáb"], [0, "Dom"]] as const;
 
+/** Browsers show date fields in their own format, so the date is also written in Spanish. */
+function DateText({ day }: { day: string }) {
+  return day >= "2000-01-01" && day <= "2099-12-31" ? <small className="date-text">{dateLabel(day, "long")}</small> : null;
+}
+
 export default function Planner({ state, today, onSettings, onImport, mergeBackup, sync }: {
   state: StudyState; today: string; onSettings: (settings: Settings, base: Settings) => Promise<boolean>;
   onImport: (state: StudyState) => Promise<boolean>; mergeBackup: boolean; sync: React.ComponentProps<typeof SyncPanel>;
@@ -116,11 +121,11 @@ export default function Planner({ state, today, onSettings, onImport, mergeBacku
         </fieldset>
         <div className="field-grid">
           <label>Minutos al día<input required type="number" min="15" max="180" value={draft.minutes || ""} onChange={event => setDraft({ ...draft, minutes: Number(event.target.value) })} /></label>
-          <label>Empieza el<input required type="date" min="2000-01-01" max="2099-12-31" value={draft.start} onChange={event => setDraft({ ...draft, start: event.target.value })} /></label>
-          <label>Fecha del examen <span className="muted">(opcional)</span><input type="date" min="2000-01-01" max="2099-12-31" value={draft.exam} onChange={event => setDraft({ ...draft, exam: event.target.value })} /></label>
+          <div className="date-field"><label>Empieza el<input required type="date" min="2000-01-01" max="2099-12-31" value={draft.start} onChange={event => setDraft({ ...draft, start: event.target.value })} /></label><DateText day={draft.start} /></div>
+          <div className="date-field"><label>Fecha del examen <span className="muted">(opcional)</span><input type="date" min="2000-01-01" max="2099-12-31" value={draft.exam} onChange={event => setDraft({ ...draft, exam: event.target.value })} /></label><DateText day={draft.exam} /></div>
         </div>
         <div className="exception-row">
-          <label>Día libre <input type="date" min="2000-01-01" max="2099-12-31" value={exception} onChange={event => setException(event.target.value)} /></label>
+          <div className="date-field"><label>Día libre <input type="date" min="2000-01-01" max="2099-12-31" value={exception} onChange={event => setException(event.target.value)} /></label><DateText day={exception} /></div>
           <button type="button" className="button secondary" disabled={!exception || draft.exceptions.includes(exception)} onClick={() => {
             setDraft({
               ...draft,
@@ -136,10 +141,13 @@ export default function Planner({ state, today, onSettings, onImport, mergeBacku
         <fieldset className="date-minutes">
           <legend>Tiempo por fecha</legend>
           <div className="field-grid">
-            <label>Fecha de estudio
-              <input name="study-date" type="date" min="2000-01-01" max="2099-12-31" value={studyDate}
-                onChange={event => selectStudyDate(event.target.value)} />
-            </label>
+            <div className="date-field">
+              <label>Fecha de estudio
+                <input name="study-date" type="date" min="2000-01-01" max="2099-12-31" value={studyDate}
+                  onChange={event => selectStudyDate(event.target.value)} />
+              </label>
+              <DateText day={studyDate} />
+            </div>
             <label>Minutos para esa fecha
               <input ref={dateMinutesInput} name="date-minutes" type="number" min="15" max="180" inputMode="numeric" value={dateMinutes}
                 onChange={event => setDateMinutes(event.target.value)} />

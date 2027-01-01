@@ -983,7 +983,7 @@
         ],
         "answer": 3,
         "explanation": "En cada fila, triplica el primer número y suma el segundo. En la última fila, 3 × 5 + 6 = 21.",
-        "hint": "Prueba multiplicar el primer número por 3 antes de sumar el segundo.",
+        "hint": "En cada fila completa, resta el segundo número al tercero. Compara cada resultado con el primer número de su fila.",
         "difficulty": "exam"
       },
       {
@@ -1272,7 +1272,7 @@
         "difficulty": "exam"
       },
       {
-        "prompt": "Los martes se abre el acceso norte. Cuando se abre el acceso norte, se coloca un cartel amarillo. ¿Qué situación puede ocurrir sin romper ninguna regla?",
+        "prompt": "Los martes, el acceso norte está abierto todo el día. Siempre que el acceso norte está abierto, hay un cartel amarillo. ¿Qué situación puede ocurrir sin romper ninguna regla?",
         "options": [
           "Es lunes, el acceso está cerrado y hay cartel.",
           "Es martes, el acceso está cerrado y hay cartel.",
@@ -1280,8 +1280,8 @@
           "Es martes, el acceso está abierto y no hay cartel."
         ],
         "answer": 0,
-        "explanation": "Las reglas obligan a abrir el acceso norte los martes y a poner un cartel si abre. Permiten que el lunes esté cerrado y que haya cartel.",
-        "hint": "Una regla dice cuándo se debe poner el cartel. Busca si también dice cuándo debe quitarse.",
+        "explanation": "Las reglas exigen que el acceso norte esté abierto los martes y que haya cartel cuando está abierto. Permiten que el lunes esté cerrado y que haya cartel.",
+        "hint": "Una regla dice cuándo debe haber cartel. Busca si también dice cuándo no debe haberlo.",
         "difficulty": "exam"
       }
     ],
@@ -1545,7 +1545,7 @@
         "prompt": "Nicolás limpió dos azulejos iguales con manchas del mismo tipo y tamaño. Usó el mismo producto, la misma cantidad y el mismo número de pasadas. Solo cambió el paño. En uno usó algodón y en el otro microfibra. Quedó menos mancha con la microfibra. ¿Qué explicación tiene mayor apoyo?",
         "options": [
           "El paño de microfibra quitó más mancha en esta prueba.",
-          "El azulejo de algodón necesitó más producto porque su mancha era más grande.",
+          "El azulejo que se limpió con algodón necesitó más producto porque su mancha era más grande.",
           "El producto usado con microfibra era más concentrado.",
           "La microfibra elimina por completo cualquier mancha."
         ],

@@ -10,7 +10,7 @@
           "El jueves, Félix ira a Ensenada."
         ],
         "answer": 1,
-        "explanation": "Jueves va con minúscula en esta posición. Félix y Ensenada son nombres propios. Félix es grave terminada en x e irá es aguda terminada en vocal.",
+        "explanation": "«Jueves» es un día de la semana y va con minúscula. «Félix» y «Ensenada» son nombres propios. «Félix» lleva tilde porque es grave y termina en x; «irá», porque es aguda y termina en vocal.",
         "hint": "Revisa el día, los nombres propios y la sílaba tónica de irá.",
         "difficulty": "base"
       },
@@ -212,7 +212,7 @@
         "difficulty": "exam"
       },
       {
-        "prompt": "Completa la oración con la misma estructura que «Apuesto por eso». «Apuesto ____ el equipo sí llega a la final».",
+        "prompt": "Completa la oración con la misma estructura que «Apuesto por eso». «Apuesto ____ el equipo llegue a la final».",
         "options": [
           "porqué",
           "por que",
@@ -220,8 +220,8 @@
           "porque"
         ],
         "answer": 1,
-        "explanation": "El verbo apostar se usa aquí con la preposición por. La palabra que introduce el contenido de la apuesta. Por eso se escribe por que.",
-        "hint": "En «Apuesto por eso», ¿qué palabra queda si sustituyes eso por toda la idea?",
+        "explanation": "El verbo «apostar» se usa aquí con la preposición «por», y la conjunción «que» introduce la idea que apoyas. Son dos palabras y se escriben separadas: «por que».",
+        "hint": "En «Apuesto por eso», conserva «por» y cambia «eso» por una idea completa que empiece con «que».",
         "difficulty": "exam"
       },
       {
@@ -710,7 +710,7 @@
           "El polvo cubrió la mesa."
         ],
         "answer": 0,
-        "explanation": "Disculparse es una acción humana que la primera frase atribuye al viento.",
+        "explanation": "«El viento se disculpó» atribuye al viento una acción humana: disculparse. Decir que el río «era una cinta gris» es una metáfora, y las otras dos frases son literales.",
         "hint": "Busca una acción humana atribuida a algo no humano.",
         "difficulty": "exam"
       },

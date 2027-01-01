@@ -292,3 +292,49 @@ test("repeated wrong sign-in attempts are rate limited per verified client IP", 
   assert.ok(Number(blocked.headers.get("retry-after")) > 0);
   assert.equal((await requestSession(url, "POST", { username: "marie", password: key }, { "X-Real-IP": "192.0.2.24" })).status, 204);
 });
+
+test("sessions survive a server restart, and signed-out or expired sessions stay closed", async t => {
+  const server = await fixture(t);
+  const cookie = await signInCookie(server.url);
+  const closed = await signInCookie(server.url);
+  const signOut = await fetchSync(server.url + route + "/session", { method: "DELETE", headers: { Origin: canonical, Cookie: closed } });
+  assert.equal(signOut.status, 204);
+  const sessionFile = server.dataFile + ".sessions";
+  const stored = await readFile(sessionFile, "utf8");
+  assert.ok(!stored.includes(cookie.split("=")[1]), "the file must not contain a usable token");
+  assert.equal((await stat(sessionFile)).mode & 0o777, 0o600);
+  await server.close();
+
+  const restarted = await server.start();
+  const read = (value: string, url = restarted.url) => fetchSync(url + route, { headers: { Cookie: value } });
+  assert.equal((await read(cookie)).status, 200);
+  assert.equal((await read(closed)).status, 401);
+  await restarted.close();
+
+  await writeFile(sessionFile, stored.replace(/"expires":\d+/g, '"expires":1'));
+  const later = await server.start();
+  assert.equal((await read(cookie, later.url)).status, 401);
+  await later.close();
+
+  await writeFile(sessionFile, "not json");
+  const recovered = await server.start();
+  assert.equal((await read(cookie, recovered.url)).status, 401);
+  assert.equal((await signIn(recovered.url)).status, 204);
+});
+
+test("an active session renews before it expires", async t => {
+  const server = await fixture(t);
+  const cookie = await signInCookie(server.url);
+  const fresh = await fetchSync(server.url + route, { headers: { Cookie: cookie } });
+  assert.equal(fresh.headers.get("set-cookie"), null);
+  await server.close();
+  const sessionFile = server.dataFile + ".sessions";
+  const soon = Date.now() + 5 * 86_400_000;
+  await writeFile(sessionFile, (await readFile(sessionFile, "utf8")).replace(/"expires":\d+/g, `"expires":${soon}`));
+  const restarted = await server.start();
+  const renewed = await fetchSync(restarted.url + route, { headers: { Cookie: cookie } });
+  assert.equal(renewed.status, 200);
+  assert.match(renewed.headers.get("set-cookie") ?? "", /Max-Age=2592000/);
+  const [record] = JSON.parse(await readFile(sessionFile, "utf8"));
+  assert.ok(record.expires > soon);
+});

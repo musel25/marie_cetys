@@ -79,13 +79,13 @@
       "prompt": "Completa correctamente: «No estudia medicina, ____ ingeniería; ____ practica hoy, se atrasará».",
       "options": ["sino / si no", "si no / sino", "sino / sino", "si no / si no"],
       "answer": 0,
-      "explanation": "«Sino» junta contrapone dos ideas tras una negación; «si no» introduce una condición negativa.",
+      "explanation": "«Sino» junto contrapone dos ideas tras una negación; «si no» introduce una condición negativa.",
       "hint": "En el segundo espacio puedes probar «si él no practica hoy».",
       "difficulty": "exam"
     },
     {
       "rule": "sonido-escritura",
-      "prompt": "¿Qué palabra completa correctamente «La jueza ____ a los testigos antes de decidir»?",
+      "prompt": "¿Qué palabra completa correctamente «La jueza ____ con atención a los testigos antes de decidir»?",
       "options": ["oyó", "huyó", "halló", "hayó"],
       "answer": 0,
       "explanation": "«Oyó» viene del verbo oír (escuchar a los testigos). «Hayó» no existe.",
@@ -170,11 +170,11 @@
   "es-oracion": [
     {
       "rule": "nucleo-cercania",
-      "prompt": "Completa con concordancia correcta: «El grupo de estudiantes ____ la exposición hoy».",
+      "prompt": "Completa con concordancia correcta: «El representante de los estudiantes ____ la exposición hoy».",
       "options": ["presenta", "presentan", "presentaron ayer", "presentaremos"],
       "answer": 0,
-      "explanation": "El núcleo del sujeto es «grupo» (singular), por lo que el verbo va en singular: «presenta».",
-      "hint": "Identifica el núcleo del sujeto antes de «de estudiantes».",
+      "explanation": "Tapa «de los estudiantes»: el núcleo del sujeto es «representante» (singular), por lo que el verbo va en singular: «presenta».",
+      "hint": "Identifica el núcleo del sujeto antes de «de los estudiantes».",
       "difficulty": "base"
     },
     {
@@ -198,7 +198,7 @@
     {
       "rule": "nucleo-cercania",
       "prompt": "Elige la oración con concordancia correcta entre sujeto y verbo.",
-      "options": ["La lista de materiales necesarios está sobre la mesa.", "La lista de materiales necesarios están sobre la mesa.", "Una caja con veinte frascos llegaron rotas.", "El conjunto de pruebas antiguas resultaron útiles."],
+      "options": ["La lista de materiales necesarios está sobre la mesa.", "La lista de materiales necesarios están sobre la mesa.", "Una caja con veinte frascos llegaron rotas.", "El reporte de las pruebas antiguas resultaron útiles."],
       "answer": 0,
       "explanation": "El núcleo del sujeto es «lista» (singular) y concuerda con el verbo singular «está».",
       "hint": "No dejes que los sustantivos plurales después de «de» o «con» cambien el verbo.",
@@ -271,10 +271,10 @@
     },
     {
       "rule": "dato-inferencia",
-      "prompt": "Una clínica cambió sus recordatorios de llamadas telefónicas a mensajes de texto 24 horas antes de la cita. Las faltas disminuyeron 35%, sobre todo entre pacientes menores de 40 años. ¿Qué afirmación está mejor respaldada?",
+      "prompt": "Una clínica cambió sus recordatorios de llamadas telefónicas a mensajes de texto 24 horas antes de la cita. Las faltas disminuyeron 35 %, sobre todo entre pacientes menores de 40 años. ¿Qué afirmación está mejor respaldada?",
       "options": ["Los mensajes de texto resultaron más efectivos para reducir inasistencias que las llamadas previas.", "Los pacientes mayores de 40 años dejaron de asistir a la clínica.", "Las llamadas telefónicas están prohibidas en las clínicas modernas.", "Enviar mensajes tres días antes eliminaría todas las faltas."],
       "answer": 0,
-      "explanation": "El cambio de canal coincidió con una baja del 35% en las inasistencias.",
+      "explanation": "El cambio de canal coincidió con una baja del 35 % en las inasistencias.",
       "hint": "Descarta afirmaciones absolutas o sobre datos que el texto no menciona.",
       "difficulty": "challenge"
     }
@@ -415,7 +415,7 @@
       "prompt": "¿En qué oración se usan correctamente los dos puntos?",
       "options": ["Traje tres materiales: regla, compás y escuadra.", "Traje: regla, compás y escuadra.", "Traje tres materiales, regla: compás y escuadra.", "Los materiales son: regla, compás y escuadra."],
       "answer": 0,
-      "explanation": "Los dos puntos anuncian una enumeración precedida de un elemento anticipador («tres materiales»).",
+      "explanation": "Los dos puntos van después de un elemento que anuncia la lista («tres materiales»). Sin ese anuncio, como en «Traje:» o «Los materiales son:», los dos puntos sobran.",
       "hint": "Antes de los dos puntos en una lista debe haber una palabra que anticipe la enumeración.",
       "difficulty": "exam"
     },
@@ -433,7 +433,7 @@
       "prompt": "¿Qué oración usa correctamente el punto y coma para separar elementos complejos con comas internas?",
       "options": ["En el taller participaron Ana, de Mexicali; Luis, de Tecate; y Sofía, de Ensenada.", "En el taller participaron Ana; de Mexicali, Luis; de Tecate, y Sofía; de Ensenada.", "En el taller participaron; Ana, de Mexicali, Luis, de Tecate, y Sofía, de Ensenada.", "En el taller participaron Ana, de Mexicali, Luis, de Tecate; y Sofía, de Ensenada."],
       "answer": 0,
-      "explanation": "Cuando los elementos de una enumeración ya contienen comas internas, se separan entre sí con punto y coma.",
+      "explanation": "Cuando los elementos de una enumeración ya contienen comas internas, se separan entre sí con punto y coma. Antes de la «y» final, la RAE recomienda coma y también admite punto y coma.",
       "hint": "Coloca punto y coma entre cada persona completa (nombre + ciudad).",
       "difficulty": "exam"
     },

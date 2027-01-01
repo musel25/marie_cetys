@@ -114,7 +114,7 @@
   "hc-practico": [
     {
       "rule": "requisitos",
-      "prompt": "Una beca exige promedio mínimo de 9.0 y asistencia de 95%. Ana tiene 9.4 y 92%; Bruno tiene 9.1 y 96%; Carla tiene 8.9 y 99%. ¿Quién cumple todos los requisitos?",
+      "prompt": "Una beca exige un promedio mínimo de 9.0 y una asistencia de al menos 95%. Ana tiene 9.4 y 92%; Bruno tiene 9.1 y 96%; Carla tiene 8.9 y 99%. ¿Quién cumple todos los requisitos?",
       "options": ["Solo Bruno", "Solo Ana", "Ana y Bruno", "Solo Carla"],
       "answer": 0,
       "explanation": "Solo Bruno alcanza ambos mínimos (9.1 ≥ 9.0 y 96% ≥ 95%). Ana falla asistencia y Carla falla promedio.",
@@ -132,16 +132,16 @@
     },
     {
       "rule": "evidencia",
-      "prompt": "Durante tres semanas, las ventas de jugo frío subieron cada vez que la temperatura superó los 30 °C y bajaron en los días nublados. ¿Qué explicación tiene mayor apoyo en los datos?",
-      "options": ["El calor influye en que aumente la compra de jugo frío.", "Los clientes prefieren jugo de naranja sobre otros sabores.", "La tienda bajó el precio del jugo durante las tres semanas.", "Todos los clientes compran jugo únicamente los fines de semana."],
+      "prompt": "Durante tres semanas, las ventas de jugo frío subieron cada vez que la temperatura superó los 30 °C y bajaron en los días nublados. ¿Qué conclusión tiene mayor apoyo en los datos?",
+      "options": ["En esas semanas, los días de más de 30 °C coincidieron con más ventas de jugo frío.", "Los clientes prefieren jugo de naranja sobre otros sabores.", "La tienda bajó el precio del jugo durante las tres semanas.", "Todos los clientes compran jugo únicamente los fines de semana."],
       "answer": 0,
-      "explanation": "Los datos relacionan directamente días calurosos con mayores ventas y días nublados con menores ventas.",
+      "explanation": "Las ventas subieron cada vez que la temperatura superó los 30 °C. Los datos muestran que ambas cosas coincidieron. No mencionan el sabor preferido, el precio ni los fines de semana.",
       "hint": "Elige la conclusión respaldada por lo observado, sin añadir causas que no aparecen.",
       "difficulty": "exam"
     },
     {
       "rule": "requisitos",
-      "prompt": "Para rentar un salón se necesita espacio para 45 sillas y proyector incluido. El salón Norte tiene 50 sillas, sin proyector; el Sur tiene 40 sillas con proyector; el Este tiene 48 sillas con proyector y queda a 15 minutos. ¿Cuál conviene elegir?",
+      "prompt": "Para un evento se necesita un salón con al menos 45 sillas y un proyector incluidos en la renta. El salón Norte incluye 50 sillas, sin proyector; el Sur incluye 40 sillas y proyector; el Este incluye 48 sillas y proyector, y queda a 15 minutos. ¿Cuál conviene elegir?",
       "options": ["El salón Este", "El salón Norte", "El salón Sur", "Ninguno cumple los requisitos"],
       "answer": 0,
       "explanation": "Solo el salón Este cumple los dos requisitos obligatorios: al menos 45 sillas y proyector incluido.",
@@ -159,10 +159,10 @@
     },
     {
       "rule": "evidencia",
-      "prompt": "En un grupo de estudio, quienes resolvieron ejercicios con cronómetro terminaron el simulacro 10 minutos antes que quienes estudiaron sin medir tiempo. Ambos grupos tuvieron aciertos similares. ¿Qué conclusión respalda mejor estos datos?",
-      "options": ["Practicar con cronómetro se asoció con mayor rapidez sin reducir la precisión.", "Quienes no usaron cronómetro olvidaron la teoría del examen.", "Usar cronómetro garantiza obtener 100% de aciertos.", "Los ejercicios sin tiempo son más difíciles que el simulacro."],
+      "prompt": "Dos grupos se prepararon para un simulacro. El grupo que practicó con cronómetro terminó 10 minutos antes que el grupo que practicó sin medir el tiempo. Ambos grupos tuvieron una cantidad similar de aciertos. ¿Qué conclusión respaldan mejor estos datos?",
+      "options": ["Quienes practicaron con cronómetro terminaron más rápido y tuvieron una cantidad similar de aciertos.", "Quienes no usaron cronómetro olvidaron la teoría del examen.", "Usar cronómetro garantiza obtener 100% de aciertos.", "Los ejercicios sin tiempo son más difíciles que el simulacro."],
       "answer": 0,
-      "explanation": "Los datos muestran menor tiempo total manteniendo un nivel similar de aciertos.",
+      "explanation": "El grupo con cronómetro tardó 10 minutos menos y los aciertos fueron similares. Los datos no dicen que alguien olvidara la teoría ni que se garantice un 100% de aciertos.",
       "hint": "Cíñete a las dos variables medidas: tiempo total y nivel de aciertos.",
       "difficulty": "challenge"
     }

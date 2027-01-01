@@ -11,6 +11,8 @@ const progressPath = "/api/progress";
 const sessionPath = progressPath + "/session";
 const cookieName = "piensa_sync";
 const sessionSeconds = 30 * 24 * 60 * 60;
+// Renew once a day at most, so a device in regular use stays signed in.
+const renewAfterSeconds = 24 * 60 * 60;
 const maxSessions = 64;
 const maxProgressBytes = 12_000_100;
 const hexKey = /^[0-9a-f]{64}$/i;
@@ -137,7 +139,27 @@ async function loadPasswordHash(path: string): Promise<PasswordHash | undefined>
   return { version: 1, salt: record.salt, hash: record.hash };
 }
 
-async function savePrivateJson(dataFile: string, record: Snapshot | PasswordHash) {
+type StoredSession = { id: string; expires: number };
+
+function sessionId(token: string) {
+  return keyDigest(token).toString("hex");
+}
+
+async function loadSessions(path: string): Promise<Map<string, Session>> {
+  try {
+    const records: unknown = JSON.parse(await readFile(path, "utf8"));
+    if (!Array.isArray(records)) return new Map();
+    return new Map(records.filter((record): record is StoredSession =>
+      object(record) && typeof record.id === "string" && hexKey.test(record.id) &&
+      typeof record.expires === "number" && Number.isSafeInteger(record.expires) && record.expires > Date.now(),
+    ).slice(-maxSessions).map(record => [record.id, { expires: record.expires }]));
+  } catch {
+    // A missing or damaged file only means that people must sign in again.
+    return new Map();
+  }
+}
+
+async function savePrivateJson(dataFile: string, record: Snapshot | PasswordHash | StoredSession[]) {
   const temporary = dataFile + "." + randomBytes(12).toString("hex") + ".tmp";
   const file = await open(temporary, "wx", 0o600);
   try {
@@ -158,7 +180,10 @@ export async function createSyncServer({ keyHashFile, dataFile }: SyncOptions) {
   const digest = (await readFile(keyHashFile, "utf8")).trim();
   if (!hexKey.test(digest)) throw Error("Invalid sync key hash file");
   const expectedDigest = Buffer.from(digest, "hex");
-  const sessions = new Map<string, Session>();
+  const sessionFile = dataFile + ".sessions";
+  // Keys are token digests. A copy of the file cannot open a session.
+  const sessions = await loadSessions(sessionFile);
+  let sessionQueue: Promise<void> = Promise.resolve();
   const attempts = new Map<string, AttemptBucket>();
   const passwordFile = dataFile + ".password";
   let password = await loadPasswordHash(passwordFile);
@@ -166,6 +191,13 @@ export async function createSyncServer({ keyHashFile, dataFile }: SyncOptions) {
   let runningDerivations = 0;
   let snapshot = await loadSnapshot(dataFile);
   let writeQueue: Promise<void> = Promise.resolve();
+
+  function saveSessions() {
+    sessionQueue = sessionQueue.then(() =>
+      savePrivateJson(sessionFile, [...sessions].map(([id, { expires }]) => ({ id, expires }))),
+    ).catch(() => console.error("Could not save the sync sessions."));
+    return sessionQueue;
+  }
 
   async function derivePassword(value: string, salt: string) {
     if (runningDerivations >= 2) throw new RequestError(429, 2);
@@ -216,7 +248,7 @@ export async function createSyncServer({ keyHashFile, dataFile }: SyncOptions) {
     }
   }
 
-  function newSession() {
+  async function newSession() {
     const now = Date.now();
     for (const [token, session] of sessions) {
       if (session.expires <= now) sessions.delete(token);
@@ -226,14 +258,15 @@ export async function createSyncServer({ keyHashFile, dataFile }: SyncOptions) {
       if (!oldest.done) sessions.delete(oldest.value);
     }
     const token = randomBytes(32).toString("hex");
-    sessions.set(token, { expires: now + sessionSeconds * 1000 });
+    sessions.set(sessionId(token), { expires: now + sessionSeconds * 1000 });
+    await saveSessions();
     return token;
   }
 
-  function saveAtRevision(revision: number, state: StudyState, token: string, session: Session) {
+  function saveAtRevision(revision: number, state: StudyState, id: string, session: Session) {
     // Compare the revision inside the same serialized operation as the rename.
     const operation = writeQueue.then(async () => {
-      if (sessions.get(token) !== session || session.expires <= Date.now()) return { status: 401 };
+      if (sessions.get(id) !== session || session.expires <= Date.now()) return { status: 401 };
       if (revision !== snapshot.revision || revision === Number.MAX_SAFE_INTEGER) return { status: 409, snapshot };
       const updated = { revision: revision + 1, state };
       await savePrivateJson(dataFile, updated);
@@ -259,10 +292,14 @@ export async function createSyncServer({ keyHashFile, dataFile }: SyncOptions) {
     if (method !== "GET" && request.headers.origin !== syncOrigin) return reply(response, 403);
 
     const token = cookieValue(request.headers.cookie);
-    const session = token && sessions.get(token);
+    const id = token && sessionId(token);
+    const session = id && sessions.get(id);
     const authenticated = session && session.expires > Date.now();
     if (isSession && method === "DELETE") {
-      if (authenticated) sessions.delete(token);
+      if (authenticated) {
+        sessions.delete(id);
+        await saveSessions();
+      }
       response.setHeader("Set-Cookie", sessionCookie("", 0));
       return reply(response, 204);
     }
@@ -279,8 +316,8 @@ export async function createSyncServer({ keyHashFile, dataFile }: SyncOptions) {
       if (!accepted) {
         return reply(response, 401);
       }
-      if (authenticated) sessions.delete(token);
-      response.setHeader("Set-Cookie", sessionCookie(newSession(), sessionSeconds));
+      if (authenticated) sessions.delete(id);
+      response.setHeader("Set-Cookie", sessionCookie(await newSession(), sessionSeconds));
       return reply(response, 204);
     }
 
@@ -296,17 +333,26 @@ export async function createSyncServer({ keyHashFile, dataFile }: SyncOptions) {
         if (!await checkCredentials(request, () => matchesCredential(payload.currentPassword))) return reply(response, 401);
         const salt = randomBytes(16).toString("hex");
         const hash = (await derivePassword(payload.password, salt)).toString("hex");
-        if (sessions.get(token) !== session || session.expires <= Date.now()) return reply(response, 401);
+        if (sessions.get(id) !== session || session.expires <= Date.now()) return reply(response, 401);
         const nextPassword: PasswordHash = { version: 1, salt, hash };
         await savePrivateJson(passwordFile, nextPassword);
         password = nextPassword;
-        for (const other of sessions.keys()) if (other !== token) sessions.delete(other);
+        for (const other of sessions.keys()) if (other !== id) sessions.delete(other);
+        await saveSessions();
         return reply(response, 204);
       } finally {
         passwordChangePending = false;
       }
     }
-    if (method === "GET") return reply(response, 200, snapshot);
+    if (method === "GET") {
+      const now = Date.now();
+      if (session.expires - now < (sessionSeconds - renewAfterSeconds) * 1000) {
+        session.expires = now + sessionSeconds * 1000;
+        await saveSessions();
+        response.setHeader("Set-Cookie", sessionCookie(token, sessionSeconds));
+      }
+      return reply(response, 200, snapshot);
+    }
     const payload = await readJson(request, maxProgressBytes);
     if (!object(payload) || !revisionIsValid(payload.revision) || !object(payload.state)) {
       return reply(response, 400);
@@ -319,7 +365,7 @@ export async function createSyncServer({ keyHashFile, dataFile }: SyncOptions) {
       return reply(response, 400);
     }
 
-    const result = await saveAtRevision(payload.revision, state, token, session);
+    const result = await saveAtRevision(payload.revision, state, id, session);
     return reply(response, result.status, result.snapshot);
   }
 

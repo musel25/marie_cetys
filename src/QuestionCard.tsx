@@ -1,16 +1,16 @@
-import { useEffect, useId, useRef, useState, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Icon } from "./ui";
 import { MathText } from "./MathText";
 import { studyDay } from "./study";
 import type { Attempt, Lesson, Mode, Question } from "./types";
 
-export function OrderDiagram({ step = 0, preview = false }: { step?: number; preview?: boolean }) {
-  const symbols = preview ? ["A", "", "C", "D"] : step < 2 ? ["", "", "", ""] : ["T", "P", "M", "R"];
+export function OrderDiagram({ step = 0 }: { step?: number }) {
+  const symbols = step < 2 ? ["", "", "", ""] : ["T", "P", "M", "R"];
   return <figure className="order-diagram" aria-label={symbols.map(s => s || "casilla vacía").join(", ")}>
     <div className="diagram-tiles" aria-hidden="true">{symbols.map((symbol, index) =>
-      <span key={index} className={`diagram-tile ${symbol === "P" || (preview && !symbol) ? "tile-highlight" : ""}`}>{symbol || "·"}</span>,
+      <span key={index} className={`diagram-tile ${symbol === "P" ? "tile-highlight" : ""}`}>{symbol || "·"}</span>,
     )}</div>
-    <figcaption>{preview ? "Una casilla por letra" : step === 0 ? "Dibuja cuatro casillas" : step === 1 ? "Orden provisional: T–M–R" : "P queda entre T y M"}</figcaption>
+    <figcaption>{step === 0 ? "Dibuja cuatro casillas" : step === 1 ? "Orden provisional: T–M–R" : "P queda entre T y M"}</figcaption>
   </figure>;
 }
 
@@ -52,19 +52,26 @@ export function QuestionVisual({ prompt }: { prompt: string }) {
   </div>;
 }
 
-export function AnswerOptions({ options, selection, answer, revealed, lang, math = false, onSelect }: {
+/** Says in words what the color of an answered option means. */
+function AnswerTag({ chosen, correct, first = false }: { chosen: boolean; correct: boolean; first?: boolean }) {
+  if (!chosen && !correct) return null;
+  return <span className="answer-tag" lang="es"> {chosen && correct ? "Tu respuesta, correcta" : first ? "Primer intento" : chosen ? "Tu respuesta" : "Correcta"}</span>;
+}
+
+export function AnswerOptions({ options, selection, answer, revealed, lang, math = false, discarded, onSelect }: {
   options: string[]; selection: number | null; answer: number; revealed: boolean;
-  lang?: string; math?: boolean; onSelect: (index: number) => void;
+  lang?: string; math?: boolean; discarded?: number; onSelect: (index: number) => void;
 }) {
   const group = useId();
-  return <div className="answers">{options.map((option, index) => (
-    <label className="answer" key={option} data-correct={revealed && index === answer}
-      data-wrong={revealed && selection === index && index !== answer}>
-      <input type="radio" name={group} required checked={selection === index} onChange={() => onSelect(index)} />
+  return <div className="answers">{options.map((option, index) => {
+    const wrong = index === discarded || (revealed && selection === index && index !== answer);
+    return <label className="answer" key={option} data-correct={revealed && index === answer} data-wrong={wrong}>
+      <input type="radio" name={group} required checked={selection === index} disabled={index === discarded} onChange={() => onSelect(index)} />
       <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
-      <span lang={lang}><MathText text={option} math={math} /></span>
-    </label>
-  ))}</div>;
+      <span className="answer-text"><span lang={lang}><MathText text={option} math={math} /></span>
+        {(revealed || wrong) && <AnswerTag chosen={wrong || selection === index} correct={revealed && index === answer} first={index === discarded} />}</span>
+    </label>;
+  })}</div>;
 }
 
 export function FirstAnswerQuestion({ question, selection, lang, math = false, disabled, promptRef, paceNote, retryNote, explanation, onSelect }: {
@@ -83,7 +90,8 @@ export function FirstAnswerQuestion({ question, selection, lang, math = false, d
           data-correct={answered && index === question.answer} data-wrong={selection === index && !correct}
           onClick={() => onSelect(index)}>
           <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
-          <span><MathText text={option} math={math} />{selection === index && <span className="sr-only" lang="es"> (Tu respuesta)</span>}</span>
+          <span className="answer-text"><span><MathText text={option} math={math} /></span>
+            {answered && <AnswerTag chosen={selection === index} correct={index === question.answer} />}</span>
         </button>)}
       </div>
     </fieldset>
@@ -137,74 +145,109 @@ export function useQuestionTime(prompt: RefObject<HTMLLegendElement | null>, que
   };
 }
 
-export function QuestionCard({ question, mode, area, flagged, previous, onFlag, onAttempt, timeInClass = false }: {
+export function QuestionCard({ question, mode, area, flagged, previous, secondTry = false, help, onDone, onFlag, onAttempt }: {
   question: Question; mode: Exclude<Mode, "exam" | "review">; area: Lesson["area"]; flagged: boolean;
   previous?: Attempt;
-  timeInClass?: boolean;
+  /** A wrong first answer shows the hint and gives one more try. Only the first answer is saved. */
+  secondTry?: boolean;
+  /** Replaces the hint. Opening it counts as help. */
+  help?: ReactNode;
+  /** ready: correct at the first try and without help. correct: the last answer was right. */
+  onDone?: (ready: boolean, correct: boolean) => void;
   onFlag: () => void; onAttempt: (attempt: Attempt) => void;
 }) {
-  const [selection, setSelection] = useState<number | null>(previous?.selection ?? null);
+  const [answeredBefore] = useState(previous?.selection !== undefined);
+  // Only the first answer is saved, so a saved miss with a second try shows as the first attempt.
+  const savedMiss = secondTry && previous && !previous.correct ? previous.selection : undefined;
+  const [selection, setSelection] = useState<number | null>(savedMiss === undefined ? previous?.selection ?? null : null);
+  const [firstMiss, setFirstMiss] = useState<number | undefined>(savedMiss);
   const [hinted, setHinted] = useState(false);
   const [guessed, setGuessed] = useState(false);
-  const [submitted, setSubmitted] = useState(previous?.selection !== undefined);
+  const [submitted, setSubmitted] = useState(answeredBefore);
   const prompt = useRef<HTMLLegendElement>(null);
-  const answered = useRef(previous?.selection !== undefined);
+  const answered = useRef(answeredBefore);
   const focusOnFeedback = useRef(false);
-  const nextFeedback = useRef<HTMLDivElement>(null);
-  const timedSeparately = mode !== "live" && !timeInClass;
-  const takeElapsed = useQuestionTime(prompt, question.id, timedSeparately && !submitted);
+  const feedback = useRef<HTMLDivElement>(null);
+  const takeElapsed = useQuestionTime(prompt, question.id, mode !== "live" && !submitted && firstMiss === undefined);
+  const correct = selection === question.answer;
+  const math = area === "mat";
+  const lang = area === "en" ? "en" : undefined;
+  const canRetry = answeredBefore || (!secondTry && !help);
   useEffect(() => {
-    if (submitted && focusOnFeedback.current) {
-      nextFeedback.current?.focus();
+    if (focusOnFeedback.current) {
+      // After a first miss the next action is another answer, so the keyboard goes back to the options.
+      const option = submitted ? null : feedback.current?.closest("form")?.querySelector<HTMLInputElement>("input[type=radio]:enabled");
+      if (option) option.focus({ preventScroll: true });
+      else feedback.current?.focus();
+      feedback.current?.scrollIntoView({ block: "nearest" });
       focusOnFeedback.current = false;
     }
-  }, [submitted]);
+  }, [submitted, firstMiss]);
+
   function submit(event: React.FormEvent) {
     event.preventDefault();
     if (selection === null || answered.current) return;
-    answered.current = true;
     focusOnFeedback.current = true;
-    const at = Date.now();
-    const elapsed = takeElapsed();
-    onAttempt({
-      id: crypto.randomUUID(), at, day: studyDay(new Date(at)), item: question.id, skill: question.skill,
-      correct: selection === question.answer, help: hinted || guessed, selection,
-      seconds: timedSeparately || elapsed > 0 ? Math.max(1, Math.min(300, Math.round(elapsed / 1000))) : 0,
-      mode,
-    });
+    if (firstMiss === undefined) {
+      const at = Date.now();
+      const elapsed = takeElapsed();
+      onAttempt({
+        id: crypto.randomUUID(), at, day: studyDay(new Date(at)), item: question.id, skill: question.skill,
+        correct, help: hinted || guessed, selection,
+        seconds: mode !== "live" || elapsed > 0 ? Math.max(1, Math.min(300, Math.round(elapsed / 1000))) : 0,
+        mode,
+      });
+      if (secondTry && !correct) {
+        setFirstMiss(selection);
+        setSelection(null);
+        setHinted(true);
+        return;
+      }
+    }
+    answered.current = true;
     setSubmitted(true);
+    onDone?.(correct && firstMiss === undefined && !hinted && !guessed, correct);
   }
+
   function retry() {
     answered.current = false;
     takeElapsed();
     setSelection(null);
+    setFirstMiss(undefined);
     setHinted(false);
     setGuessed(false);
     setSubmitted(false);
     requestAnimationFrame(() => prompt.current?.focus());
   }
+
   return <form className="exercise" onSubmit={submit}>
     <fieldset disabled={submitted}>
-      <legend ref={prompt} tabIndex={-1} className="exercise-prompt" lang={area === "en" ? "en" : undefined}><MathText text={questionText(question.prompt)} math={area === "mat"} /></legend>
+      <legend ref={prompt} tabIndex={-1} className="exercise-prompt" lang={lang}><MathText text={questionText(question.prompt)} math={math} /></legend>
       <QuestionVisual prompt={question.prompt} />
       <AnswerOptions options={question.options} answer={question.answer} selection={selection} revealed={submitted}
-        lang={area === "en" ? "en" : undefined} math={area === "mat"} onSelect={setSelection} />
+        discarded={firstMiss} lang={lang} math={math} onSelect={setSelection} />
     </fieldset>
     <div className="feedback-region" aria-live="polite">
-      {submitted && <div tabIndex={-1} ref={nextFeedback} className={`feedback ${selection === question.answer ? "correct" : "wrong"}`}>
-        <strong>{selection === question.answer ? "Correcto" : `Respuesta correcta: ${String.fromCharCode(65 + question.answer)}`}</strong>
-        <p><MathText text={question.explanation} math={area === "mat"} /></p>
+      {submitted && <div tabIndex={-1} ref={feedback} className={`feedback ${correct ? "correct" : "wrong"}`}>
+        <strong>{selection === null ? `La respuesta correcta es ${String.fromCharCode(65 + question.answer)}` : correct ? firstMiss === undefined ? "Correcto" : "Correcto en el segundo intento" : `Respuesta correcta: ${String.fromCharCode(65 + question.answer)}`}</strong>
+        <p><MathText text={question.explanation} math={math} /></p>
+      </div>}
+      {!submitted && firstMiss !== undefined && <div tabIndex={-1} ref={feedback} className="feedback wrong">
+        <strong>Todavía no. Lee la pista y prueba otra vez.</strong>
       </div>}
     </div>
     {!submitted && <>
-      {hinted && <p className="hint"><MathText text={question.hint} math={area === "mat"} /></p>}
+      {hinted && !help && <p className="hint"><strong>Pista:</strong> <MathText text={question.hint} math={math} /></p>}
+      {hinted && help && <div className="hint">{help}</div>}
       <div className="row question-actions">
         <button className="button primary" disabled={selection === null}>Comprobar</button>
-        {!hinted && <button type="button" className="button secondary" onClick={() => setHinted(true)}>Ver pista</button>}
-        <label className="check-label"><input type="checkbox" checked={guessed} onChange={event => setGuessed(event.target.checked)} /> Estoy adivinando</label>
+        {!hinted && <button type="button" className="button secondary" onClick={() => setHinted(true)}>{help ? "Ver la regla" : "Ver pista"}</button>}
+        {firstMiss === undefined && <label className="check-label"><input type="checkbox" checked={guessed} onChange={event => setGuessed(event.target.checked)} /> Estoy adivinando</label>}
       </div>
     </>}
-    {submitted && <button type="button" className="button secondary retry-question" onClick={retry}>Volver a intentar</button>}
-    <button type="button" className="flag-button" aria-pressed={flagged} onClick={onFlag}><Icon name="flag" size={15} />{flagged ? "Duda guardada" : "Guardar duda"}</button>
+    <div className="row exercise-footer">
+      {submitted && canRetry && <button type="button" className="button secondary retry-question" onClick={retry}>Volver a intentar</button>}
+      <button type="button" className="flag-button" aria-pressed={flagged} onClick={onFlag}><Icon name="flag" size={15} />{flagged ? "Duda guardada" : "Guardar duda"}</button>
+    </div>
   </form>;
 }

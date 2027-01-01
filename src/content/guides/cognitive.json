@@ -3,17 +3,18 @@
     {
       "id": "vecindad",
       "title": "Antes e inmediatamente antes",
-      "intuition": "Piensa en la fila del cine: si llegaste antes que tu amigo, puede haber diez personas entre ustedes; si estás inmediatamente antes que él, vas pegado a su espalda sin nadie en medio.",
+      "intuition": "Imagina la fila del cine. Si estás antes que tu amigo, puede haber diez personas entre ustedes. Si estás inmediatamente antes que él, tu amigo está justo detrás de ti y no cabe nadie en medio.",
       "points": [
         "Dibuja una casilla por objeto y numéralas de izquierda a derecha.",
-        "Si la pista dice «A va antes de B», coloca a A a la izquierda de B dejando espacio abierto para que entren otros en medio.",
-        "Si dice «A va inmediatamente antes de B», amárralos como bloque pegado [A–B]; si solo dice que van «juntos», prueba [A–B] y [B–A] hasta que otra pista decida."
+        "Si la pista dice «A va antes de B», coloca A a la izquierda de B. Deja espacio para que entren otros en medio.",
+        "Si dice «A va inmediatamente antes de B», únelos como bloque [A–B].",
+        "Si solo dice que van «juntos», prueba [A–B] y [B–A] hasta que otra pista decida."
       ],
       "quickTest": "Pregúntate: «¿Cabe alguien más entre los dos?» Con «antes», sí cabe; con «inmediatamente antes», cero espacios.",
       "contrast": {
-        "wrong": "Leer «T va antes de M» y pegarlos como T–M sin dejar hueco.",
-        "right": "Anotar T ... M con espacio libre hasta que otra pista cierre la distancia.",
-        "why": "«Antes» solo fija el lado (izquierda), no la vecindad. Si los pegas por costumbre, bloqueas casillas donde sí puede entrar otro elemento."
+        "wrong": "Leer «K va antes de V» y pegarlos como K–V sin dejar hueco.",
+        "right": "Anotar K … V con espacio libre hasta que otra pista cierre la distancia.",
+        "why": "Comprueba la fila K–S–V. K está en la casilla 1 y V en la 3, así que K va antes de V aunque S esté en medio. «Antes» solo indica el lado."
       },
       "example": {
         "visual": "order-slots",
@@ -69,17 +70,17 @@
     {
       "id": "extremos",
       "title": "Entre dos objetos frente a ocupar el centro",
-      "intuition": "En carretera de Tijuana a Ensenada, Rosarito queda «entre» las dos ciudades aunque no esté exactamente a la mitad del recorrido ni pegado a ambas.",
+      "intuition": "En la carretera de Tijuana a Ensenada, Rosarito queda «entre» las dos ciudades. No está exactamente a la mitad ni pegado a ellas. De regreso, de Ensenada a Tijuana, también queda entre las dos.",
       "points": [
-        "Decide primero qué extremo va a la izquierda y cuál a la derecha usando la pista de orden.",
+        "Usa la pista de orden para decidir qué extremo va a la izquierda. Si ninguna pista lo fija, acepta los dos sentidos.",
         "Coloca el elemento intermedio en cualquier casilla libre dentro de ese tramo, aunque no sea el centro de la fila.",
         "Recuerda que otros elementos pueden meterse entre ese objeto y cualquiera de los dos extremos sin romper la pista."
       ],
-      "quickTest": "Tapa mentalmente el resto de la fila: si lees extremo–elemento–extremo de izquierda a derecha, cumple «entre».",
+      "quickTest": "Lee solo esas tres letras de izquierda a derecha e ignora las demás. Si el elemento queda en medio de los dos extremos, cumple «entre».",
       "contrast": {
-        "wrong": "Creer que «X va entre Y y Z» exige poner a X en la casilla central o pegado a Y y Z.",
-        "right": "Aceptar cualquier casilla a la derecha de Y y a la izquierda de Z, aunque haya otras letras en medio.",
-        "why": "«Entre» define un tramo, no un punto exacto. En Y–R–S–X–Z, X está en la casilla 4 y sigue estando entre Y (casilla 1) y Z (casilla 5)."
+        "wrong": "Creer que «K va entre B y S» exige poner K en la casilla central o pegado a B y S.",
+        "right": "Aceptar B … K … S y también S … K … B, con otras letras en medio, salvo que otra pista fije los extremos.",
+        "why": "En B–M–K–S, K está en la casilla 3, después de B (1) y antes de S (4). M separa a B de K y la pista se cumple. En S–K–M–B también se cumple."
       },
       "example": {
         "prompt": "P queda entre M y V. M aparece después de V. Hay cuatro casillas y también se debe colocar D.",
@@ -134,17 +135,18 @@
     {
       "id": "descarte",
       "title": "Una posición permitida y un orden que cumple todas las pistas",
-      "intuition": "Es como elegir horario para salir con tus amigos: que una hora le sirva a dos no basta si al tercero le choca; solo sirve la opción que pasa todos los filtros.",
+      "intuition": "Quieres salir a las 5 con tres amigos. A dos les queda bien, pero el tercero sale de clase a las 6. Esa hora no sirve. Con las pistas pasa igual: una fila que rompe una sola pista queda fuera.",
       "points": [
-        "Convierte cada prohibición en casillas tachadas: con objetos distintos, «Q no va antes de L» significa que Q va después de L, y «no va junto a L» tacha las dos vecinas de L.",
-        "Aplica las pistas de una en una sobre las opciones y elimina cualquier fila que rompa una sola condición.",
-        "Quédate únicamente con la opción que sobrevive al último filtro."
+        "Convierte cada prohibición en casillas tachadas. Con objetos distintos, «Q no va antes de L» significa que Q va después de L.",
+        "«Q no va junto a L» tacha las dos casillas vecinas de L, la izquierda y la derecha.",
+        "Aplica las pistas de una en una y elimina cada fila que rompa alguna. Quédate con la que pasa el último filtro.",
+        "Si preguntan qué «debe ser cierto», escribe todos los órdenes válidos. Descarta cada afirmación que falle en alguno."
       ],
       "quickTest": "Antes de marcar tu respuesta, pásale el filtro de la última pista: las trampas suelen cumplir las primeras y romper la última.",
       "contrast": {
-        "wrong": "Elegir A–N–D–K porque cumple que A va antes de N y D va después de N.",
-        "right": "Revisar también que D no toque a N y elegir A–N–K–D.",
-        "why": "Cumplir dos de tres condiciones sigue siendo falso. En A–N–D–K, D queda pegado a N y rompe la prohibición de vecindad."
+        "wrong": "Con «B va antes de E» y «T va antes de B, pero no junto a B», elegir T–B–J–E porque T va antes de B y B va antes de E.",
+        "right": "Revisar también la vecindad y elegir T–J–B–E.",
+        "why": "Numera las casillas. En T–B–J–E, T está en la 1 y B en la 2: son vecinas y rompen la última pista. En T–J–B–E, J las separa."
       },
       "example": {
         "prompt": "En una fila de cinco casillas, T ocupa la casilla 2. V no va antes de T y no va junto a T.",
@@ -201,7 +203,7 @@
     {
       "id": "sentido",
       "title": "Sentido literal y sentido figurado",
-      "intuition": "Si un amigo dice «mi mochila pesa una tonelada», sabes que no trae mil kilos: toma una imagen exagerada para hacerte sentir un rasgo real de su mochila.",
+      "intuition": "Un amigo dice «mi mochila pesa una tonelada». Sabes que no carga mil kilos. La imagen destaca un rasgo real: la mochila pesa mucho. Una metáfora también usa una imagen para señalar un rasgo real.",
       "points": [
         "Lee la escena real primero para saber qué objeto o acción está ocurriendo de verdad.",
         "Identifica con qué imagen se compara ese hecho real.",
@@ -209,9 +211,9 @@
       ],
       "quickTest": "Cambia la palabra figurada por lo que ocurre en la escena y pregúntate: «¿En qué se parecen aquí y ahora?»",
       "contrast": {
-        "wrong": "Leer «una sábana gris cubría el campo» y buscar tela o calor reales en la niebla.",
-        "right": "Traducir «sábana» al rasgo que sí comparte con la niebla: cubrir y tapar lo que queda debajo.",
-        "why": "La metáfora presta una cualidad, nunca el material literal. Si eliges algo que solo pertenece al objeto prestado, contradices la escena."
+        "wrong": "En un salón sin ventilador, todos sudan y alguien dice «El salón es un horno». Pensar que en el salón se cocina.",
+        "right": "Traducir «horno» al rasgo que comparte con el salón: hace mucho calor.",
+        "why": "Cambia la imagen por cada idea. «En el salón hace mucho calor» coincide con que todos sudan. «En el salón se cocina» no coincide con ningún dato de la escena."
       },
       "example": {
         "prompt": "A la salida de una función, el público aplaudió. La narradora dice «Un trueno llenó el teatro».",
@@ -258,7 +260,7 @@
           "Mantienen el campo caliente"
         ],
         "answer": 1,
-        "explanation": "La escena dice que la niebla «tapaba el campo» y la frase repite el verbo «cubría». Ese es el rasgo compartido con una sábana. «Están hechas de tela» es la trampa literal porque la niebla es agua, no tela.",
+        "explanation": "La escena dice que la niebla «tapaba el campo». La metáfora expresa la misma idea con «cubría». Una sábana y la niebla cubren lo que queda debajo. «Están hechas de tela» es la trampa literal: la niebla está hecha de gotitas de agua.",
         "hint": "Descarta lo que solo es verdad de una sábana literal (como la tela) y quédate con la acción que describe la escena.",
         "difficulty": "base"
       }
@@ -276,7 +278,7 @@
       "contrast": {
         "wrong": "Elegir «un bote verde en mitad del río» para «un cinturón verde abrazaba el agua» solo porque coincide en el color.",
         "right": "Elegir «una franja de hierba junto a la orilla», que cumple color (verde), forma (cinturón) y posición (abrazaba el borde).",
-        "why": "Un distractor típico comparte un rasgo obvio como el color y falla en los otros dos. «Cinturón» exige una tira continua alrededor, no un punto aislado al centro."
+        "why": "Revisa pista por pista. El bote cumple «verde», pero no rodea el agua: está en medio. La franja de hierba cumple las tres pistas."
       },
       "example": {
         "prompt": "Al borde de un río, una fotógrafa escribe «Un cinturón verde abrazaba el agua».",
@@ -343,7 +345,7 @@
       "contrast": {
         "wrong": "Completar «llave es a abrir como pala es a jardín» porque las palas se ven en el jardín.",
         "right": "Usar la frase «se usa para ___» y completar «pala es a cavar».",
-        "why": "«Abrir» es la acción que hace la llave. «Jardín» es un lugar donde puede estar la pala, no la acción que realiza."
+        "why": "Inserta cada palabra en la frase. «Una llave se usa para abrir» y «una pala se usa para cavar» funcionan. «Una pala se usa para jardín» no funciona: el jardín es un lugar."
       },
       "example": {
         "prompt": "«Llave es a abrir como pala es a ___». Cubeta, cavar y jardín están relacionados con una pala.",
@@ -404,11 +406,11 @@
         "Escribe la frase respetando ese orden exacto: «X es parte de Y» o «X tiene como parte a Y».",
         "Elige la opción que mantenga la flecha apuntando en la misma dirección."
       ],
-      "quickTest": "Pregúntate: «¿Va de chiquito a grande o de grande a chiquito?» La segunda pareja tiene que ir igual.",
+      "quickTest": "Prueba «X es parte de Y» y «Y es parte de X». La frase que funciona con la primera pareja debe funcionar con la segunda.",
       "contrast": {
         "wrong": "En «teclado es a tecla como escalera es a ___», elegir «edificio» porque la escalera está dentro del edificio.",
         "right": "Notar que «teclado → tecla» va de conjunto a parte y elegir «peldaño».",
-        "why": "«Edificio» invierte la dirección a parte → conjunto. Aunque la conexión sea real, apunta al revés de la primera pareja."
+        "why": "Usa la frase «un teclado tiene como parte una tecla». «Una escalera tiene como parte un peldaño» es verdad. «Una escalera tiene como parte un edificio» es falso."
       },
       "example": {
         "prompt": "«Teclado es a tecla como escalera es a ___».",
@@ -437,12 +439,12 @@
         "prompt": "«Pétalo es a flor como eslabón es a ___». ¿Qué completa la analogía?",
         "options": [
           "Metal",
-          "Collar",
+          "Joyería",
           "Cadena",
           "Cierre"
         ],
         "answer": 2,
-        "explanation": "Un pétalo es una de las piezas repetidas que forman una flor (parte → conjunto). De igual modo, un eslabón es una de las piezas que unidas forman una cadena. Metal es el material y cierre es otra parte, no el conjunto.",
+        "explanation": "Un pétalo es una de las piezas que forman una flor (parte → conjunto). De igual modo, un eslabón es una de las piezas que forman una cadena. Metal es el material, joyería es un lugar y cierre es otra pieza, no el conjunto.",
         "hint": "La primera pareja va de pieza pequeña a todo completo: ¿qué conjunto forman varios eslabones unidos?",
         "difficulty": "base"
       },
@@ -463,17 +465,17 @@
     {
       "id": "material",
       "title": "Material y producto frente a herramienta y acción",
-      "intuition": "Si haces un avión de papel con unas tijeras, el papel se queda formando el avión (material), mientras que las tijeras solo ayudan a cortarlo y luego se guardan (herramienta).",
+      "intuition": "Haces un portalápices de cartón con unas tijeras. El cartón queda en el portalápices: es el material. Las tijeras solo cortan y luego se guardan: son la herramienta.",
       "points": [
         "Para detectar material → producto, prueba la frase «el segundo se fabrica con el primero».",
-        "Para detectar herramienta → acción, prueba «el primero se usa para hacer el segundo».",
+        "Para detectar herramienta → acción, completa «___ se usa para ___». Por ejemplo, «un serrucho se usa para cortar».",
         "Descarta distractores que cambian el tipo de vínculo, como poner una herramienta o un verbo donde toca un objeto terminado."
       ],
-      "quickTest": "Pregúntate: «¿El primero queda físicamente hecho parte del segundo?» Si sí, es material → producto; si solo hace una tarea, es herramienta → acción.",
+      "quickTest": "Prueba dos frases. Si funciona «Y se fabrica con X», es material → producto. Si funciona «X se usa para Y», es herramienta → acción. Si X es solo una pieza de Y, es parte → conjunto.",
       "contrast": {
-        "wrong": "En «aluminio es a lata como papel es a ___», elegir «tijeras» o «recortar» porque se usan con el papel.",
-        "right": "Probar «un ___ se fabrica con papel» y elegir «sobre».",
-        "why": "El aluminio es la materia prima con la que está hecha la lata. Las tijeras no están hechas de papel y «recortar» es una acción, no un producto."
+        "wrong": "En «masa es a tortilla como tela es a ___», elegir «tijeras» o «coser» porque se relacionan con la tela.",
+        "right": "Probar «___ se fabrica con tela» y elegir «cortina».",
+        "why": "«Una tortilla se fabrica con masa» y «una cortina se fabrica con tela» son verdad. «Unas tijeras se fabrican con tela» es falso, y «coser» es una acción, no un producto."
       },
       "example": {
         "prompt": "Compara «madera → cajón» y «serrucho → cortar».",
@@ -530,17 +532,18 @@
     {
       "id": "operacion",
       "title": "Sumar lo mismo y multiplicar por lo mismo",
-      "intuition": "Ahorrar $50 cada semana hace crecer tu dinero a ritmo parejo (suma), mientras que duplicarlo cada semana lo dispara rapidísimo (multiplicación).",
+      "intuition": "Si ahorras $50 cada semana, juntas 50, 100, 150: siempre sumas lo mismo. Si duplicas tu dinero cada semana, tienes 50, 100, 200: siempre multiplicas por lo mismo y crece más rápido.",
       "points": [
-        "Resta el segundo número menos el primero y revisa si esa misma diferencia se repite en el siguiente salto.",
-        "Si la diferencia cambia, divide un término entre el anterior para comprobar si hay un factor fijo de multiplicación.",
-        "Confirma siempre la regla en al menos dos saltos seguidos antes de calcular el hueco."
+        "Resta el primer número al segundo. Revisa si esa misma diferencia se repite en el siguiente salto.",
+        "Si las diferencias cambian, divide cada término entre el anterior, si este no es cero. Compara al menos dos cocientes para ver si el factor se repite.",
+        "Si tampoco se repite el factor, anota todos los saltos. Pueden crecer en orden (+1, +2, +3) o alternar dos operaciones.",
+        "Confirma la regla en al menos dos saltos antes de calcular el hueco."
       ],
-      "quickTest": "Mira los dos primeros saltos: ¿avanza sumando/restando la misma cantidad o multiplicando por el mismo número?",
+      "quickTest": "Mira los dos primeros saltos: ¿suma o resta la misma cantidad, o multiplica por el mismo número?",
       "contrast": {
         "wrong": "En 4, 12, 36, ver que de 12 a 36 subió 24 y sumar 24 para responder 60.",
         "right": "Revisar los dos saltos: 4 × 3 = 12 y 12 × 3 = 36, así que sigue 36 × 3 = 108.",
-        "why": "El primer salto fue +8 y el segundo fue +24, así que no hay suma constante. Cuando los saltos crecen cada vez más rápido, prueba multiplicación."
+        "why": "Comprueba la suma: de 4 a 12 hay +8 y de 12 a 36 hay +24. No es la misma cantidad. Comprueba los cocientes: 12 ÷ 4 = 3 y 36 ÷ 12 = 3. El factor sí se repite."
       },
       "example": {
         "prompt": "Compara las series A: 4, 10, 16 y B: 4, 12, 36.",
@@ -595,7 +598,7 @@
     {
       "id": "alternancia",
       "title": "Una secuencia continua y dos secuencias intercaladas",
-      "intuition": "Es como dos pláticas cruzadas en un chat grupal: si lees todos los mensajes seguidos parece desorden, pero al separar los de cada persona todo tiene lógica.",
+      "intuition": "En 1, 99, 2, 97, 3, 95 los números suben y bajan sin orden aparente. Sepáralos: 1, 2, 3 suma 1 y 99, 97, 95 resta 2. Son dos secuencias intercaladas, como dos pláticas cruzadas en un chat.",
       "points": [
         "Si los términos vecinos suben y bajan de golpe, numera las posiciones (1, 2, 3, 4...).",
         "Separa los lugares impares (1, 3, 5...) en una lista y los pares (2, 4, 6...) en otra para encontrar la regla de cada una.",
@@ -605,7 +608,7 @@
       "contrast": {
         "wrong": "En 6, 40, 9, 35, 12, ___, ___, hallar 15 y 30 y elegir «15 y 30» sin revisar qué posición toca primero.",
         "right": "Ver que el hueco 6 es par (40, 35, 30) y el hueco 7 es impar (6, 9, 12, 15), así que el orden correcto es «30 y 15».",
-        "why": "Calcular bien los dos números no basta si los pones al revés. Siempre revisa el número de posición de cada espacio en blanco."
+        "why": "Numera los términos. El primer hueco ocupa la posición 6, junto a 40 (2) y 35 (4), así que le toca 30. El segundo ocupa la 7, junto a 6, 9 y 12, así que le toca 15."
       },
       "example": {
         "prompt": "Completa los espacios de 6, 40, 9, 35, 12, ___, ___.",
@@ -640,7 +643,7 @@
         ],
         "answer": 2,
         "explanation": "La posición 7 es impar: sigue 2, 6, 10 (suma 4), así que toca 10 + 4 = 14. La posición 8 es par: sigue 70, 60, 50 (resta 10), así que toca 50 − 10 = 40. En orden quedan 14 y 40; «40 y 14» los invierte.",
-        "hint": "Separa 2, 6, 10 (impares) de 70, 60, 50 (pares) y fíjate en que el primer hueco es la posición 7 (impar).",
+        "hint": "Separa los términos de las posiciones impares (2, 6, 10) de los de las posiciones pares (70, 60, 50). ¿A qué lista pertenece la posición 7?",
         "difficulty": "base"
       },
       "followUp": {
@@ -653,24 +656,24 @@
         ],
         "answer": 0,
         "explanation": "El primer hueco es la posición 7 (impar): 3, 8, 13 suma 5 cada vez, así que 13 + 5 = 18. El segundo hueco es la posición 8 (par): 54, 45, 36 resta 9 cada vez, así que 36 − 9 = 27. En orden son 18 y 27 (no 27 y 18).",
-        "hint": "Anota arriba los impares (3, 8, 13, ___) y abajo los pares (54, 45, 36, ___); el primer hueco pertenece a los impares.",
+        "hint": "Anota arriba los términos de las posiciones impares (3, 8, 13, ___) y abajo los de las posiciones pares (54, 45, 36, ___). ¿En qué lista está la posición 7?",
         "difficulty": "base"
       }
     },
     {
       "id": "componentes",
       "title": "Letras y números con reglas separadas",
-      "intuition": "Una placa de auto combina letras y números que avanzan por su cuenta: para predecir la siguiente, revisas primero las letras y aparte los números.",
+      "intuition": "En A1, B3, C5, la letra avanza un lugar (A, B, C) y el número suma 2 (1, 3, 5). Cada parte tiene su propia regla. Por eso revisas primero las letras y después los números.",
       "points": [
         "Divide cada término en tres carriles: letra, mayúscula/minúscula y número.",
-        "Cuenta los saltos de letras con el alfabeto español completo (incluyendo la ñ si el problema lo indica).",
+        "Cuenta los saltos con el alfabeto que indique el problema. En el alfabeto español, la ñ va entre la n y la o.",
         "Encuentra la regla de cada carril por separado y junta las tres piezas al final."
       ],
-      "quickTest": "Cuando ya tengas letra y número, revisa un segundo más si toca mayúscula o minúscula.",
+      "quickTest": "Antes de responder, revisa tres cosas por separado: la letra, el número y si toca mayúscula o minúscula.",
       "contrast": {
-        "wrong": "En a4, C7, e10, G13, ___, hallar la letra «i» y el número «16» y marcar I16 sin fijarse en las mayúsculas.",
-        "right": "Revisar los tres carriles: salto +2 (a, c, e, g, i), alternancia min–MAY–min–MAY–min, y números +3 (16) → i16.",
-        "why": "Las trampas casi siempre traen la letra y el número bien, pero con la mayúscula equivocada. Tratar mayúscula/minúscula como su propia regla evita ese tropiezo."
+        "wrong": "En b5, E10, h15, K20, ___, hallar la letra «n» y el número 25 y marcar N25 sin fijarse en las mayúsculas.",
+        "right": "Revisar los tres carriles: las letras avanzan tres lugares (b, e, h, k, n), los números suman 5 y toca minúscula. El término es n25.",
+        "why": "Anota solo la forma de cada letra: minúscula, mayúscula, minúscula, mayúscula. El quinto término repite el patrón con minúscula. N25 falla solo en ese carril."
       },
       "example": {
         "prompt": "Completa p3, R6, t12, V24, ___. Usa el orden del alfabeto español.",
@@ -705,7 +708,7 @@
         ],
         "answer": 0,
         "explanation": "Letras: a (b) c (d) e (f) g (h) i, saltan 2 lugares y llegan a i. Forma: min–MAY–min–MAY, así que toca minúscula (descarta I16). Números: 4, 7, 10, 13 suman 3, así que 13 + 3 = 16 (descarta i26). Queda i16.",
-        "hint": "Saca primero el número (+3), luego la letra (+2 desde g) y al final decide si después de G mayúscula toca minúscula.",
+        "hint": "Compara los números de dos términos seguidos. Después cuenta el salto entre las letras y revisa cómo alternan mayúsculas y minúsculas.",
         "difficulty": "base"
       },
       "followUp": {
@@ -718,7 +721,7 @@
         ],
         "answer": 3,
         "explanation": "Letras: c (d) e (f) g (h) i (j) k, así que toca k. Forma: MAY–min–MAY–min, por lo que sigue mayúscula: K (esto descarta k4). Números: 12, 10, 8, 6 restan 2, así que sigue 4 (descarta K6). El resultado es K4.",
-        "hint": "Después de «i» minúscula toca mayúscula; revisa además que los números van bajando de 2 en 2.",
+        "hint": "Revisa por separado tres cosas: cuántas letras avanza, cuánto cambia el número y si toca mayúscula o minúscula.",
         "difficulty": "base"
       }
     }
@@ -737,7 +740,7 @@
       "contrast": {
         "wrong": "Ver que las columnas bajan sumando 4 y aplicar ese mismo +4 hacia la derecha desde 17 para responder 21.",
         "right": "Usar el paso de la fila (+3 desde 17) y comprobarlo con el paso de la columna (+4 desde 16): ambos dan 20.",
-        "why": "En una matriz, filas y columnas suelen tener pasos distintos. Aplicar el paso vertical en un movimiento horizontal genera el distractor más frecuente."
+        "why": "Comprueba 21 en la columna: 16 + 4 = 20, no 21. El +4 sirve para bajar y el +3 sirve para avanzar a la derecha. La respuesta correcta cumple los dos."
       },
       "example": {
         "prompt": "Completa esta matriz. Cada línea es una fila.\n\n6 | 9 | 12\n10 | 13 | 16\n14 | 17 | ___",
@@ -785,20 +788,21 @@
         ],
         "answer": 1,
         "explanation": "Hacia la derecha cada fila resta 3 (24 → 21 → 18), así que 34 − 3 = 31 (y 31 − 3 = 28 confirma el final). Hacia abajo cada columna suma 5 (21 → 26), así que 26 + 5 = 31. Ambos caminos coinciden en 31.",
-        "hint": "Resta 3 desde 34 en la última fila y confirma que ese mismo número esté 5 arriba de 26.",
+        "hint": "Calcula el paso de izquierda a derecha en la primera fila. Aplícalo desde 34 y comprueba el resultado al bajar por la columna central.",
         "difficulty": "base"
       }
     },
     {
       "id": "operacion",
       "title": "Paso fijo y resultado de las primeras casillas",
-      "intuition": "Es como los renglones de un ticket de compra: «3 tacos × $20 = $60» en la primera línea y «2 aguas × $15 = $30» en la segunda; la regla opera dentro de cada fila, no entre filas.",
+      "intuition": "En un ticket dice «3 tacos × $20 = $60» y abajo «2 aguas × $15 = $30». Los números cambian, pero cada renglón hace la misma multiplicación. En estas matrices, la misma operación se repite en cada fila.",
       "points": [
-        "Si las diferencias cambian de una fila a otra, prueba combinar las dos primeras casillas para producir la tercera.",
-        "Ensaya suma, resta o multiplicación en la primera fila completa.",
-        "Verifica que esa misma operación funcione en la segunda fila completa antes de aplicarla a la última."
+        "Si las diferencias cambian de una fila a otra, prueba combinar las primeras casillas para producir la última.",
+        "Ensaya suma, resta o multiplicación en la primera fila completa. Si una no basta, prueba dos seguidas, como multiplicar y luego sumar.",
+        "Verifica que la operación funcione en la segunda fila completa antes de aplicarla a la última.",
+        "Si las filas no muestran una regla, prueba la misma idea de arriba abajo, por columnas."
       ],
-      "quickTest": "Nunca uses una operación que solo probaste en la fila 1: confírmala en la fila 2 en dos segundos.",
+      "quickTest": "No uses una operación que solo probaste en la fila 1. Confírmala también en la fila 2.",
       "contrast": {
         "wrong": "En 6 | 2 | 12 y 5 | 3 | 15, ver 8 y 4 en la última fila y responder 12 porque 8 + 4 = 12.",
         "right": "Comprobar las filas completas (6 × 2 = 12 y 5 × 3 = 15) y aplicar multiplicación: 8 × 4 = 32.",
@@ -857,17 +861,17 @@
     {
       "id": "mayusculas",
       "title": "Cambio de letra y cambio de mayúscula",
-      "intuition": "En un tablero de ajedrez, cada casilla tiene dos datos independientes: su posición y su color. En estas matrices, cada letra tiene su lugar en el alfabeto y su forma de mayúscula o minúscula.",
+      "intuition": "En la serie a, B, c, D hay dos patrones. Las letras avanzan un lugar y alternan entre minúscula y mayúscula. En una matriz también revisas esos dos patrones por separado.",
       "points": [
-        "Ignora primero las mayúsculas y encuentra el salto de letras en filas y columnas.",
+        "Ignora primero las mayúsculas y encuentra el salto de letras en filas y columnas. Si hay números, busca su paso aparte.",
         "Determina qué letra exacta ocupa la casilla vacía.",
         "Observa aparte qué filas o columnas llevan mayúscula para elegir la forma correcta."
       ],
       "quickTest": "Haz siempre dos preguntas separadas: primero «¿qué letra es?» y luego «¿va mayúscula o minúscula?».",
       "contrast": {
-        "wrong": "En A | b | C, C | d | E, E | f | ___, ver que después de f sigue g y marcar «g» minúscula.",
-        "right": "Hallar la letra g y luego revisar la tercera columna (C, E, ___) para ver que siempre va en mayúscula: G.",
-        "why": "Cada fila sigue el patrón Mayúscula–minúscula–Mayúscula. Responder «g» acierta el alfabeto pero falla en la forma visual."
+        "wrong": "En c | F | i, d | G | j, e | H | ___, hallar la letra k y escribir «K» porque la casilla anterior, H, es mayúscula.",
+        "right": "Hallar la letra k y revisar la tercera columna (i, j, ___). Siempre va en minúscula: k.",
+        "why": "Mira la forma en las filas completas: minúscula, mayúscula, minúscula. En la tercera fila, e y H ya siguen ese patrón, así que falta una minúscula."
       },
       "example": {
         "prompt": "Continúa el patrón. Cada línea es una fila.\n\nb | D | f\nd | F | h\nf | H | ___",
@@ -924,7 +928,7 @@
     {
       "id": "pertenencia",
       "title": "Cumplir una condición y cumplir varias",
-      "intuition": "Es como filtrar productos en una tienda en línea: si activas «inalámbricos» y «negros» pero desactivas «con cable», el artículo debe cumplir todos los «sí» y quedar fuera de cada «no».",
+      "intuition": "Buscas una sudadera azul, con cierre y sin capucha. Debe estar en el grupo de las azules y en el de las que tienen cierre. Además, debe quedar fuera del grupo de las que tienen capucha.",
       "points": [
         "Antes de ver los sectores, marca «sí» o «no» para cada conjunto (A, B y C) según las características del objeto.",
         "Busca la zona donde se cruzan todos los conjuntos marcados con «sí».",
@@ -934,7 +938,7 @@
       "contrast": {
         "wrong": "Meter un termo de metal (A), de 600 mL (B) y blanco (no C) en el centro de los tres conjuntos porque cumple varias características.",
         "right": "Colocarlo en A y B fuera de C (sector 2), porque el centro exige cumplir también C.",
-        "why": "El centro de tres círculos solo guarda lo que tiene tres «sí». Si falla una sola condición, queda fuera de ese círculo y del centro."
+        "why": "Responde las tres preguntas del termo: ¿metal? Sí. ¿Más de 500 mL? Sí. ¿Verde? No. El centro pide tres «sí» y aquí solo hay dos."
       },
       "example": {
         "prompt": "Sectores del diagrama. 1 solo A · 2 A y B sin C · 3 solo B · 4 A y C sin B · 5 A, B y C · 6 B y C sin A · 7 solo C.\nA reúne termos de metal. B reúne termos de más de 500 mL. C reúne termos de color verde. Un termo es de metal, mide 600 mL y es blanco.",
@@ -982,7 +986,7 @@
         ],
         "answer": 3,
         "explanation": "Evaluamos A, B y C: es de metal (A: sí), no tiene letras (B: no) y es redondo (C: sí). En la lista de sectores, «A y C sin B» es el sector 4. El sector 1 dejaría fuera que es redondo.",
-        "hint": "Checa primero qué letra tiene «no» (sin letras = sin B) y busca en la lista el sector que excluye a B.",
+        "hint": "Descarta los sectores que incluyen B. Entre los que quedan, busca el que cumpla las otras dos características del llavero.",
         "difficulty": "base"
       }
     },
@@ -991,15 +995,15 @@
       "title": "Solamente A y B frente a A y B con o sin C",
       "intuition": "En tu escuela, «los que juegan futbol y básquet» incluye a quien además nada; en cambio, «solamente futbol y básquet» deja fuera a quien practica un tercer deporte.",
       "points": [
-        "Busca palabras candado como «solamente», «únicamente» o «pero no»: esas excluyen el centro de los tres conjuntos.",
+        "Anota qué conjuntos exige la pregunta y cuáles excluye. «Únicamente A y B» y «A y B, pero no C» dejan fuera el centro, porque allí también se cumple C.",
         "Cuando diga «con o sin C» o «C es opcional», suma la zona de dos conjuntos más el centro de los tres.",
         "Cada elemento vive en una sola zona del diagrama, así que suma únicamente las zonas permitidas sin contar ninguna dos veces."
       ],
-      "quickTest": "Pregúntate: «¿El centro de los tres círculos entra o se queda fuera?» Esa palabra decide si sumas o no.",
+      "quickTest": "Imagina un objeto que pertenece a A, B y C. ¿Cumple lo que pide la pregunta? Si lo cumple, incluye el centro. Si no, déjalo fuera.",
       "contrast": {
         "wrong": "Sumar 8 + 3 = 11 cuando preguntan cuántas entradas cumplen «únicamente A y B».",
         "right": "Contar solo las 8 que están en A y B sin C, y sumar 8 + 3 = 11 únicamente cuando C es opcional.",
-        "why": "Las 3 entradas del centro también pertenecen a C, así que rompen la palabra «únicamente». Solo entran cuando C no importa."
+        "why": "Toma una de las 3 entradas del centro: tiene descuento, así que también está en C y no cumple «únicamente A y B». Solo cuenta cuando C es opcional."
       },
       "example": {
         "prompt": "A = entradas de la mañana. B = entradas reservadas por internet. C = entradas con descuento. Hay 8 entradas de A y B fuera de C y 3 en la intersección de los tres conjuntos.",
@@ -1047,7 +1051,7 @@
         ],
         "answer": 1,
         "explanation": "«Grandes y frágiles, pero no numerados» significa A y B sin C, que es exactamente el sector 2 (7 paquetes). El 16 es la trampa de sumar el sector 5, que sí incluye paquetes numerados (C).",
-        "hint": "La frase «pero no numerados» te dice que dejes fuera al sector 5 y tomes solo el sector 2.",
+        "hint": "Identifica qué conjunto representa los paquetes numerados. ¿Debes incluir o excluir los paquetes que también pertenecen a ese conjunto?",
         "difficulty": "base"
       }
     }
@@ -1056,7 +1060,7 @@
     {
       "id": "flecha",
       "title": "Aplicar una regla e invertirla",
-      "intuition": "«Si llueve, la calle se moja» no significa que cada calle mojada sea por lluvia: alguien pudo lavarla con manguera. Pero si la calle está seca, es 100% seguro que no llovió.",
+      "intuition": "Supón que siempre que llueve, la calle está mojada. Si ahora está mojada, pudo llover o alguien pudo lavarla con una manguera. Si ahora está seca, puedes concluir que en este momento no llueve.",
       "points": [
         "Escribe «si A, entonces B» como una flecha de un solo sentido: A → B.",
         "Tienes dos movimientos seguros: si pasa A, concluyes B; si NO pasa B, concluyes que NO pasó A.",
@@ -1066,7 +1070,7 @@
       "contrast": {
         "wrong": "Ver la luz roja encendida y concluir que seguro hay humo porque «si hay humo, se enciende la luz».",
         "right": "Revisar si otra causa también prende la luz (el botón de prueba) y concluir que la luz sola no confirma el humo.",
-        "why": "Una misma señal puede tener dos causas. La regla garantiza qué pasa si hay humo, pero no impide que el botón prenda la misma luz."
+        "why": "Imagina que alguien pulsa el botón de prueba y no hay humo. La luz se enciende y ninguna regla se rompe. Ese caso muestra que la luz sola no confirma el humo."
       },
       "example": {
         "prompt": "Si la alarma detecta humo, enciende la luz roja. La luz roja también se enciende al pulsar el botón de prueba.",
@@ -1131,7 +1135,7 @@
       "contrast": {
         "wrong": "Concluir que el equipo ya puede usar el salón solo porque tiene una reserva.",
         "right": "Notar que la reserva es obligatoria, pero en algunos horarios también piden autorización, así que sola no garantiza el uso.",
-        "why": "Un requisito bloquea la acción cuando falta, pero no alcanza por sí solo cuando hay más requisitos posibles."
+        "why": "Imagina que el equipo tiene reserva, pero su horario pide autorización y no la tiene. Cumple un requisito y aun así no puede usar el salón."
       },
       "example": {
         "prompt": "El equipo puede usar el salón solamente si hay una reserva. En algunos horarios también se necesita autorización.",
@@ -1185,18 +1189,19 @@
     },
     {
       "id": "grupos",
-      "title": "Todos, algunos y ningún",
+      "title": "Todos, algunos y ninguno",
       "intuition": "Si todos los perros son mamíferos y algunos animales del parque son perros, sabes seguro que al menos un animal del parque es mamífero, aunque en el parque también haya palomas.",
       "points": [
-        "Imagina «todos los A son B» como un círculo A dentro de B, «ningún A es B» como círculos separados y «algunos» como al menos un caso confirmado.",
+        "Imagina «todos los A son B» como un círculo A dentro de B, y «ningún A es B» como dos círculos separados.",
+        "Lee «algunos» como «al menos uno». No sabes nada seguro sobre los demás.",
         "Aplica las reglas de «todos» o «ningún» solo al grupo exacto que confirman los datos.",
-        "Para descartar una opción, intenta construir un caso que respete las pistas y contradiga esa opción: si existe, no es segura."
+        "Para descartar una opción, busca un caso que respete las pistas y contradiga esa opción. Si existe, la opción no es segura."
       ],
       "quickTest": "Si una opción salta de «algunos» a «todos» o «ninguno» sin que los datos cubran al grupo entero, descártala.",
       "contrast": {
-        "wrong": "De «ninguna caja abierta está lista» y «algunas cajas del estante están abiertas», concluir que «ninguna caja del estante está lista».",
-        "right": "Concluir solo que «algunas cajas del estante no están listas», porque las cajas cerradas del estante sí podrían estar listas.",
-        "why": "«Algunas» solo garantiza al menos una caja abierta, no todas las del estante. Lo que ocurra con el resto del estante queda sin confirmar."
+        "wrong": "De «ninguna planta de plástico necesita agua» y «algunas plantas del salón son de plástico», concluir que «ninguna planta del salón necesita agua».",
+        "right": "Concluir solo que «algunas plantas del salón no necesitan agua».",
+        "why": "Imagina cinco plantas en el salón: dos de plástico y tres naturales. Las dos pistas se cumplen, pero las tres naturales sí necesitan agua."
       },
       "example": {
         "prompt": "Todos los libros de la colección Azul tienen etiqueta. Algunos libros de la mesa pertenecen a esa colección.",
@@ -1253,17 +1258,17 @@
     {
       "id": "requisitos",
       "title": "Requisitos obligatorios y ventajas opcionales",
-      "intuition": "Si necesitas un cargador USB-C por menos de $300, uno con entrada distinta a $100 no te sirve por muy barato que esté: romper un requisito obligatorio te saca de inmediato.",
+      "intuition": "Necesitas un cargador USB-C por menos de $400. Uno de $100 con otra entrada no te sirve, aunque sea barato. Una opción que rompe un requisito obligatorio queda fuera de inmediato.",
       "points": [
-        "Anota cada condición obligatoria y tacha cualquier opción que falle aunque sea una, sin dejarte convencer por extras o precios bajos.",
-        "Interpreta con precisión los límites incluidos: «al menos 14», «$60 o menos» y «hasta $250» sí aceptan el número exacto.",
-        "Interpreta con precisión los límites estrictos: «antes de las 14:00» y «menos de $300» NO aceptan la igualdad exacta."
+        "Anota cada condición obligatoria. Tacha cualquier opción que falle en una, aunque tenga extras o un precio bajo.",
+        "Estos límites aceptan el número exacto: «al menos 10», «$80 o menos» y «hasta 25 kg».",
+        "Estos límites NO aceptan el número exacto: «antes de las 9:00», «después de las 16:00» y «menos de 5 km»."
       ],
-      "quickTest": "Cuando un dato caiga justo en el límite, pregúntate si «exactamente igual» cuenta: con «al menos / hasta» sí; con «antes / menos de» no.",
+      "quickTest": "Cuando un dato caiga justo en el límite, pregúntate si «exactamente igual» cuenta. Con «al menos» y «hasta», sí. Con «antes de» y «menos de», no.",
       "contrast": {
-        "wrong": "Elegir «Color a las 14:00 por $45» porque es más barata y cumple justo las 14:00.",
-        "right": "Descartarla porque «antes de las 14:00» excluye las 14:00 exactas, y elegir «Color a las 13:50 por $60».",
-        "why": "«$60 o menos» sí permite pagar $60, mientras que «antes de las 14:00» exige terminar al menos un minuto antes. Ahorrar $15 no compensa llegar tarde."
+        "wrong": "Buscas una función que empiece después de las 16:00 y cueste $80 o menos. Elegir la de las 16:00 por $50 porque es más barata.",
+        "right": "Descartarla y elegir la de las 16:20 por $80.",
+        "why": "Compara cada dato con su límite. Las 16:00 no son después de las 16:00, así que falla. 16:20 sí es después, y $80 cumple «$80 o menos»."
       },
       "example": {
         "prompt": "Un equipo busca una cancha con techo para al menos 14 personas. Puede pagar hasta $250. La cancha Sol es abierta, admite 20 personas y cuesta $150. La cancha Luna es techada, admite 14 y cuesta $250.",
@@ -1298,7 +1303,7 @@
         ],
         "answer": 2,
         "explanation": "Revisamos los tres requisitos: «antes de las 14:00» descarta 14:00 exactas; «a color» descarta blanco y negro; «$60 o menos» descarta $65 pero sí acepta $60. La única que pasa los tres filtros es Color a las 13:50 por $60.",
-        "hint": "Ojo con los dos límites exactos: «antes de las 14:00» NO acepta 14:00, pero «$60 o menos» SÍ acepta $60.",
+        "hint": "Revisa los dos límites. ¿«Antes de las 14:00» acepta las 14:00 exactas? ¿«$60 o menos» acepta $60?",
         "difficulty": "base"
       },
       "followUp": {
@@ -1318,17 +1323,17 @@
     {
       "id": "evidencia",
       "title": "Explicación con apoyo y explicación posible",
-      "intuition": "Si tu internet falla en tu compu pero al cambiar solo el cable funciona perfecto, la evidencia señala al cable, no a una falla general imaginable pero sin pruebas.",
+      "intuition": "Tu control no enciende la tele. Le cambias solo las pilas y funciona. Lo único distinto fueron las pilas, así que la evidencia apunta a ellas y no a una falla de la tele.",
       "points": [
         "Compara el caso donde aparece el problema con el caso donde desaparece.",
         "Identifica qué único elemento cambió entre las dos situaciones.",
-        "Elige la explicación conectada con ese cambio y descarta causas posibles que no explican por qué el problema dejó de ocurrir."
+        "Elige la explicación conectada con ese cambio. Descarta las causas que no explican por qué el problema dejó de ocurrir."
       ],
       "quickTest": "Pregúntate: «¿Qué fue lo único que cambió entre el intento que falló y el intento que funcionó?» Ahí apunta la evidencia.",
       "contrast": {
-        "wrong": "Elegir «la bisagra estaba rota» porque en la vida real eso también puede hacer que una puerta roce.",
-        "right": "Elegir «el tapete impedía que abriera bien», porque al quitar solo el tapete la puerta abrió normal.",
-        "why": "Que una causa sea imaginable no le da pruebas. Si la bisagra siguiera rota, la puerta habría seguido rozando después de quitar el tapete."
+        "wrong": "Una pluma no escribe en un vidrio y sí escribe en una libreta. Elegir «la pluma no tiene tinta» porque eso también impide escribir.",
+        "right": "Elegir «la superficie del vidrio impide que la pluma escriba», porque solo cambió la superficie.",
+        "why": "Prueba la otra causa: sin tinta, la pluma tampoco escribiría en la libreta. Como sí escribió, los datos contradicen esa explicación."
       },
       "example": {
         "prompt": "El sonido de una bocina se corta al mover su cable. Con la misma bocina y un segundo cable, no se corta.",
@@ -1375,25 +1380,25 @@
           "La puerta pesa demasiado"
         ],
         "answer": 2,
-        "explanation": "Lo único que cambió entre trabarse y cerrar bien fue retraer el pestillo. Las demás causas (suelo, temperatura o peso) no cambiaron entre ambos intentos, así que no tienen apoyo en los datos.",
-        "hint": "Descarta todo lo que no cambió entre el intento fallido y el exitoso.",
+        "explanation": "La puerta se trabó con el pestillo salido y cerró bien al retraerlo. Ese cambio apoya la explicación del pestillo. El texto no menciona cambios en el suelo, la temperatura o el peso.",
+        "hint": "Compara el intento fallido con el exitoso. ¿Qué cambió entre los dos?",
         "difficulty": "base"
       }
     },
     {
       "id": "comparacion",
       "title": "Total y cantidad por unidad",
-      "intuition": "Si 2 amigos se reparten 6 rebanadas de pizza y en otra mesa 6 amigos se reparten 12, la segunda mesa comió más en total, pero en la primera le tocaron 3 a cada quien y en la segunda solo 2.",
+      "intuition": "En una mesa, 2 amigos se reparten 6 rebanadas de pizza. En otra, 6 amigos se reparten 12. La segunda mesa comió más en total, pero en la primera tocaron 3 por persona y en la segunda solo 2.",
       "points": [
-        "Lee el final de la pregunta para saber si pide comparar el total o el promedio «por persona».",
-        "Si pide «por persona» (o «por unidad»), divide el total de cada grupo entre su número de integrantes antes de comparar.",
+        "Lee el final de la pregunta para saber si pide comparar el total o la cantidad «por persona» (o por minuto, por pieza).",
+        "Si pide «por persona», divide el total de cada grupo entre su número de integrantes. Si pide «por minuto», divide entre los minutos.",
         "Compara únicamente los resultados ya divididos: un total grande repartido entre muchas personas puede dar un promedio más chico."
       ],
       "quickTest": "Si ves las palabras «por persona» o «por unidad», nunca elijas el total más grande sin dividir primero.",
       "contrast": {
-        "wrong": "Elegir el equipo D (25 kg con 5 personas) porque juntó más kilogramos totales que B (18 kg con 3 personas).",
-        "right": "Dividir cada equipo entre sus personas (B: 18 ÷ 3 = 6 kg; D: 25 ÷ 5 = 5 kg) y elegir B.",
-        "why": "Un equipo más numeroso puede juntar más en total y rendir menos por integrante. Dividir pone a todos en la misma unidad."
+        "wrong": "Ana leyó 80 páginas en 4 horas y Beto leyó 60 páginas en 2 horas. Decir que Ana leyó más páginas por hora porque 80 es mayor que 60.",
+        "right": "Dividir las páginas entre las horas (Ana: 80 ÷ 4 = 20; Beto: 60 ÷ 2 = 30) y elegir a Beto.",
+        "why": "Comprueba con el mismo tiempo. A 30 páginas por hora, Beto leería 120 en 4 horas. Ana leyó 80 en ese tiempo."
       },
       "example": {
         "prompt": "Una mesa de 3 personas armó 12 figuras. Otra mesa de 5 personas armó 15 figuras.",

@@ -67,7 +67,7 @@
           "Fresh bread filled the basket."
         ],
         "answer": 1,
-        "explanation": "Fresh va después de smells y describe al sujeto de la oración, the soup.",
+        "explanation": "«Smells» funciona como verbo de enlace. Conecta «the soup» con el adjetivo «fresh», que describe cómo huele la sopa.",
         "hint": "Ubica un adjetivo después de un verbo que describa un estado o una impresión.",
         "difficulty": "exam"
       },
@@ -119,7 +119,7 @@
           "you close"
         ],
         "answer": 1,
-        "explanation": "Después de Would you mind se usa la forma en -ing. La petición completa es «Would you mind closing the window?»",
+        "explanation": "Con «Could you» usarías «close» en forma base. Después de «Would you mind» necesitas la forma en «-ing». La petición queda «Would you mind closing the window?».",
         "hint": "Busca la forma verbal que sigue a mind en esta petición.",
         "difficulty": "exam"
       },
@@ -132,7 +132,7 @@
           "Who did the award receive it?"
         ],
         "answer": 1,
-        "explanation": "Who ocupa el lugar del sujeto. Le siguen el verbo en pasado received y el objeto the award.",
+        "explanation": "Sustituye el nombre de quien recibió el premio por «Who». Como «Who» ya es el sujeto, conserva «received» en pasado sin agregar «did».",
         "hint": "La palabra who reemplaza al sujeto que realizó la acción.",
         "difficulty": "exam"
       }
@@ -260,12 +260,12 @@
           "was replaced"
         ],
         "answer": 2,
-        "explanation": "Lamps recibe la acción. Se usa were con el sujeto plural y replaced como participio.",
+        "explanation": "La reparación terminó ayer («yesterday»). Las lámparas reciben la acción y «lamps» es plural. Por eso necesitas «were replaced» en pasado. «Are replaced» está en presente.",
         "hint": "Usa voz pasiva en pasado. El sujeto lamps es plural.",
         "difficulty": "exam"
       },
       {
-        "prompt": "Complete the sentence with the past perfect. “When Nora reached the station at nine, the train ____ ten minutes earlier.”",
+        "prompt": "Complete the sentence to show which action happened first. “When Nora reached the station at nine, the train ____ ten minutes earlier.”",
         "options": [
           "has left",
           "will leave",
@@ -349,7 +349,7 @@
           "more good"
         ],
         "answer": 1,
-        "explanation": "Of all the times indica un grupo completo. El superlativo irregular de good es best.",
+        "explanation": "«Of all the times» pide elegir un tiempo entre todos los registrados. Usa el superlativo irregular de «good» con el artículo «the», es decir, «the best».",
         "hint": "Distingue entre comparar dos tiempos y escoger el principal de todo el grupo.",
         "difficulty": "exam"
       },
@@ -414,7 +414,7 @@
           "clear / careful"
         ],
         "answer": 0,
-        "explanation": "Clear es un adjetivo que describe la grabación con sounded. Carefully es un adverbio que indica cómo trabajó el equipo.",
+        "explanation": "«Sounded» funciona como verbo de enlace. El adjetivo «clear» describe la grabación. «Worked» expresa una acción y el adverbio «carefully» indica cómo trabajó el equipo.",
         "hint": "Después de sounded, describe el sonido de la grabación. Después de worked, describe cómo trabajó el equipo.",
         "difficulty": "exam"
       }
@@ -542,7 +542,7 @@
           "a few more"
         ],
         "answer": 3,
-        "explanation": "A few more expresa una pequeña cantidad adicional con un sustantivo plural contable. A little more se usa con sustancias como flour.",
+        "explanation": "Puedes contar los huevos, así que «a few more eggs» indica unos cuantos más. «A little more» sirve para una cantidad de harina. «Much more of» y «any more of» no pueden ir directamente antes de «eggs» en esta oración.",
         "hint": "Eggs es un sustantivo plural que se puede contar.",
         "difficulty": "exam"
       },
@@ -578,7 +578,7 @@
         ],
         "answer": 1,
         "explanation": "La segunda oración dice «It was beside the side entrance». La ranura estaba junto a la entrada lateral.",
-        "hint": "Busca la primera aparición de return slot.",
+        "hint": "Busca «return slot». Luego identifica a qué se refiere «It» en la oración siguiente.",
         "difficulty": "base"
       },
       {
@@ -694,8 +694,8 @@
           "To stop visitors from returning umbrellas"
         ],
         "answer": 1,
-        "explanation": "Las sombrillas seguían mojadas en el contenedor. El nuevo soporte permite dejar abiertas las sombrillas devueltas para que se sequen.",
-        "hint": "Relaciona el problema de las sombrillas mojadas con el uso de un drying rack.",
+        "explanation": "Varios paraguas se quedaron mojados en el contenedor toda la noche. El nuevo soporte («drying rack») ofrece un lugar para que los paraguas se sequen al devolverlos.",
+        "hint": "Relaciona el problema de los paraguas mojados con el uso de un «drying rack».",
         "difficulty": "exam"
       }
     ]
@@ -796,7 +796,7 @@
           "From proud to jealous."
         ],
         "answer": 2,
-        "explanation": "La narradora teme que el público se ría. Al final respira y logra hablar. El tono cambia de inquietud a alivio.",
+        "explanation": "Quien narra teme que el público se ría. Al final respira y logra hablar. El tono cambia de inquietud a alivio.",
         "hint": "Compara lo que imagina al inicio con lo que logra al final.",
         "difficulty": "challenge"
       },
@@ -835,7 +835,7 @@
           "From amused to worried"
         ],
         "answer": 2,
-        "explanation": "La espera y el temblor muestran nervios al inicio. La noticia de la aceptación hace que la narradora corra a compartirla con su hermana.",
+        "explanation": "La espera y el temblor de manos muestran nervios al inicio. Al leer «ACCEPTED», quien narra corre a compartir la noticia con su hermana. Esa reacción muestra entusiasmo.",
         "hint": "Compara las manos temblorosas con la reacción después de leer la carta.",
         "difficulty": "exam"
       }
@@ -964,7 +964,7 @@
           "Sentence 3"
         ],
         "answer": 0,
-        "explanation": "Las primeras tres oraciones describen el lugar y su preparación. La cuarta cambia de tema a un partido de fútbol.",
+        "explanation": "La noticia del partido de futbol cambia de tema. Los cojines, la lámpara y los libros sí explican cómo prepararon el rincón de lectura.",
         "hint": "Identifica la oración que no explica cómo prepararon el rincón de lectura.",
         "difficulty": "exam"
       },

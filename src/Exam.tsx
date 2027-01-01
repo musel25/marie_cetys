@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { areas, areaOrder, byArea, lessonById } from "./content";
 import { questions, studyDay } from "./study";
-import { AreaTag, Icon, PageHeading, lessonHref } from "./ui";
+import { AreaTag, Icon, PageHeading, lessonHref, useFocusMode } from "./ui";
 import { QuestionVisual, questionText } from "./QuestionCard";
 import { MathText } from "./MathText";
 import type { Area, Attempt, Question, StudyState } from "./types";
@@ -54,6 +54,8 @@ export function Exam({ state, onAttempts }: { state: StudyState; onAttempts: (it
   const [showConfirm, setShowConfirm] = useState(false);
   const [filter, setFilter] = useState(true);
 
+  useFocusMode(!!run && !run.finished);
+
   function update(value: ExamRun | null) {
     setRun(value);
     try { sessionStorage.setItem(examKey, JSON.stringify(value)); } catch { /* browser storage may be unavailable */ }
@@ -101,7 +103,8 @@ export function Exam({ state, onAttempts }: { state: StudyState; onAttempts: (it
       const available = byArea[area].reduce((sum, lesson) => sum + lesson.exercises.length, 0);
       return <section className="panel exam-area" key={area}>
         <AreaTag area={area} /><h2>{info.count} preguntas</h2>
-        <p><Icon name="clock" size={17}/> {info.time} minutos en la sección completa</p>
+        <p><Icon name="clock" size={17}/> {info.time} minutos en total</p>
+        <p>La serie corta tiene 10 preguntas y {Math.ceil(10 * info.time / info.count)} minutos.</p>
         <div className="row">
           <button className="button primary" disabled={available < info.count} onClick={() => start(area, "full")}>Sección completa</button>
           <button className="button secondary" disabled={available < 10} onClick={() => start(area, "short")}>Serie de 10</button>
