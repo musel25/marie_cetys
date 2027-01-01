@@ -1,0 +1,186 @@
+{
+  "en-sentence-order": {
+    "bank": [
+      "orden-auxiliar",
+      "orden-auxiliar",
+      "preguntas-directas",
+      "instrucciones-peticiones",
+      "instrucciones-peticiones",
+      "preguntas-directas",
+      "orden-auxiliar",
+      "preguntas-directas",
+      "instrucciones-peticiones",
+      "orden-auxiliar"
+    ],
+    "mini": [
+      [
+        "orden-auxiliar",
+        "orden-auxiliar",
+        "preguntas-directas",
+        "preguntas-directas",
+        "instrucciones-peticiones"
+      ]
+    ]
+  },
+  "en-verb-forms": {
+    "bank": [
+      "tiempos-y-aspecto",
+      "tiempos-y-aspecto",
+      "tiempos-y-aspecto",
+      "activa-pasiva",
+      "tiempos-y-aspecto",
+      "activa-pasiva",
+      "condicion-pasada",
+      "tiempos-y-aspecto",
+      "activa-pasiva",
+      "condicion-pasada"
+    ],
+    "mini": [
+      [
+        "tiempos-y-aspecto",
+        "tiempos-y-aspecto",
+        "activa-pasiva",
+        "activa-pasiva",
+        "condicion-pasada"
+      ]
+    ]
+  },
+  "en-word-forms": {
+    "bank": [
+      "plural-posesivo",
+      "plural-posesivo",
+      "orden-y-comparacion",
+      "orden-y-comparacion",
+      "orden-y-comparacion",
+      "sensaciones-y-modo",
+      "sensaciones-y-modo",
+      "plural-posesivo",
+      "sensaciones-y-modo",
+      "sensaciones-y-modo"
+    ],
+    "mini": [
+      [
+        "plural-posesivo",
+        "plural-posesivo",
+        "orden-y-comparacion",
+        "orden-y-comparacion",
+        "sensaciones-y-modo"
+      ]
+    ]
+  },
+  "en-function-words": {
+    "bank": [
+      "tiempo-y-lugar",
+      "cantidad-y-enlace",
+      "personales-y-posesivos",
+      "cantidad-y-enlace",
+      "tiempo-y-lugar",
+      "personales-y-posesivos",
+      "cantidad-y-enlace",
+      "tiempo-y-lugar",
+      "cantidad-y-enlace",
+      "cantidad-y-enlace"
+    ],
+    "mini": [
+      [
+        "tiempo-y-lugar",
+        "personales-y-posesivos",
+        "personales-y-posesivos",
+        "cantidad-y-enlace",
+        "cantidad-y-enlace"
+      ]
+    ]
+  },
+  "en-reading-evidence": {
+    "bank": [
+      "detalle-y-secuencia",
+      "detalle-y-secuencia",
+      "hechos-opiniones-y-enfoque",
+      "causa-e-inferencia",
+      "hechos-opiniones-y-enfoque",
+      "causa-e-inferencia",
+      "causa-e-inferencia",
+      "hechos-opiniones-y-enfoque",
+      "detalle-y-secuencia",
+      "causa-e-inferencia"
+    ],
+    "mini": [
+      [
+        "detalle-y-secuencia",
+        "detalle-y-secuencia",
+        "causa-e-inferencia",
+        "hechos-opiniones-y-enfoque",
+        "hechos-opiniones-y-enfoque"
+      ]
+    ]
+  },
+  "en-reading-literary": {
+    "bank": [
+      "narrador-y-ambiente",
+      "narrador-y-ambiente",
+      "conflicto-y-tono",
+      "proposito-y-recursos",
+      "proposito-y-recursos",
+      "proposito-y-recursos",
+      "conflicto-y-tono",
+      "proposito-y-recursos",
+      "narrador-y-ambiente",
+      "conflicto-y-tono"
+    ],
+    "mini": [
+      [
+        "narrador-y-ambiente",
+        "conflicto-y-tono",
+        "proposito-y-recursos",
+        "conflicto-y-tono",
+        "proposito-y-recursos"
+      ]
+    ]
+  },
+  "en-writing-organization": {
+    "bank": [
+      "apertura-y-cierre",
+      "contraste-y-resultado",
+      "secuencia-y-referencias",
+      "apertura-y-cierre",
+      "apertura-y-cierre",
+      "contraste-y-resultado",
+      "apertura-y-cierre",
+      "secuencia-y-referencias",
+      "apertura-y-cierre",
+      "apertura-y-cierre"
+    ],
+    "mini": [
+      [
+        "apertura-y-cierre",
+        "contraste-y-resultado",
+        "secuencia-y-referencias",
+        "apertura-y-cierre",
+        "apertura-y-cierre"
+      ]
+    ]
+  },
+  "en-writing-editing": {
+    "bank": [
+      "puntuacion-clausulas",
+      "precision-y-concision",
+      "precision-y-concision",
+      "puntuacion-clausulas",
+      "precision-y-concision",
+      "enlace-de-oraciones",
+      "enlace-de-oraciones",
+      "puntuacion-clausulas",
+      "precision-y-concision",
+      "precision-y-concision"
+    ],
+    "mini": [
+      [
+        "puntuacion-clausulas",
+        "puntuacion-clausulas",
+        "precision-y-concision",
+        "precision-y-concision",
+        "enlace-de-oraciones"
+      ]
+    ]
+  }
+}

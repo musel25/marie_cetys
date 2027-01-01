@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { areaOrder, areas, byArea, curriculum, expectedMiniFormCount, lessonById, miniQuestionCount } from "../src/content";
+import { ruleOfQuestionId } from "../src/content/bank";
 import { guidedSections } from "../src/content/guides";
 import { miniFormCount, miniQuestions } from "../src/content/mini";
 import { questions } from "../src/study";
@@ -103,5 +104,14 @@ test("appending a bank question does not change a saved mini-exam form", () => {
     assert.deepEqual(miniQuestions(lesson.id, 1), savedForm);
   } finally {
     lesson.exercises.pop();
+  }
+});
+
+test("every bank and mini-exam question points to a section of its lesson", () => {
+  for (const lesson of curriculum) {
+    const sections = new Set(guidedSections(lesson).map(section => section.id));
+    const ids = [...questions(lesson), ...Array.from({ length: miniFormCount(lesson.id) }, (_, form) => miniQuestions(lesson.id, form)).flat()].map(item => item.id);
+    for (const id of ids) assert.ok(sections.has(ruleOfQuestionId(id) ?? ""), `${id} -> ${ruleOfQuestionId(id)}`);
+    for (const section of sections) assert.ok(questions(lesson).some(item => ruleOfQuestionId(item.id) === section), `${lesson.id}:${section} has no practice`);
   }
 });

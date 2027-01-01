@@ -210,7 +210,7 @@
           "porqué / por qué"
         ],
         "answer": 2,
-        "explanation": "La primera oración indica un rasgo de la prueba. Se distingue por algo. La segunda explica la causa de la elección y usa porque.",
+        "explanation": "«Distinguirse» pide la preposición «por» («se distingue por eso») y «que» introduce la idea siguiente: se escribe «por que», separado. En la segunda oración se da la causa («ya que el dibujo le ayudaba») y se usa «porque», junto.",
         "hint": "Prueba «se distingue por eso» en la primera oración y «ya que» en la segunda.",
         "difficulty": "exam"
       },
@@ -681,7 +681,7 @@
           "Dejó de contar la cantidad de bolsas nuevas."
         ],
         "answer": 2,
-        "explanation": "La última oración dice dónde permanecerá la caja.",
+        "explanation": "La última oración dice qué decidió el comité: «mantener la caja cerca de la entrada». El texto no menciona cobros ni un traslado, y el comité sí contó las bolsas nuevas.",
         "hint": "Busca la decisión que aparece al final.",
         "difficulty": "base"
       },
@@ -822,7 +822,7 @@
           "El pan llega seco."
         ],
         "answer": 2,
-        "explanation": "La falta del puente impide que Mar siga por el camino previsto.",
+        "explanation": "Sin el puente, Mar no puede seguir por el camino previsto: ese obstáculo crea el conflicto. Salir con el pan es el inicio, ver otro puente es parte del desarrollo y llegar con el pan seco es el desenlace.",
         "hint": "Busca el hecho que dificulta que Mar logre su objetivo.",
         "difficulty": "base"
       },
@@ -835,7 +835,7 @@
           "Hipérbole."
         ],
         "answer": 1,
-        "explanation": "La frase identifica la cometa con un pez de papel por la semejanza de su forma o su movimiento.",
+        "explanation": "La frase dice que la cometa «era» un pez de papel, sin usar «como». Identificar una cosa con otra es una metáfora; «era como un pez» sería un símil.",
         "hint": "Observa cómo se relacionan la cometa y el pez.",
         "difficulty": "base"
       },
@@ -848,7 +848,7 @@
           "Hipérbole."
         ],
         "answer": 0,
-        "explanation": "Saludar es una acción humana que la oración atribuye al faro.",
+        "explanation": "Saludar es una acción humana y la oración se la atribuye a un objeto, el faro. Por eso es una personificación.",
         "hint": "Pregunta quién realiza la acción humana en la frase.",
         "difficulty": "exam"
       },
@@ -976,7 +976,7 @@
           "Después de eso, es necesario limpiar toda la bicicleta."
         ],
         "answer": 0,
-        "explanation": "La primera oración presenta la restauración de la bicicleta. Los detalles siguientes explican sus pasos.",
+        "explanation": "«Para restaurar una bicicleta vieja se necesitan varios pasos» presenta el tema. Las oraciones con «Primero» y «Después» explican esos pasos.",
         "hint": "Elige una oración que dé contexto a primero y después.",
         "difficulty": "base"
       },
@@ -1020,9 +1020,9 @@
         "difficulty": "exam"
       },
       {
-        "prompt": "Elige la pareja de conectores que conserva el contraste y el resultado. «El mapa era antiguo, ____ aún marcaba el puente. ____ pudimos localizar el cruce».",
+        "prompt": "Elige la pareja de conectores que conserva el contraste y el resultado. «El mapa era antiguo, ____ aún marcaba el puente. ____, pudimos localizar el cruce».",
         "options": [
-          "y / En cambio,",
+          "y / En cambio",
           "porque / Aunque",
           "si / Mientras",
           "pero / Por eso"
@@ -1169,7 +1169,7 @@
           "Invitaron a Paula, la delegada a Mario; el entrenador y a Inés la capitana."
         ],
         "answer": 2,
-        "explanation": "El punto y coma separa dos elementos que ya contienen comas. Cada nombre queda junto a su descripción.",
+        "explanation": "Cada persona ya lleva una coma antes de su cargo («Paula, la delegada»), así que el punto y coma separa a una persona de la siguiente. Antes de la «y» final, la RAE recomienda coma y también admite punto y coma.",
         "hint": "Agrupa cada nombre con el cargo que lo describe.",
         "difficulty": "challenge"
       },

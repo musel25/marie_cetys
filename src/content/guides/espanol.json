@@ -3,17 +3,18 @@
     {
       "id": "nombres",
       "title": "Nombre común y nombre propio",
-      "intuition": "Cuando dices «fui a un museo» hablas de cualquier lugar de ese tipo, pero «Museo de Historia de Tijuana» es su nombre y apellido oficial. La mayúscula distingue esa etiqueta única del resto de las palabras cotidianas, incluidos los días y meses.",
+      "intuition": "Cuando dices «fui a un teatro», hablas de cualquier lugar de ese tipo. Cuando dices «fui al Teatro de la Ciudad», usas el nombre oficial de uno solo. La mayúscula marca ese nombre único; las palabras comunes, los días y los meses van con minúscula.",
       "points": [
-        "Si la palabra nombra una categoría general (como biblioteca, museo o jueves), escríbela con minúscula.",
-        "Si forma parte del nombre oficial de un lugar o institución, pon mayúscula inicial en cada palabra con significado propio.",
-        "Deja en minúscula las preposiciones y los artículos que van en medio del nombre oficial (de, del, la, los)."
+        "Si la palabra nombra un tipo de lugar, un día, un mes o un cargo, escríbela con minúscula: «parque», «martes», «enero», «la doctora Vega».",
+        "Si forma parte del nombre oficial de un lugar o institución, pon mayúscula inicial en cada palabra con significado propio: «Hospital General».",
+        "Deja en minúscula las preposiciones y los artículos que van en medio del nombre oficial (de, del, la, los).",
+        "En títulos de libros, cuentos o películas, solo llevan mayúscula la primera palabra y los nombres propios: «Viaje al centro de la Tierra»."
       ],
-      "quickTest": "Pregúntate si podrías cambiar la palabra por «cualquier ___» (va en minúscula) o si es el letrero exacto de la entrada (lleva mayúscula, salvo «de» o «del»).",
+      "quickTest": "Pregúntate si podrías decir «cualquier ___» (va en minúscula) o si es el letrero exacto de la entrada (lleva mayúscula, salvo «de», «del», «la» o «los» en medio).",
       "contrast": {
-        "wrong": "El Lunes fuimos al Museo De Arte.",
-        "right": "El lunes fuimos al Museo de Arte.",
-        "why": "En español los días de la semana van con minúscula, y dentro de un nombre oficial la preposición «de» nunca lleva mayúscula."
+        "wrong": "El Sábado fuimos al Parque De Los Ciervos.",
+        "right": "El sábado fuimos al Parque de los Ciervos.",
+        "why": "«Sábado» es un día, no un nombre propio: va con minúscula. En el letrero, las palabras con significado propio son «Parque» y «Ciervos»; «de» y «los» solo las unen."
       },
       "example": {
         "prompt": "En una visita a la biblioteca, decide cuándo se necesita la mayúscula.",
@@ -47,7 +48,7 @@
           "Buscamos un Museo y visitamos el Museo De Historia De Tijuana."
         ],
         "answer": 1,
-        "explanation": "En «un museo» se habla de cualquier recinto, así que va en minúscula; en cambio, «Museo de Historia de Tijuana» es el nombre oficial y solo deja en minúscula las preposiciones «de». La cuarta opción falla al poner «De» con mayúscula y «un Museo» como si fuera nombre propio.",
+        "explanation": "En «un museo» se habla de cualquier recinto, así que va en minúscula; en cambio, «Museo de Historia de Tijuana» es el nombre oficial y solo deja en minúscula las preposiciones «de». Escribir «un Museo» trata una palabra común como nombre propio, y «Museo De Historia De Tijuana» pone mayúscula a las preposiciones.",
         "hint": "Fíjate primero en la palabra después de «un»: si dice «un ___», ¿habla de uno cualquiera o de un nombre oficial?",
         "difficulty": "base"
       },
@@ -68,13 +69,14 @@
     {
       "id": "hiato",
       "title": "Hiato y diptongo",
-      "intuition": "Al pronunciar «pa-tio», la «i» y la «o» se deslizan juntas en un solo golpe de voz, mientras que en «rí-o» la voz se detiene con fuerza en la «í» y parte la palabra en dos. Cuando dos vocales se unen en una misma sílaba tienes un diptongo; cuando se separan en sílabas distintas, tienes un hiato.",
+      "intuition": "Di «lluvia» y «tía» despacio. En «llu-via», la «i» y la «a» salen en un solo golpe de voz: eso es un diptongo. En «tí-a», la voz se apoya en la «í» y parte la palabra en dos golpes: eso es un hiato.",
       "points": [
         "Separa la palabra en voz alta contando los golpes de voz para ver si las vocales juntas quedan pegadas o partidas.",
         "Una vocal abierta (a, e, o) con una cerrada débil (i, u), o dos cerradas distintas, se quedan juntas en diptongo.",
-        "Dos vocales abiertas (ca-er), dos iguales (le-er) o una cerrada fuerte o tónica (í, ú) junto a una abierta se separan en hiato; si la cerrada es la que suena fuerte, siempre lleva tilde."
+        "Dos vocales abiertas (ca-er) o dos iguales (le-er) se separan en hiato y siguen las reglas generales de la tilde.",
+        "Si la «i» o la «u» suena fuerte junto a una vocal abierta (tí-a), también hay hiato y esa «í» o «ú» siempre lleva tilde."
       ],
-      "quickTest": "Da palmadas por sílaba: si la «i» o la «u» se lleva su propia palmada fuerte (ma-íz, rí-o), es hiato y exige tilde aunque rompa las reglas generales.",
+      "quickTest": "Da una palmada por sílaba: si la «i» o la «u» se lleva su propia palmada fuerte junto a «a», «e» u «o» (tí-a, pa-ís), es hiato y exige tilde, aunque las reglas generales no la pidan.",
       "contrast": {
         "wrong": "ha-cia tiene hiato porque lleva i y a juntas.",
         "right": "ha-cia tiene diptongo; ha-cí-a tiene hiato.",
@@ -112,7 +114,7 @@
           "río tiene hiato y patio tiene diptongo."
         ],
         "answer": 3,
-        "explanation": "En «rí-o» la «í» suena fuerte y se separa de la «o» (hiato), mientras que en «pa-tio» la fuerza está en «pa-» y «tio» sale en una sola sílaba (diptongo). La primera opción invierte los dos conceptos.",
+        "explanation": "En «rí-o» la «í» suena fuerte y se separa de la «o» (hiato), mientras que en «pa-tio» la fuerza está en «pa-» y «tio» sale en una sola sílaba (diptongo). Decir que «río» tiene diptongo y «patio» hiato invierte los dos conceptos.",
         "hint": "Aplaude las sílabas de «río» y luego las de «patio»: ¿en cuál de las dos la «i» suena fuerte y lleva tilde?",
         "difficulty": "base"
       },
@@ -133,13 +135,14 @@
     {
       "id": "porques",
       "title": "Por qué, porque, porqué y por que",
-      "intuition": "Aunque suenen casi igual al hablar rápido, estas cuatro formas cumplen trabajos completamente distintos: una pregunta, otra explica la causa, otra funciona como un sustantivo («el motivo») y la última nace de verbos que ya piden «por» (como «distinguirse por»).",
+      "intuition": "Te preguntan «¿Por qué llegaste tarde?» y respondes «Porque perdí el camión». Suenan casi igual, pero una forma pregunta y la otra da la causa. También existen «el porqué», que significa «el motivo», y «por que», que aparece cuando el verbo ya pide «por».",
       "points": [
         "Usa «por qué» (separado y con tilde) para preguntar, tanto con signos como en preguntas indirectas («no sé por qué»).",
         "Usa «porque» (junto y sin tilde) cuando das la causa o razón de algo.",
-        "Usa «porqué» (junto y con tilde) cuando va como sustantivo («el porqué», «los porqués»), y «por que» (separado, sin tilde) cuando el verbo exige «por» o puedes intercalar «el/la/los/las»."
+        "Usa «porqué» (junto y con tilde) cuando es un sustantivo que significa «motivo»: «el porqué», «los porqués».",
+        "Usa «por que» (separado y sin tilde) si el verbo pide «por» («optó por que siguiera el club») o si puedes decir «por el que», «por los que»."
       ],
-      "quickTest": "Cambia la expresión en tu mente: «por qué» = pregunta; «porque» = «ya que»; «porqué» = «motivo»; «por que» = «por eso» o «por el cual».",
+      "quickTest": "Prueba cada forma: si pregunta, es «por qué»; si cabe «ya que», es «porque»; si cabe «motivo», es «porqué»; si el verbo queda incompleto sin «por» («se distingue por…», «optó por…»), es «por que».",
       "contrast": {
         "wrong": "No entiendo porque cerró el museo.",
         "right": "No entiendo por qué cerró el museo.",
@@ -195,7 +198,7 @@
           "por que / por qué"
         ],
         "answer": 2,
-        "explanation": "En el primer espacio, el artículo «el» delata al sustantivo «porqué» («el motivo del traslado»); en el segundo, se da la causa («ya que instalaron...»), así que va «porque». La segunda opción invierte justo ambas formas.",
+        "explanation": "En el primer espacio, el artículo «el» delata al sustantivo «porqué» («el motivo del traslado»); en el segundo, se da la causa («ya que instalaron...»), así que va «porque». La pareja «porque / porqué» invierte justo ambas formas.",
         "hint": "Mira el artículo «el» antes del primer espacio: si cabe «el motivo», ¿cuál de las cuatro formas es?",
         "difficulty": "base"
       },
@@ -216,17 +219,17 @@
     {
       "id": "silaba-tonica",
       "title": "Agudas, graves y esdrújulas",
-      "intuition": "Todas las palabras tienen una sílaba que pronuncias más fuerte (la sílaba tónica) que las demás; la tilde solo aparece cuando esa fuerza cae en un lugar menos esperado según la última letra. Por eso «ca-sa» no lleva tilde en la penúltima sílaba, pero «ca-fé» sí la lleva cuando la fuerza se va al final.",
+      "intuition": "Di «mesa» y «sofá»: en «me-sa» suena más fuerte la penúltima sílaba; en «so-fá», la última. Esa sílaba fuerte se llama tónica. Las dos palabras terminan en vocal, pero solo «sofá» lleva tilde: la regla combina dónde cae la fuerza y cuál es la última letra.",
       "points": [
         "Pronuncia la palabra y cuenta desde el final dónde cae el golpe fuerte: última (aguda), penúltima (grave) o antepenúltima (esdrújula).",
         "Aplica el filtro de la última letra: las agudas llevan tilde si terminan en n, s o vocal; las graves, al revés, si NO terminan en n, s ni vocal.",
-        "Si la fuerza cae en la antepenúltima sílaba (esdrújula), pon la tilde sin dudar: siempre la llevan."
+        "Si la fuerza cae en la antepenúltima sílaba (esdrújula), pon siempre la tilde. Un plural puede volverse esdrújulo: «examen» → «exámenes»."
       ],
       "quickTest": "Ubica la sílaba fuerte desde la derecha y recuerda el espejo: aguda = tilde en n/s/vocal; grave = tilde en todo lo demás; esdrújula = siempre.",
       "contrast": {
-        "wrong": "«Reloj» lleva tilde porque es aguda.",
-        "right": "«Reloj» es aguda sin tilde porque termina en j.",
-        "why": "Que una palabra sea aguda no basta para ponerle tilde: solo la lleva si acaba en n, s o vocal. Como «reloj» termina en «j», se queda sin tilde."
+        "wrong": "«Feliz» lleva tilde porque es aguda.",
+        "right": "«Feliz» es aguda sin tilde porque termina en z.",
+        "why": "Revisa las dos cosas: en «fe-liz» la fuerza cae en la última sílaba, así que es aguda; su última letra es «z», no n, s ni vocal. Por eso no lleva tilde."
       },
       "example": {
         "prompt": "Compara «café», «césped» y «brújula». Las tres palabras llevan tilde por reglas distintas.",
@@ -290,17 +293,18 @@
     {
       "id": "funciones",
       "title": "Tildes que distinguen funciones",
-      "intuition": "En español hay parejas de palabras cortas que se escriben igual pero hacen trabajos muy distintos: «tú» señala a una persona («Tú llegaste»), mientras que «tu» solo marca de quién es algo («tu mochila»). La tilde diacrítica funciona como una etiqueta rápida para que no tengas que releer la frase.",
+      "intuition": "Lee «Él trajo el mapa». El primer «él» es una persona; el segundo «el» solo acompaña a «mapa». Suenan igual, pero hacen trabajos distintos, y la tilde te avisa cuál es cuál. Esa tilde se llama diacrítica.",
       "points": [
-        "En monosílabos gemelos, pon tilde a la palabra con peso propio: «tú» y «él» (personas), «té» (bebida), «más» (cantidad), «sí» (afirmación).",
+        "Entre palabras cortas gemelas, lleva tilde la que suena fuerte: «tú», «él», «mí» (personas), «té» (bebida), «más» (cantidad), «sí» (afirmación), «sé» (saber o ser), «dé» (dar).",
+        "«Aún» lleva tilde si equivale a «todavía»; «aun» va sin tilde si equivale a «incluso».",
         "Pon tilde a «qué, quién, dónde, cuándo, cómo, cuánto» cuando preguntan o exclaman, incluso sin signos («Dime dónde está»).",
-        "Recuerda dos casos clave: «ti» nunca lleva tilde (no tiene gemelo con otro sentido), y en palabras con «-mente» la tilde se conserva solo si el adjetivo original la llevaba («rápida» → «rápidamente»)."
+        "«Ti» nunca lleva tilde. Un adverbio en «-mente» la lleva solo si la tenía el adjetivo: «fácil» → «fácilmente», «suave» → «suavemente»."
       ],
-      "quickTest": "Si dudas entre «tú/tu» o «él/el», mira si justo después viene un sustantivo («tu cuaderno», «el libro»): si acompaña a un sustantivo, va sin tilde.",
+      "quickTest": "Si dudas entre «tú/tu», «mí/mi» o «él/el», mira la palabra que sigue: si acompaña a un sustantivo («tu gorra», «mi casa», «el libro»), va sin tilde; si es una persona, lleva tilde.",
       "contrast": {
-        "wrong": "Tu dejaste el té para tí.",
-        "right": "Tú dejaste el té para ti.",
-        "why": "«Tú» sustituye a la persona que hace la acción (lleva tilde), mientras que «ti» jamás lleva tilde porque no existe otro «ti» con el que se confunda."
+        "wrong": "El me prestó mas libros.",
+        "right": "Él me prestó más libros.",
+        "why": "Cambia la primera palabra por un nombre: «Luis me prestó…» funciona, así que es la persona «él». «Más» indica cantidad; «mas» sin tilde significa «pero», y «pero libros» no tiene sentido."
       },
       "example": {
         "prompt": "Dos personas hablan de una mochila. Elige la forma según la función de cada palabra.",
@@ -321,7 +325,7 @@
               "Tu / dónde"
             ],
             "answer": 0,
-            "explanation": "«Tú» lleva tilde porque es quien realizó la acción de guardar, y «donde» va sin tilde porque solo indica el lugar sin formular ninguna pregunta. La segunda opción invierte exactamente ambas reglas."
+            "explanation": "«Tú» lleva tilde porque es quien realizó la acción de guardar, y «donde» va sin tilde porque solo indica el lugar sin formular ninguna pregunta. Escribir «Tu / dónde» invierte ambas reglas."
           }
         ]
       },
@@ -357,17 +361,18 @@
     {
       "id": "prefijo-sufijo",
       "title": "Prefijo y sufijo",
-      "intuition": "Muchas palabras largas son en realidad piezas armables: tomas una base conocida (como «leer» o «conectar») y le pegas una pieza adelante o atrás para girar su significado. Saber dónde va cada pieza y qué aporta te permite descifrar palabras nuevas en el examen sin adivinar.",
+      "intuition": "Toma la palabra «tapar». Si le pegas «des-» adelante, obtienes «destapar»: la acción contraria. Ahora toma «flor»: si le pegas «-ista» atrás, obtienes «florista», una persona. La pieza de adelante es un prefijo; la de atrás, un sufijo. Las dos cambian el significado.",
       "points": [
-        "Encuentra la palabra base o raíz que sigue viva en el centro (como «conectar» en «desconectar» o «mes-» en «mesita»).",
-        "Fíjate en la posición de la pieza añadida: si va antes de la base es un prefijo (re-, des-, in-); si va después es un sufijo (-ble, -ita, -ero).",
-        "Comprueba qué idea suma esa pieza en una frase cotidiana: «re-» repite, «des-» invierte, «-ble» indica posibilidad y «-ita» achica el tamaño."
+        "Encuentra la base o raíz que sigue viva en la palabra: «tapar» en «destapar», «cas-» en «casita».",
+        "Mira la posición de la pieza añadida: antes de la base es un prefijo (re-, des-, in-); después es un sufijo (-ble, -ito, -ero).",
+        "Comprueba qué idea suma: «re-» repite, «des-» invierte, «-ble» indica posibilidad e «-ito/-ita» indica tamaño pequeño.",
+        "Otros sufijos nombran a quien hace una actividad («jardinero», «florista») o un lugar («papelería»)."
       ],
-      "quickTest": "Tapa la palabra base con el dedo: lo que sobra a la izquierda es prefijo (pre = antes) y lo que sobra a la derecha es sufijo.",
+      "quickTest": "Tapa la base con el dedo: lo que sobra a la izquierda es prefijo (pre = antes) y lo que sobra a la derecha es sufijo.",
       "contrast": {
-        "wrong": "En «desconectar», des- es un sufijo porque cambia el verbo.",
-        "right": "En «desconectar», des- es un prefijo porque va antes de la base «conectar».",
-        "why": "Tanto prefijos como sufijos cambian el significado, así que lo que decide el nombre es la posición: «des-» está al inicio, antes de la base."
+        "wrong": "En «casita», -ita es un prefijo porque cambia el tamaño.",
+        "right": "En «casita», -ita es un sufijo porque va después de la raíz «cas-».",
+        "why": "Tapa la raíz «cas-»: lo que sobra, «-ita», queda a la derecha. Prefijos y sufijos cambian el significado; lo que decide el nombre es la posición."
       },
       "example": {
         "prompt": "Compara releer y lavable.",
@@ -401,7 +406,7 @@
           "Con la unión de dos verbos."
         ],
         "answer": 1,
-        "explanation": "La base es «conectar» y «des-» se coloca justo antes para invertir la acción, así que es un prefijo. La tercera opción confunde prefijo con sufijo, y «-ar» es solo la terminación original del verbo.",
+        "explanation": "La base es «conectar» y «des-» se coloca justo antes para invertir la acción, así que es un prefijo. Llamarlo «sufijo» confunde la posición, y «-ar» es solo la terminación original del verbo.",
         "hint": "Encuentra la palabra completa «conectar» dentro de «desconectar» y fíjate de qué lado quedó «des-».",
         "difficulty": "base"
       },
@@ -414,7 +419,7 @@
           "mesita"
         ],
         "answer": 3,
-        "explanation": "«Mesita» une la raíz «mes-» con el sufijo diminutivo «-ita» al final para indicar una mesa pequeña. «Portamesas» y «sobremesa» unen dos palabras completas (son compuestas), y «mesa grande» son dos palabras separadas.",
+        "explanation": "«Mesita» une la raíz «mes-» con el sufijo diminutivo «-ita» al final para indicar una mesa pequeña. «Portamesas» es compuesta (une «portar» y «mesas»), «sobremesa» añade «sobre-» al inicio, y «mesa grande» son dos palabras separadas.",
         "hint": "Buscas una sola palabra con una terminación pegada al final que cambie el tamaño de la mesa.",
         "difficulty": "base"
       }
@@ -422,17 +427,18 @@
     {
       "id": "sonido-escritura",
       "title": "Homófonos, homógrafos y parónimos",
-      "intuition": "En español mexicano decimos igual «tubo» y «tuvo», escribimos igual la «vela» de cumpleaños y la «vela» de un barco, y casi confundimos «actitud» con «aptitud». Para no equivocarte en el examen, basta con separar tres niveles: cómo suenan, cómo se escriben y qué significan.",
+      "intuition": "Di en voz alta «Luis tuvo sed» y «Luis cortó un tubo»: «tuvo» y «tubo» suenan igual, pero se escriben distinto. En cambio, la «vela» del pastel y la «vela» del barco se escriben igual. Para no confundirte, revisa por separado el sonido, la escritura y el significado.",
       "points": [
-        "Homófonos (mismo sonido): suenan igual, se escriben diferente y significan cosas distintas (tubo / tuvo, bello / vello).",
-        "Homógrafos (misma escritura): se escriben y suenan idénticos, pero cambian de significado según la frase (vela de cera / vela de barco).",
-        "Parónimos (parecidos): ni suenan ni se escriben exactamente igual, pero se parecen tanto que se confunden fácil (actitud / aptitud, adaptar / adoptar)."
+        "Homófonos (mismo sonido): suenan igual, se escriben diferente y significan cosas distintas («tubo / tuvo»; en México, «casar / cazar»).",
+        "Homógrafos (misma escritura): se escriben igual, pero cambian de significado según la frase (vela de cera / vela de barco).",
+        "Parónimos (parecidos): ni suenan ni se escriben exactamente igual, pero se confunden fácil («efecto / afecto», «adaptar / adoptar»).",
+        "«Porque», «por qué» y «porqué» también se confunden al oído. Decide por el significado: causa, pregunta o «el motivo»."
       ],
       "quickTest": "Desarma el nombre de la etiqueta: «fono» = sonido (suenan igual, escritura distinta); «grafo» = escritura (se escriben igual); «parónimo» = solo se parecen.",
       "contrast": {
-        "wrong": "«Actitud» y «aptitud» son homófonos porque se parecen al decirlas.",
-        "right": "«Actitud» y «aptitud» son parónimos porque suenan parecido, no igual.",
-        "why": "Los homófonos tienen exactamente el mismo sonido (como «bello» y «vello»); «actitud» (con c) y «aptitud» (con p) se pronuncian y se escriben distinto."
+        "wrong": "«Adaptar» y «adoptar» son homófonos porque se parecen al decirlas.",
+        "right": "«Adaptar» y «adoptar» son parónimos porque suenan parecido, no igual.",
+        "why": "Dilas despacio: «a-dap-tar», «a-dop-tar». Cambia una vocal, así que no suenan igual. Los homófonos, como «casar» y «cazar» en México, no se distinguen al oído."
       },
       "example": {
         "prompt": "Una nota menciona una vela y dice que alguien tuvo un accidente.",
@@ -487,16 +493,17 @@
     {
       "id": "sino-si-no",
       "title": "Sino y si no",
-      "intuition": "«Sino» y «si no» casi nunca se intercambian porque hacen dos gestos mentales opuestos: «sino» corrige algo que acabas de descartar («no rojo, sino azul»), mientras que «si no» abre una advertencia o condición («si no comes, te da hambre»).",
+      "intuition": "Compara «No es rojo, sino azul» con «Si no comes, te da hambre». En la primera descartas «rojo» y das el color correcto. En la segunda pones una condición. «Sino» junto corrige; «si no» separado condiciona.",
       "points": [
         "Usa «sino» (junto) cuando vienes de una negación («no...») y enseguida das la opción correcta que la reemplaza.",
-        "Usa «si no» (separado) cuando planteas una condición negativa de la que depende una consecuencia."
+        "Usa «si no» (separado) cuando planteas una condición negativa de la que depende una consecuencia.",
+        "Si la corrección lleva un verbo conjugado, se usa «sino que»: «No camina, sino que corre»."
       ],
       "quickTest": "Intenta meter una palabra entre «si» y «no» (como «si tú no...») o cambiarlo por «en caso de que no»: si la frase sigue teniendo sentido, va separado («si no»).",
       "contrast": {
         "wrong": "Sino estudias hoy, te vas a atrasar.",
         "right": "Si no estudias hoy, te vas a atrasar.",
-        "why": "No estás corrigiendo nada negado antes; estás poniendo una condición («en caso de que tú no estudies hoy»), así que lleva espacio."
+        "why": "Mete «tú» en medio: «Si tú no estudias hoy, te vas a atrasar» tiene sentido. Además, antes no hay ninguna idea negada que corregir. Es una condición y lleva espacio."
       },
       "example": {
         "prompt": "Completa dos mensajes sobre un taller.",
@@ -543,7 +550,7 @@
           "Sino / si no"
         ],
         "answer": 2,
-        "explanation": "Al inicio hay una condición («Si tú no encuentras el mapa...» → «Si no»), y en la segunda oración se corrige el lugar negado («No está en la mochila, sino en el cajón» → «sino»). La cuarta opción invierte exactamente ambos usos.",
+        "explanation": "Al inicio hay una condición («Si tú no encuentras el mapa...» → «Si no»), y en la segunda oración se corrige el lugar negado («No está en la mochila, sino en el cajón» → «sino»). La pareja «Sino / si no» invierte exactamente ambos usos.",
         "hint": "Fíjate en la segunda oración: empieza con «No está en...», la señal clásica de una corrección.",
         "difficulty": "base"
       }
@@ -553,17 +560,18 @@
     {
       "id": "momento-sujeto",
       "title": "Momento de la acción y persona del verbo",
-      "intuition": "Cada verbo conjugado carga dos etiquetas pegadas: cuándo pasa la acción (pasado, presente o futuro) y quién la hace (yo, tú, él/ella o varios). En los verbos irregulares como «decir», «venir» o «hacer», la raíz cambia tanto en pasado («dijo», «vinieron», «hice») que es fácil distraerse si no checas ambas etiquetas por separado.",
+      "intuition": "Mira «Anoche puse la mesa». El verbo «puse» te da dos datos: la acción ya pasó y quien la hizo fui yo. Si fueran mis primos, diría «pusieron». Cada verbo conjugado responde a cuándo pasa la acción y quién la hace; debes revisar los dos datos.",
       "points": [
-        "Busca primero la pista de tiempo en la oración («ayer», «hoy», «mañana») para fijar si el verbo va en pasado, presente o futuro.",
-        "Identifica quién realiza la acción y cuenta si es una persona (singular) o varias (plural), fijándote en si es «yo», «tú» o «él/ellos».",
-        "Revisa la raíz del verbo irregular en pasado: decir → dije/dijo/dijeron; venir → vine/vino/vinieron; hacer → hice/hizo/hicieron."
+        "Busca la pista de tiempo («ayer», «hoy», «mañana») para decidir entre pasado, presente y futuro.",
+        "Identifica quién realiza la acción: «yo», «tú», «él o ella», «nosotros» o «ellos».",
+        "Algunos verbos cambian de raíz en pasado: poner → puse/pusieron, tener → tuve/tuvieron. Con raíz en «j», no lleva «i»: decir → dijeron, traer → trajeron, conducir → conduje.",
+        "Tras «espero que» u «ojalá que» usa subjuntivo: venir → venga, caber → quepa. Para dar una orden a «tú», poner → pon."
       ],
-      "quickTest": "Tapa el resto de la oración y di en voz alta solo las dos pistas juntas («ayer + ellos», «ayer + yo»): tu oído descarta al instante el tiempo o la persona equivocados.",
+      "quickTest": "Junta las dos pistas y el verbo en voz alta: «anoche, ellos: pusieron». La forma debe responder a las dos pistas; si solo acierta en el tiempo o solo en la persona, descártala.",
       "contrast": {
-        "wrong": "Ayer los técnicos vino antes de las ocho.",
-        "right": "Ayer los técnicos vinieron antes de las ocho.",
-        "why": "«Vino» acierta el pasado («ayer»), pero es singular y no concuerda con «los técnicos» (ellos, plural)."
+        "wrong": "Anoche mis primos puso la mesa.",
+        "right": "Anoche mis primos pusieron la mesa.",
+        "why": "Cambia «mis primos» por «ellos»: «ellos puso» no concuerda. «Puso» acierta en el pasado, pero es para una sola persona."
       },
       "example": {
         "prompt": "Compara lo que contó Ana ayer con lo que contaron dos personas.",
@@ -620,14 +628,16 @@
       "title": "Participio con haber y participio con concordancia",
       "intuition": "Cuando dices «Hemos comido tacos», «comido» forma un solo bloque con «hemos» y jamás cambia a «comidos». En cambio, cuando dices «Las puertas están cerradas» o «fueron pintadas», el participio funciona como un adjetivo que describe a «las puertas», así que sí copia su género y número.",
       "points": [
-        "Si antes del participio está el verbo «haber» (he, has, ha, hemos, han, había), déjalo siempre invariable en masculino singular (-ado / -ido, como «han cerrado»).",
-        "Si el participio va con «ser» o «estar» (o describe directo a un sustantivo), hazlo concordar en género y número con ese sustantivo («fueron pintadas», «están listas»)."
+        "Con el verbo «haber» (he, has, ha, hemos, han, había), el participio no cambia: siempre termina en «-o».",
+        "Esto incluye los participios irregulares: «han cerrado», pero también «han escrito», «han resuelto», «han roto».",
+        "Con «ser», «estar» o «quedar», o junto a un sustantivo, el participio concuerda en género y número: «las luces están apagadas».",
+        "En voz pasiva, quien recibe la acción es el sujeto: «La actriz leyó los poemas» → «Los poemas fueron leídos por la actriz»."
       ],
-      "quickTest": "Mira la palabra justo antes del participio: si es una forma de «haber» (ha, han, hemos), congélalo en «-o»; si es «ser» o «estar», haz que combine con el sustantivo.",
+      "quickTest": "Mira la palabra justo antes del participio: si es una forma de «haber» (ha, han, hemos), déjalo en «-o»; si es una forma de «ser», «estar» o «quedar», haz que combine con el sustantivo.",
       "contrast": {
-        "wrong": "Las editoras han revisadas la portada.",
-        "right": "Las editoras han revisado la portada.",
-        "why": "Aunque «las editoras» sea femenino plural, el verbo auxiliar «han» congela el participio en «revisado»."
+        "wrong": "Mis tías han horneadas dos roscas.",
+        "right": "Mis tías han horneado dos roscas.",
+        "why": "La palabra anterior es «han», del verbo «haber». Cambia el sujeto: «él ha horneado», «ellas han horneado». El participio no se mueve, aunque «tías» y «roscas» sean femeninas."
       },
       "example": {
         "prompt": "Compara el trabajo que hizo un equipo con el resultado para las ventanas.",
@@ -674,7 +684,7 @@
           "revisado / pegadas"
         ],
         "answer": 3,
-        "explanation": "Después de «han» el participio se mantiene fijo en «revisado» (aunque el sujeto sea «las editoras»), mientras que después de «estaban» describe a «las etiquetas» y va en femenino plural: «pegadas». La trampa de la primera opción es hacer concordar «revisadas» con «las editoras».",
+        "explanation": "Después de «han» el participio se mantiene fijo en «revisado» (aunque el sujeto sea «las editoras»), mientras que después de «estaban» describe a «las etiquetas» y va en femenino plural: «pegadas». La trampa es hacer concordar «revisadas» con «las editoras».",
         "hint": "No te dejes jalar por «las editoras»: el verbo auxiliar antes del primer hueco es «han».",
         "difficulty": "base"
       }
@@ -682,16 +692,17 @@
     {
       "id": "gerundio-secuencia",
       "title": "Acción simultánea y acción posterior",
-      "intuition": "Cuando dices «Salió corriendo», el gerundio («corriendo») funciona como una cámara que graba dos cosas al mismo tiempo: salía y corría a la vez. Si lo usas para algo que pasó horas o días después («Salió de casa, llegando al día siguiente»), la escena se descuadra porque ya no ocurre al mismo tiempo.",
+      "intuition": "Cuando dices «Cocinaba cantando», las dos acciones pasan a la vez: cocinaba mientras cantaba. En cambio, en «Compró un boleto, viajando un mes después», el viaje ocurre mucho después de la compra. Ahí el gerundio («viajando») no funciona.",
       "points": [
-        "Usa el gerundio (-ando, -iendo) solo cuando esa acción ocurre al mismo tiempo que el verbo principal, explica cómo se hace o sucede justo antes como causa directa.",
-        "Si la segunda acción pasa después y es independiente (una hora más tarde, al día siguiente, meses después), usa dos verbos conjugados unidos con «y» o un punto."
+        "Usa el gerundio (-ando, -iendo) si esa acción ocurre al mismo tiempo que el verbo principal, explica cómo se hace o sucede justo antes.",
+        "Si la segunda acción pasa después (una hora más tarde, meses después), usa dos verbos conjugados unidos con «y» o un punto.",
+        "No uses el gerundio para describir una cosa: en lugar de «un sobre conteniendo fotos», escribe «un sobre que contiene fotos»."
       ],
-      "quickTest": "Pregúntate: «¿Estaban pasando las dos cosas en el mismo instante?» Si la respuesta es no, quita el gerundio y pon un verbo conjugado.",
+      "quickTest": "Pregúntate: «¿La acción en gerundio pasa después de la otra?». Si la respuesta es sí, cámbiala por «y» más un verbo conjugado. Si puedes decir «mientras…», el gerundio está bien.",
       "contrast": {
-        "wrong": "Salió del museo, regresando dos días más tarde.",
-        "right": "Salió del museo y regresó dos días más tarde.",
-        "why": "Nadie puede salir y regresar dos días después al mismo tiempo; como es una acción posterior independiente, necesita su propio verbo conjugado («regresó»)."
+        "wrong": "Plantó un limonero, vendiendo la casa un año después.",
+        "right": "Plantó un limonero y vendió la casa un año después.",
+        "why": "Prueba con «mientras»: «Plantó un limonero mientras vendía la casa un año después» es imposible. La venta es posterior y necesita su propio verbo conjugado: «vendió»."
       },
       "example": {
         "prompt": "Compara cómo salió una persona y qué hizo una hora después.",
@@ -748,25 +759,27 @@
     {
       "id": "nucleo-cercania",
       "title": "Núcleo del sujeto y sustantivo cercano",
-      "intuition": "En frases como «La caja de las herramientas quedó ahí», tu oído tiende a pegarse a la palabra más cercana al verbo («herramientas», plural) y te dan ganas de decir «quedaron». Pero lo que quedó junto a la puerta es la caja, no las herramientas sueltas: el verbo siempre obedece al dueño principal del sujeto (el núcleo), no al relleno que va después de «de».",
+      "intuition": "En «El color de las paredes cambió», la palabra más cercana al verbo es «paredes», y dan ganas de decir «cambiaron». Pero lo que cambió es el color. El verbo obedece a la palabra principal del sujeto, el núcleo, y no a la que queda más cerca.",
       "points": [
-        "Encuentra el sujeto completo y tacha mentalmente todo lo que empiece con «de» o «con» (como «de los contratos» o «de la máquina»).",
-        "Mira la palabra que quedó viva (el núcleo del sujeto) y haz que el verbo concuerde con su número: singular con singular, plural con plural."
+        "Encuentra el sujeto completo y tacha mentalmente lo que empieza con «de» o «con» (como «de las paredes»).",
+        "La palabra que queda es el núcleo. El verbo y el adjetivo concuerdan con ella: singular con singular, plural con plural.",
+        "Un colectivo en singular nombra a muchos, pero concuerda en singular: «La gente está contenta».",
+        "El sujeto puede ir después del verbo: en «Ayer llegaron dos cartas», pregunta qué llegó: «dos cartas»."
       ],
-      "quickTest": "Tapa con el dedo desde «de...» hasta el verbo y lee lo que queda («La caja ___» / «Las instrucciones ___»): el verbo correcto salta al instante.",
+      "quickTest": "Tapa con el dedo desde «de...» hasta el verbo y lee lo que queda («El color ___», «Las hojas ___»). Así se nota si el verbo va en singular o en plural.",
       "contrast": {
-        "wrong": "La caja de las herramientas quedaron junto a la puerta.",
-        "right": "La caja de las herramientas quedó junto a la puerta.",
-        "why": "«De las herramientas» solo dice qué hay adentro; el núcleo del sujeto es «la caja» (singular), así que el verbo debe ir en singular."
+        "wrong": "El precio de los boletos subieron ayer.",
+        "right": "El precio de los boletos subió ayer.",
+        "why": "Tapa «de los boletos»: queda «El precio subieron», que no concuerda. El núcleo es «precio», singular, y pide «subió»."
       },
       "example": {
         "prompt": "Compara «La carpeta de los contratos» con «Los contratos de la carpeta».",
         "steps": [
           {
-            "prompt": "En «La carpeta de los contratos ____ en el cajón», ¿qué está en el cajón?",
+            "prompt": "En «La carpeta de los contratos ____ en el cajón», ¿cuál es el núcleo del sujeto?",
             "options": [
-              "La carpeta",
-              "Los contratos son el núcleo"
+              "carpeta",
+              "contratos"
             ],
             "answer": 0,
             "explanation": "Si tapas «de los contratos», queda «La carpeta ___ en el cajón»: el núcleo es «carpeta» (singular). «Los contratos» solo describe el contenido."
@@ -812,17 +825,17 @@
     {
       "id": "complementos",
       "title": "Complemento directo, indirecto y circunstancial",
-      "intuition": "Un verbo suele responder preguntas distintas que ordenan la escena: qué se entregó («la llave»), a quién se le entregó («a sus vecinos») y en qué momento o lugar pasó («ayer», «en el taller»). Distinguir esos tres papeles te evita mezclar el objeto con la persona o con el escenario.",
+      "intuition": "En «Beto mandó la postal a su tía desde Mérida», cada grupo responde una pregunta. ¿Qué mandó? «La postal» (directo). ¿A quién? «A su tía» (indirecto). ¿Desde dónde? «Desde Mérida» (circunstancial). Si haces esas preguntas al verbo, no mezclas los papeles.",
       "points": [
-        "Complemento directo (lo que recibe la acción): cámbialo por «lo, la, los, las» («Marina la entregó» → «la llave»).",
-        "Complemento indirecto (quien recibe o se beneficia): cámbialo por «le» o «les» («Marina les entregó la llave» → «a sus vecinos»).",
-        "Complemento circunstancial (el escenario): responde dónde, cuándo, cómo o con qué ocurrió la acción («ayer», «en el taller»)."
+        "Complemento directo (lo que recibe la acción): cámbialo por «lo, la, los, las» («Beto la mandó» → «la postal»).",
+        "Complemento indirecto (quien recibe o se beneficia): cámbialo por «le» o «les» («Beto le mandó la postal» → «a su tía»).",
+        "Complemento circunstancial (el escenario): responde dónde, cuándo, cómo o con qué ocurrió la acción («el lunes», «con prisa»)."
       ],
-      "quickTest": "Haz la prueba del pronombre: si cabe «lo/la» es directo; si cabe «le/les» es indirecto; si solo responde «dónde/cuándo/cómo» es circunstancial.",
+      "quickTest": "Haz la prueba del pronombre: si cabe «lo/la/los/las», es directo; si cabe «le/les», es indirecto; si solo responde «dónde/cuándo/cómo», es circunstancial.",
       "contrast": {
-        "wrong": "En «Envió invitaciones a sus primos», «a sus primos» es complemento directo.",
-        "right": "En «Envió invitaciones a sus primos», «a sus primos» es complemento indirecto.",
-        "why": "Lo enviado son «las invitaciones» («las envió», directo), mientras que «a sus primos» son los destinatarios («les envió invitaciones», indirecto)."
+        "wrong": "En «Dio comida al perro», «al perro» es complemento directo.",
+        "right": "En «Dio comida al perro», «al perro» es complemento indirecto.",
+        "why": "Cambia cada parte por un pronombre: «La dio al perro» reemplaza «comida» (directo); «Le dio comida» reemplaza «al perro» (indirecto)."
       },
       "example": {
         "prompt": "«Marina entregó la llave a sus vecinos ayer».",
@@ -877,16 +890,17 @@
     {
       "id": "preposicion",
       "title": "Verbos con preposición y verbos sin preposición",
-      "intuition": "A veces dudamos si decir «me acuerdo que» o «me acuerdo de que», o si poner «pienso de que». Ese error (quitar una preposición que sí hace falta, o inventar un «de» que sobra) desaparece en segundos porque el verbo siempre manda la misma preposición aunque cambies toda la frase larga por una sola palabra.",
+      "intuition": "Si dudas en «Me di cuenta ___ llovía», cambia la parte final por «eso»: «Me di cuenta de eso». Ahí aparece «de», y se queda: «Me di cuenta de que llovía». En cambio, dices «Creo eso», sin preposición; por eso se escribe «Creo que llueve».",
       "points": [
         "Quita todo lo que viene desde «que» en adelante y pon en su lugar la palabra «eso».",
-        "Escucha qué pide el verbo con «eso»: si dices «me acuerdo DE eso» o «insistió EN eso», conserva esa preposición antes de «que»; si dices «pienso eso», no agregues ninguna."
+        "Si el verbo o el adjetivo pide preposición con «eso», consérvala antes de «que»: «se fijó EN eso», «estoy seguro DE eso».",
+        "Si con «eso» no hace falta preposición («creo eso», «dijo eso»), no agregues ninguna."
       ],
-      "quickTest": "Di en voz alta «verbo + eso»: si suena cojo sin preposición («acuerdo eso»), te falta «de» o «en»; si sobra («pienso de eso»), quita el «de».",
+      "quickTest": "Di en voz alta «verbo + eso»: si suena incompleto («me di cuenta eso»), falta la preposición; si suena bien sin ella («creo eso»), no pongas «de».",
       "contrast": {
-        "wrong": "Pienso de que llegaremos temprano.",
-        "right": "Pienso que llegaremos temprano.",
-        "why": "Al probar con «eso», dices «Pienso eso» y nunca «Pienso de eso»; por eso sobra la preposición «de» (dequeísmo)."
+        "wrong": "Creo de que va a llover.",
+        "right": "Creo que va a llover.",
+        "why": "Cambia «va a llover» por «eso»: dices «Creo eso», no «Creo de eso». El «de» sobra. Este error se llama dequeísmo."
       },
       "example": {
         "prompt": "Compara «me acuerdo de eso» y «pienso eso».",
@@ -941,16 +955,17 @@
     {
       "id": "modificador",
       "title": "Modificador de un nombre y modificador de una acción",
-      "intuition": "Si dices «Observé al guía con binoculares», nadie sabe si tú estabas mirando a través de los binoculares o si el guía traía unos colgados al cuello. Cuando una frase con «con...» queda flotando al final, puede pegarse tanto al verbo (cómo lo hiciste) como a la persona más cercana, y crea un doble sentido.",
+      "intuition": "Si dices «Vi a Tomás con un telescopio», hay dos historias posibles: tú mirabas con el telescopio o Tomás lo llevaba. La frase «con un telescopio» puede describir la acción de ver o a la persona. Para evitar la duda, debes dejar claro a cuál se une.",
       "points": [
         "Detecta las dos lecturas posibles de la frase con «con...»: ¿indica el instrumento de la acción o describe a una persona?",
-        "Para quitar la ambigüedad, mueve la frase junto a la persona que describe o reescríbela con un verbo explícito («usó... para», «que llevaba...»)."
+        "Para quitar la ambigüedad, acerca la frase a la palabra que describe o usa un verbo explícito («usó... para», «que llevaba...»).",
+        "Si responde «¿cómo?» al verbo, modifica la acción («habló despacio»). Si describe a un nombre, modifica al nombre («voz suave»)."
       ],
       "quickTest": "Pregúntate «¿Quién tiene el objeto en esta oración?» y verifica que la versión elegida no deje otra lectura posible ni cambie quién hace la acción.",
       "contrast": {
-        "wrong": "Observé al guía con binoculares. (No se sabe quién los tenía.)",
-        "right": "Usé binoculares para observar al guía. / Observé al guía que llevaba binoculares.",
-        "why": "Cada versión corregida despeja la duda: «usé» asigna el objeto a quien observa, y «que llevaba» lo pega directamente al guía."
+        "wrong": "Dibujé a mi abuela con un sombrero rojo. (No se sabe quién lo llevaba.)",
+        "right": "Dibujé a mi abuela, que llevaba un sombrero rojo. / Con mi sombrero rojo puesto, dibujé a mi abuela.",
+        "why": "Pregunta en cada versión quién lleva el sombrero. En la frase original hay dos respuestas; en cada versión corregida solo hay una."
       },
       "example": {
         "prompt": "«Observé al guía con binoculares». La frase puede indicar quién tenía los binoculares.",
@@ -984,7 +999,7 @@
           "Nuria fotografió al perro y guardó una cámara vieja."
         ],
         "answer": 1,
-        "explanation": "«Nuria usó una cámara nueva para fotografiar al perro» deja sin duda que la cámara era su instrumento y mantiene intacta la acción. La primera opción se la da al perro, la tercera invierte quién tomó la foto y la cuarta cambia «nueva» por «vieja».",
+        "explanation": "«Nuria usó una cámara nueva para fotografiar al perro» deja sin duda que la cámara era su instrumento y mantiene intacta la acción. «Que tenía una cámara nueva» se la da al perro, «El perro fotografió a Nuria» invierte quién tomó la foto y «guardó una cámara vieja» cambia la historia.",
         "hint": "Descarta primero las opciones que cambian la historia (quién fotografía o si la cámara es nueva) y busca cuál dice explícitamente que Nuria la usó.",
         "difficulty": "exam"
       },
@@ -997,7 +1012,7 @@
           "Leo vio a Marta junto a una mochila amarilla."
         ],
         "answer": 0,
-        "explanation": "Colocar «Con una mochila amarilla al hombro» justo antes de «Leo» deja claro que es Leo quien la carga. Las opciones segunda y tercera le asignan la mochila a Marta, y la cuarta la deja suelta junto a ella.",
+        "explanation": "Colocar «Con una mochila amarilla al hombro» justo antes de «Leo» deja claro que es Leo quien la carga. «Que llevaba» le asigna la mochila a Marta, y «junto a una mochila» la deja suelta cerca de ella.",
         "hint": "Lee cada opción y pregúntate de quién cuelga la mochila en esa frase exacta.",
         "difficulty": "base"
       }
@@ -1007,7 +1022,7 @@
     {
       "id": "tema-detalle",
       "title": "Idea principal y detalle",
-      "intuition": "Un buen párrafo funciona como un paraguas: hay una idea grande arriba (la idea principal) y debajo van ejemplos, cifras o fechas que la sostienen (los detalles). En el examen, los distractores casi siempre agarran un solo detalle llamativo o inventan algo que el texto ni mencionó.",
+      "intuition": "Lee: «Los gatos descansan gran parte del día. Duermen siestas en la mañana. Por la tarde buscan un lugar tibio». La primera oración cubre a las otras dos, como un paraguas: es la idea principal. Las siestas y el lugar tibio son detalles que la apoyan.",
       "points": [
         "Responde en una frase corta dos cosas: de qué habla todo el texto y qué afirma en general sobre eso.",
         "Comprueba si la opción que elegiste cubre todas las oraciones del párrafo, no solo una cifra, fecha o ejemplo suelto.",
@@ -1015,9 +1030,9 @@
       ],
       "quickTest": "Haz la prueba del paraguas: si tu opción fuera el título del párrafo, ¿quedarían cubiertas todas las oraciones debajo de ella?",
       "contrast": {
-        "wrong": "Idea principal: En mayo el huerto usó veinte litros menos.",
-        "right": "Idea principal: El huerto escolar ahorra agua con riego por goteo.",
-        "why": "Los veinte litros de mayo son solo una cifra de prueba; el ahorro con riego por goteo es el paraguas que explica tanto esa cifra como cómo funcionan las mangueras."
+        "wrong": "Texto: «Caminar a diario ayuda a dormir mejor. Un estudio siguió a cuarenta personas. La mayoría se durmió más rápido». Idea principal: Un estudio siguió a cuarenta personas.",
+        "right": "Idea principal: Caminar a diario ayuda a dormir mejor.",
+        "why": "Pon cada frase como título. «Un estudio siguió a cuarenta personas» no dice qué se descubrió. «Caminar a diario ayuda a dormir mejor» cubre el estudio y su resultado."
       },
       "example": {
         "prompt": "«El huerto escolar ahorra agua con riego por goteo. En mayo gastó veinte litros menos. Las mangueras dejan caer agua junto a cada planta».",
@@ -1072,16 +1087,16 @@
     {
       "id": "dato-inferencia",
       "title": "Dato explícito e inferencia",
-      "intuition": "Un dato explícito está escrito tal cual: puedes poner el dedo encima en el texto. Una inferencia es como armar un rompecabezas de dos piezas: el texto no lo dice con todas sus letras, pero las pistas te llevan directo a esa conclusión sin inventar novelas.",
+      "intuition": "Lees: «Pablo se puso bufanda y guantes antes de salir». Que se puso guantes es un dato explícito: puedes señalarlo en el texto. Que hacía frío es una inferencia: el texto no lo dice, pero las dos pistas juntas lo apoyan.",
       "points": [
         "Si la pregunta pide un dato explícito, vuelve al texto y verifica que la respuesta esté escrita ahí mismo.",
         "Si pide una inferencia, junta al menos dos pistas del texto y elige la conclusión más prudente, descartando cualquier opción que adivine sentimientos, causas o sucesos sin respaldo."
       ],
       "quickTest": "Pregúntate: «¿Qué pista exacta del texto prueba mi opción?» Si tienes que inventar una historia extra para defenderla, es una trampa.",
       "contrast": {
-        "wrong": "Como Julia cerró el libro al sonar el timbre, no tenía ganas de estudiar.",
-        "right": "Como sonó el timbre y todos recogieron sus cosas, el grupo se preparaba para salir.",
-        "why": "El texto nunca menciona el ánimo de Julia; en cambio, el timbre más la acción de todo el grupo sí sostienen la salida."
+        "wrong": "«Iris llegó con el cabello mojado y una toalla al hombro». Inferencia: Iris ganó una competencia de natación.",
+        "right": "Inferencia: es probable que Iris acabara de nadar o de bañarse.",
+        "why": "Busca la pista de cada parte. El cabello mojado y la toalla apoyan que estuvo en el agua. Ninguna palabra habla de una competencia ni de un triunfo."
       },
       "example": {
         "prompt": "«Cuando sonó el timbre, Julia cerró el libro y guardó su cuaderno. Sus compañeros también recogieron sus cosas».",
@@ -1136,16 +1151,17 @@
     {
       "id": "contexto-valoracion",
       "title": "Sentido por contexto y hecho frente a opinión",
-      "intuition": "No necesitas saberte todo el diccionario para entender una palabra rara: las palabras vecinas casi siempre te regalan su significado. Y para separar un hecho de una opinión, piensa en una báscula o un reloj: si puedes medirlo, contarlo o comprobarlo, es hecho; si depende del gusto de quien habla, es opinión.",
+      "intuition": "Lee: «El vaso era tan frágil que se rompió al tocarlo». Aunque no conozcas «frágil», lo que sigue te dice que se rompe fácil. Con esa misma atención separas hechos y opiniones: «se rompió» se puede comprobar; «era un vaso feo» depende del gusto.",
       "points": [
         "Para sacar el significado por contexto, lee las pistas antes y después de la palabra y mete cada opción en su lugar para ver cuál mantiene el sentido.",
-        "Para distinguir hecho de opinión, pregunta si dos personas podrían debatirlo con gusto personal («bonito», «divertido», «mejor» = opinión) o verificarlo con evidencia («cuatro plantas», «28 equipos» = hecho)."
+        "Un hecho se puede comprobar con una medida, un conteo o un registro: «pesa dos kilos».",
+        "Una opinión depende del gusto o juicio de quien habla: «bonito», «aburrido», «mejor»."
       ],
-      "quickTest": "Busca adjetivos de gusto personal («el más bonito», «el más divertido») para cazar opiniones, y usa la oración vecina como diccionario para palabras nuevas.",
+      "quickTest": "Para una palabra nueva, cámbiala por cada opción y relee la oración. Para hecho u opinión, pregunta: «¿Con qué dato lo compruebo?». Si solo puedes responder «a mí me parece», es opinión.",
       "contrast": {
-        "wrong": "«El torneo fue el más divertido del año» es un hecho porque está escrito en el texto.",
-        "right": "«El torneo fue el más divertido del año» es una opinión, aunque aparezca junto a datos reales.",
-        "why": "Que algo esté impreso no lo vuelve un hecho: lo «divertido» depende del punto de vista de cada persona y no se puede medir como la cantidad de equipos."
+        "wrong": "«Esta sopa es la más rica del menú» es un hecho porque está escrito en el menú.",
+        "right": "«Esta sopa es la más rica del menú» es una opinión. «Esta sopa lleva tres verduras» es un hecho.",
+        "why": "Intenta comprobar cada frase: las verduras se pueden contar; lo «rica» cambia según quién la pruebe. Que algo esté escrito no lo vuelve un hecho."
       },
       "example": {
         "prompt": "«Tras dos horas sin agua, la tierra quedó reseca. El cantero tiene cuatro plantas. Es el rincón más bonito de la escuela».",
@@ -1200,7 +1216,7 @@
     {
       "id": "comparar-textos",
       "title": "Coincidencia y diferencia entre textos",
-      "intuition": "Cuando el examen te pone un Texto A y un Texto B, la trampa habitual es mezclar un dato de A con uno de B o asumir que se contradicen solo porque hablan de días o lugares distintos. Comparar bien es como hacer una tabla rápida de dos columnas: qué se repite igualito en ambos y qué cambia de uno al otro.",
+      "intuition": "El Texto A dice: «La ruta azul pasa cada diez minutos y llega al puerto». El Texto B dice: «La ruta verde pasa cada diez minutos y llega al hospital». Coinciden en la frecuencia y difieren en el destino. Para comparar, revisa un dato a la vez en los dos textos.",
       "points": [
         "Identifica primero qué comparten los dos textos (el tema o lugar general) y ubica sus datos concretos (hora, precio, distancia, servicio).",
         "Para una coincidencia, elige solo el dato que aparezca de forma explícita en A y también en B.",
@@ -1208,9 +1224,9 @@
       ],
       "quickTest": "Pon un dedo en el dato del Texto A y otro en el del Texto B: si no aparece en los dos, NO es coincidencia.",
       "contrast": {
-        "wrong": "Como el Texto A dice entrada gratis y el B dice cincuenta pesos, uno de los textos es falso.",
-        "right": "Los textos no se contradicen: hablan de días distintos (sábado y domingo) con precios distintos.",
-        "why": "Antes de decir que dos textos chocan, revisa si cambiaron las condiciones (el día, el lugar o el objeto descrito)."
+        "wrong": "Texto A: «En invierno, el parque cierra a las seis». Texto B: «En verano, el parque cierra a las ocho». Conclusión: uno de los textos es falso.",
+        "right": "Conclusión: el horario de cierre cambia según la estación.",
+        "why": "Revisa las condiciones: A habla del invierno y B del verano. Las dos horas pueden ser ciertas porque no describen el mismo momento."
       },
       "example": {
         "prompt": "Texto A: El museo abre a las diez el sábado. La entrada es gratuita. Texto B: El museo abre a las diez el domingo. La entrada cuesta cincuenta pesos.",
@@ -1267,17 +1283,18 @@
     {
       "id": "genero-proposito",
       "title": "Narración, poema lírico y texto dramático",
-      "intuition": "Cada género literario tiene un propósito distinto que se nota desde el primer vistazo: la narración te cuenta qué pasó (como un cuento), el texto lírico te mete dentro de una emoción o mirada personal (como una canción o poema), y el texto dramático es un libreto listo para que actores hablen y se muevan en un escenario.",
+      "intuition": "Imagina una despedida. Un cuento diría: «Hugo subió al tren». Un poema diría: «Se me va la luz con tu tren». Una obra de teatro pondría: «HUGO: Ya me voy. (Sube al tren.)». Es el mismo suceso, pero uno narra, otro expresa y otro se actúa.",
       "points": [
-        "Narrativo: hay un narrador que cuenta acciones de personajes en un lugar y tiempo («Lía cruzó el vestíbulo...»).",
-        "Lírico: una voz poética expresa sentimientos, recuerdos o percepciones íntimas («Me pesa tu ausencia...»).",
-        "Dramático: trae el nombre del personaje antes de lo que dice (parlamento) y suele incluir indicaciones de escena entre paréntesis (acotaciones)."
+        "Narrativo: un narrador cuenta acciones. Puede participar en la historia («corrí a casa») o contarla desde fuera («Lía corrió a casa»).",
+        "Lírico: una voz poética expresa sentimientos, recuerdos o percepciones íntimas («Tu risa me alumbra la tarde»).",
+        "Dramático: pone el nombre del personaje antes de lo que dice (parlamento) y suele incluir indicaciones de escena entre paréntesis (acotaciones).",
+        "Argumentativo: no cuenta una historia; defiende una postura con razones («Conviene plantar árboles porque dan sombra»)."
       ],
-      "quickTest": "Mira el formato y el verbo: nombre en mayúsculas + paréntesis = dramático; «me duele / extraño» con tono íntimo = lírico; contar hechos de alguien = narrativo.",
+      "quickTest": "Mira el formato y el propósito: nombre del personaje + lo que dice + acotación = dramático; expresar lo que siente una voz = lírico; contar hechos = narrativo; defender una postura = argumentativo.",
       "contrast": {
-        "wrong": "«Lía dejó la carta» es texto dramático porque Lía es un personaje.",
-        "right": "«LÍA: —Dejé la carta. (Sale.)» es texto dramático porque está escrito como guion para actuar.",
-        "why": "Tanto la narración como el teatro tienen personajes; lo que delata al texto dramático son los parlamentos directos y las acotaciones escénicas."
+        "wrong": "«Hugo le pidió la sal a Inés» es texto dramático porque tiene dos personajes.",
+        "right": "«HUGO: ¿Me pasas la sal? (Se sienta.)» es texto dramático porque está escrito para actuarse.",
+        "why": "Busca las marcas: en la primera frase un narrador cuenta lo que pasó. En la segunda, Hugo habla directamente y hay una acotación. También los cuentos tienen personajes."
       },
       "example": {
         "prompt": "Compara un fragmento que cuenta una acción con un fragmento preparado para el escenario.",
@@ -1311,7 +1328,7 @@
           "El grupo tomó el tren a las siete."
         ],
         "answer": 1,
-        "explanation": "«Me pesa tu ausencia cuando calla la ciudad» expresa una emoción íntima mediante una voz poética (género lírico). La primera es dramática (diálogo y acotación), la tercera es informativa y la cuarta es narrativa.",
+        "explanation": "«Me pesa tu ausencia cuando calla la ciudad» expresa una emoción íntima mediante una voz poética (género lírico). El fragmento de Mateo es dramático (diálogo y acotación), el de los pájaros es informativo y el del grupo que tomó el tren es narrativo.",
         "hint": "Descarta el guion teatral y las dos frases que solo informan o cuentan hechos; busca la que expresa un sentimiento personal.",
         "difficulty": "base"
       },
@@ -1332,7 +1349,7 @@
     {
       "id": "estructura-narracion",
       "title": "Inicio, conflicto y desenlace",
-      "intuition": "Casi cualquier historia —desde un cuento hasta una película— avanza en tres tiempos: primero ves la situación normal (inicio), luego algo se descompone y el personaje intenta arreglarlo (conflicto y desarrollo), y al final ves en qué terminó todo (desenlace).",
+      "intuition": "Piensa en una película: un robot cuida una isla (inicio), se le acaba la batería (conflicto), busca energía por toda la costa (desarrollo) y al final logra recargarse (desenlace). Casi todas las historias siguen ese camino: situación, problema, intentos y resultado.",
       "points": [
         "Inicio: presenta a los personajes, el lugar y la situación de partida antes de que aparezca el problema.",
         "Conflicto y desarrollo: el hecho que desata el problema y los intentos o pasos que da el personaje para enfrentarlo.",
@@ -1340,30 +1357,30 @@
       ],
       "quickTest": "Hazte tres preguntas en orden: ¿Qué se descompuso? (conflicto) → ¿Qué intentó hacer? (desarrollo) → ¿Cómo terminó el problema? (desenlace).",
       "contrast": {
-        "wrong": "En la historia de Iván, buscar bajo los puestos es el desenlace.",
-        "right": "Buscar bajo los puestos es parte del desarrollo; recuperar el boleto es el desenlace.",
-        "why": "Buscar es solo el intento por resolver el problema; el desenlace llega hasta que la vendedora le devuelve el boleto y el conflicto termina."
+        "wrong": "«El perro de Omar se escapó. Omar pegó carteles. Dos días después, el perro volvió». Pegar carteles es el desenlace.",
+        "right": "Pegar carteles es parte del desarrollo; el regreso del perro es el desenlace.",
+        "why": "Pregunta si el problema ya terminó. Al pegar carteles, el perro sigue perdido: es un intento. Cuando vuelve, el conflicto se acaba."
       },
       "example": {
-        "prompt": "«En la feria, Iván perdió su boleto. Buscó bajo los puestos. Al final, una vendedora se lo devolvió».",
+        "prompt": "«Nora horneaba un pastel cuando se fue la luz. Llamó a varios vecinos. Al final, terminó de hornearlo en la casa de enfrente».",
         "steps": [
           {
             "prompt": "¿Qué hecho crea el problema?",
             "options": [
-              "Iván perdió el boleto.",
-              "Una vendedora devolvió el boleto."
+              "Se fue la luz.",
+              "Terminó el pastel en la casa de enfrente."
             ],
             "answer": 0,
-            "explanation": "Perder el boleto es el quiebre que desata toda la acción: sin esa pérdida no habría historia. La devolución es el cierre, no el problema."
+            "explanation": "Nora quería hornear y, sin luz, no puede seguir: ese hecho bloquea su objetivo y crea el conflicto. Terminar el pastel es la solución, no el problema."
           },
           {
             "prompt": "¿Qué hecho funciona como desenlace?",
             "options": [
-              "Iván buscó bajo los puestos.",
-              "La vendedora devolvió el boleto."
+              "Nora llamó a varios vecinos.",
+              "Nora terminó de hornear el pastel."
             ],
             "answer": 1,
-            "explanation": "Cuando la vendedora le devuelve el boleto, el problema inicial queda resuelto, así que ese es el desenlace. Buscar bajo los puestos fue apenas el intento intermedio."
+            "explanation": "Cuando el pastel queda listo, el problema se acaba: ese es el desenlace. Llamar a los vecinos fue un intento intermedio, parte del desarrollo."
           }
         ]
       },
@@ -1397,17 +1414,17 @@
     {
       "id": "recursos",
       "title": "Símil, metáfora y personificación",
-      "intuition": "En literatura y poesía, los autores pintan imágenes más fuertes de tres formas clásicas: comparando dos cosas con «como» (símil), diciendo directamente que una cosa ES la otra (metáfora), o haciendo que un objeto se porte como una persona (personificación).",
+      "intuition": "Describe un cuarto con mucho calor. Puedes decir «era como un horno» (símil), «era un horno» (metáfora) o «el cuarto nos abrazaba con su calor» (personificación). Las tres crean una imagen, pero cada una lo hace de una forma distinta.",
       "points": [
-        "Símil: compara dos cosas de manera explícita usando un puente visible como «como», «parece» o «cual» («brillaba como un río»).",
-        "Metáfora: quita el «como» e identifica una cosa directamente con otra («Sus palabras eran agujas»).",
-        "Personificación: le da acciones, sentimientos o intenciones humanas a un objeto, animal o fenómeno («las ventanas espiaban», «el reloj regañó»)."
+        "Símil: compara dos cosas de manera explícita con un puente visible como «como», «parece» o «cual» («era como un horno»).",
+        "Metáfora: identifica una cosa directamente con otra, sin «como» («Sus ojos eran dos faros»).",
+        "Personificación: le da acciones, sentimientos o intenciones humanas a un objeto, animal o fenómeno («el viento protestó»)."
       ],
       "quickTest": "Revisa primero si está la palabra «como» (símil); si no está, mira si una cosa se transforma en otra (metáfora) o si un objeto hace algo que solo haría una persona (personificación).",
       "contrast": {
-        "wrong": "«Sus palabras eran agujas» es un símil porque compara palabras con agujas.",
-        "right": "«Sus palabras eran agujas» es una metáfora; «eran como agujas» sería un símil.",
-        "why": "Aunque ambas conectan dos ideas, la metáfora afirma directamente que una cosa es la otra sin usar el nexo «como»."
+        "wrong": "«El cuarto era un horno» es un símil porque compara el cuarto con un horno.",
+        "right": "«El cuarto era un horno» es una metáfora; «era como un horno» sería un símil.",
+        "why": "Busca la palabra puente. En la frase no aparece «como» ni «parece»: dice que una cosa ES la otra."
       },
       "example": {
         "prompt": "Compara tres formas de describir una calle al anochecer.",
@@ -1462,20 +1479,20 @@
     {
       "id": "percepcion-exageracion",
       "title": "Imagen sensorial, hipérbole y paradoja",
-      "intuition": "Además de comparar cosas, un texto puede hacerte sentir un olor o una textura (imagen sensorial), estirar la realidad a propósito para dar énfasis («te esperé mil años», hipérbole) o soltar una contradicción aparente que te hace pensar dos veces («cuanto más sé, más noto lo que ignoro», paradoja).",
+      "intuition": "Lee tres frases: «La arena tibia me cubría los pies», «Lloró ríos enteros» y «A veces hay que perderse para encontrarse». La primera te hace sentir algo (imagen sensorial). La segunda exagera (hipérbole). La tercera parece contradecirse, pero tiene sentido (paradoja).",
       "points": [
-        "Imagen sensorial: activa cualquiera de los cinco sentidos (vista, oído, tacto, olfato o gusto) con un detalle concreto («olía a pan tostado»).",
-        "Hipérbole: exagera una cantidad, tamaño o tiempo más allá de lo posible para subrayar una emoción («mil veces», «mil años»).",
+        "Imagen sensorial: activa uno de los cinco sentidos (vista, oído, tacto, olfato o gusto) con un detalle concreto («la arena tibia»).",
+        "Hipérbole: exagera una cantidad, tamaño o tiempo más allá de lo posible para dar énfasis («lloró ríos enteros»).",
         "Paradoja: junta dos ideas que a primera vista chocan entre sí, pero que al reflexionar revelan una verdad con sentido."
       ],
       "quickTest": "Pregúntate qué efecto busca la frase: ¿hacerte sentir con los sentidos (sensorial), exagerar al extremo (hipérbole) o juntar dos opuestos con sentido (paradoja)?",
       "contrast": {
-        "wrong": "«Te llamé mil veces y solo marqué dos» es una paradoja porque se contradice.",
-        "right": "«Te llamé mil veces» es una hipérbole porque exagera la cantidad.",
-        "why": "La frase misma aclara que «mil veces» no es literal sino una exageración emocional, no una verdad profunda nacida de dos opuestos."
+        "wrong": "«Tengo tanta hambre que me comería un caballo» es una paradoja porque es imposible.",
+        "right": "«Tengo tanta hambre que me comería un caballo» es una hipérbole porque exagera el hambre.",
+        "why": "Cuenta las ideas que chocan. Aquí solo hay una idea, el hambre, llevada al extremo. En «perderse para encontrarse» hay dos ideas opuestas: eso es paradoja."
       },
       "example": {
-        "prompt": "Compara tres descripciones de una espera.",
+        "prompt": "Compara dos descripciones de una espera en la panadería.",
         "steps": [
           {
             "prompt": "«Olía a pan tostado». ¿Qué pista identifica una imagen sensorial?",
@@ -1487,13 +1504,13 @@
             "explanation": "«Olía a pan tostado» despierta directamente el sentido del olfato (imagen sensorial olfativa). No hay ninguna exageración sobre el tiempo."
           },
           {
-            "prompt": "«Te esperé mil años en la estación». ¿Qué recurso aparece?",
+            "prompt": "«La fila llegaba hasta la Luna». ¿Qué recurso aparece?",
             "options": [
               "Hipérbole",
               "Paradoja"
             ],
             "answer": 0,
-            "explanation": "Nadie espera mil años de verdad: esa cifra imposible exagera lo larga que se sintió la espera (hipérbole). No hay dos ideas contradictorias que se resuelvan juntas."
+            "explanation": "Ninguna fila llega hasta la Luna: ese tamaño imposible exagera lo larga que se veía (hipérbole). No hay dos ideas opuestas que juntas cobren sentido, así que no es paradoja."
           }
         ]
       },
@@ -1529,17 +1546,18 @@
     {
       "id": "inicio-cierre",
       "title": "Inicio, desarrollo y cierre",
-      "intuition": "Un texto bien armado no avienta ideas al azar: primero abre el tema (inicio), luego da los pasos o detalles en un orden con lógica física (desarrollo) y al final recoge el resultado (cierre). Si un paso habla de «la mezcla» o «estas etiquetas», el paso anterior tuvo que haberlas creado primero.",
+      "intuition": "Una receta dice «Sirve el jugo» y después «Exprime las naranjas». Algo falla: el jugo todavía no existe. En un texto pasa lo mismo: primero se presenta el tema (inicio), luego van los pasos en un orden posible (desarrollo) y al final se recoge el resultado (cierre).",
       "points": [
-        "Para ordenar pasos, busca dependencias: no puedes verter una mezcla que todavía no mezclas ni pegar una etiqueta que todavía no escribes.",
-        "Rastrea palabras puente como «esta», «luego», «así» o «ambas»: siempre apuntan a algo que ya se mencionó antes.",
-        "Un buen cierre recoge el resultado del tema principal sin saltar a un asunto distinto."
+        "Un buen inicio presenta el tema general que abarca los pasos o detalles siguientes.",
+        "Para ordenar pasos, busca dependencias: no puedes servir un jugo que todavía no exprimes.",
+        "Rastrea palabras puente como «esta», «luego», «así» o «ambas»: muchas apuntan a algo que ya se mencionó antes.",
+        "Un buen cierre recoge el resultado del tema, sin saltar a otro asunto ni afirmar más de lo que dice el texto."
       ],
       "quickTest": "Antes de elegir el orden o el cierre, pregunta: «¿Esto ya existía en el paso anterior?» y «¿Esta frase final remata el mismo tema?»",
       "contrast": {
-        "wrong": "1. Vierte la mezcla en el molde. 2. Mezcla la harina y el agua.",
-        "right": "1. Mezcla la harina y el agua. 2. Vierte la mezcla en el molde.",
-        "why": "No puedes verter «la mezcla» antes de prepararla; el orden lógico exige crear primero lo que el siguiente paso usa."
+        "wrong": "1. Cuelga el dibujo enmarcado. 2. Pon el dibujo en un marco.",
+        "right": "1. Pon el dibujo en un marco. 2. Cuelga el dibujo enmarcado.",
+        "why": "Pregunta qué necesita cada paso. «El dibujo enmarcado» solo existe después de ponerlo en el marco, así que ese paso va primero."
       },
       "example": {
         "prompt": "«Prepara etiquetas para dos cajas. [A] Pega una en cada caja. [B] Escribe el contenido en cada etiqueta».",
@@ -1594,17 +1612,17 @@
     {
       "id": "relacion",
       "title": "Causa, consecuencia, contraste y condición",
-      "intuition": "Los conectores son como las señales de tránsito entre dos ideas: te avisan si la segunda idea explica el motivo («porque»), muestra el resultado («por eso»), da un giro inesperado («pero», «sin embargo») o pone un requisito («si»). Si eliges la señal equivocada, las dos ideas chocan aunque estén bien escritas.",
+      "intuition": "Completa «Tenía sueño, ___ se acostó»: acostarse es el resultado, así que va «por eso». Ahora completa «Tenía sueño, ___ siguió leyendo»: es lo contrario de lo que esperas, así que va «pero». El conector depende de cómo se relacionan las dos ideas.",
       "points": [
         "Lee las dos ideas sin conector y di en voz alta cómo se relacionan: causa, consecuencia, contraste o condición.",
-        "Elige el conector exacto para esa relación: causa («porque»), consecuencia («por eso»), contraste («pero», «sin embargo»), condición («si»).",
+        "Elige el conector de esa relación: causa («porque»), consecuencia («por eso», «por consiguiente»), contraste («pero», «sin embargo», «aunque»), condición («si»).",
         "Relee la oración completa para comprobar que el sentido no quedó al revés (no confundir causa con consecuencia)."
       ],
-      "quickTest": "Hazte la prueba del «¿qué viene después del hueco?»: si viene el motivo va «porque»; si viene el resultado va «por eso»; si viene un requisito va «si».",
+      "quickTest": "Mira qué viene después del hueco: si viene el motivo, va «porque»; si viene el resultado, «por eso»; si viene un requisito, «si»; si viene algo contrario a lo esperado, «pero» o «sin embargo».",
       "contrast": {
-        "wrong": "Llovía. Sin embargo, la reunión pasó al salón.",
-        "right": "Llovía. Por eso, la reunión pasó al salón.",
-        "why": "Pasar la reunión bajo techo es la consecuencia lógica de la lluvia, no algo inesperado; «sin embargo» solo serviría si siguieran afuera pese a la lluvia."
+        "wrong": "Practicó toda la semana. Sin embargo, tocó muy bien en el concierto.",
+        "right": "Practicó toda la semana. Por eso, tocó muy bien en el concierto.",
+        "why": "Pregunta si la segunda idea te sorprende. Tocar bien es lo esperado después de practicar: es un resultado. «Sin embargo» serviría si hubiera tocado mal."
       },
       "example": {
         "prompt": "La lluvia cambió el lugar de una reunión.",
@@ -1659,16 +1677,16 @@
     {
       "id": "relevancia",
       "title": "Detalle relevante y oración ajena al tema",
-      "intuition": "Cuando una pregunta te pide eliminar la oración «intrusa» de un párrafo, la trampa casi siempre repite una palabra clave del texto (como «bicicletas» o «escuela») para camuflarse. Lo que decide si una oración se queda o sale no son las palabras repetidas, sino si empuja el propósito central del párrafo.",
+      "intuition": "En un párrafo sobre cómo cuidar tus dientes aparece «Los tiburones tienen varias filas de dientes». Repite la palabra «dientes», pero no te ayuda a cuidarlos: es la oración intrusa. Lo que decide si una oración se queda es si apoya el propósito del párrafo.",
       "points": [
-        "Resume el objetivo exacto del párrafo en una frase corta (por ejemplo: «cómo se reparan bicicletas en el taller»).",
+        "Resume el objetivo exacto del párrafo en una frase corta (por ejemplo: «cómo cuidar los dientes»).",
         "Pasa cada oración por ese filtro: si explica, ejemplifica o apoya ese objetivo, se queda; si cambia de ángulo aunque repita una palabra del tema, sobra."
       ],
       "quickTest": "Pregúntale a la oración sospechosa: «Si te borro, ¿se entiende igual o mejor el objetivo del párrafo?» Si no aporta nada a ese objetivo, es la intrusa.",
       "contrast": {
-        "wrong": "«Las bicicletas de carreras suelen ser ligeras» se queda porque habla de bicicletas.",
-        "right": "«Las bicicletas de carreras suelen ser ligeras» sobra porque no habla de reparaciones.",
-        "why": "Repetir la palabra «bicicletas» no basta: el párrafo trata sobre lo que se aprende en el taller de reparación, no sobre el peso de modelos de carrera."
+        "wrong": "En un párrafo sobre cómo bañar a un perro, «Los perros distinguen pocos colores» se queda porque habla de perros.",
+        "right": "En ese párrafo, «Los perros distinguen pocos colores» sobra porque no ayuda a bañarlo.",
+        "why": "Borra la oración y relee: las instrucciones para bañar al perro siguen completas. Repetir la palabra «perros» no basta."
       },
       "example": {
         "prompt": "«El taller enseña a reparar bicicletas. Revisan frenos y cambian cámaras. Las bicicletas de carreras suelen ser ligeras».",
@@ -1725,16 +1743,17 @@
     {
       "id": "coma-funcion",
       "title": "Coma de vocativo y coma entre sujeto y verbo",
-      "intuition": "No es lo mismo hablarle a Marina («Marina, abre el paquete») que hablar de Marina («Marina abrió el paquete»). Cuando llamas a alguien por su nombre, la coma marca ese llamado (vocativo); pero cuando ese nombre es quien hace la acción (sujeto), jamás se mete una coma solitaria entre sujeto y verbo.",
+      "intuition": "Compara «Rita, prende la luz» con «Rita prendió la luz». En la primera le hablas a Rita: su nombre es un vocativo y lleva coma. En la segunda cuentas lo que ella hizo: es el sujeto, y una coma sola no debe separarlo de su verbo.",
       "points": [
-        "Si te diriges directamente a una persona (vocativo), separa su nombre con coma del resto de la frase («Ana, pásame la regla»).",
-        "Si la persona es el sujeto que realiza la acción, deja unidos sujeto y verbo sin coma en medio («Marina abrió el paquete»)."
+        "Si le hablas a una persona (vocativo), separa su nombre con coma: «Tomás, sube el volumen», «Gracias, Tomás».",
+        "Si la persona es el sujeto que realiza la acción, no pongas una coma entre ella y el verbo: «Tomás subió el volumen».",
+        "Una explicación en medio de la oración va entre dos comas, una antes y otra después: «Mi tío, que vive lejos, llamó ayer»."
       ],
-      "quickTest": "Pregúntate: «¿Le estoy hablando a esa persona o estoy contando algo sobre ella?» Si le hablas, pon coma tras el nombre; si cuentas algo sobre ella, nunca pongas coma entre el nombre y el verbo.",
+      "quickTest": "Pregúntate: «¿Le hablo a esa persona o cuento algo sobre ella?». Si le hablas, separa su nombre con coma. Si cuentas algo sobre ella, no pongas una coma sola entre el sujeto y el verbo.",
       "contrast": {
-        "wrong": "Marina, abrió el paquete.",
-        "right": "Marina abrió el paquete.",
-        "why": "Aquí nadie le está dando una orden a Marina; se cuenta lo que ella hizo, así que «Marina» es el sujeto y no puede separarse de «abrió» con una coma."
+        "wrong": "Mis primos de Tecate, ganaron el torneo.",
+        "right": "Mis primos de Tecate ganaron el torneo.",
+        "why": "Pregunta quiénes ganaron: «Mis primos de Tecate». Ese es el sujeto completo y no les estás hablando, así que la coma antes de «ganaron» sobra."
       },
       "example": {
         "prompt": "Compara un aviso para Marina y una noticia sobre Marina.",
@@ -1755,7 +1774,7 @@
               "Marina abrió el paquete."
             ],
             "answer": 1,
-            "explanation": "Ahora cuentas un hecho sobre Marina, así que ella es el sujeto de «abrió» y no lleva coma en medio. La primera opción comete el error prohibido de cortar sujeto y verbo."
+            "explanation": "Ahora cuentas un hecho sobre Marina, así que ella es el sujeto de «abrió» y no lleva coma en medio. Escribir «Marina, abrió» corta el sujeto y el verbo."
           }
         ]
       },
@@ -1789,19 +1808,21 @@
     {
       "id": "dos-puntos-punto-coma",
       "title": "Dos puntos y punto y coma en listas",
-      "intuition": "Cuando una frase anuncia que viene una lista («Necesitamos tres cosas:»), los dos puntos abren el telón. Y cuando cada elemento de la lista ya trae una coma por dentro («Ana, lunes»), usar más comas entre un turno y otro hace un enredo; ahí entra el punto y coma como separador más fuerte para que cada pareja se lea limpia.",
+      "intuition": "Lee: «Hubo tres medallas: Eva, oro; Raúl, plata; Sol, bronce». «Tres medallas» anuncia la lista y los dos puntos la abren. Cada pareja ya lleva una coma por dentro; por eso el punto y coma, más fuerte, separa una pareja de la siguiente.",
       "points": [
-        "Usa dos puntos justo después de la frase que anuncia la lista («Estos son los turnos:», «Los materiales quedaron así:»).",
-        "Usa punto y coma para separar los elementos de una lista cuando esos elementos ya llevan comas internas."
+        "Usa dos puntos después de un elemento que anuncia la lista: «Compré dos frutas: mango y piña».",
+        "Si nada anuncia la lista, no pongas dos puntos tras el verbo: «Compré mango y piña», no «Compré: mango y piña».",
+        "Usa punto y coma para separar los elementos de una lista cuando esos elementos ya llevan comas internas.",
+        "Antes de la «y» final de esa lista, la RAE recomienda coma, pero también admite punto y coma."
       ],
-      "quickTest": "Piensa en dos niveles de frontera: la coma une piezas dentro de cada pareja («Ana, lunes») y el punto y coma separa una pareja completa de la siguiente.",
+      "quickTest": "Piensa en dos niveles: la coma une las piezas dentro de cada pareja («Eva, oro») y el punto y coma separa una pareja completa de la siguiente.",
       "contrast": {
-        "wrong": "Los turnos son: Ana, lunes, Luis, martes, Rosa, miércoles.",
-        "right": "Los turnos son: Ana, lunes; Luis, martes; Rosa, miércoles.",
-        "why": "Con puras comas parece una lista suelta de seis cosas; el punto y coma agrupa con claridad a cada persona con su día."
+        "wrong": "El avión hizo tres escalas: Lima, Perú, Quito, Ecuador, Bogotá, Colombia.",
+        "right": "El avión hizo tres escalas: Lima, Perú; Quito, Ecuador; Bogotá, Colombia.",
+        "why": "Cuenta los elementos: con puras comas parecen seis lugares, pero son tres escalas. El punto y coma muestra dónde termina cada ciudad con su país."
       },
       "example": {
-        "prompt": "El equipo prepara materiales y asigna tareas.",
+        "prompt": "El equipo prepara materiales y planea un viaje.",
         "steps": [
           {
             "prompt": "«Necesitamos tres cosas ____ papel, cinta y tijeras». ¿Qué signo introduce la lista anunciada?",
@@ -1813,13 +1834,13 @@
             "explanation": "«Necesitamos tres cosas» anuncia explícitamente la enumeración que sigue, así que pide dos puntos. El punto y coma no sirve para presentar una lista anunciada."
           },
           {
-            "prompt": "«Traerán cinta, Luis ____ tijeras, Clara ____ papel, Ana». ¿Qué signo distingue los grupos que ya tienen coma?",
+            "prompt": "«Visitaremos tres ciudades: Puebla, en abril ____ Mérida, en junio ____ Durango, en agosto». ¿Qué signo distingue los grupos que ya tienen coma?",
             "options": [
               "Comas",
               "Puntos y coma"
             ],
             "answer": 1,
-            "explanation": "Cada bloque ya lleva una coma interna («cinta, Luis»), así que necesitas puntos y coma entre bloques para distinguir dónde termina cada asignación."
+            "explanation": "Cada grupo ya lleva una coma interna («Puebla, en abril»), así que necesitas puntos y coma entre los grupos para distinguir dónde termina cada ciudad con su mes."
           }
         ]
       },
@@ -1845,7 +1866,7 @@
           "Los materiales quedaron así: Julia; papel, Leo; tijeras, Nora; cinta."
         ],
         "answer": 2,
-        "explanation": "Los dos puntos abren la lista tras «quedaron así», cada coma une a la persona con su material («Julia, papel») y el punto y coma separa cada pareja. La cuarta opción invierte coma y punto y coma, rompiendo quién trae qué.",
+        "explanation": "Los dos puntos abren la lista tras «quedaron así», cada coma une a la persona con su material («Julia, papel») y el punto y coma separa cada pareja. Escribir «Julia; papel, Leo; tijeras» invierte los dos signos y ya no se sabe quién trae qué.",
         "hint": "Revisa dos cosas en orden: primero que haya dos puntos tras «así», y luego que la coma quede dentro de cada pareja (nombre, material).",
         "difficulty": "base"
       }
@@ -1853,17 +1874,18 @@
     {
       "id": "precision-concision",
       "title": "Precisión, redundancia y datos necesarios",
-      "intuition": "Editar bien no es recortar palabras a ciegas hasta dejar un telegrama vacío, ni tampoco llenar la frase de repeticiones como «subió arriba» o «volvió a releer». Se trata de quitar la grasa repetida y las palabras vagas («hizo algo»), conservando intactos los datos importantes (qué pasó, a quién, cómo o cuándo).",
+      "intuition": "En «Salió afuera a esperar el camión», la palabra «afuera» sobra: salir ya es ir afuera. Pero si también borras «a esperar el camión», pierdes un dato. Editar bien es quitar lo repetido y lo vago, y conservar la información importante.",
       "points": [
-        "Elimina redundancias donde una palabra ya contiene a la otra («subió arriba» → «subió», «volvió a releer» → «releyó»).",
-        "Cambia verbos vagos («hizo cambios», «hizo algo») por verbos precisos que digan la acción real («cambió», «corrigió»).",
-        "Antes de aceptar una versión más corta, revisa que no haya borrado un dato clave como la hora, el lugar, el medio o a quién iba dirigido."
+        "Elimina redundancias donde una palabra ya contiene a la otra («entrar adentro» → «entrar»).",
+        "Cambia verbos vagos por verbos precisos que digan la acción real («hizo algo con la silla» → «reparó la silla»).",
+        "Antes de aceptar una versión más corta, revisa que no haya borrado un dato clave: la hora, el lugar, el medio o el destinatario.",
+        "Al unir dos oraciones, conserva su relación: «porque» va antes de la causa, no antes del resultado."
       ],
       "quickTest": "Haz doble chequeo al editar: ¿quité palabras repetidas sin perder ningún dato concreto (qué, quién, cómo, cuándo)?",
       "contrast": {
-        "wrong": "El electricista subió arriba al tercer piso a las seis. → El electricista subió al tercer piso.",
-        "right": "El electricista subió arriba al tercer piso a las seis. → El electricista subió al tercer piso a las seis.",
-        "why": "Quitar «arriba» elimina una redundancia, pero borrar «a las seis» hace perder un dato de tiempo necesario."
+        "wrong": "Bajó abajo al sótano con una lámpara. → Bajó al sótano.",
+        "right": "Bajó abajo al sótano con una lámpara. → Bajó al sótano con una lámpara.",
+        "why": "Compara los datos de cada versión. «Abajo» ya está en «bajó» y puede salir. «Con una lámpara» no se repite en ninguna parte: si lo borras, pierdes información."
       },
       "example": {
         "prompt": "«La editora volvió a releer el aviso y corrigió la dirección que estaba incompleta».",
@@ -1897,7 +1919,7 @@
           "La secretaria cambió la hora de la cita y avisó al grupo por correo."
         ],
         "answer": 3,
-        "explanation": "«La secretaria cambió la hora de la cita y avisó al grupo por correo» quita la repetición («horario... a una hora distinta») y conserva los tres datos clave: qué cambió, a quién avisó y por qué medio. La primera es vaga («hizo cambios»), la segunda borra el cambio de hora y la tercera contradice el original.",
+        "explanation": "«La secretaria cambió la hora de la cita y avisó al grupo por correo» quita la repetición («horario... a una hora distinta») y conserva los tres datos clave: qué cambió, a quién avisó y por qué medio. «Hizo cambios y avisó» es vaga, «avisó al grupo» borra el cambio de hora y «sin avisar» contradice el original.",
         "hint": "Verifica que la versión más corta siga respondiendo tres cosas: qué cambió, a quién avisó y por qué medio.",
         "difficulty": "base"
       },
@@ -1910,7 +1932,7 @@
           "El electricista subió al tercer piso."
         ],
         "answer": 1,
-        "explanation": "«El electricista subió al tercer piso a las seis» elimina la redundancia «arriba» (ya incluida en «subió») y conserva el lugar y la hora. La primera mantiene la repetición, la tercera cambia «subió» por «bajó» y la cuarta borra «a las seis».",
+        "explanation": "«El electricista subió al tercer piso a las seis» elimina la redundancia «arriba» (ya incluida en «subió») y conserva el lugar y la hora. Las demás versiones repiten «arriba», cambian «subió» por «bajó» o borran «a las seis».",
         "hint": "Descarta la que conserva «arriba», la que cambia el sentido a «bajó» y la que borra la hora.",
         "difficulty": "base"
       }

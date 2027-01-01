@@ -5,8 +5,8 @@
       "prompt": "Choose the grammatically correct question.",
       "options": ["Does your sister practice piano every afternoon?", "Your sister does practice piano every afternoon?", "Does practice your sister piano every afternoon?", "Practice your sister piano every afternoon?"],
       "answer": 0,
-      "explanation": "In a direct yes/no question, the auxiliary «Does» comes before the subject and base verb.",
-      "hint": "Follow the order: Auxiliary + Subject + Base verb.",
+      "explanation": "«Your sister» equivale a «she». Para preguntar por una rutina, coloca «Does» antes del sujeto y deja «practice» en su forma base.",
+      "hint": "Sustituye «your sister» por «she». ¿Cómo empezarías una pregunta de sí o no sobre su rutina?",
       "difficulty": "base"
     },
     {
@@ -14,8 +14,8 @@
       "prompt": "Choose the correct negative sentence.",
       "options": ["They did not finish the science poster yesterday.", "They not did finish the science poster yesterday.", "They did finish not the science poster yesterday.", "Did not they finish the science poster yesterday."],
       "answer": 0,
-      "explanation": "In past simple negative sentences, «did not» goes between the subject and the base verb.",
-      "hint": "Place «did not» directly after the subject and before the base verb.",
+      "explanation": "«Yesterday» sitúa la acción en el pasado. Después de «They», usa «did not» para negar y «finish» en forma base porque «did» ya marca el pasado.",
+      "hint": "Identifica al sujeto y el auxiliar. ¿Qué palabra niega la acción y a qué palabra debe acompañar?",
       "difficulty": "base"
     },
     {
@@ -23,8 +23,8 @@
       "prompt": "Complete the indirect question: “Could you tell me ____?”",
       "options": ["where the bus stop is", "where is the bus stop", "is where the bus stop", "where does the bus stop is"],
       "answer": 0,
-      "explanation": "An indirect question keeps normal affirmative word order (subject + verb) after the question word.",
-      "hint": "After «Could you tell me», do not invert the subject and verb.",
+      "explanation": "«Could you tell me» ya introduce la pregunta. Después de «where» va el sujeto «the bus stop» seguido de «is», como en una afirmación.",
+      "hint": "Tapa «Could you tell me» y «where». ¿En qué orden dirías que la parada está cerca?",
       "difficulty": "exam"
     },
     {
@@ -32,8 +32,8 @@
       "prompt": "Choose the sentence that makes a polite request for the red folder.",
       "options": ["Could you pass me the red folder, please?", "Pass immediately the red folder you.", "You pass could me the red folder?", "To pass me the red folder, please."],
       "answer": 0,
-      "explanation": "«Could you + base verb» forms a clear, standard polite request.",
-      "hint": "Check for «Could you» followed by the base verb.",
+      "explanation": "«Could you» introduce una petición cortés. «Pass» va en forma base y «me» indica a quién deben pasarle la carpeta.",
+      "hint": "Imagina que le pides un favor a alguien. ¿Qué estructura permite que te conteste con un sí o un no?",
       "difficulty": "exam"
     },
     {
@@ -41,8 +41,8 @@
       "prompt": "Complete the indirect question: “I wonder what time ____.”",
       "options": ["the museum closes", "does the museum close", "closes the museum", "is closing the museum"],
       "answer": 0,
-      "explanation": "Embedded questions after «I wonder» use subject + conjugated verb without «does».",
-      "hint": "Use statement order («the museum closes») inside «I wonder…».",
+      "explanation": "«I wonder» introduce una pregunta indirecta. Después de «what time», conserva el orden de una afirmación. «The museum» es singular y por eso el verbo es «closes».",
+      "hint": "Imagina que ya sabes la hora de cierre. ¿Cómo darías el dato en una afirmación?",
       "difficulty": "exam"
     },
     {
@@ -50,8 +50,8 @@
       "prompt": "Choose the clearest imperative instruction for a lab sign.",
       "options": ["Label every sample before placing it on the shelf.", "You labeling every sample before placing it on the shelf.", "Every sample labels before placing it on the shelf.", "To label every sample before you are place it on the shelf."],
       "answer": 0,
-      "explanation": "An English instruction begins directly with the base verb («Label»).",
-      "hint": "Direct instructions start with the base form of the verb.",
+      "explanation": "«Label» en forma base da una instrucción directa. Se entiende que quien lee el letrero debe ponerle una etiqueta a cada muestra.",
+      "hint": "Identifica la acción que debe realizar quien lee el letrero. ¿Cómo darías esa instrucción en imperativo?",
       "difficulty": "challenge"
     }
   ],
@@ -61,8 +61,8 @@
       "prompt": "Complete the sentence: “Right now, the students ____ their notes for the quiz.”",
       "options": ["are reviewing", "reviewing", "reviewed", "reviews"],
       "answer": 0,
-      "explanation": "«Right now» signals an action in progress, which requires the present continuous («are reviewing»).",
-      "hint": "Look at the time marker «Right now» and the plural subject «students».",
+      "explanation": "«Right now» indica que el repaso está en curso. El presente continuo requiere «are» para el sujeto plural «the students» y la forma «reviewing».",
+      "hint": "¿El texto describe un hábito o algo que sucede en este momento? Revisa también si el sujeto es singular o plural.",
       "difficulty": "base"
     },
     {
@@ -70,8 +70,8 @@
       "prompt": "Complete the sentence: “Last Friday, Maya ____ her notebook on the bench.”",
       "options": ["left", "leaves", "leaving", "has leave"],
       "answer": 0,
-      "explanation": "«Last Friday» is a finished past time, so the past simple irregular form «left» is required.",
-      "hint": "Use the simple past form of «leave» with «Last Friday».",
+      "explanation": "«Last Friday» indica un momento que ya terminó. El pasado simple de «leave» es irregular y se escribe «left».",
+      "hint": "Ubica el viernes en el tiempo. ¿Qué forma de «leave» usarías para contar algo que pasó ese día?",
       "difficulty": "base"
     },
     {
@@ -79,8 +79,8 @@
       "prompt": "Complete the passive sentence: “The school mural ____ by eighth-grade students in May.”",
       "options": ["was painted", "painted", "were painted", "is painting"],
       "answer": 0,
-      "explanation": "The singular subject «mural» receives the action in the past, so «was painted» is correct.",
-      "hint": "Use «was/were + past participle» for past passive voice with a singular subject.",
+      "explanation": "El mural recibe la acción. Como «the school mural» es singular, la voz pasiva en pasado lleva «was» y el participio «painted». «By» presenta a quienes lo pintaron.",
+      "hint": "Identifica el objeto que recibió la acción y a las personas que la realizaron. ¿Cuál es el sujeto de la oración?",
       "difficulty": "exam"
     },
     {
@@ -88,8 +88,8 @@
       "prompt": "Complete the conditional sentence: “If I ____ closer to the park, I would walk there daily.”",
       "options": ["lived", "live", "will live", "am living"],
       "answer": 0,
-      "explanation": "An imaginary present condition uses past simple in the «if» clause and «would + verb» in the main clause.",
-      "hint": "Notice «would walk» in the second clause; match it with a second conditional form.",
+      "explanation": "«Would walk» expresa lo que harías ahora si vivieras más cerca. Para imaginar una situación distinta en el presente, usa pasado simple después de «if», en este caso «lived».",
+      "hint": "Fíjate en «would walk». ¿Se describe una costumbre real o se imagina qué pasaría en otra situación?",
       "difficulty": "exam"
     },
     {
@@ -97,8 +97,8 @@
       "prompt": "Choose the active-voice version of “The schedule was updated by the coach.”",
       "options": ["The coach updated the schedule.", "The schedule updated the coach.", "The coach was updating by the schedule.", "The coach is updated the schedule."],
       "answer": 0,
-      "explanation": "In active voice, the doer («The coach») becomes the subject and performs the past action («updated»).",
-      "hint": "Make the person who did the action the subject of the sentence.",
+      "explanation": "«By the coach» indica quién actualizó el horario. En voz activa, «the coach» pasa a ser el sujeto y «updated» conserva el pasado de «was updated».",
+      "hint": "Pregúntate quién hizo el cambio y qué cosa cambió. Conserva el tiempo de la oración original.",
       "difficulty": "exam"
     },
     {
@@ -106,8 +106,8 @@
       "prompt": "Complete the sentence: “By the time we arrived at the station, the train ____.”",
       "options": ["had already left", "already leaves", "has already left", "was already leave"],
       "answer": 0,
-      "explanation": "An action completed before another past moment («arrived») uses the past perfect («had already left»).",
-      "hint": "Which verb form shows an earlier past event before «we arrived»?",
+      "explanation": "El tren ya había salido cuando llegamos. «Had» más el participio «left» forma el pasado perfecto y «already» recalca que la salida ocurrió antes.",
+      "hint": "Dibuja una línea de tiempo con la salida y la llegada. ¿Cuál de las acciones ya había terminado cuando ocurrió la otra?",
       "difficulty": "challenge"
     }
   ],
@@ -117,17 +117,17 @@
       "prompt": "Complete the sentence: “Two ____ waited quietly near the library door.”",
       "options": ["children", "childs", "childrens", "child’s"],
       "answer": 0,
-      "explanation": "«Children» is the irregular plural of «child» without adding -s.",
-      "hint": "Remember that «child» has an irregular plural form.",
+      "explanation": "«Two» exige un plural. El plural irregular de «child» es «children». Ya indica que hay más de un niño, así que no agregues otra «s».",
+      "hint": "Piensa en el plural irregular de «child». ¿Necesitas indicar cantidad o pertenencia?",
       "difficulty": "base"
     },
     {
       "rule": "plural-posesivo",
       "prompt": "Choose the sentence that correctly shows possession for one teacher.",
-      "options": ["The teacher’s desk is near the window.", "The teachers desk is near the window.", "The teacher desk’s is near the window.", "The teachers’ desk is belong to one teacher."],
+      "options": ["The teacher’s desk is near the window.", "The teachers desk is near the window.", "The teacher desk’s is near the window.", "The teachers’ desk is near the window."],
       "answer": 0,
-      "explanation": "A singular possessive noun adds «’s» («teacher’s»).",
-      "hint": "For one owner, put the apostrophe before the s.",
+      "explanation": "«Teacher» nombra a una sola persona. Al agregar «’s» obtienes «the teacher’s desk». En «teachers’» el escritorio pertenece a varios docentes.",
+      "hint": "Ubica al dueño del escritorio. ¿El sustantivo que nombra al dueño debe estar en singular o en plural?",
       "difficulty": "base"
     },
     {
@@ -135,8 +135,8 @@
       "prompt": "Complete the comparison: “This trail is ____ than the steep path by the creek.”",
       "options": ["easier", "more easy", "easiest", "most easy"],
       "answer": 0,
-      "explanation": "Two-syllable adjectives ending in -y form the comparative with -ier («easier»).",
-      "hint": "Use «-ier» instead of «more» with «easy» before «than».",
+      "explanation": "«Than» compara dos caminos. Para formar el comparativo de «easy», cambia la «y» por «i» y agrega «-er». El resultado es «easier».",
+      "hint": "¿Comparas dos caminos o eliges uno de todo un grupo? Revisa cómo cambia un adjetivo corto que termina en «y».",
       "difficulty": "exam"
     },
     {
@@ -144,8 +144,8 @@
       "prompt": "Complete the sentence: “Nora checked every calculation ____ before turning in her test.”",
       "options": ["carefully", "careful", "carefulness", "more careful"],
       "answer": 0,
-      "explanation": "An adverb of manner («carefully») modifies the verb «checked».",
-      "hint": "Ask «how did she check?» to choose between an adjective and an adverb.",
+      "explanation": "«Carefully» indica cómo revisó Nora sus cálculos. Necesitas un adverbio para describir la acción «checked». «Careful» es un adjetivo y «carefulness» es un sustantivo.",
+      "hint": "Pregunta qué información falta. ¿Describe a Nora o la manera en que revisó los cálculos?",
       "difficulty": "exam"
     },
     {
@@ -153,8 +153,8 @@
       "prompt": "Choose the most natural adjective order.",
       "options": ["a small blue wooden box", "a wooden blue small box", "a blue small wooden box", "a small wooden blue box"],
       "answer": 0,
-      "explanation": "Standard English adjective order puts size before color and material («small blue wooden»).",
-      "hint": "Order adjectives as: size → color → material.",
+      "explanation": "El orden habitual es tamaño, color y material. Por eso se dice «a small blue wooden box».",
+      "hint": "Clasifica los tres adjetivos. ¿Cuál indica el material de la caja y cuál describe su tamaño?",
       "difficulty": "exam"
     },
     {
@@ -162,8 +162,8 @@
       "prompt": "Choose the sentence that uses -ed and -ing adjectives correctly.",
       "options": ["The long hike was tiring, so the hikers felt tired.", "The long hike was tired, so the hikers felt tiring.", "The long hike was tiring, so the hikers felt tiring.", "The long hike was tired, so the hikers felt tired."],
       "answer": 0,
-      "explanation": "«Tiring» describes the cause (the hike); «tired» describes the feeling of the people.",
-      "hint": "Use -ing for what causes the feeling and -ed for how people feel.",
+      "explanation": "La caminata causa cansancio, por eso es «tiring». Los excursionistas sienten ese cansancio, por eso se dice «felt tired».",
+      "hint": "Distingue qué provoca el cansancio y quién lo siente.",
       "difficulty": "challenge"
     }
   ],
@@ -173,8 +173,8 @@
       "prompt": "Complete the sentence: “Our robotics club meets ____ Wednesdays ____ 4:00 p.m.”",
       "options": ["on / at", "in / on", "at / in", "on / in"],
       "answer": 0,
-      "explanation": "Use «on» for days of the week and «at» for exact clock times.",
-      "hint": "Days take «on» and exact hours take «at».",
+      "explanation": "Usa «on» con días de la semana, como «Wednesdays», y «at» con una hora exacta, como «4:00 p.m.».",
+      "hint": "Observa qué dato sigue a cada espacio. ¿Cuál indica el día y cuál precisa la hora?",
       "difficulty": "base"
     },
     {
@@ -182,8 +182,8 @@
       "prompt": "Complete the sentence: “Diego lent ____ calculator to Sofia because she forgot ____.”",
       "options": ["his / hers", "him / her", "his / her", "he / hers"],
       "answer": 0,
-      "explanation": "«His» modifies the noun «calculator»; «hers» is a possessive pronoun standing alone without a noun.",
-      "hint": "Notice whether a noun follows the blank or not.",
+      "explanation": "«His» acompaña a «calculator» e indica que la calculadora es de Diego. «Hers» sustituye a «her calculator» para evitar repetir el sustantivo.",
+      "hint": "Prueba repetir «calculator» al final. ¿En qué espacio ya aparece el objeto después del posesivo?",
       "difficulty": "base"
     },
     {
@@ -191,8 +191,8 @@
       "prompt": "Complete the sentence: “There is not ____ time left, so we only have ____ minutes to check.”",
       "options": ["much / a few", "many / a little", "much / a little", "many / a few"],
       "answer": 0,
-      "explanation": "«Time» is uncountable («much»), while «minutes» is countable plural («a few»).",
-      "hint": "Decide which noun is uncountable and which is countable plural.",
+      "explanation": "«Time» expresa una cantidad que aquí no se cuenta por unidades, así que usa «much». Sí puedes contar los minutos y «a few» indica que quedan pocos.",
+      "hint": "¿Puedes poner un número directamente antes de cada sustantivo? Distingue el tiempo en general de las unidades para medirlo.",
       "difficulty": "exam"
     },
     {
@@ -200,8 +200,8 @@
       "prompt": "Complete the sentence: “The coach praised Daniel and ____ for staying after practice.”",
       "options": ["me", "I", "my", "mine"],
       "answer": 0,
-      "explanation": "After the verb «praised», use the object pronoun «me» («praised me»).",
-      "hint": "Remove «Daniel and» temporarily: «The coach praised me».",
+      "explanation": "Daniel y quien habla reciben el elogio. Se necesita el pronombre de objeto «me». Al quitar «Daniel and», queda «The coach praised me».",
+      "hint": "Tapa «Daniel and» y vuelve a leer. ¿Quién da el elogio y quién lo recibe?",
       "difficulty": "exam"
     },
     {
@@ -209,8 +209,8 @@
       "prompt": "Complete the sentence: “____ the rain started suddenly, the runners finished the race.”",
       "options": ["Although", "Because", "Therefore", "During"],
       "answer": 0,
-      "explanation": "«Although» introduces a contrast between the rain and finishing the race.",
-      "hint": "Choose the word that shows contrast before a full clause.",
+      "explanation": "«Although» significa «aunque». La lluvia era un obstáculo y los corredores terminaron la carrera a pesar de ella. «Because» presentaría la lluvia como la causa.",
+      "hint": "¿La lluvia explica por qué terminaron la carrera o era un obstáculo para terminarla?",
       "difficulty": "exam"
     },
     {
@@ -218,8 +218,8 @@
       "prompt": "Complete the sentence: “She has lived in Tijuana ____ 2021, which is ____ five years.”",
       "options": ["since / about", "for / since", "since / during", "from / since"],
       "answer": 0,
-      "explanation": "«Since» marks a starting year (2021), while «about five years» gives an approximate duration.",
-      "hint": "Use «since» with a specific starting point in time.",
+      "explanation": "«Since» indica desde cuándo vive ahí, en este caso desde 2021. «About five years» significa «aproximadamente cinco años».",
+      "hint": "Distingue el año de inicio del tiempo transcurrido. ¿Se da una duración exacta o aproximada?",
       "difficulty": "challenge"
     }
   ],
@@ -229,8 +229,8 @@
       "prompt": "Before planting herbs, the garden club tested the soil. Next, they mixed in compost and built wooden borders. Finally, they labeled each row. What did the club do right after testing the soil?",
       "options": ["Mixed in compost and built wooden borders", "Labeled each row", "Harvested the herbs", "Watered the seeds first"],
       "answer": 0,
-      "explanation": "The transition «Next» directly follows testing the soil.",
-      "hint": "Track the sequence markers: Before → Next → Finally.",
+      "explanation": "«Next» señala lo que hicieron justo después de analizar la tierra. Mezclaron composta y construyeron bordes de madera. «Finally» sitúa las etiquetas al final.",
+      "hint": "Ubica la prueba de la tierra. Avanza solo hasta la siguiente acción del relato.",
       "difficulty": "base"
     },
     {
@@ -238,8 +238,8 @@
       "prompt": "Because the gym floor was freshly varnished on Monday, indoor practices moved to the courtyard until Thursday. Why were practices held in the courtyard?",
       "options": ["The gym floor had just been varnished.", "The courtyard was larger than the gym.", "Students preferred sunny weather on Monday.", "The gym roof was being repaired."],
       "answer": 0,
-      "explanation": "The clause starting with «Because» gives the exact reason for the change.",
-      "hint": "Read the clause introduced by «Because».",
+      "explanation": "«Because» introduce la causa del cambio. Acababan de barnizar el piso del gimnasio. «Until Thursday» solo indica hasta cuándo entrenaron en el patio.",
+      "hint": "Distingue el motivo del cambio de los datos que indican lugar o fecha.",
       "difficulty": "base"
     },
     {
@@ -247,8 +247,8 @@
       "prompt": "Which sentence states a verifiable fact rather than an opinion?",
       "options": ["The ferry crosses the bay in 35 minutes.", "The ferry ride is the most relaxing trip in the region.", "Passengers should always sit on the upper deck.", "The new seats look far better than the old benches."],
       "answer": 0,
-      "explanation": "Crossing duration can be measured objectively; the other options express personal judgments.",
-      "hint": "Look for a statement that can be checked with a clock or record.",
+      "explanation": "Puedes cronometrar el recorrido para verificar si dura 35 minutos. Qué tan relajante es el viaje y dónde conviene sentarse dependen de cada persona.",
+      "hint": "¿Qué afirmación podrías comprobar con un instrumento de medición?",
       "difficulty": "exam"
     },
     {
@@ -256,8 +256,8 @@
       "prompt": "At 7:15 a.m., the bakery’s tray of cinnamon rolls was already empty while three other trays were nearly full. What can best be inferred?",
       "options": ["Cinnamon rolls were selling faster than the other items that morning.", "The baker forgot to bake cinnamon rolls that day.", "No customers visited the bakery before 7:15 a.m.", "Cinnamon rolls cost more than every other pastry."],
       "answer": 0,
-      "explanation": "An empty tray beside nearly full trays indicates stronger demand for that item.",
-      "hint": "Choose the inference most directly supported by the empty vs. full trays.",
+      "explanation": "A las 7:15 ya no quedaban roles de canela y las otras charolas seguían casi llenas. Eso sugiere que los roles se vendían más rápido. No hay datos de precios.",
+      "hint": "Compara las cuatro charolas a la misma hora. ¿Qué conclusión se apoya en la diferencia entre ellas?",
       "difficulty": "exam"
     },
     {
@@ -265,8 +265,8 @@
       "prompt": "A newsletter article lists solar panel costs, kilowatt output, and maintenance steps for a school roof. What is the main focus of the article?",
       "options": ["Explaining practical details of installing solar panels at school", "Entertaining readers with a fictional story about electricity", "Arguing that schools should stop using classrooms", "Describing how sunlight affects ocean tides"],
       "answer": 0,
-      "explanation": "Costs, output, and maintenance are practical informational details about a school solar project.",
-      "hint": "Look at what all three listed details have in common.",
+      "explanation": "El costo, la energía que producen los paneles y su mantenimiento son datos prácticos sobre su instalación y uso en la escuela.",
+      "hint": "Busca una idea que abarque los tres tipos de datos del artículo. ¿Qué podría decidir alguien con esa información?",
       "difficulty": "exam"
     },
     {
@@ -274,8 +274,8 @@
       "prompt": "When the museum extended evening hours on Thursdays, adult attendance rose by 28%, while weekend family visits stayed unchanged. Which claim is best supported by this evidence?",
       "options": ["Longer Thursday hours attracted more adult visitors without reducing weekend family visits.", "Weekend visitors switched completely to Thursday evenings.", "Children stopped attending the museum on Thursdays.", "The museum lowered ticket prices on weekends."],
       "answer": 0,
-      "explanation": "The data show an increase in adult attendance and stable weekend family visits.",
-      "hint": "Match both pieces of evidence without inventing extra causes.",
+      "explanation": "Con el horario ampliado aumentaron las visitas de adultos en un 28 % y las visitas familiares del fin de semana se mantuvieron. La conclusión debe respetar ambos datos.",
+      "hint": "Separa a los visitantes en dos grupos. ¿Qué cambió en cada grupo?",
       "difficulty": "challenge"
     }
   ],
@@ -285,8 +285,8 @@
       "prompt": "“I tightened my scarf as gray fog rolled across the empty pier and the distant bell clanged twice.” What point of view and setting are shown?",
       "options": ["First-person narrator at a foggy pier", "Third-person narrator in a crowded market", "First-person narrator inside a sunny classroom", "Third-person narrator on a desert highway"],
       "answer": 0,
-      "explanation": "The pronoun «I» signals first-person narration, and the fog, pier, and bell set a misty waterfront scene.",
-      "hint": "Check the pronoun («I») and the sensory details of the place.",
+      "explanation": "«I» y «my» indican que un personaje narra en primera persona. «Fog» y «pier» sitúan la escena en un muelle con neblina.",
+      "hint": "Busca una pista sobre quién cuenta la historia y otra sobre el lugar. Comprueba que ambas coincidan con tu elección.",
       "difficulty": "base"
     },
     {
@@ -294,8 +294,8 @@
       "prompt": "“Marco wanted to join the debate team, yet he froze every time he imagined speaking in front of an audience.” What kind of conflict is this?",
       "options": ["Internal conflict (character vs. self)", "External conflict (character vs. nature)", "External conflict (character vs. machine)", "No conflict is present"],
       "answer": 0,
-      "explanation": "Marco’s struggle is against his own fear and hesitation.",
-      "hint": "Ask whether the obstacle comes from inside the character or from the outside world.",
+      "explanation": "Marco quiere participar, pero se paraliza al imaginar al público. El conflicto es interno porque su propio miedo le impide hacer lo que quiere.",
+      "hint": "Identifica la meta de Marco. ¿Qué le impide alcanzarla?",
       "difficulty": "base"
     },
     {
@@ -303,8 +303,8 @@
       "prompt": "“The old clock groaned as its tired hands climbed toward midnight.” Which literary device is used?",
       "options": ["Personification", "Simile", "Hyperbole", "Alliteration"],
       "answer": 0,
-      "explanation": "Giving human actions and feelings («groaned», «tired hands climbed») to a clock is personification.",
-      "hint": "Notice the human traits assigned to an inanimate clock.",
+      "explanation": "El reloj se queja («groaned») y sus manecillas parecen cansadas («tired hands»). Atribuirle esas características humanas a un objeto es una personificación.",
+      "hint": "Imagina un reloj real. ¿Qué detalles del relato no podrían ocurrirle de forma literal?",
       "difficulty": "exam"
     },
     {
@@ -312,8 +312,8 @@
       "prompt": "“Even after two flat tires and a sudden drizzle, Elena grinned and said, ‘Well, at least the hill is behind us!’” What is Elena’s tone?",
       "options": ["Optimistic and resilient", "Bitter and resentful", "Fearful and panicked", "Cold and indifferent"],
       "answer": 0,
-      "explanation": "Smiling and finding a bright side despite setbacks creates an optimistic tone.",
-      "hint": "Look at her facial expression and how she frames the setback.",
+      "explanation": "A pesar de las llantas ponchadas y la llovizna, Elena sonríe y destaca que ya pasaron la subida. Su reacción muestra optimismo y capacidad para seguir adelante.",
+      "hint": "Distingue lo que salió mal de la reacción de Elena. ¿Qué revela su comentario sobre su actitud?",
       "difficulty": "exam"
     },
     {
@@ -321,8 +321,8 @@
       "prompt": "“Her laughter spilled across the quiet hallway like marbles on tile.” What does this simile suggest?",
       "options": ["Her laughter sounded bright, sudden, and lively.", "She dropped a bag of glass toys on the floor.", "The hallway was completely silent and empty.", "Her voice was too quiet for anyone to hear."],
       "answer": 0,
-      "explanation": "Comparing laughter to rolling marbles on tile evokes a clear, bouncing, lively sound.",
-      "hint": "Imagine the sound of marbles scattering on tile and connect it to laughter.",
+      "explanation": "«Like» compara la risa con el sonido de unas canicas sobre el piso. Los golpes rápidos y claros sugieren una risa repentina y llena de vida.",
+      "hint": "Imagina cómo suenan las canicas al caer sobre una loseta. ¿Qué cualidad del sonido podría compartir la risa?",
       "difficulty": "exam"
     },
     {
@@ -330,8 +330,8 @@
       "prompt": "“Sam folded the note carefully, unaware that across the street, Tessa was already racing back with the real key.” What narrative perspective is used?",
       "options": ["Third-person omniscient", "First-person participant", "Second-person instructional", "Third-person limited solely to Sam"],
       "answer": 0,
-      "explanation": "The narrator knows Sam’s unawareness and simultaneously reveals Tessa’s actions elsewhere.",
-      "hint": "Notice that the narrator sees beyond what Sam himself can know.",
+      "explanation": "La voz narrativa sabe que Sam ignora algo y cuenta lo que hace Tessa en otra parte. Esa perspectiva va más allá de lo que sabe Sam y corresponde a un narrador omnisciente en tercera persona.",
+      "hint": "Subraya «unaware». ¿Cuánta información tiene quien narra en comparación con Sam?",
       "difficulty": "challenge"
     }
   ],
@@ -341,8 +341,8 @@
       "prompt": "Choose the best topic sentence for a paragraph describing how to pack a backpack for a day hike.",
       "options": ["Packing a few essentials makes any short hike safer and more comfortable.", "My cousin bought a green tent last summer.", "Some mountains are taller than three thousand meters.", "Finally, always check your shoelaces before leaving."],
       "answer": 0,
-      "explanation": "It introduces the main idea clearly without jumping to a closing detail or unrelated topic.",
-      "hint": "A topic sentence states the overall subject of the whole paragraph.",
+      "explanation": "La idea de empacar lo esencial para una caminata corta presenta el tema y explica para qué servirán los consejos que siguen.",
+      "hint": "Imagina que el párrafo continúa con una lista de cosas para llevar. ¿Qué oración prepara al lector para toda la lista?",
       "difficulty": "base"
     },
     {
@@ -350,17 +350,17 @@
       "prompt": "Choose the best transition: “The library had limited space; ____, the staff created a quiet reading corner.”",
       "options": ["nevertheless", "for instance", "similarly", "as a result"],
       "answer": 0,
-      "explanation": "«Nevertheless» signals contrast between limited space and still creating a reading corner.",
-      "hint": "Check whether the second clause contrasts with or exemplifies the first.",
+      "explanation": "«Nevertheless» significa «aun así». La falta de espacio dificultaba crear un rincón de lectura, pero el personal lo logró.",
+      "hint": "¿Qué esperarías que pasara en una biblioteca con poco espacio? Compara tu predicción con lo que hizo el personal.",
       "difficulty": "base"
     },
     {
       "rule": "secuencia-y-referencias",
-      "prompt": "Which order forms the clearest paragraph? (1) After drying, it is ready to hang. (2) Making a paper lantern takes three simple steps. (3) First, fold a sheet of sturdy paper in half. (4) Next, cut even slits along the fold and tape the edges into a cylinder.",
+      "prompt": "Which order forms the clearest paragraph? (1) Once the glue dries, the lantern is ready to hang. (2) Making a paper lantern takes three simple steps. (3) First, fold a sheet of sturdy paper in half. (4) Next, cut even slits along the fold and glue the edges together to form a cylinder.",
       "options": ["2, 3, 4, 1", "3, 4, 1, 2", "2, 4, 3, 1", "1, 2, 3, 4"],
       "answer": 0,
-      "explanation": "Sentence 2 introduces the process, followed by «First» (3), «Next» (4), and the final step (1).",
-      "hint": "Start with the overview sentence, then follow «First» and «Next».",
+      "explanation": "Primero se presenta el proyecto. «First» indica el doblez y «Next» introduce los cortes y el pegado. El farol se puede colgar una vez que se seca el pegamento.",
+      "hint": "Busca la oración que presenta el proyecto. Después piensa qué tiene que pasar para que algo se pueda secar.",
       "difficulty": "exam"
     },
     {
@@ -368,8 +368,8 @@
       "prompt": "Choose the best transition: “Solar lights recharge during the afternoon; ____, they illuminate the pathway all evening.”",
       "options": ["consequently", "however", "in contrast", "instead"],
       "answer": 0,
-      "explanation": "«Consequently» links the cause (recharging) to its direct result (lighting the pathway).",
-      "hint": "Identify whether the second idea is a result or a contrast.",
+      "explanation": "«Consequently» significa «por lo tanto». La energía que las luces almacenan durante la tarde les permite iluminar el camino por la noche.",
+      "hint": "Piensa qué relación hay entre recargar una lámpara y usarla después.",
       "difficulty": "exam"
     },
     {
@@ -377,8 +377,8 @@
       "prompt": "Which revision fixes the unclear pronoun in “When Maya handed Clara her notebook, she smiled”?",
       "options": ["Clara smiled when Maya handed her the notebook.", "When Maya handed Clara her notebook, her smiled.", "Maya handed Clara her notebook, and she smiled again.", "Handing Clara her notebook, she was smiling."],
       "answer": 0,
-      "explanation": "Naming «Clara» as the subject of «smiled» removes the ambiguity about who smiled.",
-      "hint": "Replace the ambiguous «she» with the specific person’s name.",
+      "explanation": "«She» podría referirse a Maya o a Clara. En «Clara smiled», el nombre identifica sin duda a quien sonrió y «Maya handed her the notebook» aclara quién entregó el cuaderno.",
+      "hint": "Pregunta «¿Quién sonrió?». Revisa si puedes contestar con un solo nombre sin tener que adivinar.",
       "difficulty": "exam"
     },
     {
@@ -386,8 +386,8 @@
       "prompt": "Choose the strongest closing sentence for a paragraph explaining why small daily review sessions beat cramming.",
       "options": ["In short, steady daily practice builds stronger recall with far less stress.", "First, gather your highlighters and index cards on Sunday.", "For example, flash cards can be sorted by color.", "Some students prefer drinking tea while reading."],
       "answer": 0,
-      "explanation": "It wraps up the paragraph’s core claim using a clear concluding transition («In short»).",
-      "hint": "Look for a sentence that summarizes the main takeaway rather than starting a new detail.",
+      "explanation": "«In short» introduce un resumen. La práctica diaria mejora la memoria y reduce el estrés. Esos beneficios retoman la comparación con estudiar todo de golpe.",
+      "hint": "¿Qué idea resume la ventaja de repasar a diario sin introducir un tema nuevo?",
       "difficulty": "challenge"
     }
   ],
@@ -397,8 +397,8 @@
       "prompt": "Choose the sentence that punctuates the introductory time clause correctly.",
       "options": ["After the final bell rang, the hallway filled with students.", "After the final bell rang the hallway, filled with students.", "After, the final bell rang the hallway filled with students.", "After the final bell rang; the hallway filled with students."],
       "answer": 0,
-      "explanation": "A comma follows an introductory dependent clause («After the final bell rang,»).",
-      "hint": "Place the comma right after the introductory time clause.",
+      "explanation": "«After the final bell rang» indica cuándo ocurrió la acción. La coma después de «rang» separa esa parte de la oración principal, «the hallway filled with students».",
+      "hint": "Localiza los dos verbos. ¿Dónde termina la parte que indica cuándo ocurrió lo demás?",
       "difficulty": "base"
     },
     {
@@ -406,8 +406,8 @@
       "prompt": "Which option correctly fixes the comma splice “The rain stopped, the team returned to the field”?",
       "options": ["The rain stopped, so the team returned to the field.", "The rain stopped, the team, returned to the field.", "The rain stopped the team returned to the field.", "The rain stopped; and so, the team returned to the field."],
       "answer": 0,
-      "explanation": "Joining two independent clauses with a comma requires a coordinating conjunction such as «so».",
-      "hint": "Two complete sentences cannot be joined by a comma alone.",
+      "explanation": "«The rain stopped» y «the team returned to the field» son oraciones completas. Una coma sola no basta para unirlas. La coma seguida de «so» presenta el regreso como resultado.",
+      "hint": "Lee cada parte por separado. Si ambas tienen sentido por sí solas, ¿cómo puedes unirlas para expresar la relación entre ellas?",
       "difficulty": "base"
     },
     {
@@ -415,8 +415,8 @@
       "prompt": "Choose the sentence that correctly sets off the nonessential phrase.",
       "options": ["My uncle, an experienced carpenter, built the bookshelves.", "My uncle an experienced carpenter, built the bookshelves.", "My uncle, an experienced carpenter built the bookshelves.", "My uncle, an experienced carpenter, built, the bookshelves."],
       "answer": 0,
-      "explanation": "A nonessential appositive («an experienced carpenter») needs commas on both sides.",
-      "hint": "Pair the opening and closing commas around the extra description.",
+      "explanation": "Si quitas «an experienced carpenter», queda «My uncle built the bookshelves». Las dos comas delimitan la aclaración sin separar «built» de su objeto.",
+      "hint": "Tapa la información adicional sobre el tío. ¿Dónde empieza y dónde termina lo que tapaste?",
       "difficulty": "exam"
     },
     {
@@ -424,8 +424,8 @@
       "prompt": "Which revision removes wordiness from “Due to the fact that it was cold, we closed the window”?",
       "options": ["Because it was cold, we closed the window.", "Due to the exact fact that it was cold, we closed the window.", "On account of the cold fact, we closed the window.", "It was cold because of the fact that we closed the window."],
       "answer": 0,
-      "explanation": "«Because» expresses the same cause cleanly in one word instead of five.",
-      "hint": "Replace the wordy phrase «Due to the fact that» with a single conjunction.",
+      "explanation": "«Because» expresa la misma causa que «due to the fact that» con menos palabras. El frío sigue siendo el motivo por el que cerraron la ventana.",
+      "hint": "Comprueba qué ocurrió y por qué. ¿Qué versión conserva esa relación con menos palabras?",
       "difficulty": "exam"
     },
     {
@@ -433,8 +433,8 @@
       "prompt": "Choose the correctly punctuated compound sentence using a semicolon.",
       "options": ["The museum closes at six; however, the courtyard stays open until eight.", "The museum closes at six, however, the courtyard stays open until eight.", "The museum closes at six; however the courtyard stays open until eight.", "The museum closes at six however; the courtyard stays open until eight."],
       "answer": 0,
-      "explanation": "Use a semicolon before «however» and a comma after it when joining two independent clauses.",
-      "hint": "Pattern: independent clause; however, independent clause.",
+      "explanation": "Cada parte tiene sujeto y verbo propios. El punto y coma separa las dos oraciones. La coma después de «however» marca la pausa tras el conector de contraste.",
+      "hint": "Lee cada oración sin el conector. Luego revisa qué signo separa las oraciones y dónde termina el conector.",
       "difficulty": "exam"
     },
     {
@@ -442,8 +442,8 @@
       "prompt": "Which sentence eliminates redundancy while keeping the exact meaning?",
       "options": ["The committee reviewed the final draft together.", "The committee reviewed the final end draft together as a group.", "The committee looked again to review the final draft together.", "The committee collaboratively reviewed the final end draft."],
       "answer": 0,
-      "explanation": "Removes repeated words («final end», «together as a group», «looked again to review»).",
-      "hint": "Cut words that repeat an idea already stated in another word.",
+      "explanation": "«The committee reviewed the final draft together» conserva quién hizo la revisión, qué revisó y cómo trabajó. «Final end» repite la idea de final y «together as a group» repite la idea de colaboración.",
+      "hint": "Tacha las palabras que repiten una idea. ¿Todavía sabes quién hizo qué y cómo lo hizo?",
       "difficulty": "challenge"
     }
   ]

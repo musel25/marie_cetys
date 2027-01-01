@@ -1,0 +1,352 @@
+{
+  "mat-enteros": {
+    "bank": [
+      "recta-y-distancia",
+      "recta-y-distancia",
+      "signos-y-jerarquia",
+      "signos-y-jerarquia",
+      "racional-o-irracional",
+      "signos-y-jerarquia",
+      "recta-y-distancia",
+      "recta-y-distancia",
+      "signos-y-jerarquia",
+      "recta-y-distancia"
+    ],
+    "mini": [
+      [
+        "recta-y-distancia",
+        "signos-y-jerarquia",
+        "signos-y-jerarquia",
+        "racional-o-irracional",
+        "recta-y-distancia"
+      ]
+    ]
+  },
+  "mat-fracciones": {
+    "bank": [
+      "denominador-comun",
+      "denominador-comun",
+      "denominador-comun",
+      "cantidad-y-cambio",
+      "razon-y-proporcion",
+      "denominador-comun",
+      "cantidad-y-cambio",
+      "cantidad-y-cambio",
+      "denominador-comun",
+      "denominador-comun",
+      "cantidad-y-cambio"
+    ],
+    "mini": [
+      [
+        "denominador-comun",
+        "denominador-comun",
+        "razon-y-proporcion",
+        "cantidad-y-cambio",
+        "denominador-comun"
+      ]
+    ]
+  },
+  "mat-potencias": {
+    "bank": [
+      "base-y-signo",
+      "exponentes-y-raices",
+      "exponentes-y-raices",
+      "exponentes-y-raices",
+      "factor-o-aumento",
+      "exponentes-y-raices",
+      "exponentes-y-raices",
+      "base-y-signo",
+      "exponentes-y-raices",
+      "exponentes-y-raices"
+    ],
+    "mini": [
+      [
+        "base-y-signo",
+        "exponentes-y-raices",
+        "exponentes-y-raices",
+        "exponentes-y-raices",
+        "exponentes-y-raices"
+      ]
+    ]
+  },
+  "mat-ecuaciones": {
+    "bank": [
+      "igualdad-o-limite",
+      "igualdad-o-limite",
+      "igualdad-o-limite",
+      "invertir-o-conservar",
+      "igualdad-o-limite",
+      "igualdad-o-limite",
+      "invertir-o-conservar",
+      "igualdad-o-limite",
+      "igualdad-o-limite",
+      "invertir-o-conservar"
+    ],
+    "mini": [
+      [
+        "igualdad-o-limite",
+        "igualdad-o-limite",
+        "invertir-o-conservar",
+        "igualdad-o-limite",
+        "igualdad-o-limite"
+      ]
+    ]
+  },
+  "mat-polinomios": {
+    "bank": [
+      "suma-y-producto",
+      "suma-y-producto",
+      "suma-y-producto",
+      "dos-tipos-de-factor",
+      "dos-tipos-de-factor",
+      "dos-tipos-de-factor",
+      "suma-y-producto",
+      "suma-y-producto",
+      "dos-tipos-de-factor",
+      "suma-y-producto"
+    ],
+    "mini": [
+      [
+        "suma-y-producto",
+        "suma-y-producto",
+        "suma-y-producto",
+        "dos-tipos-de-factor",
+        "dos-tipos-de-factor"
+      ]
+    ]
+  },
+  "mat-fracciones-algebraicas": {
+    "bank": [
+      "factores-y-dominio",
+      "factores-y-dominio",
+      "factores-y-dominio",
+      "sumar-o-dividir",
+      "raiz-valida-o-excluida",
+      "sumar-o-dividir",
+      "raiz-valida-o-excluida",
+      "factores-y-dominio",
+      "factores-y-dominio",
+      "sumar-o-dividir"
+    ],
+    "mini": [
+      [
+        "factores-y-dominio",
+        "factores-y-dominio",
+        "sumar-o-dividir",
+        "raiz-valida-o-excluida",
+        "sumar-o-dividir"
+      ]
+    ]
+  },
+  "mat-cuadraticas": {
+    "bank": [
+      "raiz-y-soluciones",
+      "factor-o-discriminante",
+      "factor-o-discriminante",
+      "raiz-y-soluciones",
+      "factor-o-discriminante",
+      "factor-o-discriminante",
+      "factor-o-discriminante",
+      "raiz-y-soluciones",
+      "factor-o-discriminante",
+      "factor-o-discriminante"
+    ],
+    "mini": [
+      [
+        "raiz-y-soluciones",
+        "factor-o-discriminante",
+        "factor-o-discriminante",
+        "factor-o-discriminante",
+        "factor-o-discriminante"
+      ]
+    ]
+  },
+  "mat-funciones": {
+    "bank": [
+      "punto-medio-y-distancia",
+      "pendiente-y-valor",
+      "punto-medio-y-distancia",
+      "punto-medio-y-distancia",
+      "pendiente-y-valor",
+      "pendiente-y-valor",
+      "pendiente-y-valor",
+      "pendiente-y-valor",
+      "una-o-varias-salidas",
+      "pendiente-y-valor",
+      "pendiente-y-valor"
+    ],
+    "mini": [
+      [
+        "punto-medio-y-distancia",
+        "pendiente-y-valor",
+        "punto-medio-y-distancia",
+        "pendiente-y-valor",
+        "una-o-varias-salidas"
+      ]
+    ]
+  },
+  "mat-sistemas": {
+    "bank": [
+      "un-par-o-interseccion",
+      "un-par-o-interseccion",
+      "un-par-o-interseccion",
+      "un-par-o-interseccion",
+      "paralelas-o-coincidentes",
+      "un-par-o-interseccion",
+      "paralelas-o-coincidentes",
+      "un-par-o-interseccion",
+      "un-par-o-interseccion",
+      "un-par-o-interseccion"
+    ],
+    "mini": [
+      [
+        "un-par-o-interseccion",
+        "un-par-o-interseccion",
+        "un-par-o-interseccion",
+        "paralelas-o-coincidentes",
+        "un-par-o-interseccion"
+      ]
+    ]
+  },
+  "mat-angulos": {
+    "bank": [
+      "igualdad-o-suplemento",
+      "interior-y-exterior",
+      "igualdad-o-suplemento",
+      "igualdad-o-suplemento",
+      "interior-y-exterior",
+      "igualdad-o-suplemento",
+      "interior-y-exterior",
+      "igualdad-o-suplemento",
+      "interior-y-exterior",
+      "igualdad-o-suplemento"
+    ],
+    "mini": [
+      [
+        "igualdad-o-suplemento",
+        "interior-y-exterior",
+        "igualdad-o-suplemento",
+        "interior-y-exterior",
+        "interior-y-exterior"
+      ]
+    ]
+  },
+  "mat-triangulos": {
+    "bank": [
+      "forma-y-tamano",
+      "forma-y-tamano",
+      "forma-y-tamano",
+      "sumar-o-restar-cuadrados",
+      "sumar-o-restar-cuadrados",
+      "sumar-o-restar-cuadrados",
+      "forma-y-tamano",
+      "forma-y-tamano",
+      "sumar-o-restar-cuadrados",
+      "sumar-o-restar-cuadrados"
+    ],
+    "mini": [
+      [
+        "forma-y-tamano",
+        "forma-y-tamano",
+        "forma-y-tamano",
+        "sumar-o-restar-cuadrados",
+        "sumar-o-restar-cuadrados"
+      ]
+    ]
+  },
+  "mat-areas": {
+    "bank": [
+      "borde-y-superficie",
+      "arco-y-sector",
+      "borde-y-superficie",
+      "borde-y-superficie",
+      "arco-y-sector",
+      "arco-y-sector",
+      "arco-y-sector",
+      "borde-y-superficie",
+      "borde-y-superficie",
+      "borde-y-superficie",
+      "borde-y-superficie",
+      "arco-y-sector"
+    ],
+    "mini": [
+      [
+        "borde-y-superficie",
+        "borde-y-superficie",
+        "arco-y-sector",
+        "arco-y-sector",
+        "borde-y-superficie"
+      ]
+    ]
+  },
+  "mat-solidos": {
+    "bank": [
+      "bases-y-vertice",
+      "base-por-altura",
+      "base-por-altura",
+      "base-por-altura",
+      "base-por-altura",
+      "base-por-altura",
+      "base-por-altura",
+      "bases-y-vertice",
+      "base-por-altura",
+      "base-por-altura"
+    ],
+    "mini": [
+      [
+        "bases-y-vertice",
+        "base-por-altura",
+        "base-por-altura",
+        "base-por-altura",
+        "base-por-altura"
+      ]
+    ]
+  },
+  "mat-estadistica": {
+    "bank": [
+      "media-mediana-y-moda",
+      "media-mediana-y-moda",
+      "media-mediana-y-moda",
+      "frecuencia-y-proporcion",
+      "frecuencia-y-proporcion",
+      "frecuencia-y-proporcion",
+      "media-mediana-y-moda",
+      "frecuencia-y-proporcion",
+      "frecuencia-y-proporcion",
+      "media-mediana-y-moda",
+      "media-mediana-y-moda"
+    ],
+    "mini": [
+      [
+        "media-mediana-y-moda",
+        "media-mediana-y-moda",
+        "media-mediana-y-moda",
+        "frecuencia-y-proporcion",
+        "frecuencia-y-proporcion"
+      ]
+    ]
+  },
+  "mat-probabilidad": {
+    "bank": [
+      "complemento-y-union",
+      "complemento-y-union",
+      "complemento-y-union",
+      "complemento-y-union",
+      "complemento-y-union",
+      "complemento-y-union",
+      "con-y-sin-reemplazo",
+      "complemento-y-union",
+      "complemento-y-union",
+      "con-y-sin-reemplazo"
+    ],
+    "mini": [
+      [
+        "complemento-y-union",
+        "complemento-y-union",
+        "complemento-y-union",
+        "con-y-sin-reemplazo",
+        "complemento-y-union"
+      ]
+    ]
+  }
+}

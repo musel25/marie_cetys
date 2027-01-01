@@ -2,6 +2,7 @@ import { curriculum, lessonById } from "./index";
 import { guidedSections } from "./guides";
 import { miniFormCount, miniQuestions } from "./mini";
 import { parseGeneratedQuestionId, resolveGeneratedQuestion } from "./generators";
+import { bankRule, miniRule } from "./rules";
 import { lessonVariations } from "./variations";
 import type { Lesson, Question } from "../types";
 
@@ -32,6 +33,8 @@ function buildStaticIndex() {
         ? "Ejercicio de reto"
         : `Ejercicio ${++exerciseNum}`;
       register({ ...exercise, id, skill: lesson.id }, label, true);
+      const rule = bankRule(lesson.id, index);
+      if (rule) ruleById.set(id, rule);
     });
 
     const forms = miniFormCount(lesson.id);
@@ -39,6 +42,10 @@ function buildStaticIndex() {
       const items = miniQuestions(lesson.id, form);
       items.forEach((item, index) => {
         register(item, `Miniexamen · Pregunta ${index + 1}`, true);
+        // The last questions of a form come from the exercise bank.
+        const bankIndex = lesson.exercises.findIndex(exercise => exercise.prompt === item.prompt);
+        const rule = miniRule(lesson.id, form, index) ?? (bankIndex < 0 ? undefined : bankRule(lesson.id, bankIndex));
+        if (rule) ruleById.set(item.id, rule);
       });
     }
 
@@ -77,12 +84,16 @@ export function questionLabel(id: string): string {
   return labelById.get(id) ?? "Ejercicio";
 }
 
+const ruleById = new Map<string, string>();
+
+/** The guided section that explains a question. Generated questions have no section. */
 export function ruleOfQuestionId(id: string): string | undefined {
   const varMatch = /:var:([a-z-]+):\d+$/.exec(id);
   if (varMatch) return varMatch[1];
   const guidedMatch = /:guiado-([a-z-]+?)(?:-practica)?$/.exec(id);
   if (guidedMatch) return guidedMatch[1];
-  return undefined;
+  buildStaticIndex();
+  return ruleById.get(id);
 }
 
 export function hashString(text: string): number {

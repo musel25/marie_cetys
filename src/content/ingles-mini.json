@@ -63,7 +63,7 @@
         ],
         "answer": 0,
         "explanation": "Una petición cortés puede empezar con Could you y seguir con el verbo base lower.",
-        "hint": "Empieza con Could you.",
+        "hint": "Identifica quién debe bajar el volumen y revisa la forma del verbo que expresa esa acción.",
         "difficulty": "exam"
       }
     ]
@@ -79,7 +79,7 @@
           "showing"
         ],
         "answer": 2,
-        "explanation": "Every Friday indica una rutina. Coach es singular, así que en presente simple se usa shows.",
+        "explanation": "«Every Friday» indica una rutina. «The coach» es singular y realiza la acción, así que usa «shows». Con «is shown», el entrenador recibiría la demostración.",
         "hint": "Every Friday indica una rutina.",
         "difficulty": "exam"
       },
@@ -386,7 +386,7 @@
         "difficulty": "exam"
       },
       {
-        "prompt": "Read the passage. “At last, the lost puppy bounded through the gate. Elena dropped her umbrella and laughed as he splashed straight into her arms.”\n\nWhat tone does the passage convey?",
+        "prompt": "Read the passage. “At last, the lost puppy bounded through the gate. Elena dropped her umbrella and laughed as he leaped straight into her arms.”\n\nWhat tone does the passage convey?",
         "options": [
           "Suspicious",
           "Formal and distant",
@@ -424,7 +424,7 @@
           "Reading before bed can be relaxing."
         ],
         "answer": 2,
-        "explanation": "La primera oración presenta la tarea del club. Las acciones siguientes explican cómo cuida los libros.",
+        "explanation": "«The reading club helps care for the library’s books» presenta la tarea del club. Reparar páginas, reponer etiquetas y ordenar libros son formas de cuidarlos.",
         "hint": "Busca la idea que une las tres tareas.",
         "difficulty": "exam"
       },

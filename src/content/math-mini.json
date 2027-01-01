@@ -286,7 +286,7 @@
           "5x² + 5x + 4"
         ],
         "answer": 0,
-        "explanation": "Suma los coeficientes de x², los de x y las constantes por separado.",
+        "explanation": "Suma los coeficientes de cada grupo: (4 + 1)x² + (−1 + 6)x + (3 − 7) = 5x² + 5x − 4.",
         "hint": "Agrupa los términos del mismo grado.",
         "difficulty": "base"
       },
@@ -299,7 +299,7 @@
           "3y² + 7y − 5"
         ],
         "answer": 1,
-        "explanation": "Distribuye el signo menos a los tres términos del segundo paréntesis. Luego reúne los términos semejantes.",
+        "explanation": "Al quitar el segundo paréntesis, cambia sus tres signos: 7y² + 2y − 6 − 4y² + 5y − 1. Agrupa los términos semejantes: (7 − 4)y² + (2 + 5)y − 6 − 1 = 3y² + 7y − 7.",
         "hint": "Aplica el signo menos a todo el segundo paréntesis.",
         "difficulty": "base"
       },
@@ -338,7 +338,7 @@
           "3(4n − 25)(n + 1)"
         ],
         "answer": 1,
-        "explanation": "Extrae 3 y factoriza 4n² − 25 como diferencia de cuadrados.",
+        "explanation": "Extrae el factor común 3: 12n² − 75 = 3(4n² − 25). Como 4n² = (2n)² y 25 = 5², usa la diferencia de cuadrados para obtener 3(2n − 5)(2n + 5).",
         "hint": "Extrae el máximo factor común y busca una diferencia de cuadrados.",
         "difficulty": "exam"
       }
@@ -851,7 +851,7 @@
           "360 cm³"
         ],
         "answer": 1,
-        "explanation": "El volumen es el producto de las tres dimensiones perpendiculares.",
+        "explanation": "Calcula primero el área de la base: 8 × 9 = 72 cm². Multiplica por la altura de 10 cm para obtener el volumen: 72 × 10 = 720 cm³.",
         "hint": "Multiplica las tres dimensiones.",
         "difficulty": "base"
       },
@@ -989,7 +989,7 @@
           "12"
         ],
         "answer": 3,
-        "explanation": "Cada una de las seis caras del dado se puede combinar con cualquiera de las dos caras de la moneda.",
+        "explanation": "Cada una de las seis caras del dado se puede combinar con cualquiera de las dos caras de la moneda: 6 × 2 = 12 pares.",
         "hint": "Por cada cara del dado hay dos opciones para la moneda.",
         "difficulty": "base"
       },

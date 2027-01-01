@@ -3,20 +3,21 @@
     {
       "id": "orden-auxiliar",
       "title": "Afirmación, negación y pregunta",
-      "intuition": "En español conjugas el verbo principal para preguntar o negar («¿Envía Iris...?», «no envió»), pero en inglés ese trabajo lo hace un auxiliar (do, does o did) para que el verbo principal quede en su forma base. Por eso se dice «Marco didn’t send» y nunca «didn’t sent».",
+      "intuition": "«Luis ate» cuenta lo que hizo Luis. Para negarlo, di «Luis didn’t eat». El pasado que marcaba «ate» pasa al auxiliar «didn’t» y el verbo vuelve a su forma base, «eat».",
       "points": [
-        "En afirmaciones, sigue el orden fijo: sujeto + verbo + complemento («Mae sent Jo a photo»).",
-        "En preguntas y negaciones con verbos de acción, usa do/does (presente) o did (pasado) y deja el verbo principal en forma base, sin -s ni pasado.",
-        "Si el verbo principal es be (am, is, are, was, were), no agregues do/does/did: solo mueve be antes del sujeto en la pregunta («Is Kim outside?»)."
+        "En una afirmación, coloca el sujeto antes del verbo. En «Mae gave Jo a photo», Mae entrega la foto y Jo la recibe.",
+        "Con verbos como «eat», usa «do» o «does» en presente y «did» en pasado para preguntar o negar. Deja el verbo principal en forma base.",
+        "Si «who» sustituye al sujeto, pregunta directamente por él. De «Sam called» pasas a «Who called?» sin agregar «did».",
+        "Para preguntar con «be», mueve el verbo delante del sujeto. «You are ready» se convierte en «Are you ready?»."
       ],
-      "quickTest": "Si ya aparece do, does o did en la oración, revisa que el verbo principal esté limpio en su forma base (send, walk), sin -s ni pasado.",
+      "quickTest": "Localiza el auxiliar. Si es «do», «does» o «did», incluso en negativo, ¿el verbo principal conserva su forma base?",
       "contrast": {
-        "wrong": "Marco didn’t sent an invitation yesterday.",
-        "right": "Marco didn’t send an invitation yesterday.",
-        "why": "Al traducir del español tendemos a marcar el pasado dos veces. En inglés, didn’t ya carga el pasado (yesterday → pasado), así que send debe ir en forma base."
+        "wrong": "Lila didn’t took a taxi.",
+        "right": "Lila didn’t take a taxi.",
+        "why": "Quita «didn’t» y afirma lo ocurrido. Dirías «Lila took a taxi». Al volver a negar, pasa la marca de pasado de «took» a «didn’t» y recupera «take»."
       },
       "example": {
-        "prompt": "Haz una pregunta sobre Kim y el perro.",
+        "prompt": "Convierte dos afirmaciones sobre Kim en preguntas.",
         "steps": [
           {
             "prompt": "Turn “Kim walks the dog” into a question.",
@@ -34,7 +35,7 @@
               "Does Kim is outside?"
             ],
             "answer": 0,
-            "explanation": "Con el verbo be no se usa do ni does: solo mueves is delante del sujeto Kim. «Does Kim is» mezcla dos auxiliares innecesariamente."
+            "explanation": "En «Kim is outside», basta mover «is» delante de «Kim» para preguntar. No necesitas agregar el auxiliar «does»."
           }
         ]
       },
@@ -68,17 +69,17 @@
     {
       "id": "preguntas-directas",
       "title": "Pregunta directa y pregunta indirecta",
-      "intuition": "En español decimos «¿Puedes decirme dónde está la parada?» invirtiendo el verbo igual que en una pregunta normal. En inglés solo inviertes una vez: si ya empezaste con «Could you tell me», lo que sigue después de where, when o why va en orden de afirmación («where the bus stop is»).",
+      "intuition": "«Where is my bag?» pregunta dónde está mi mochila. En «Do you know where my bag is?», la pregunta empieza con «Do you know». Después de «where» vuelves al orden de una afirmación.",
       "points": [
-        "En una pregunta directa (¿Dónde está...?), pon be o el auxiliar antes del sujeto: «Where is the bus stop?».",
-        "En una pregunta indirecta («Could you tell me...», «Could you explain...»), después de where, what, when o why usa orden de afirmación: sujeto + verbo.",
-        "En la parte indirecta elimina do, does y did y conjuga el verbo principal según el tiempo y el sujeto («when the store opens», «why the lights went out»)."
+        "En una pregunta directa de lugar o tiempo, pon «be» o el auxiliar antes del sujeto, como en «When does class start?».",
+        "Si preguntas con «Could you tell me…» o expresas una duda con «I wonder…», coloca el sujeto antes del verbo después de «where», «when» o «why».",
+        "Al pasar de «When does class start?» a «I wonder when class starts», quita el auxiliar de pregunta y conjuga el verbo principal."
       ],
-      "quickTest": "Si la oración empieza con «Could you tell me» o «Could you explain», tapa esa primera parte y verifica que lo siguiente suene como una afirmación normal.",
+      "quickTest": "Tapa la introducción y la palabra interrogativa, como «where» o «when». ¿Lo que queda tiene el orden sujeto + verbo de una afirmación?",
       "contrast": {
-        "wrong": "Could you tell me where is the bus stop?",
-        "right": "Could you tell me where the bus stop is?",
-        "why": "En inglés «Could you» ya hace la inversión de pregunta. Invertir otra vez («where is the bus stop») es calco del español y rompe la estructura indirecta."
+        "wrong": "Do you know why did Max leave?",
+        "right": "Do you know why Max left?",
+        "why": "Responde «Max left early». Tapa «Do you know why» y compara el orden con tu respuesta. Debe quedar «Max left», con el verbo en pasado."
       },
       "example": {
         "prompt": "Pregunta por una parada de autobús de dos maneras.",
@@ -126,24 +127,24 @@
         ],
         "answer": 3,
         "explanation": "Como «Could you explain» ya inicia la pregunta, después de why va el sujeto (the lights) seguido del verbo en pasado (went out), sin did. «Why did the lights go out» invierte otra vez y «why went out the lights» calca el orden del español.",
-        "hint": "Quita did y coloca primero el sujeto (the lights) y luego la acción en pasado.",
+        "hint": "Imagina que ya sabes la causa. ¿Cómo contarías lo que pasó en una afirmación?",
         "difficulty": "base"
       }
     },
     {
       "id": "instrucciones-peticiones",
       "title": "Instrucción y petición cortés",
-      "intuition": "En inglés casi nunca puedes omitir el sujeto, salvo en instrucciones directas (imperativo) como «Shut the gate», donde you se sobreentiende. Además, tras verbos de estado como be o seem (parecer), el inglés describe cómo está el sujeto con un adjetivo («seemed damp»), no con un adverbio.",
+      "intuition": "«Lift the lid» te indica qué hacer. «Could you lift the lid?» pide lo mismo con cortesía. En «The lid seems heavy», en cambio, «heavy» describe la tapa. Antes de elegir una forma, identifica para qué sirve la oración.",
       "points": [
-        "Para dar una instrucción directa (imperativo), empieza directamente con el verbo base sin sujeto: «Place the labels...».",
-        "Para pedir algo con cortesía, usa «Could you» + verbo base («Could you shut...»), nunca con -ing ni conjugado.",
-        "Para describir al sujeto después de verbos de enlace como be o seem, coloca un adjetivo justo después del verbo («The jackets seemed damp»)."
+        "Para dar una instrucción en imperativo, empieza con el verbo base. En «Press the button» se sobreentiende «you».",
+        "Después de «Could you» usa el verbo base, como en «Could you wait?». Después de «Would you mind» usa «-ing», como en «Would you mind waiting?».",
+        "Si «be», «seem» o «smell» conecta al sujeto con una cualidad, usa un adjetivo para describirlo, como en «The milk smells sour»."
       ],
-      "quickTest": "¿Empieza directo con un verbo base sin sujeto? Es instrucción. ¿Lleva Could you? Es petición cortés y exige verbo base detrás.",
+      "quickTest": "¿Es una orden o una petición? Revisa cómo empieza. Si describe al sujeto, cambia el verbo de enlace por «be» y comprueba si la cualidad sigue teniendo sentido.",
       "contrast": {
-        "wrong": "Could you shutting the gate?",
-        "right": "Could you shut the gate?",
-        "why": "Could es un verbo auxiliar modal (como can o must) y siempre exige el verbo en forma base sin terminaciones. Añadir -ing (shutting) después de Could you siempre es incorrecto."
+        "wrong": "Could you holding this bag?",
+        "right": "Could you hold this bag?",
+        "why": "Convierte la petición en una orden breve. Dirías «Hold this bag». Conserva ese mismo verbo al agregar «Could you» al inicio."
       },
       "example": {
         "prompt": "Compara dos maneras de pedir la misma acción.",
@@ -178,7 +179,7 @@
         ],
         "answer": 2,
         "explanation": "En «The jackets seemed damp», el adjetivo damp (húmedas) aparece después del verbo de enlace seemed y describe al sujeto the jackets. En las otras opciones, wet y damp van antes del sustantivo, y quickly es un adverbio que describe cómo se secaron.",
-        "hint": "Descarta las oraciones donde el adjetivo va antes de jackets y busca un verbo de estado como seem seguido de una cualidad.",
+        "hint": "Identifica el sujeto y el verbo. ¿Qué palabra describe una cualidad del sujeto después del verbo?",
         "difficulty": "exam"
       },
       "followUp": {
@@ -200,17 +201,18 @@
     {
       "id": "tiempos-y-aspecto",
       "title": "Rutina, acción terminada y acción en curso",
-      "intuition": "En español usamos el presente simple tanto para rutinas («revisa cada lunes») como para lo que ocurre ahorita («revisa los cables»). En inglés eso se separa siempre: rutina usa presente simple (checks), acción en curso usa be + -ing (are checking / was checking) y predicción usa will + verbo base (will drop).",
+      "intuition": "«Luz swims on Fridays» describe su rutina. «Luz is swimming now» cuenta lo que hace en este momento. Para elegir el tiempo verbal, distingue un hábito de una acción en curso, un hecho terminado o una predicción.",
       "points": [
-        "Escanea primero la pista de tiempo: every Monday / every week → rutina (presente simple, con -s para he/she/it).",
-        "Si la acción está pasando justo ahora (right now) o estaba pasando cuando otra la interrumpió (when... went off), usa be + verbo en -ing.",
-        "Para una predicción sobre el futuro (I think..., tomorrow), usa will + verbo base sin cambios."
+        "Para una rutina usa presente simple. Con «he», «she» o «it», agrega «-s» o «-es» al verbo en afirmativo.",
+        "Para una acción en curso usa «be» + verbo en «-ing». «Is reading» ocurre ahora y «was reading» ya ocurría en un momento pasado.",
+        "Para un hecho terminado usa pasado simple, como «ran». Al negar, marca el pasado con «didn’t» y usa la forma base, «run».",
+        "Para predecir qué pasará puedes usar «will» con el verbo base, como en «It will rain tonight»."
       ],
-      "quickTest": "Subraya el marcador de tiempo antes de ver las opciones: every → presente simple; right now / when + pasado → be + -ing; tomorrow / I think → will + base.",
+      "quickTest": "¿La acción se repite, ya terminó o estaba en curso al ocurrir otra cosa? Si el texto mira al futuro, verifica si hace una predicción.",
       "contrast": {
-        "wrong": "Right now, two technicians check the cables.",
-        "right": "Right now, two technicians are checking the cables.",
-        "why": "Por influencia del español dan ganas de usar presente simple para lo que pasa ahorita, pero right now (justo ahora) exige presente continuo: be + -ing."
+        "wrong": "Look! The baby sleeps right now.",
+        "right": "Look! The baby is sleeping right now.",
+        "why": "Piensa en lo que ves en este instante. Cambia «right now» por «every night» y quita «Look!». Ahora «The baby sleeps every night» sí describe una rutina."
       },
       "example": {
         "prompt": "Distingue la rutina de una acción que estaba en curso.",
@@ -222,7 +224,7 @@
               "is checking"
             ],
             "answer": 0,
-            "explanation": "Every Monday (cada lunes) marca rutina, así que corresponde presente simple: checks, con -s porque Tori equivale a she. Is checking sería solo para este instante."
+            "explanation": "«Every Monday» presenta una rutina. Usa «checks» con «Tori», que equivale a «she». «Is checking» destacaría una acción en curso o temporal."
           },
           {
             "prompt": "“Tori ____ the equipment when the alarm went off.”",
@@ -257,7 +259,7 @@
           "checked yesterday"
         ],
         "answer": 2,
-        "explanation": "«Right now» (justo ahora) exige presente continuo (be + -ing), y como «two technicians» es plural, el auxiliar es are: «are checking». Las otras opciones mezclan tiempos que chocan con right now (every Friday, tomorrow, yesterday).",
+        "explanation": "El enunciado pide una acción en curso justo ahora. Con el sujeto plural «two technicians» necesitas «are checking». Las otras formas indican una rutina, el futuro o el pasado.",
         "hint": "Right now te dice que la acción está ocurriendo en este preciso momento; busca be en plural + verbo en -ing.",
         "difficulty": "base"
       }
@@ -265,20 +267,20 @@
     {
       "id": "activa-pasiva",
       "title": "Voz activa y voz pasiva",
-      "intuition": "En español solemos decir «se movieron las mesas» y casi no usamos voz pasiva, pero en inglés la pasiva es muy común cuando importa quién recibe la acción. Siempre lleva dos piezas obligatorias: el verbo be en el tiempo correcto más el participio («were moved», «must be displayed»).",
+      "intuition": "«A dog found the keys» destaca al perro. «The keys were found by a dog» destaca las llaves. El hecho es el mismo. En la voz pasiva, el sujeto es la persona o cosa que recibe la acción.",
       "points": [
-        "Pregúntate si el sujeto hace la acción (voz activa: «The director signed...») o la recibe (voz pasiva: «The tables were moved»).",
-        "Forma la pasiva con be conjugado según tiempo y número (is/are, was/were) + participio pasado (moved, painted, signed).",
-        "Si hay un modal como must, deja be en forma base y suma el participio: «must be displayed»."
+        "Identifica quién realiza la acción y qué o quién la recibe. En voz activa empieza por quien actúa y en pasiva por quien recibe la acción.",
+        "Forma la pasiva con «be» y el participio. Ajusta «be» al tiempo y al sujeto, como en «The door was locked» y «The doors were locked».",
+        "Después de un auxiliar como «must», deja «be» en forma base y agrega el participio, como en «Tickets must be shown»."
       ],
-      "quickTest": "¿El sujeto puede hacer esa acción por sí solo? Una mesa o una cerca no se mueven ni se pintan solas: necesitas be + participio.",
+      "quickTest": "Convierte la oración en «alguien hizo algo». ¿Se mantienen los papeles de quien actúa y de quien recibe la acción? Comprueba también el tiempo.",
       "contrast": {
-        "wrong": "The fence painted by the volunteers.",
-        "right": "The fence was painted by the volunteers.",
-        "why": "Sin el auxiliar was, la oración dice literalmente que la cerca pintó algo. En inglés la voz pasiva nunca funciona sin el verbo be."
+        "wrong": "The bell rung by a student.",
+        "right": "The bell was rung by a student.",
+        "why": "Pasa «A student rang the bell» a voz pasiva. «Rung» es un participio. Agrega «was» para marcar el pasado y concordar con «the bell»."
       },
       "example": {
-        "prompt": "Compara dos versiones del mismo aviso.",
+        "prompt": "Distingue quién realiza la acción y qué la recibe.",
         "steps": [
           {
             "prompt": "Choose the active sentence.",
@@ -287,7 +289,7 @@
               "The letters were signed by the director."
             ],
             "answer": 0,
-            "explanation": "En «The director signed the letters», the director es el sujeto y realiza la acción de firmar (voz activa). La segunda opción pone a the letters como receptor con were signed (pasiva)."
+            "explanation": "En «The director signed the letters», el sujeto firma las cartas. En «The letters were signed by the director», las cartas reciben la acción y el verbo está en voz pasiva."
           },
           {
             "prompt": "Choose the passive sentence.",
@@ -296,7 +298,7 @@
               "The notice must be displayed."
             ],
             "answer": 1,
-            "explanation": "En «The notice must be displayed», el aviso recibe la acción de ser colocado, usando modal (must) + be base + participio (displayed). La primera opción es activa porque the staff realiza la acción."
+            "explanation": "En «The notice must be displayed», el aviso recibe la acción. Después de «must» van «be» y el participio «displayed». En «The staff must display the notice», el personal realiza la acción."
           }
         ]
       },
@@ -310,7 +312,7 @@
         ],
         "answer": 2,
         "explanation": "The tables recibe la acción y yesterday marca pasado, así que necesitas pasiva en pasado plural: «were moved». «The volunteers moved...» es activa, «The tables moved the volunteers» invierte el sentido y «are moved» está en presente.",
-        "hint": "Pon the tables como quien recibe la acción y busca el pasado plural de be (were) + participio.",
+        "hint": "¿Qué se movió y cuándo ocurrió? Revisa si el sujeto de la pasiva es singular o plural.",
         "difficulty": "base"
       },
       "followUp": {
@@ -323,24 +325,25 @@
         ],
         "answer": 1,
         "explanation": "Al pasar a pasiva, lo que recibe la acción (the fence) pasa al principio como sujeto singular, seguido del pasado de be (was) + participio (painted) + by the volunteers. «The fence painted...» deja la cerca como autora y «were painting» es pasado continuo activo.",
-        "hint": "Empieza con lo que recibió la pintura (the fence) y usa was + participio.",
+        "hint": "Identifica qué recibió la pintura. ¿Cómo conservas en la pasiva quién hizo el trabajo?",
         "difficulty": "base"
       }
     },
     {
       "id": "condicion-pasada",
       "title": "Hecho pasado y condición imaginaria",
-      "intuition": "Para imaginar cómo habría cambiado un hecho que ya ocurrió en el pasado, el inglés usa una pareja fija de dos tiempos compuestos: had + participio en la condición (if) y would have + participio en el resultado. No puedes recortarlo a would + verbo base porque eso sirve solo para imaginar el presente o el futuro.",
+      "intuition": "«If I had set an alarm, I would have arrived on time» significa que habría llegado a tiempo si hubiera puesto una alarma. Ya llegué tarde. Para imaginar un pasado distinto, indica qué habría cambiado y qué resultado habría tenido.",
       "points": [
-        "Confirma que el hecho ya terminó en el pasado (forgot, did not check).",
-        "En la cláusula con if, usa had + participio para la condición que no pasó («If Leo had saved...»).",
-        "En la cláusula de resultado, usa would have + participio («would have kept», «would have avoided»)."
+        "Para indicar que algo ya había ocurrido antes de otro hecho pasado, usa «had» + participio, como en «The show had started when I arrived».",
+        "Para imaginar una condición que no se cumplió en el pasado, usa «if» + sujeto + «had» + participio.",
+        "Para imaginar el resultado de esa condición en el pasado, usa «would have» + participio, como en «I would have won».",
+        "Para imaginar una situación distinta ahora, usa pasado simple con «if» y «would» + verbo base en el resultado, como en «If I knew, I would tell you»."
       ],
-      "quickTest": "¿Ves «If + sujeto + had + participio»? Entonces el resultado casi siempre necesita las tres piezas juntas: would + have + participio.",
+      "quickTest": "Ubica la condición y el resultado en el tiempo. Si ambos ya quedaron atrás, ¿puedes decir «si hubiera…» y «habría…» al traducirlos?",
       "contrast": {
-        "wrong": "If they had checked the forecast, they would avoid the storm.",
-        "right": "If they had checked the forecast, they would have avoided the storm.",
-        "why": "Would avoid describe un resultado presente o futuro. Como la tormenta ya pasó (did not check, got caught), necesitas would have + participio."
+        "wrong": "If we had left earlier, we would catch yesterday’s flight.",
+        "right": "If we had left earlier, we would have caught yesterday’s flight.",
+        "why": "Traduce «yesterday’s flight». El vuelo de ayer ya salió. Para decir «lo habríamos alcanzado», comprueba que aparezcan «would», «have» y el participio «caught»."
       },
       "example": {
         "prompt": "Imagina qué habría ocurrido si Leo hubiera guardado su archivo.",
@@ -375,7 +378,7 @@
         ],
         "answer": 3,
         "explanation": "La condición «If they had checked» imagina un cambio en el pasado, así que el resultado necesita would have + participio: «would have avoided». «Would avoid» se queda en condicional presente y «have avoided» pierde el sentido imaginario.",
-        "hint": "Como la cláusula con if lleva had checked (pasado irreal), busca el resultado completo con would have + participio.",
+        "hint": "¿Todavía pueden cambiar lo ocurrido? Distingue la condición del resultado que imaginas.",
         "difficulty": "exam"
       },
       "followUp": {
@@ -388,7 +391,7 @@
         ],
         "answer": 3,
         "explanation": "«If Tara had remembered» plantea la condición pasada que no ocurrió, así que el resultado imaginario también va en pasado: «would have entered». «Would enter» es para presente/futuro y «entered» expresa un hecho real, no imaginario.",
-        "hint": "Empareja «had remembered» con la fórmula de resultado pasado imaginario: would have + participio.",
+        "hint": "Ubica el olvido y la visita a la alberca en el tiempo. ¿El resultado que imaginas ya quedó en el pasado?",
         "difficulty": "base"
       }
     }
@@ -397,20 +400,20 @@
     {
       "id": "plural-posesivo",
       "title": "Plural y posesión",
-      "intuition": "En español decimos «los abrigos de los niños» con la palabra de, pero en inglés el dueño va primero y lleva apóstrofo. El truco es formar primero el plural exacto (students, children, birds) y solo después decidir si agregas ’ o ’s.",
+      "intuition": "«The girl’s bike» pertenece a una niña. «The girls’ bike» pertenece a varias. Aunque la bicicleta sigue siendo una sola, el apóstrofo cambia de lugar porque cambió el número de dueñas.",
       "points": [
-        "Forma primero el plural del sustantivo: regular con -s/-es (students, birds) o irregular sin -s (child → children).",
-        "Para indicar posesión con un solo dueño o con un plural irregular que NO termina en s, agrega ’s («the child’s», «the children’s»).",
-        "Para un plural regular que YA termina en s, pon solo el apóstrofo al final («the students’», «the birds’»)."
+        "Forma primero el plural. Algunos sustantivos agregan «-s» o «-es», como «cats» y «boxes». Otros cambian de forma, como «man» → «men».",
+        "Para un dueño en singular o un plural que no termina en «s», agrega «’s», como en «the man’s hat» y «the men’s hats».",
+        "Si el plural ya termina en «s», agrega solo el apóstrofo, como en «the cats’ toys»."
       ],
-      "quickTest": "Pregúntate dos cosas en orden: ¿son varios dueños? y ¿la palabra plural ya termina en s? Si sí termina en s → solo ’; si no → ’s.",
+      "quickTest": "Separa a los dueños del objeto. Escribe el nombre de los dueños sin posesivo. Si ya está en plural, ¿termina en «s»?",
       "contrast": {
-        "wrong": "the childrens’ coats",
-        "right": "the children’s coats",
-        "why": "Children ya es plural; no existe la palabra «childrens». Como no termina en s, su posesivo se forma agregando ’s, igual que un singular."
+        "wrong": "the womens’ team",
+        "right": "the women’s team",
+        "why": "Quita la marca de posesión. Debe quedar «women», que ya es plural. Como «women» termina en «n», agrega «’s»."
       },
       "example": {
-        "prompt": "Compara una mochila con varias mochilas.",
+        "prompt": "Forma un plural irregular e indica a quién pertenecen unas mochilas.",
         "steps": [
           {
             "prompt": "Choose the plural in “Two ____ waited by the door.”",
@@ -462,17 +465,18 @@
     {
       "id": "orden-y-comparacion",
       "title": "Orden de adjetivos, comparativo y superlativo",
-      "intuition": "En español solemos decir «dos tazas blancas pequeñas» y «más pesado», pero en inglés los adjetivos van antes del sustantivo en un orden fijo (cantidad → tamaño → color) y los adjetivos cortos cambian de terminación (-er / -est) sin llevar more encima.",
+      "intuition": "«Two big red kites» describe dos papalotes. «One is bigger than the other» compara sus tamaños. Antes de elegir una forma, decide si vas a ordenar características, comparar dos objetos o destacar uno del grupo.",
       "points": [
-        "Al apilar adjetivos antes del sustantivo, ordena de lo general a lo material: cantidad → opinión → tamaño → color → material («two small white cups»).",
-        "Para comparar dos cosas, usa comparativo (-er o more, e irregulares como better) seguido de than, pero nunca combines more + -er («more heavier» es error).",
-        "Para destacar uno dentro de un grupo de tres o más, usa the + superlativo (-est, most, o irregular the best), sin than."
+        "Antes del sustantivo, el orden habitual es cantidad, opinión, tamaño, color y material, como en «three lovely little green glass beads».",
+        "Para comparar dos elementos usa «-er» o «more», sin combinarlos. Si nombras el segundo, usa «than». El comparativo de «good» es «better».",
+        "En adjetivos como «happy», cambia la «y» por «i» antes de agregar «-er» o «-est». Así obtienes «happier» y «happiest».",
+        "Para destacar un elemento del grupo usa un superlativo con artículo, como «the tallest». Memoriza la serie irregular «good», «better», «best»."
       ],
-      "quickTest": "Cuenta cuántos elementos se comparan: si son 2 → comparativo + than; si es 1 de un grupo (3+) → the + superlativo sin than.",
+      "quickTest": "¿Presentas otro elemento con «than» o eliges uno entre todos? Si solo describes, comprueba que el tamaño vaya antes del color.",
       "contrast": {
-        "wrong": "The red bag is more heavier than the green bag.",
-        "right": "The red bag is heavier than the green bag.",
-        "why": "Al traducir «más pesada» del español dan ganas de poner more, pero heavier ya incluye la idea de «más». Usar ambos (more + -er) es un doble comparativo."
+        "wrong": "The lake is more deeper than the river.",
+        "right": "The lake is deeper than the river.",
+        "why": "Traduce «deeper» como «más profundo». Cuenta cuántas veces expresas «más» si también agregas «more». Basta con «-er»."
       },
       "example": {
         "prompt": "Elige cómo describir y comparar unas tazas.",
@@ -506,7 +510,7 @@
           "gooder"
         ],
         "answer": 1,
-        "explanation": "«Of the six cups» compara una taza dentro de un grupo de seis, así que necesitas el superlativo irregular de good: «the best». «Best than» y «the better than» mezclan than con superlativo o artículo, y «gooder» no existe.",
+        "explanation": "«Of the six cups» pide destacar una taza de todo el grupo. El superlativo irregular de «good» con artículo es «the best». «Better» compara dos cosas y aquí falta un segundo elemento después de «than». «Gooder» no es una forma de «good».",
         "hint": "No estás comparando solo dos tazas, sino eligiendo una entre seis (superlativo irregular de good).",
         "difficulty": "exam"
       },
@@ -520,45 +524,46 @@
         ],
         "answer": 2,
         "explanation": "Se comparan dos bolsas (5 kg vs. 3 kg), así que corresponde el comparativo de heavy (cambiando y por ier) + than: «heavier than». «More heavier» duplica el comparativo y «heaviest» es superlativo.",
-        "hint": "Son solo dos bolsas: busca el comparativo de heavy con than, sin agregar more.",
+        "hint": "¿Cuántas bolsas comparas? Revisa qué cambio necesita la «y» de «heavy» al agregar una terminación.",
         "difficulty": "base"
       }
     },
     {
       "id": "sensaciones-y-modo",
       "title": "Adjetivos de sensación y adverbios de modo",
-      "intuition": "En inglés, un mismo verbo de emoción genera dos adjetivos con sentido opuesto: -ing describe lo que provoca la sensación (the talk was interesting) y -ed describe a quien la siente (the audience was interested). Además, para decir cómo se hace una acción necesitas un adverbio (-ly), no un adjetivo.",
+      "intuition": "«The noise was annoying» describe el ruido que molesta. «I was annoyed» dice cómo me sentí. En «I spoke quietly», la palabra «quietly» explica cómo hablé. Para elegir la terminación, identifica qué describes.",
       "points": [
-        "Usa adjetivo en -ing (interesting, boring, tiring) para la causa que produce el efecto.",
-        "Usa adjetivo en -ed (interested, bored, tired) para la persona que experimenta la emoción.",
-        "Si describes un sustantivo, usa adjetivo (short answer, careful); si describes cómo se realiza un verbo, usa adverbio de modo (politely, carefully)."
+        "En pares como «boring» y «bored», usa «-ing» para la causa de la emoción y «-ed» para quien la siente.",
+        "Después de verbos de enlace como «seem» o «sound», usa un adjetivo para describir al sujeto, como en «You sound happy».",
+        "Un adverbio de modo indica cómo se realiza una acción. Muchos terminan en «-ly», como «slowly». Otros, como «fast», «hard» y «well», no.",
+        "La posición de un adverbio puede cambiar lo que modifica. En «Only two people stayed», «only» limita la cantidad de personas."
       ],
-      "quickTest": "¿Hablas de quién siente la emoción? → -ed. ¿Hablas de cómo hizo el verbo? → adverbio en -ly (no adjetivo).",
+      "quickTest": "¿Nombras la causa de una emoción o a quien la siente? Si describes una acción, pregunta «¿cómo?». Si describes al sujeto, prueba sustituir el verbo de enlace por «be».",
       "contrast": {
-        "wrong": "The audience was interesting and listened careful.",
-        "right": "The audience was interested and listened carefully.",
-        "why": "Interested indica que el público sintió interés (no que él dio la charla), y carefully modifica al verbo listened para explicar cómo escucharon."
+        "wrong": "The fans felt exciting and cheered enthusiastic.",
+        "right": "The fans felt excited and cheered enthusiastically.",
+        "why": "Pregunta quién sintió la emoción. Los aficionados se emocionaron, así que corresponde «excited». Luego pregunta cómo celebraron. El adverbio «enthusiastically» describe la acción «cheered»."
       },
       "example": {
-        "prompt": "Explica el efecto de una charla.",
+        "prompt": "Explica el efecto de una película de terror.",
         "steps": [
           {
-            "prompt": "“The talk was ____.” Choose the word that describes what caused the feeling.",
+            "prompt": "“The movie was ____.” Choose the word that describes what caused the feeling.",
             "options": [
-              "interesting",
-              "interested"
+              "frightening",
+              "frightened"
             ],
             "answer": 0,
-            "explanation": "The talk (la charla) es lo que provocó el interés, así que lleva -ing: interesting. Interested describiría a alguien sintiendo interés."
+            "explanation": "La película provocó el miedo. Usa «frightening» para describir lo que asusta."
           },
           {
-            "prompt": "“The audience was ____.” Choose the word that describes how they felt.",
+            "prompt": "“The viewers were ____.” Choose the word that describes how they felt.",
             "options": [
-              "interesting",
-              "interested"
+              "frightening",
+              "frightened"
             ],
             "answer": 1,
-            "explanation": "The audience (el público) son las personas que sintieron ese interés, así que corresponde -ed: interested. Interesting diría que el público era fascinante."
+            "explanation": "Los espectadores sintieron miedo. Usa «frightened» para decir cómo se sintieron. «Frightening» indicaría que ellos daban miedo."
           }
         ]
       },
@@ -585,7 +590,7 @@
         ],
         "answer": 1,
         "explanation": "El primer espacio describe lo que sentía el público (interested, con -ed) y el segundo explica cómo escucharon al guía (el adverbio carefully, con -ly). Careful es adjetivo e interesting describe la causa, no el sentimiento.",
-        "hint": "Separa los dos huecos: primero va cómo se sentía el público (-ed) y después cómo escuchó (adverbio en -ly).",
+        "hint": "¿Qué palabra describe al público y cuál explica la manera en que escuchó?",
         "difficulty": "base"
       }
     }
@@ -594,17 +599,18 @@
     {
       "id": "tiempo-y-lugar",
       "title": "Preposiciones de tiempo y de lugar",
-      "intuition": "En español usamos «en» para casi todo («en sábado», «en el cajón», «en el mostrador»), pero en inglés in, on y at se reparten por nivel de precisión: at marca un punto exacto, on marca días o superficies, e in marca periodos largos o interiores cerrados.",
+      "intuition": "«In June» ubica la clase en un mes. «On Monday» indica el día y «at noon» precisa la hora. Para elegir una preposición de tiempo o lugar, fíjate en el dato que sigue.",
       "points": [
-        "Tiempo: usa at para horas exactas (at 6:15, at 7:30), on para días y fechas (on Saturday) e in para meses, años o estaciones (in April).",
-        "Lugar: usa in para el interior de algo (in the drawer), on para una superficie (on the counter) y at para un punto de encuentro concreto (at the ticket counter).",
-        "Usa between cuando algo está exactamente en medio de dos elementos."
+        "Para indicar cuándo ocurre algo, usa «in» con meses o años, «on» con días o fechas y «at» con horas.",
+        "En «since 2020», «since» señala el inicio. «For two years» expresa duración y «about two years» significa «aproximadamente dos años».",
+        "Para indicar dónde está algo, usa «in» para un interior, «on» para una superficie y «at» para un punto de encuentro.",
+        "«Between» indica una posición entre elementos, como en «between the sofa and the wall». No tiene que ser justo a la mitad."
       ],
-      "quickTest": "Piensa en zoom: in = adentro o periodo largo; on = encima de una superficie o un día; at = punto exacto en el reloj o en el mapa.",
+      "quickTest": "Sustituye el dato por otro del mismo tipo. ¿Indica una fecha, una hora o una duración? Para un lugar, dibuja dónde está el objeto.",
       "contrast": {
-        "wrong": "The market opens in Saturday. Meet me in 7:30.",
-        "right": "The market opens on Saturday. Meet me at 7:30.",
-        "why": "Traducir «en» como in falla con días y horas. En inglés los días de la semana siempre van con on y las horas exactas siempre van con at."
+        "wrong": "The concert starts in Tuesday at noon.",
+        "right": "The concert starts on Tuesday at noon.",
+        "why": "Cambia «Tuesday» por «Monday». Sigue siendo un día y requiere «on». Si cambias «noon» por «six o’clock», sigue siendo una hora y conserva «at»."
       },
       "example": {
         "prompt": "Relaciona cada preposición con el dato que sigue.",
@@ -616,7 +622,7 @@
               "at"
             ],
             "answer": 1,
-            "explanation": "6:15 es una hora exacta, y en inglés las horas siempre llevan at. On se reserva para días o fechas."
+            "explanation": "Para indicar a qué hora será la cita, usa «at» con «6:15». Usarías «on» para indicar el día."
           },
           {
             "prompt": "“The envelope is ____ the drawer, under the papers.”",
@@ -652,24 +658,24 @@
         ],
         "answer": 3,
         "explanation": "7:30 es una hora exacta (at 7:30) y the ticket counter funciona como punto de encuentro específico (at the ticket counter). Usar in sugeriría meterse dentro de la taquilla.",
-        "hint": "Tanto una hora exacta como un punto de encuentro concreto usan la misma preposición de precisión.",
+        "hint": "Clasifica el dato del reloj y decide si la taquilla es un punto de encuentro o el interior de un lugar.",
         "difficulty": "base"
       }
     },
     {
       "id": "personales-y-posesivos",
       "title": "Pronombre de sujeto, de objeto y posesivo",
-      "intuition": "En inglés la posición en la oración cambia la palabra exacta del pronombre: antes del verbo va el sujeto (she, he), después del verbo o de una preposición va el objeto (her, him), y en posesivos my siempre necesita un sustantivo detrás mientras mine va solo.",
+      "intuition": "«I called Ana» indica que yo llamé. «Ana called me» indica que recibí la llamada. Aunque sigo hablando de mí, mi papel en la oración cambia. Para elegir un pronombre, identifica su función.",
       "points": [
-        "Antes del verbo (quien hace la acción), usa pronombres de sujeto: I, you, he, she, we, they.",
-        "Después del verbo o de una preposición (to, for, with), usa pronombres de objeto: me, him, her, us, them.",
-        "Si hay un sustantivo justo después, usa adjetivo posesivo (my notebook); si el espacio queda solo al final, usa pronombre posesivo (mine)."
+        "Para nombrar al sujeto usa «I», «you», «he», «she», «it», «we» o «they».",
+        "Para nombrar a quien recibe la acción o va después de una preposición, usa formas de objeto como «me», «him», «her», «us» o «them».",
+        "Si expresas pertenencia y nombras el objeto, usa un posesivo como «our» en «our car». Para sustituir todo el grupo, usa «ours» en «Ours is red»."
       ],
-      "quickTest": "Mira qué hay justo después del espacio: ¿un verbo? → sujeto (she/he); ¿un sustantivo? → my/her; ¿punto o nada? → mine/hers o pronombre de objeto.",
+      "quickTest": "¿Indica pertenencia? Prueba repetir el objeto para ver si necesitas nombrarlo. Si es una acción, identifica quién la realiza y quién la recibe.",
       "contrast": {
-        "wrong": "Her lent me a marker. This notebook is my.",
-        "right": "She lent me a marker. This notebook is mine.",
-        "why": "Her no puede ser sujeto antes de lent, y my no puede quedar solo sin un sustantivo detrás. Necesitas el sujeto she y el pronombre posesivo mine."
+        "wrong": "Them brought their lunch. Our is ready.",
+        "right": "They brought their lunch. Ours is ready.",
+        "why": "Sustituye «Them» por «Ana and Luis». Son el sujeto, así que necesitas «They». Luego reemplaza «Our lunch» completo por «Ours»."
       },
       "example": {
         "prompt": "Sigue a una persona que presta un marcador.",
@@ -724,17 +730,18 @@
     {
       "id": "cantidad-y-enlace",
       "title": "Determinantes de cantidad y conectores",
-      "intuition": "En español «cuánto/cuántas» y «un poco de» sirven casi para todo, pero en inglés primero debes ver si el sustantivo se puede contar en plural (mugs, jars, batteries) o es incontable (tea, water). Además, el conector debe coincidir con la relación real entre las ideas: sumar (and), contrastar (but) o explicar causa (because).",
+      "intuition": "«How many apples?» pregunta cuántas manzanas hay. «How much juice?» pregunta cuánto jugo hay. Puedes contar manzanas directamente, pero necesitas una unidad para contar el jugo, como vasos o litros.",
       "points": [
-        "Para sustantivos contables en plural, usa these/those, many y a few («many mugs», «a few batteries»).",
-        "Para sustantivos incontables (líquidos, sustancias, ideas), usa much y a little («much tea»).",
-        "Elige el conector por lógica: and suma, but contrasta dos hechos opuestos y because introduce la razón o causa."
+        "Para señalar algo cercano usa «this» en singular y «these» en plural. Para señalar algo lejano usa «that» en singular y «those» en plural.",
+        "Con un plural contable usa «many» o «a few». Con un sustantivo incontable usa «much» o «a little».",
+        "Para sumar ideas usa «and». Para expresar contraste, «but» equivale a «pero» y «although» a «aunque».",
+        "«Because» presenta una causa y responde «¿por qué?». «So that» introduce un propósito y responde «¿para qué?»."
       ],
-      "quickTest": "¿Puedes contar el sustantivo como «1, 2, 3...» y termina en plural? Usa many / a few / these. Si es líquido o masa sin plural, usa much / a little.",
+      "quickTest": "Prueba poner un número delante del sustantivo. ¿Necesitas una unidad de medida? Para elegir el conector, decide si la segunda idea agrega información, contrasta o explica un motivo o propósito.",
       "contrast": {
-        "wrong": "How many tea is left? We packed a little extra batteries.",
-        "right": "How much tea is left? We packed a few extra batteries.",
-        "why": "Tea aquí es un líquido incontable (va con much) y batteries es un plural contable (va con a few, nunca con a little)."
+        "wrong": "How many rice do we need? Bring a little bowls.",
+        "right": "How much rice do we need? Bring a few bowls.",
+        "why": "Prueba con «two». Puedes decir «two bowls», pero para el arroz necesitas una unidad, como en «two cups of rice». Por eso «rice» lleva «much» y «bowls» admite «a few»."
       },
       "example": {
         "prompt": "Compara dos maneras de hablar de lo que queda en la mesa.",
@@ -782,7 +789,7 @@
         ],
         "answer": 2,
         "explanation": "Batteries es contable en plural, así que «pocas» se dice a few (no a little ni much). Además, que el viaje dure tres días es la razón de llevar pilas extra, por eso corresponde because y no although (aunque).",
-        "hint": "Como batteries se puede contar (1, 2, 3 baterías), descarta a little y much; luego revisa si la segunda parte da la razón.",
+        "hint": "¿Puedes contar las pilas una por una? ¿Qué relación hay entre la duración del viaje y la decisión de llevar más pilas?",
         "difficulty": "base"
       }
     }
@@ -791,17 +798,17 @@
     {
       "id": "detalle-y-secuencia",
       "title": "Dato explícito y orden de los hechos",
-      "intuition": "En los pasajes de lectura en inglés, el orden en que lees las oraciones muchas veces NO es el orden en que pasaron los hechos. Palabras como before (antes de) y after (después de) voltean la línea de tiempo para ver si estás leyendo con atención.",
+      "intuition": "«I ate after I ran» menciona la comida primero, pero salí a correr antes de comer. Para reconstruir la secuencia de un relato, usa las palabras que conectan las acciones.",
       "points": [
-        "Lee primero la pregunta y busca en el pasaje la palabra clave exacta (un objeto, un lugar o un verbo como leave) para ubicar un dato explícito.",
-        "Si preguntan qué ocurrió primero o después, dibuja mentalmente la línea de tiempo guiándote por before, after y had + participio.",
-        "Verifica siempre a qué acción acompaña before o after antes de elegir la respuesta."
+        "Si la pregunta pide un dato, ubica la acción y busca quién la hizo, cuándo ocurrió o dónde sucedió.",
+        "«Before» significa «antes de» y «after» significa «después de». Identifica qué acción acompaña a cada palabra.",
+        "«Had» + participio puede señalar que una acción ya había terminado al ocurrir otra. En «I had eaten when he arrived», la comida fue antes de la llegada."
       ],
-      "quickTest": "«A after B» significa que B pasó primero; «Before B, A» significa que A pasó antes que B. Ordena siempre por el conector, no por el orden del renglón.",
+      "quickTest": "Escribe las acciones en orden y únelas con flechas. Vuelve a leer el texto. ¿Se respetan todas las pistas de tiempo?",
       "contrast": {
-        "wrong": "«After locking the shed, Lee checked the jacket» → primero revisó el chaleco.",
-        "right": "«After locking the shed, Lee checked the jacket» → primero cerró el cobertizo y luego revisó el chaleco.",
-        "why": "After (después de) indica que la acción pegada a esa palabra ocurrió antes que la siguiente, aunque se lean en el mismo renglón."
+        "wrong": "«Before I left, I washed the dishes» → primero salí.",
+        "right": "«Before I left, I washed the dishes» → primero lavé los platos.",
+        "why": "Cambia de lugar la frase inicial. «I washed the dishes before I left» conserva el sentido. Ahora comprueba qué acción ocurrió antes de salir."
       },
       "example": {
         "prompt": "“After locking the boat shed, Lee checked the red life jacket. Before locking the shed, he had counted the paddles.”",
@@ -857,17 +864,17 @@
     {
       "id": "causa-e-inferencia",
       "title": "Causa, efecto e inferencia",
-      "intuition": "Una inferencia no es adivinar ni inventar datos: es dar un solo paso lógico uniendo dos pistas que sí están en el texto. En inglés, las opciones trampa casi siempre meten palabras extremas (all, never, no longer) o agregan causas que el pasaje jamás mencionó.",
+      "intuition": "«Two tents were wet. The campers spread them in the sun». Es probable que quisieran secarlas. El texto no lo dice, pero puedes inferirlo al unir el estado de las tiendas con la decisión de ponerlas al sol.",
       "points": [
-        "Identifica la causa (qué cambió primero) y el efecto (qué pasó como consecuencia directa).",
-        "Para inferir, une las pistas literales del pasaje sin asumir hechos nuevos que no estén respaldados.",
-        "Desconfía de opciones con palabras absolutas (all, always, no longer) y prefiere las prudentes que se ajustan a la evidencia (some, probably)."
+        "Para buscar la causa pregunta «¿por qué pasó?». «Because» suele introducir la razón. Que un hecho ocurra primero no prueba por sí solo que causó el siguiente.",
+        "Para hacer una inferencia, une dos pistas del texto y elige la conclusión que requiera menos suposiciones.",
+        "Comprueba si el texto permite decir «all», «always» o «never». Si solo menciona algunos casos, no generalices."
       ],
-      "quickTest": "¿Puedes señalar exactamente qué frase del texto prueba esa opción sin inventar nada extra? Si exagera con all o inventa un dato, descártala.",
+      "quickTest": "Señala las palabras del texto que apoyan cada parte de tu conclusión. ¿Agregaste un motivo, una cantidad o un dato sin respaldo?",
       "contrast": {
-        "wrong": "«When the town added a late bus, riders started leaving after 9 p.m.» → All riders now take the late bus.",
-        "right": "«When the town added a late bus, riders started leaving after 9 p.m.» → Some riders stayed later after the late bus was added.",
-        "why": "El texto dice que hubo usuarios que salieron más tarde, pero nunca afirma que TODOS (all) tomen ese autobús. All convierte una inferencia válida en una exageración falsa."
+        "wrong": "«Three players wore caps» → todo el equipo llevaba gorra.",
+        "right": "«Three players wore caps» → al menos tres integrantes del equipo llevaban gorra.",
+        "why": "Imagina que el equipo tiene once integrantes. ¿La frase dice algo de los otros ocho? Sin ese dato no puedes afirmar que todos llevaban gorra."
       },
       "example": {
         "prompt": "“The gym roof leaked during the storm. Soon there was water across the floor. When Bea arrived for practice, the coach led the group to an empty classroom.”",
@@ -903,7 +910,7 @@
         ],
         "answer": 3,
         "explanation": "Que los usuarios empezaran a salir después de las 9 p.m. en vez de antes de las 8 p.m. al añadirse el autobús nocturno respalda que algunos se quedaron más tarde. «All riders» exagera con un absoluto y las otras opciones contradicen o inventan datos.",
-        "hint": "Descarta la opción que usa la palabra absoluta all y busca la que solo refleja el cambio de horario de salida.",
+        "hint": "Compara las horas de salida. ¿A cuántos usuarios se refiere el texto y qué puedes afirmar sobre ellos?",
         "difficulty": "exam"
       },
       "followUp": {
@@ -923,17 +930,17 @@
     {
       "id": "hechos-opiniones-y-enfoque",
       "title": "Hecho, opinión y enfoque de un texto",
-      "intuition": "Un hecho se puede comprobar con números, fechas o acciones concretas; una opinión expresa un gusto personal que suele delatarse con palabras como best, prettiest o most pleasant. Además, cuando el texto trae una palabra desconocida (como compact), suele explicar su sentido justo en la misma oración.",
+      "intuition": "«The race lasted an hour» se puede verificar con un reloj. «The race was boring» depende de quién la vio. Para distinguir un hecho de una opinión, piensa cómo comprobarías lo que leíste.",
       "points": [
-        "Para distinguir hecho vs. opinión, busca datos verificables (cantidades, fechas) frente a adjetivos de valoración (prettiest, best, boring).",
-        "Para deducir vocabulario en contexto, revisa la pista que sigue a dos puntos (:) o en la frase vecina («compact: ... one small room»).",
-        "Para elegir el mejor título, busca uno que cubra todo el pasaje (tema + enfoque), no un detalle suelto ni algo demasiado general."
+        "Un hecho se puede comprobar con una observación o un registro. Una opinión expresa un juicio, un gusto o una recomendación.",
+        "Si desconoces una palabra, busca pistas en las frases cercanas. Sustitúyela por el significado que propones y vuelve a leer.",
+        "Para identificar el enfoque o elegir un título, resume de qué trata el texto y qué dice sobre ese tema."
       ],
-      "quickTest": "¿Dos personas podrían discutir si es verdad? Si depende del gusto (prettiest, best), es opinión; si se puede contar o medir, es hecho.",
+      "quickTest": "¿Qué dato te permitiría comprobar la afirmación? Si buscas un título, ¿explica tanto el inicio como el final del pasaje?",
       "contrast": {
-        "wrong": "«The mill is the prettiest place to buy art» → hecho verificable.",
-        "right": "«The mill has six art stalls» → hecho verificable.",
-        "why": "Seis puestos se pueden contar y comprobar; en cambio, prettiest (el más bonito) es una valoración personal que cambia de una persona a otra."
+        "wrong": "«The song lasts three minutes and sounds awful» → todo es un hecho.",
+        "right": "«The song lasts three minutes and sounds awful» → la duración es verificable y «awful» expresa una opinión.",
+        "why": "Divide la frase en «and». Puedes medir la duración de la canción. ¿Podrías usar ese mismo reloj para comprobar que suena horrible?"
       },
       "example": {
         "prompt": "“The old mill now hosts six art stalls. The space is compact: the stalls fit into just one small room.”",
@@ -982,7 +989,7 @@
         ],
         "answer": 0,
         "explanation": "«The prettiest seats in town» usa el superlativo de gusto prettiest, así que es una opinión. Las otras tres opciones (cuatro latas, dos bancas, en abril) son hechos comprobables del pasaje.",
-        "hint": "Busca la oración que contiene un juicio de gusto personal (como decir qué es «lo más bonito») y no una fecha ni una cantidad.",
+        "hint": "¿Qué afirmación podría cambiar según los gustos de quien visita el parque?",
         "difficulty": "base"
       }
     }
@@ -991,17 +998,17 @@
     {
       "id": "narrador-y-ambiente",
       "title": "Narrador y ambiente",
-      "intuition": "En inglés, el punto de vista (point of view) no depende de cuántos personajes haya, sino de qué pronombres usa quien cuenta la historia: si aparece I, my o we fuera de diálogos, es primera persona. El ambiente (setting) es la foto completa de dónde, cuándo y en qué condiciones ocurre la escena.",
+      "intuition": "«We camped by the river at night» te da tres pistas. «We» incluye a quien narra, «by the river» dice dónde y «at night» indica cuándo. Separa el punto de vista de los datos del ambiente.",
       "points": [
-        "Para identificar el punto de vista, busca pronombres del narrador (I, me, my, we → primera persona; he, she, they sin I → tercera persona).",
-        "Para identificar el ambiente (setting), junta tres pistas: lugar (harbor, greenhouse), momento (at dawn, before class) y clima o detalles físicos (fog, glass walls).",
-        "No confundas lo que hace otro personaje con quién cuenta la historia."
+        "Fuera del diálogo, «I», «my» o «we» indican primera persona. En tercera persona, quien narra habla de otros con nombres o con «he», «she» o «they».",
+        "Un narrador omnisciente puede contar lo que saben distintos personajes. Un narrador limitado a un personaje solo cuenta lo que ese personaje percibe o sabe.",
+        "Para identificar el ambiente («setting»), busca indicios del lugar, la hora y las condiciones del entorno."
       ],
-      "quickTest": "Escanea la primera oración buscando I/my/we para el narrador, y preposiciones de lugar o tiempo (at, inside, before) para el ambiente.",
+      "quickTest": "Tapa los diálogos. ¿Quien narra participa en los hechos? Luego subraya las palabras que te permiten ubicar la escena en un lugar y un momento.",
       "contrast": {
-        "wrong": "«Ben took my arm» → narra un observador externo porque menciona a Ben.",
-        "right": "«I held my ticket... Ben took my arm» → narra en primera persona un personaje que participa en la escena.",
-        "why": "Aunque aparezcan otros nombres como Ben, los pronombres I y my demuestran que quien relata está viviendo la escena desde adentro."
+        "wrong": "«Eva waved at us» → Eva narra la historia porque aparece su nombre.",
+        "right": "«Eva waved at us» → alguien del grupo que recibió el saludo narra en primera persona.",
+        "why": "Sustituye «us» por «them». ¿Quien cuenta la historia sigue incluido en el grupo? El cambio de pronombre modifica el punto de vista aunque Eva siga ahí."
       },
       "example": {
         "prompt": "“At dawn, I waited with my cousin at the harbor. Fog hid the empty dock, and our boat had not arrived.”",
@@ -1013,7 +1020,7 @@
               "A person waiting with a cousin"
             ],
             "answer": 1,
-            "explanation": "«I waited» y «my cousin» muestran que quien narra está ahí mismo esperando con su primo, no mirando desde afuera como un observador externo."
+            "explanation": "«I waited» indica que quien cuenta la historia está ahí. «With my cousin» identifica a la persona que le hace compañía."
           },
           {
             "prompt": "Which detail describes the setting?",
@@ -1057,17 +1064,17 @@
     {
       "id": "conflicto-y-tono",
       "title": "Conflicto interno, conflicto externo y tono",
-      "intuition": "Un conflicto interno es una batalla dentro de la cabeza del personaje (miedo, duda, culpa), mientras que un conflicto externo es un choque contra algo de afuera (una puerta atascada, un árbol caído, otra persona). El tono (tone) rara vez se dice explícitamente: se deduce de los verbos y gestos que elige el autor.",
+      "intuition": "«I wanted to dive, but I was scared» muestra un conflicto interno. «The pool was closed» presenta un obstáculo externo. Para distinguirlos, identifica qué quiere hacer el personaje y qué se lo impide.",
       "points": [
-        "Para distinguir el conflicto, pregúntate dónde está el obstáculo: ¿en la mente del personaje (feared, worried → interno) o en el mundo físico/otra persona (stuck gate, fallen tree → externo)?",
-        "Para captar el tono, subraya verbos expresivos y adjetivos físicos («frowned» → frunció el ceño; «tugged harder» → jaló con más fuerza).",
-        "Comprueba que el tono elegido encaje con todas las pistas de la escena, no solo con una."
+        "El conflicto es interno cuando chocan deseos, miedos o dudas del personaje. Es externo cuando se enfrenta con otra persona o con su entorno.",
+        "Para identificar el tono, busca palabras y gestos que muestren una actitud, como «smiled» o «sighed». Interprétalos en su contexto.",
+        "Si preguntan por un cambio de ánimo, compara lo que hace y dice el personaje al principio y al final."
       ],
-      "quickTest": "¿El problema se resolvería cambiando lo que siente el personaje (interno) o quitando un obstáculo físico/ajeno (externo)?",
+      "quickTest": "Imagina que el personaje deja de sentir dudas o miedo. ¿El obstáculo sigue ahí? Para comprobar el tono, busca dos detalles que apoyen la misma interpretación.",
       "contrast": {
-        "wrong": "«Mai feared making a mistake» → conflicto externo.",
-        "right": "«Mai feared making a mistake» → conflicto interno (y «The gate is stuck» → externo).",
-        "why": "El miedo ocurre dentro de Mai aunque nadie la detenga; en cambio, una puerta atascada es un obstáculo físico fuera de ella."
+        "wrong": "«Rosa wanted to sing but doubted her talent» → el problema es externo.",
+        "right": "«Rosa wanted to sing but doubted her talent» → el problema es interno.",
+        "why": "Sustituye «doubted her talent» por «found the theater locked». Aunque confiara en su talento, Rosa no podría entrar. En el original solo la detiene su duda."
       },
       "example": {
         "prompt": "“Mai wanted to join the race but feared making a mistake. When the gate stuck, she frowned and tugged harder.”",
@@ -1116,27 +1123,28 @@
         ],
         "answer": 1,
         "explanation": "Nico quiere ayudar a su amigo («speaking up could help»), pero el miedo a que el salón se ría («worried that the class would laugh») lo hace bajar la mano: ese choque entre querer ayudar y temer hablar es su conflicto interno. El maestro no le prohíbe nada y nadie se está riendo aún.",
-        "hint": "Fíjate en las dos fuerzas que chocan dentro de Nico: lo que sabe que ayudaría a su amigo vs. el miedo que lo detiene.",
+        "hint": "Compara lo que Nico quiere hacer con lo que acaba haciendo. ¿Qué ocurre entre esos dos momentos?",
         "difficulty": "base"
       }
     },
     {
       "id": "proposito-y-recursos",
       "title": "Propósito, tipo de texto y comparaciones",
-      "intuition": "Cada texto tiene un objetivo: contar (narrativo), pintar cómo es algo (descriptivo), explicar datos (informativo) o convencer con razones (argumentativo, muchas veces señalado por should). En comparaciones literarias, la diferencia entre símil y metáfora está en una sola pista: si aparece like o as, es símil; si dice directamente que algo es otra cosa, es metáfora.",
+      "intuition": "«The sun smiled at us» le atribuye una sonrisa al sol. Esa imagen te ayuda a imaginar una mañana agradable. Para interpretar un recurso literario, identifica qué palabras crean la imagen y qué efecto producen.",
       "points": [
-        "Para identificar el propósito, busca palabras clave de intención: should / must + razón → argumentar o persuadir.",
-        "Símil (simile): compara dos cosas distintas usando like o as («shone like a silver coin», «as smooth as glass»).",
-        "Metáfora (metaphor): identifica una cosa con otra de manera directa, sin like ni as («The blue lake was a mirror»)."
+        "Un relato narra acciones. Una descripción presenta detalles que puedes imaginar con los sentidos. Un texto informativo explica datos o pasos y uno argumentativo defiende una idea con razones.",
+        "Un símil («simile») compara mediante «like» o «as… as». En «as soft as cotton», la cualidad compartida es la suavidad.",
+        "Una metáfora («metaphor») identifica una cosa con otra. «Her voice was music» sugiere que escucharla era agradable.",
+        "La personificación («personification») da rasgos humanos a objetos, animales o fenómenos naturales, como en «The sky wept»."
       ],
-      "quickTest": "¿Tiene like o as comparando dos cosas? Es simile. ¿Dice «A was B» directamente? Es metaphor. ¿Tiene should + motivo? Busca persuadir.",
+      "quickTest": "¿El texto cuenta, describe, explica o intenta convencer? Para interpretar una imagen, prueba leerla al pie de la letra. ¿Qué cualidad comparten las dos cosas o qué rasgo humano aparece?",
       "contrast": {
-        "wrong": "«The moon was a silver coin» → simile.",
-        "right": "«The moon shone like a silver coin» → simile; «The moon was a silver coin» → metaphor.",
-        "why": "Sin like ni as no hay símil: decir que la luna «era» una moneda es una metáfora directa."
+        "wrong": "«The snow was a blanket» → es un símil porque compara dos cosas.",
+        "right": "«The snow was a blanket» → es una metáfora porque llama cobija a la nieve.",
+        "why": "Agrega «like» y lee «The snow was like a blanket». Ahora sí tienes un símil. En ambos casos imagina cómo la nieve cubre el suelo."
       },
       "example": {
-        "prompt": "Compara dos frases que describen la luz.",
+        "prompt": "Distingue dos maneras de comparar lo que ves.",
         "steps": [
           {
             "prompt": "Which sentence uses a simile?",
@@ -1181,7 +1189,7 @@
         ],
         "answer": 3,
         "explanation": "Rattled (traqueteó) comparado con un baterista practicando («like a drummer practicing») apela al oído para hacer imaginar el golpeteo repetido de las ventanas. No describe color, tamaño ni temperatura.",
-        "hint": "Piensa qué tienen en común una ventana que vibra (rattled) y un baterista practicando (drummer): el sonido repetido.",
+        "hint": "¿Qué sentido usarías para percibir lo que hacen tanto el baterista como las ventanas?",
         "difficulty": "base"
       }
     }
@@ -1190,38 +1198,38 @@
     {
       "id": "apertura-y-cierre",
       "title": "Apertura, detalles y cierre",
-      "intuition": "Un buen párrafo en inglés funciona como un sándwich: la apertura anuncia la idea completa, los detalles la desarrollan paso a paso y el cierre recoge el resultado. La trampa típica del examen es meter una oración que repite una palabra del tema (pond, art room), pero que se sale por completo de la acción del párrafo.",
+      "intuition": "«We built a birdhouse» anuncia un proyecto. Si luego lees que cortaron madera y armaron el techo, ambos detalles desarrollan esa idea. Una buena apertura permite anticipar de qué tratará el párrafo.",
       "points": [
-        "Para elegir la apertura (topic sentence), busca la oración que englobe todos los detalles siguientes, no solo uno de ellos.",
-        "Para detectar una oración fuera de enfoque, pregúntate: «¿Esto explica la misma acción central del párrafo o solo comparte una palabra?».",
-        "Para elegir el cierre, busca la oración que recoja el resultado final de lo que acaba de ocurrir, sin abrir un tema nuevo."
+        "Para elegir la apertura («topic sentence»), busca una idea que abarque todas las acciones importantes del párrafo.",
+        "Si una oración solo repite una palabra del tema, revisa si también explica el proyecto. Elimina los datos que se apartan del propósito.",
+        "Para cerrar, resume el resultado o la idea principal sin introducir un tema distinto. Para el título, incluye el tema y el enfoque."
       ],
-      "quickTest": "Revisa si la oración responde al propósito exacto del párrafo (por ejemplo, «cómo limpiaron el estanque»); si solo menciona el objeto con un dato curioso, sobra.",
+      "quickTest": "Resume el párrafo en una frase. ¿La apertura presenta esa idea, cada detalle la desarrolla y el cierre retoma lo que aprendiste?",
       "contrast": {
-        "wrong": "Párrafo sobre cómo limpiaron un estanque → «The pond’s name appears on an old map.»",
-        "right": "Párrafo sobre cómo limpiaron un estanque → «They collected bottles with a long net.»",
-        "why": "Aunque «The pond’s name...» menciona el estanque, un dato de un mapa viejo no explica ningún paso de la limpieza."
+        "wrong": "Para explicar cómo se prepara una pizza → «My favorite restaurant sells pizza.»",
+        "right": "Para explicar cómo se prepara una pizza → «Spread the sauce over the dough.»",
+        "why": "Pregunta «¿qué paso de la receta aprendo aquí?». Puedes realizar la acción de extender la salsa. Saber dónde venden pizza no te ayuda a prepararla."
       },
       "example": {
-        "prompt": "“____. Members sorted the donated pencils by size. They handed complete sets to younger students. ____.”",
+        "prompt": "“____. Members planted herbs in pots. They watered them daily until the leaves were ready to pick. ____.”",
         "steps": [
           {
             "prompt": "Choose the opening that introduces those actions.",
             "options": [
-              "The art club prepared pencil sets for younger students.",
-              "Many pencils have a wooden case."
+              "The garden club grew fresh herbs in pots.",
+              "Some pots are made of clay."
             ],
             "answer": 0,
-            "explanation": "«The art club prepared pencil sets for younger students» anuncia exactamente la tarea que detallan las dos acciones (separar por tamaño y entregar juegos). Que muchos lápices sean de madera es un dato general que no presenta esa acción."
+            "explanation": "«The garden club grew fresh herbs in pots» presenta la tarea de cultivar hierbas. Plantarlas y regarlas forman parte de esa tarea. El material de las macetas es un dato aparte."
           },
           {
             "prompt": "Choose the conclusion that stays on topic.",
             "options": [
               "Most schools open early.",
-              "The donations gave younger students sets they could use."
+              "The club now had fresh herbs to harvest."
             ],
             "answer": 1,
-            "explanation": "«The donations gave younger students sets they could use» resume el resultado directo de juntar y repartir los lápices. Que las escuelas abran temprano no tiene relación con el párrafo."
+            "explanation": "Tener hierbas listas para cosechar es el resultado de plantarlas y regarlas. El horario escolar no tiene relación con esa tarea."
           }
         ],
         "lang": "en"
@@ -1249,24 +1257,24 @@
         ],
         "answer": 0,
         "explanation": "«Our class gathered used pencils for the art room» abarca tanto la recolección del lunes como la clasificación y entrega del día siguiente. Las paredes azules, los colores de los materiales o qué día es martes son detalles aislados o fuera de enfoque.",
-        "hint": "Busca la oración que funcione como paraguas para los dos días: reunir lápices usados y llevarlos al salón de arte.",
+        "hint": "Resume las actividades de los dos días en una frase. ¿Qué apertura permite anticipar ambas?",
         "difficulty": "base"
       }
     },
     {
       "id": "secuencia-y-referencias",
       "title": "Secuencia y referencias claras",
-      "intuition": "En inglés los pronombres (she, it, its, there) y los marcadores de orden (first, next, finally) actúan como candados: nunca puedes poner un pronombre antes de presentar a la persona o al objeto al que se refiere, ni poner «secó el pegamento» antes de pegar.",
+      "intuition": "«Then she opened it» deja dos dudas si empiezas ahí. ¿Quién es «she» y qué es «it»? Si antes lees «Lina found a package», ya puedes identificar a la persona y al objeto.",
       "points": [
-        "Busca primero la oración que presenta los nombres completos (Kim, a clean jar, Mei, a photo): esa casi siempre va primero.",
-        "Conecta cada pronombre (she, it, its, there) con la oración inmediatamente anterior que le da sentido.",
-        "Usa los marcadores de tiempo (first, next, then, finally) y la lógica física del proceso para confirmar el orden."
+        "Busca la oración que presenta la situación y nombra a las personas u objetos necesarios para entender los pasos siguientes.",
+        "Reemplaza cada pronombre por el nombre correspondiente. Si hay dos candidatos posibles, repite el nombre para aclarar a quién te refieres.",
+        "Usa «first», «next», «then» y «finally» para comprobar el orden. Verifica también qué paso requiere que otro ya esté terminado."
       ],
-      "quickTest": "Nunca empieces con una oración que arranque con it, its, then o finally sin haber presentado antes el objeto o el primer paso.",
+      "quickTest": "Lee la secuencia en voz alta. Cada vez que veas «it», «she» o «there», ¿ya sabes de qué objeto, persona o lugar se trata?",
       "contrast": {
-        "wrong": "Then stick it to the jar. Write the date on a label.",
-        "right": "Write the date on a label. Next, stick the label to the jar.",
-        "why": "Si empiezas con «Then stick it», el lector todavía no sabe qué es it ni qué pasó antes. Primero debes presentar a label."
+        "wrong": "Then he put it on. Omar found his helmet.",
+        "right": "Omar found his helmet. Then he put it on.",
+        "why": "Cambia «he» por «Omar» e «it» por «his helmet». Antes de leer que Omar encontró el casco, no tienes esos datos para hacer las sustituciones."
       },
       "example": {
         "prompt": "Ordena dos instrucciones para preparar una etiqueta.",
@@ -1301,7 +1309,7 @@
         ],
         "answer": 2,
         "explanation": "La oración (2) presenta a Kim y a clean jar; luego la (3) usa She e its rim refiriéndose a ese frasco; finalmente, la (1) lleva Finally y pone la tapa al final. Empezar por (1) o (3) deja sin referente a Finally o a She/its.",
-        "hint": "Ubica qué oración nombra por primera vez a Kim y al frasco (a clean jar): esa tiene que ir al principio, y Finally al final.",
+        "hint": "¿A quién se refiere «She» y de qué objeto es el borde? Comprueba que el orden permita saberlo.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1314,24 +1322,24 @@
         ],
         "answer": 2,
         "explanation": "La oración (2) introduce a Mei, a photo y the center of the card; así, en la (3) ya se entiende a qué apuntan She, it y there; por último, la (1) cuenta que esperó a que secara el pegamento después de pegarla. No puede esperar a que seque antes de pegar.",
-        "hint": "Encuentra la oración que presenta por nombre a Mei y a la foto; luego pon el pegado antes de esperar a que seque.",
+        "hint": "Sustituye «She», «it» y «there» por nombres. Comprueba que ya conozcas esos datos al llegar a cada palabra.",
         "difficulty": "base"
       }
     },
     {
       "id": "contraste-y-resultado",
       "title": "Contraste, resultado y ejemplo",
-      "intuition": "En inglés de examen, las transiciones no son adornos: marcan la relación exacta entre dos oraciones. Si confundes however (sin embargo) con therefore (por lo tanto), volteas por completo la lógica del texto.",
+      "intuition": "«It was cold. Nevertheless, we went swimming». El frío hacía poco probable que fuéramos a nadar. «Nevertheless» significa «aun así» y anuncia algo inesperado. Para elegir un conector, piensa cómo se relacionan las dos ideas.",
       "points": [
-        "Identifica primero la relación entre la oración 1 y la oración 2 sin mirar las opciones.",
-        "Si la segunda oración sorprende o va en contra de la primera, usa contraste: However (sin embargo) o In contrast.",
-        "Si la segunda oración es consecuencia lógica, usa Therefore (por lo tanto); si da un caso específico de algo general, usa For example (por ejemplo)."
+        "Si la segunda idea contradice una expectativa, expresa el contraste con «however» o «nevertheless».",
+        "Si la segunda idea ocurre a causa de la anterior, usa un conector de resultado como «consequently» o «as a result».",
+        "Si pasas de una categoría a un caso concreto, usa una expresión como «for instance», que significa «por ejemplo»."
       ],
-      "quickTest": "Traduce mentalmente la conexión antes de elegir: «sin embargo» → However; «por lo tanto» → Therefore; «por ejemplo» → For example.",
+      "quickTest": "Tapa el conector. ¿La segunda idea sorprende, se deriva de la anterior o nombra un caso particular? Prueba unirlas en español antes de elegir.",
       "contrast": {
-        "wrong": "The rain was heavy. Therefore, the field stayed dry.",
-        "right": "The rain was heavy. However, the field stayed dry.",
-        "why": "Therefore significa «por lo tanto» y diría que la lluvia fuerte causó que el campo quedara seco. Como es un resultado inesperado, necesitas However."
+        "wrong": "The box was empty. As a result, it was hard to lift.",
+        "right": "The box was empty. Nevertheless, it was hard to lift.",
+        "why": "Prueba con «por eso». ¿Que la caja estuviera vacía explica por qué costaba levantarla? Como sucede algo inesperado, la relación se entiende mejor con «aun así»."
       },
       "example": {
         "prompt": "Completa dos versiones sobre un chaparrón.",
@@ -1340,19 +1348,19 @@
             "prompt": "“The rain was heavy. ____, the field stayed dry under a large cover.”",
             "options": [
               "However",
-              "Therefore"
+              "As a result"
             ],
             "answer": 0,
-            "explanation": "Con lluvia intensa lo esperado sería un campo mojado; que haya quedado seco contrasta con esa expectativa, por eso corresponde However. Therefore indicaría consecuencia."
+            "explanation": "Con tanta lluvia esperarías que la cancha se mojara. «However» destaca el contraste con lo que ocurrió gracias a la cubierta. «As a result» introduciría una consecuencia."
           },
           {
             "prompt": "“The rain was heavy. ____, the organizers moved the match indoors.”",
             "options": [
-              "For example",
-              "Therefore"
+              "For instance",
+              "Consequently"
             ],
             "answer": 1,
-            "explanation": "Mover el partido a techo cerrado es consecuencia directa de la lluvia fuerte, así que corresponde Therefore (por lo tanto). For example solo introduciría un caso ilustrativo."
+            "explanation": "La lluvia motivó el cambio de sede. «Consequently» expresa ese resultado. «For instance» serviría para presentar un ejemplo."
           }
         ]
       },
@@ -1379,7 +1387,7 @@
         ],
         "answer": 1,
         "explanation": "Como la segunda copia no tenía errores de ortografía, el editor la mandó a la imprenta como consecuencia lógica: corresponde Therefore (por lo tanto). However e In contrast expresarían oposición y For example un ejemplo.",
-        "hint": "Enviar la copia a la imprenta ocurrió gracias a que no tenía errores: busca la transición que equivale a «por lo tanto».",
+        "hint": "Piensa por qué el editor pudo enviar el texto a la imprenta. ¿Cómo se relaciona esa decisión con la revisión de ortografía?",
         "difficulty": "base"
       }
     }
@@ -1388,20 +1396,21 @@
     {
       "id": "puntuacion-clausulas",
       "title": "Coma de introducción y comas de inciso",
-      "intuition": "En inglés las comas marcan bloques completos, no pausas al azar para respirar. Si una oración abre con una cláusula introductoria («When the doors opened,»), la coma va justo al final de todo ese bloque; si metes un dato extra en medio («, which is 80 years old,»), necesitas dos comas como si fueran paréntesis.",
+      "intuition": "En «Before I left, I fed the cat», la coma separa «Before I left» de la acción principal. En «My cat, a sleepy kitten, ate slowly», dos comas marcan una aclaración. Para decidir dónde ponerlas, identifica qué parte de la oración delimitan.",
       "points": [
-        "Cuando una oración empieza con when, after, before o although, lee hasta que termine esa idea inicial y coloca ahí la coma antes del sujeto principal.",
-        "Nunca metas una coma en medio de la cláusula introductoria ni entre el sujeto y su verbo («the dancers, stopped» es error).",
-        "Si una aclaración con which se puede borrar sin cambiar de qué objeto hablas, enciérrala entre DOS comas (una al abrir y otra al cerrar)."
+        "Si la oración empieza con una cláusula de tiempo o contraste, como «After we ate» o «Although it rained», pon la coma al terminar esa cláusula.",
+        "Si una aclaración va en medio y puedes quitarla sin cambiar de quién o de qué hablas, enciérrala entre dos comas.",
+        "Evita separar con una sola coma al sujeto de su verbo o al verbo de su objeto.",
+        "En una pregunta directa, coloca «?» al final. No separes la palabra interrogativa del auxiliar con una coma."
       ],
-      "quickTest": "Tapa la aclaración con el dedo: si la oración restante («The piano still sounds clear») sigue completa y clara, esa aclaración necesita exactamente dos comas.",
+      "quickTest": "Tapa la introducción o la aclaración. ¿La oración principal queda completa? Revisa que las comas marquen los límites de la parte que tapaste.",
       "contrast": {
-        "wrong": "The piano, which is 80 years old still sounds clear.",
-        "right": "The piano, which is 80 years old, still sounds clear.",
-        "why": "Un inciso extra funciona como paréntesis: si abres coma antes de which, tienes que cerrarla después de old. Dejar una sola coma separa mal el sujeto del verbo."
+        "wrong": "My bike, which has a basket needs repairs.",
+        "right": "My bike, which has a basket, needs repairs.",
+        "why": "Quita «which has a basket». Queda «My bike needs repairs». Al volver a insertar el dato, marca con comas tanto el inicio como el final de la aclaración."
       },
       "example": {
-        "prompt": "Encuentra los límites de la cláusula inicial y la aclaración.",
+        "prompt": "Encuentra los límites de una introducción y de una aclaración.",
         "steps": [
           {
             "prompt": "Which sentence places the comma after the full introductory clause?",
@@ -1419,7 +1428,7 @@
               "The studio which is upstairs, closes at five."
             ],
             "answer": 0,
-            "explanation": "«Which is upstairs» es información extra que se puede quitar («The studio closes at five»), por eso necesita dos comas que la rodeen. Quitar la primera coma deja un inciso cojo."
+            "explanation": "Al quitar «which is upstairs», queda «The studio closes at five». La ubicación es un dato adicional en medio de la oración y se marca con una coma a cada lado."
           }
         ]
       },
@@ -1433,7 +1442,7 @@
         ],
         "answer": 3,
         "explanation": "La aclaración extra es «which is 80 years old»; si la quitas, queda «The piano still sounds clear». Por eso necesita coma justo antes de which y coma justo después de old. Las otras opciones omiten una coma o la ponen en un lugar que rompe el verbo.",
-        "hint": "Tapa las palabras «which is 80 years old»: donde empiezan y donde terminan es exactamente donde van las dos comas.",
+        "hint": "¿Qué parte indica la edad del instrumento? Prueba leer la oración sin ese dato.",
         "difficulty": "base"
       },
       "followUp": {
@@ -1446,24 +1455,25 @@
         ],
         "answer": 3,
         "explanation": "La cláusula introductoria completa es «When the bell rang», así que la coma va justo después de rang, antes de «the dancers stopped». Las demás opciones parten la cláusula, separan sujeto de verbo u omiten la coma.",
-        "hint": "Encuentra dónde termina la idea de tiempo («Cuando sonó la campana») y coloca la coma justo antes de «the dancers».",
+        "hint": "Localiza las dos acciones. ¿Cuál indica cuándo ocurrió la otra?",
         "difficulty": "base"
       }
     },
     {
       "id": "enlace-de-oraciones",
       "title": "Punto, punto y coma y coma con conjunción",
-      "intuition": "En español a veces pasamos por alto unir dos oraciones completas con una coma, pero en inglés eso es un error clásico llamado comma splice («The path flooded, the ranger closed...»). Dos oraciones independientes solo se unen con punto (.), punto y coma (;) o coma + conjunción coordinante (, so / , but / , and).",
+      "intuition": "«We were hungry. We made lunch». Ambas oraciones tienen sentido por separado. Para juntarlas y mostrar que el hambre motivó la comida, puedes escribir «We were hungry, so we made lunch». Una coma sola no basta para unirlas.",
       "points": [
-        "Comprueba si cada lado tiene su propio sujeto y verbo completo (por ejemplo, «The path flooded» y «the ranger closed the trail»).",
-        "Para unirlas correctamente, usa punto y coma (;) sin conjunción, o bien coma + conjunción coordinante (and, but, so) según el sentido.",
-        "No pongas punto y coma antes de because ni separes un sujeto de su verbo con punto y coma."
+        "Lee cada parte por separado. Si las dos expresan ideas completas y relacionadas, puedes unirlas con punto y coma.",
+        "También puedes usar coma y una conjunción. «And» suma información, «but» marca contraste y «so» presenta el resultado.",
+        "«Because» introduce la causa. Al colocarla al inicio, separa esa parte de la principal con una coma, como en «Because it snowed, we stayed home».",
+        "Con «however» entre dos oraciones completas, puedes poner punto y coma antes del conector y coma después."
       ],
-      "quickTest": "Si ambos lados pueden llevar punto final por separado, una coma sola NO alcanza: cambia a «;» o agrega «, so / , but / , and».",
+      "quickTest": "Prueba sustituir el punto y coma por un punto. Si una parte queda incompleta, revisa dónde separaste las ideas. Si usas una conjunción, comprueba qué relación expresa.",
       "contrast": {
-        "wrong": "The path flooded, the ranger closed the trail.",
-        "right": "The path flooded, so the ranger closed the trail.",
-        "why": "Ambos lados son oraciones completas, así que la coma sola produce un comma splice. Agregar so corrige la puntuación y expresa la consecuencia."
+        "wrong": "It was late, we took a taxi.",
+        "right": "It was late, so we took a taxi.",
+        "why": "Lee «It was late» y «We took a taxi» por separado. Ambas funcionan solas. Agrega «so» después de la coma y comprueba que tomar el taxi sea la consecuencia."
       },
       "example": {
         "prompt": "Conserva la relación entre un atasco de papel y lo que pasó después.",
@@ -1498,7 +1508,7 @@
         ],
         "answer": 1,
         "explanation": "Cerrar el sendero es el resultado de que se inundara, así que necesitas «, so» para unir ambas oraciones completas con sentido de consecuencia. La coma sola es comma splice, «, but» marca contraste y «, because» invierte quién causó qué.",
-        "hint": "Descarta la coma sola (comma splice) y elige la conjunción que significa «así que / por eso».",
+        "hint": "¿Qué ocurrió primero y qué decisión provocó? Comprueba que el conector respete esa relación.",
         "difficulty": "exam"
       },
       "followUp": {
@@ -1518,17 +1528,17 @@
     {
       "id": "precision-y-concision",
       "title": "Palabra precisa y eliminación de repeticiones",
-      "intuition": "Editar bien en inglés significa decir exactamente lo mismo con menos ruido: cambiar rodeos vagos por un verbo preciso («made less tight» → loosened) y tachar palabras redundantes («returned back» = volvió de vuelta). Pero ojo: resumir nunca debe borrar datos clave ni cambiar lo que pasó.",
+      "intuition": "«We made a decision» y «We decided» comunican la misma acción. La segunda versión usa un verbo preciso y ahorra palabras. Al editar, compara ambas versiones para asegurarte de que conservas todos los datos importantes.",
       "points": [
-        "Reemplaza frases vagas por un verbo exacto que conserve el mismo significado (loosened = aflojar, distinto de removed = quitar).",
-        "Elimina repeticiones de idea (returned ya incluye back; postponed ya incluye «until a later time»).",
-        "Al combinar dos oraciones con el mismo sujeto, une los verbos con and y revisa que no se pierdan datos de tiempo, lugar ni el orden real de los hechos."
+        "Sustituye expresiones vagas por un verbo que describa la acción exacta. Por ejemplo, «whispered» significa que alguien habló en voz muy baja.",
+        "Elimina palabras que repiten una idea. En «a tiny little box», «tiny» ya indica que la caja es muy pequeña.",
+        "Si dos acciones tienen el mismo sujeto, puedes escribirlo una sola vez y unir los verbos con «and». Usa un pronombre si queda claro qué sustituye."
       ],
-      "quickTest": "Haz dos preguntas a tu opción final: ¿sobra alguna palabra que repite lo que ya dice el verbo? y ¿se perdieron la hora, el lugar o el orden?",
+      "quickTest": "Compara el original y la versión breve. ¿Sigues sabiendo quién hizo qué, dónde y cuándo? Revisa que el orden de las acciones tampoco cambie.",
       "contrast": {
-        "wrong": "Liv returned back at noon.",
-        "right": "Liv returned at noon.",
-        "why": "El verbo return ya significa «volver» (go back), así que back repite la misma idea; en cambio, quitar «at noon» sería un error porque borra la hora."
+        "wrong": "We met at 8 a.m. in the morning.",
+        "right": "We met at 8 a.m.",
+        "why": "Tapa «in the morning». ¿Aún sabes si se reunieron por la mañana o por la noche? «8 a.m.» ya da ese dato. Si quitas el número, pierdes la hora."
       },
       "example": {
         "prompt": "Edita dos frases sin cambiar lo que pasó.",
@@ -1576,7 +1586,7 @@
         ],
         "answer": 2,
         "explanation": "Postponed ya significa mover para más tarde, así que «until a later time» es redundante y se elimina, pero se conservan la hora exacta (4 p.m.) y el mismo día (that day). Las otras opciones cambian el día, invierten la hora o borran el dato de las 4 p.m.",
-        "hint": "Recuerda que postponed ya implica «para más tarde»; elimina esa repetición sin perder ni las 4 p.m. ni que sigue siendo el mismo día.",
+        "hint": "Compara las versiones con el original. ¿Cuál conserva el día y la hora sin repetir información?",
         "difficulty": "base"
       }
     }

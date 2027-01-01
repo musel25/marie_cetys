@@ -1,0 +1,223 @@
+{
+  "es-ortografia": {
+    "bank": [
+      "nombres",
+      "silaba-tonica",
+      "hiato",
+      "funciones",
+      "porques",
+      "funciones",
+      "nombres",
+      "silaba-tonica",
+      "nombres",
+      "hiato",
+      "funciones",
+      "funciones",
+      "nombres",
+      "hiato",
+      "porques",
+      "porques",
+      "silaba-tonica",
+      "funciones"
+    ],
+    "mini": [
+      [
+        "nombres",
+        "silaba-tonica",
+        "hiato",
+        "funciones",
+        "funciones",
+        "silaba-tonica",
+        "silaba-tonica",
+        "nombres",
+        "funciones",
+        "silaba-tonica"
+      ],
+      [
+        "hiato",
+        "hiato",
+        "nombres",
+        "nombres",
+        "porques",
+        "porques",
+        "porques",
+        "funciones",
+        "funciones",
+        "silaba-tonica"
+      ],
+      [
+        "hiato",
+        "hiato",
+        "nombres",
+        "nombres",
+        "porques",
+        "porques",
+        "porques",
+        "funciones",
+        "funciones",
+        "funciones"
+      ]
+    ]
+  },
+  "es-formacion-palabras": {
+    "bank": [
+      "prefijo-sufijo",
+      "prefijo-sufijo",
+      "sonido-escritura",
+      "sonido-escritura",
+      "sonido-escritura",
+      "sino-si-no",
+      "sonido-escritura",
+      "prefijo-sufijo",
+      "sonido-escritura",
+      "prefijo-sufijo"
+    ],
+    "mini": [
+      [
+        "prefijo-sufijo",
+        "prefijo-sufijo",
+        "sonido-escritura",
+        "sonido-escritura",
+        "sonido-escritura"
+      ]
+    ]
+  },
+  "es-verbos": {
+    "bank": [
+      "momento-sujeto",
+      "participio-concordancia",
+      "momento-sujeto",
+      "participio-concordancia",
+      "gerundio-secuencia",
+      "momento-sujeto",
+      "participio-concordancia",
+      "momento-sujeto",
+      "participio-concordancia",
+      "momento-sujeto"
+    ],
+    "mini": [
+      [
+        "momento-sujeto",
+        "participio-concordancia",
+        "participio-concordancia",
+        "participio-concordancia",
+        "gerundio-secuencia"
+      ]
+    ]
+  },
+  "es-oracion": {
+    "bank": [
+      "nucleo-cercania",
+      "complementos",
+      "complementos",
+      "preposicion",
+      "modificador",
+      "preposicion",
+      "nucleo-cercania",
+      "nucleo-cercania",
+      "complementos",
+      "complementos"
+    ],
+    "mini": [
+      [
+        "nucleo-cercania",
+        "complementos",
+        "complementos",
+        "preposicion",
+        "modificador"
+      ]
+    ]
+  },
+  "es-comprension": {
+    "bank": [
+      "dato-inferencia",
+      "contexto-valoracion",
+      "tema-detalle",
+      "tema-detalle",
+      "contexto-valoracion",
+      "dato-inferencia",
+      "comparar-textos",
+      "dato-inferencia",
+      "dato-inferencia",
+      "dato-inferencia"
+    ],
+    "mini": [
+      [
+        "tema-detalle",
+        "dato-inferencia",
+        "dato-inferencia",
+        "contexto-valoracion",
+        "contexto-valoracion"
+      ]
+    ]
+  },
+  "es-literatura": {
+    "bank": [
+      "estructura-narracion",
+      "recursos",
+      "recursos",
+      "recursos",
+      "genero-proposito",
+      "percepcion-exageracion",
+      "genero-proposito",
+      "percepcion-exageracion",
+      "genero-proposito",
+      "recursos"
+    ],
+    "mini": [
+      [
+        "estructura-narracion",
+        "recursos",
+        "recursos",
+        "genero-proposito",
+        "percepcion-exageracion"
+      ]
+    ]
+  },
+  "es-coherencia": {
+    "bank": [
+      "relacion",
+      "inicio-cierre",
+      "relevancia",
+      "inicio-cierre",
+      "inicio-cierre",
+      "relacion",
+      "relacion",
+      "relacion",
+      "inicio-cierre",
+      "relacion"
+    ],
+    "mini": [
+      [
+        "relacion",
+        "inicio-cierre",
+        "relevancia",
+        "inicio-cierre",
+        "relacion"
+      ]
+    ]
+  },
+  "es-edicion": {
+    "bank": [
+      "coma-funcion",
+      "precision-concision",
+      "dos-puntos-punto-coma",
+      "precision-concision",
+      "precision-concision",
+      "dos-puntos-punto-coma",
+      "precision-concision",
+      "precision-concision",
+      "coma-funcion",
+      "precision-concision"
+    ],
+    "mini": [
+      [
+        "coma-funcion",
+        "dos-puntos-punto-coma",
+        "precision-concision",
+        "precision-concision",
+        "precision-concision"
+      ]
+    ]
+  }
+}

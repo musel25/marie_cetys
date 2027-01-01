@@ -108,7 +108,7 @@
         ],
         "answer": 3,
         "explanation": "C y D forman un bloque. F separa a D de B. E queda después de C y antes de A, y B va antes de A.",
-        "hint": "La pista «no junto a B» exige una casilla entre D y B.",
+        "hint": "La pista «no junto a B» exige al menos una casilla entre D y B.",
         "difficulty": "challenge"
       },
       {
@@ -120,8 +120,8 @@
           "7 va antes de 4."
         ],
         "answer": 2,
-        "explanation": "Como 8 va después de 4 y 4 va entre 8 y 2, queda 2–4–8. Las pistas también fijan 2–7–6. La posición de 4 y 8 frente al bloque 7–6 puede cambiar.",
-        "hint": "Escribe dos órdenes válidos. Busca la afirmación que se cumple en ambos.",
+        "explanation": "Como 8 va después de 4 y 4 va entre 8 y 2, queda 2–4–8. El bloque 7–6 va después de 2. Hay tres órdenes válidos: 2–7–6–4–8, 2–4–7–6–8 y 2–4–8–7–6. Solo «2 va antes de 8» se cumple en los tres.",
+        "hint": "Coloca 2–4–8 y prueba el bloque 7–6 en todas las posiciones después de 2. Descarta cada afirmación que falle en algún orden válido.",
         "difficulty": "challenge"
       },
       {
@@ -817,7 +817,7 @@
         "difficulty": "exam"
       },
       {
-        "prompt": "¿Qué dos números completan la última fila, de izquierda a derecha?\n3 | 5 | 4 | 19\n2 | 7 | 3 | 17\n4 | 6 | ___ | 29\n5 | 6 | 4 | ___",
+        "prompt": "¿Qué dos números completan el cuadro, de arriba abajo?\n3 | 5 | 4 | 19\n2 | 7 | 3 | 17\n4 | 6 | ___ | 29\n5 | 6 | 4 | ___",
         "options": [
           "4 y 34",
           "5 y 25",
@@ -825,7 +825,7 @@
           "4 y 30"
         ],
         "answer": 2,
-        "explanation": "Cada fila multiplica las dos primeras casillas y suma la tercera. Así, 4 × 6 + 5 = 29, y 5 × 6 + 4 = 34.",
+        "explanation": "Cada fila multiplica las dos primeras casillas y suma la tercera: 3 × 5 + 4 = 19 y 2 × 7 + 3 = 17. En la tercera fila, 4 × 6 = 24, así que falta 29 − 24 = 5. En la cuarta fila, 5 × 6 + 4 = 34.",
         "hint": "Multiplica las dos primeras casillas. Para pasar de 15 a 19 en la primera fila, ¿qué número necesitas sumar?",
         "difficulty": "challenge"
       },
@@ -1151,7 +1151,7 @@
         "difficulty": "exam"
       },
       {
-        "prompt": "Si Omar corre hoy, usa tenis. Si usa tenis, guarda sus botas en el clóset. Sus botas no están en el clóset. ¿Qué debes concluir?",
+        "prompt": "Si Omar corre hoy, usa tenis. Siempre que usa tenis, deja sus botas en el clóset todo el día. Hoy sus botas no están en el clóset. ¿Qué debes concluir?",
         "options": [
           "Omar no corre hoy.",
           "Omar corre hoy.",
@@ -1229,7 +1229,7 @@
         "difficulty": "exam"
       },
       {
-        "prompt": "Si una solicitud está completa, el sistema genera un folio. Si genera un folio, se envía un correo. La solicitud de Eva no generó un correo. ¿Qué conclusión es necesaria?",
+        "prompt": "Si una solicitud está completa, el sistema genera un folio. Si genera un folio, se envía un correo. No se envió ningún correo por la solicitud de Eva. ¿Qué conclusión es necesaria?",
         "options": [
           "La solicitud de Eva está completa",
           "El sistema generó un folio para Eva",
