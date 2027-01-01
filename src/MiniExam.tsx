@@ -184,7 +184,7 @@ export default function MiniExam({ lesson, results, classRunning, completed, onF
         </div>
         {misses.size > 0 && <div className="mini-rules">
           <h3>Reglas que te conviene practicar</h3>
-          <ul className="plain-list">{sections.filter(section => misses.has(section.id)).map(section => <li key={section.id}>
+          <ul className="plain-list">{sections.filter(section => misses.has(section.id)).sort((a, b) => misses.get(b.id)! - misses.get(a.id)!).map(section => <li key={section.id}>
             <a href={sectionHref(lesson.id, section.id)}>{section.title}</a>
             <span className="muted">{misses.get(section.id)} {misses.get(section.id) === 1 ? "error" : "errores"}</span>
           </li>)}</ul>

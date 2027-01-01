@@ -11,7 +11,7 @@ function Figure({ label, caption, width = 360, height, children, controls, wide 
   label: string; caption: ReactNode; width?: number; height: number; children: ReactNode; controls?: ReactNode; wide?: boolean;
 }) {
   return <figure className={`rule-figure ${wide ? "rule-figure-wide" : ""}`}>
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>{children}</svg>
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} style={{ maxInlineSize: `min(25rem, ${width * 1.25}px)` }}>{children}</svg>
     {controls}
     <figcaption>{caption}</figcaption>
   </figure>;
@@ -43,7 +43,7 @@ function Distance() {
   const x = (n: number) => 180 + n * 27;
   const distance = Math.abs(value);
   return <Figure height={86} label={`Recta numérica. El punto está en ${num(value)}, a ${distance} unidades del cero.`}
-    caption={<>{num(value)} está a <strong>{distance}</strong> {distance === 1 ? "unidad" : "unidades"} del cero, así que |{num(value)}| = {distance}. Más a la derecha es mayor.</>}
+    caption={<>{num(value)} está a <strong>{distance}</strong> {distance === 1 ? "unidad" : "unidades"} del cero, así que <span className="fig-nowrap">|{num(value)}| = {distance}</span>. Más a la derecha es mayor.</>}
     controls={<Slider label="Mueve el punto" value={value} min={-6} max={6} text={num(value)} onChange={setValue} />}>
     <NumberLine from={-6} to={6} x={x} />
     <path className="fig-main" d={`M${x(0)} 50V28H${x(value)}V50`} />
@@ -206,20 +206,18 @@ function ExteriorAngle() {
     caption="El ángulo exterior (120°) es la suma de los dos interiores lejanos: 50° + 70°. También completa 180° con el de 60°.">
     <path className="fig-b" d="M200 122L228 122A28 28 0 0 0 186 97.8Z" />
     <path className="fig-strong fig-none" d="M30 122L134 8L200 122Z" /><line className="fig-strong" x1={200} x2={292} y1={122} y2={122} />
-    <text className="fig-label" x={60} y={114}>50°</text><text className="fig-label" x={134} y={42}>70°</text><text className="fig-label" x={178} y={114}>60°</text>
+    <text className="fig-label" x={60} y={114}>50°</text><text className="fig-label" x={134} y={42}>70°</text><text className="fig-label" x={170} y={114}>60°</text>
     <text className="fig-label" x={240} y={98}>120°</text>
   </Figure>;
 }
 
 function Pythagoras() {
-  return <Figure height={176} width={250} label="Triángulo rectángulo de catetos 8 y 6 con hipotenusa 10, y el área del cuadrado de cada lado: 64, 36 y 100."
+  return <Figure height={212} width={270} label="Triángulo rectángulo de catetos 8 y 6 con hipotenusa 10, y el área del cuadrado de cada lado: 64, 36 y 100."
     caption="64 + 36 = 100. Para la hipotenusa, suma. Para un cateto, resta: 100 − 64 = 36.">
-    <path className="fig-a" d="M60 106H156V34Z" />
-    <path className="fig-strong fig-none" d="M146 106V96H156" />
-    <text className="fig-small" x={108} y={100}>8</text><text className="fig-small" x={147} y={78}>6</text><text className="fig-small fig-bold" x={98} y={62}>10</text>
-    <rect className="fig-c" x={88} y={114} width={40} height={40} /><text className="fig-label" x={108} y={139}>64</text>
-    <rect className="fig-c" x={166} y={55} width={30} height={30} /><text className="fig-label" x={181} y={75}>36</text>
-    <rect className="fig-b" x={38} y={14} width={50} height={50} transform="rotate(-36.87 63 39)" /><text className="fig-label" x={63} y={44}>100</text>
+    <path className="fig-b" d="M96 132L168 78L114 6L42 60Z" /><rect className="fig-c" x={96} y={132} width={72} height={72} /><rect className="fig-c" x={168} y={78} width={54} height={54} />
+    <path className="fig-a" d="M96 132H168V78Z" /><path className="fig-strong fig-none" d="M158 132V122H168" />
+    <text className="fig-label" x={105} y={74}>100</text><text className="fig-label" x={132} y={180}>64</text><text className="fig-label" x={199} y={110}>36</text>
+    <text className="fig-small" x={134} y={148}>8</text><text className="fig-small" x={177} y={110}>6</text><text className="fig-small fig-bold" x={124} y={98}>10</text>
   </Figure>;
 }
 
@@ -283,7 +281,7 @@ function DotPlot() {
     {data.map((value, index) => { const level = seen.get(value) ?? 0; seen.set(value, level + 1);
       return <circle key={index} className={index === 3 ? "fig-dot fig-dot-b" : "fig-dot"} cx={x(value)} cy={56 - level * 17} r={7} />; })}
     {[2, 4, 5, 7, 13].map(value => <text key={value} className="fig-small" x={x(value)} y={83}>{value}</text>)}
-    <text className="fig-label" x={x(2)} y={103}>moda</text><text className="fig-label fig-end" x={x(4) + 14} y={103}>mediana</text><text className="fig-label fig-start" x={x(5) + 6} y={103}>media</text>
+    <text className="fig-label" x={x(2)} y={103}>moda</text><text className="fig-label" x={x(4)} y={40}>mediana</text><text className="fig-label" x={x(5)} y={103}>media</text>
   </Figure>;
 }
 
@@ -365,7 +363,7 @@ function Venn() {
 
 function Jumps({ rows, caption, label }: { rows: { values: number[]; jumps: string[]; tone: string; offset?: number; gap?: number }[]; caption: string; label: string }) {
   return <Figure height={rows.length * 74} width={340} label={label} caption={caption}>
-    {rows.map(({ values, jumps, tone, offset = 0, gap = 74 }, row) => <g key={row} transform={`translate(0 ${row * 74})`}>
+    {rows.map(({ values, jumps, tone, offset = 0, gap = 98 }, row) => <g key={row} transform={`translate(0 ${row * 74})`}>
       {values.map((value, index) => <g key={index}>
         {index > 0 && <><path className="fig-second" d={`M${22 + offset + (index - 1) * gap} 34Q${22 + offset + (index - .5) * gap} 10 ${22 + offset + index * gap} 34`} />
           <text className="fig-small fig-bold" x={22 + offset + (index - .5) * gap} y={15}>{jumps[index - 1]}</text></>}

@@ -189,14 +189,14 @@ progress::-webkit-progress-value { background: var(--forest); }
 .contrast-right { background: #e7f2e2; }
 .contrast-right strong { color: #2b5b33; }
 .rule-figure { display: grid; justify-items: center; gap: .7rem; margin-block: 1.2rem; padding: 1.1rem clamp(.6rem, 3vw, 1.2rem); border: 1px solid var(--line); border-radius: .9rem; background: #fbfcf7; }
-.rule-figure svg { inline-size: 100%; max-inline-size: 25rem; block-size: auto; overflow: visible; }
+.rule-figure > svg { inline-size: 100%; max-inline-size: 25rem; block-size: auto; overflow: visible; }
 .rule-figure figcaption { max-inline-size: 52ch; color: #3f5147; font-size: .97rem; line-height: 1.5; text-align: center; text-wrap: pretty; }
 .rule-figure text { fill: var(--ink); text-anchor: middle; font-variant-numeric: tabular-nums; }
 .fig-label { font-size: 15px; font-weight: 650; }
 .fig-small { font-size: 13px; }
 .fig-bold { font-weight: 700; }
 .rule-figure .fig-start { text-anchor: start; }
-.rule-figure .fig-end { text-anchor: end; }
+.fig-nowrap { white-space: nowrap; }
 .fig-axis { stroke: #6d8377; stroke-width: 1.5; fill: none; }
 .fig-grid { stroke: #dfe7da; stroke-width: 1; }
 .fig-strong { stroke: #24463a; stroke-width: 2; stroke-linejoin: round; }
@@ -419,7 +419,8 @@ button.answer:disabled { opacity: 1; cursor: default; }
 @media (max-width: 75rem) {
   .workbook-grid { grid-template: "nav" auto "main" auto "extras" auto / minmax(0, 46rem); }
   .lesson-nav ol { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .4rem; }
-  .lesson-nav li a { block-size: 100%; align-items: start; border: 1px solid var(--line); background: var(--white); }
+  .lesson-nav li a { grid-template-columns: minmax(0, 1fr); align-content: start; gap: .4rem; block-size: 100%; border: 1px solid var(--line); background: var(--white); }
+  .lesson-nav .step-text { hyphens: auto; overflow-wrap: anywhere; }
   .lesson-nav li a[aria-current=step] { border-color: #86a893; }
   .lesson-nav .text-link { margin: 0; }
 }
@@ -472,6 +473,9 @@ button.answer:disabled { opacity: 1; cursor: default; }
   .topic-list a { grid-template-columns: 1.75rem minmax(0, 1fr); }
   .topic-status { grid-column: 2; justify-self: start; }
   .result-band { flex-direction: column; align-items: start; gap: .5rem; }
+  .rule-figure { padding-inline: .5rem; }
+  .fig-label { font-size: 16.5px; }
+  .fig-small { font-size: 14.5px; }
   .figure-slider { grid-template-columns: minmax(0, 1fr) 3rem; }
   .figure-slider label { grid-column: 1 / -1; text-align: center; }
   .calendar-list li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: 0; }

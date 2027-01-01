@@ -278,7 +278,7 @@ function StudyApp() {
   return <div className="app-shell">
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Ir al contenido</a>
     <header className="sidebar">
-      <a className="brand" href="#/" aria-label="Marie PIENSE II, inicio"><span className="brand-mark"><Icon name="book" size={22}/></span><span><strong>Marie</strong><small>PIENSE II</small></span></a>
+      <a className="brand" href="#/" aria-label="Marie PIENSE II, inicio"><span className="brand-mark"><Icon name="book" size={22}/></span><span><strong>Marie</strong>{" "}<small>PIENSE II</small></span></a>
       <nav aria-label="Navegación principal">
         {navigation.map(item => navLink(item, item.secondary ? "nav-secondary" : undefined))}
         {connected && navLink(account, "nav-secondary")}
